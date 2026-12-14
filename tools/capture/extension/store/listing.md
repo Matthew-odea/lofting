@@ -33,8 +33,8 @@ fields come out as dots. It works on pages you're logged in to and on sites runn
 Your view of the page stays where it was while it works.
 
 To copy one part of the page, right-click the Lofting button, choose "Copy part of the page" and click the part you
-want. In Chrome, the same menu copies the page at a phone, tablet, laptop or desktop width, or in light or dark mode,
-without changing your window. Alt+Shift+L (Option+Shift+L on a Mac) copies the page without the mouse, so menus you
+want. In Chrome, the same menu copies the page at a phone, tablet, laptop or desktop width, at phone, tablet and
+desktop widths side by side in one paste, or in light or dark mode, without changing your window. Alt+Shift+L (Option+Shift+L on a Mac) copies the page without the mouse, so menus you
 have open stay open.
 
 To copy a whole site, right-click the Lofting button and choose "Copy the whole site", or say yes when it offers, after
