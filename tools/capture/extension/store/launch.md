@@ -312,3 +312,12 @@ Title: [Showoff Saturday] I made a free extension that copies any web page into 
 > chrome and firefox, free, no account. i'd like to hear which sites break it.
 >
 > https://lofting.dev
+
+## More places (14 Dec 2026)
+
+- **Chrome spotlight:** self-nomination form sent from hello@ (https://docs.google.com/forms/d/e/1FAIpQLSf4goBOeJDSVwp7xGCZw5vORovPOBhCv_kWM-VXWDhSA0NUQg/viewform). Google picks a few a month.
+- **Directories:** Toools.design and SaaSHub submitted; uneed queued for 4 Sept 2027 (free); PulseMCP not taking submissions; cursor.directory skipped.
+- **Opera add-ons:** developer account made (Google sign-in as hello@); the upload page never sends the zip. Not submitted.
+- **Edge add-ons:** Microsoft account for hello@ half made: it asks for a date of birth. Not submitted.
+- **Figma Community:** two files ready in Lofting's drafts (shadcn/ui examples, MUI templates). Figma has restricted the account from sharing; not published.
+
