@@ -377,7 +377,7 @@ async function run(tab, options = {}) {
     await remember();
   }
 }
-self.run = run; // for check-native.mjs
+self.run = run; // for check-native.mjs (widths(), for check-states.mjs, is global already)
 
 chrome.action.onClicked.addListener((tab) => run(tab)); // the toolbar button, or its shortcut (manifest.json's commands)
 
@@ -395,6 +395,7 @@ chrome.runtime.onInstalled.addListener(() => {
   if (!DEBUGGER) return;
   chrome.contextMenus.create({ id: 'width', title: 'Copy at another width', contexts: ['action'] });
   for (const [id, [name, px]] of Object.entries(WIDTHS)) chrome.contextMenus.create({ id, parentId: 'width', title: `${name} (${px}px)`, contexts: ['action'] });
+  chrome.contextMenus.create({ id: SIDE_BY_SIDE, parentId: 'width', title: 'Phone, tablet and desktop, side by side', contexts: ['action'] });
   chrome.contextMenus.create({ id: 'theme', title: 'Copy in light or dark mode', contexts: ['action'] });
   chrome.contextMenus.create({ id: 'light', parentId: 'theme', title: 'Light mode', contexts: ['action'] });
   chrome.contextMenus.create({ id: 'dark', parentId: 'theme', title: 'Dark mode', contexts: ['action'] });
@@ -403,6 +404,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (!tab) return;
   if (info.menuItemId === 'part') return run(tab, { part: true });
   if (WIDTHS[info.menuItemId]) return run(tab, { width: WIDTHS[info.menuItemId][1] });
+  if (info.menuItemId === SIDE_BY_SIDE) return widths(tab);
   if (['light', 'dark'].includes(info.menuItemId)) return run(tab, { theme: info.menuItemId });
   if (info.menuItemId !== SITE) return;
   const url = info.pageUrl || tab.url;
@@ -410,6 +412,49 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   // Asked straight away: Firefox lets an extension ask only from the click itself, before anything else waits.
   chrome.permissions.request({ origins: [`${new URL(url).origin}/*`] }).then((ok) => choose({ ...tab, url }, ok), () => choose({ ...tab, url }, false));
 });
+
+// This page at a phone's, a tablet's and a desktop's width, as one paste: a frame per width, side by side, as for a
+// whole site. Each capture rewrites the page, so the tab is reloaded before each width after the first, and at the end.
+const SIDE_BY_SIDE = 'widths';
+async function widths(tab) {
+  await stale;
+  if (capturing.has(tab.id)) return;
+  capturing.add(tab.id);
+  await remember();
+  const started = Date.now();
+  const seconds = () => Math.round((Date.now() - started) / 1000);
+  const sizes = ['phone', 'tablet', 'desktop'].map((k) => WIDTHS[k]);
+  const [htmls, kits] = [[], new Set()];
+  let layers = 0;
+  try {
+    for (const [i, [name, width]] of sizes.entries()) {
+      await show(tab.id, `${i + 1}/${sizes.length}`, '#777', `Copying at a ${name.toLowerCase()}'s width…`);
+      // A tab copied already is reloaded first, as for one copy.
+      const result = await capture(i ? await go(tab.id) : tab, { width, copying: false }).catch(async (err) => {
+        if (i || !String(err?.message).includes('captured already')) throw err;
+        return capture(await go(tab.id), { width, copying: false });
+      });
+      htmls.push(result.snapshot);
+      layers += result.layers;
+      result.kits.forEach((k) => kits.add(k));
+    }
+    await go(tab.id);
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, sizes.map(([name, px]) => `${name} (${px}px)`), __pages.host(tab.url))], func: copy });
+    count({ ok: true, layers, kits: [...kits], seconds: seconds() });
+    const text = `Copied this page at ${sizes.map(([, px]) => `${px}px`).join(', ')}, side by side. Paste into Figma with Cmd+V.`;
+    await show(tab.id, '✓', '#0a7d4f', text);
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js'] }).catch(() => {});
+    await step(tab.id, 'notice', text, 10).catch(() => popUp(tab.id, 'Copied', text));
+  } catch (err) {
+    count({ ok: false, error: cause(String(err?.message ?? err)), seconds: seconds() });
+    const text = plain(String(err?.message ?? err));
+    await show(tab.id, '!', '#c62828', `Couldn't capture this page. ${text}`).catch(() => {});
+    await popUp(tab.id, "Couldn't capture this page", text);
+  } finally {
+    capturing.delete(tab.id);
+    await remember();
+  }
+}
 
 // The chooser, once the reader allowed it; else why not, as for any failed copy.
 async function choose(tab, allowed) {

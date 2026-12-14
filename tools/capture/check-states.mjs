@@ -114,6 +114,17 @@ try {
   if (seen.now !== '1000') fails.push(`a phone width in dark mode: the page was left at ${seen.now}`);
   await counted('a phone width in dark mode', [{ ok: true }]);
 
+  // Phone, tablet and desktop side by side, from the button's menu: one paste, a frame a width, the page left as it was.
+  p = await open('https://states.test/widths');
+  await worker.evaluate(async () => self.widths((await chrome.tabs.query({ url: 'https://states.test/widths' }))[0]));
+  await expect('three widths side by side', 'https://states.test/widths', p, { badge: '✓', notice: 'Copied this page at 390px, 768px, 1440px' });
+  const wide = await p.evaluate(() => window.__copied ?? '');
+  const sides = wide && JSON.parse(Buffer.from(wide.match(/\(figh2d\)(.*?)\(\/figh2d\)/)[1], 'base64').toString('utf8'));
+  const frames = sides ? sides.root.childNodes.map((f) => [f.owningReactComponent, Math.round(f.rect.width)]) : [];
+  if (JSON.stringify(frames) !== JSON.stringify([['Phone (390px)', 390], ['Tablet (768px)', 768], ['Desktop (1440px)', 1440]])) fails.push(`three widths side by side: copied ${JSON.stringify(frames)}`);
+  if ((await p.evaluate(() => innerWidth)) !== 1000) fails.push('three widths side by side: the page was left at another width');
+  await counted('three widths side by side', [{ ok: true }]);
+
   // "Copy part of the page", from the button's menu: the reader points at the first paragraph and clicks it, and only
   // that is copied, at the frame's top left. Then once more, cancelled with Esc: nothing copied, counted or said.
   const picking = () => p.waitForFunction(() => [...document.querySelectorAll('[data-capture-cover]')].some((e) => e.textContent.startsWith('Click the part')));
@@ -205,4 +216,4 @@ if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the third copy's rating link, a phone width in dark mode, a part of the page picked and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, and a Chrome page");
+console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the third copy's rating link, a phone width in dark mode, three widths side by side, a part of the page picked and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, and a Chrome page");
