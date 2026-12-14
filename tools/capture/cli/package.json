@@ -20,7 +20,7 @@
     "url": "https://github.com/Matthew-odea/lofting/issues"
   },
   "author": "Lofting (https://lofting.dev)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "lofting": "dist/lofting.mjs"

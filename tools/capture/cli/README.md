@@ -101,4 +101,4 @@ sitemap and pages too), as any browser would, and the copy stays on your compute
 
 ## Licence
 
-Free to use. All rights reserved: see LICENSE. Lofting is not affiliated with Figma.
+MIT: see LICENSE. Lofting is not affiliated with Figma.
