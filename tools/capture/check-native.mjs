@@ -152,7 +152,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <button id="tagged" data-figma-asset-key="1d78fa5a60e798eef0263e92307d0a5d8c9463f7" data-figma-variant-props='{"Variant":"Outlined","Label":"Save"}'>Save</button>
   <p id="inline">Inline <b>bold</b> <a href="#">link</a> 4.6<span>&nbsp;</span>billion end</p>
   <p id="boxed" style="width:300px">An orrery (<span style="border-bottom:1px dotted">/ˈɒr.ə.ri/</span> <span style="display:inline-block;width:18px;height:14px;background:#36c"></span>) is a mechanical model of the Solar System that shows the planets.</p>
-  <div style="width:320px"><div style="float:right;width:120px;height:140px;background:#ccc"></div><p id="beside">Words that wrap beside <a href="#">the float</a> over a few short lines of text, then stop.</p><p id="spanned">One run of words that wraps beside the float over a few short lines<sup>[1]</sup></p></div>
+  <div style="width:320px"><div style="float:right;width:120px;height:140px;background:#ccc"></div><p id="beside">Words that wrap beside <a href="#">the float</a> over a few short lines of text, then stop.</p><p id="spanned">One run of words that wraps beside the float over a few short lines<sup>[1]</sup></p><p id="broken">Figma<br>FigJam<br>Figma Slides</p></div>
   <svg width="60" height="20" style="font:12px 'Helvetica Neue', Arial"><text id="label" x="0" y="15">Jan</text></svg>
   <svg width="20" height="20"><rect id="bright" width="20" height="20" fill="rgb(0, 100, 200)" style="filter:brightness(150%)"/></svg>
   <div class="MuiChip-root MuiChip-filled" style="display:inline-block">Chip</div>
@@ -364,6 +364,8 @@ function checkSnapshot(html) {
   if (breaks < 2) fail(`the paragraph beside the float has ${breaks} line breaks, not one per line after the first`);
   if (beside.childNodes.some((c, i) => beside.childNodes[i - 1]?.tag === 'BR' && c.nodeType === 3 && /^\u00a0/.test(c.text))) fail('a line beside the float starts with a space');
   // page.mjs puts each line of a run that shares a line with its neighbours in a span of its own, leaving no bare text.
+  const broken = byId('broken');
+  if (!broken || broken.childNodes.filter((c) => c.tag === 'BR').length !== 2) fail(`lines beside a float that end in their own line breaks got ${broken?.childNodes.filter((c) => c.tag === 'BR').length} breaks, not 2, so they're spaced double (Wikipedia's infobox lists)`);
   const spanned = byId('spanned');
   if (!spanned || !(parseFloat(spanned.styles.width) < 300) || spanned.childNodes.filter((c) => c.tag === 'BR').length < 2) fail(`the paragraph beside the float whose lines are in spans is ${spanned?.styles.width} wide, with ${spanned?.childNodes.filter((c) => c.tag === 'BR').length} line breaks`);
   const bright = all.find(([n]) => n.content?.includes('id="bright"'))?.[0]?.content ?? '';

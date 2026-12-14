@@ -262,7 +262,7 @@ async function popUp(tabId, title, text, site, rate) {
 // Chrome's own errors: what kind each is, for count(), and in words that say what happened and what to do.
 const RELOAD = 'Reload the tab, then try again.';
 function cause(message) {
-  if (/cannot be scripted|Cannot access (a |contents of )|must request permission/i.test(message)) return 'blocked';
+  if (/cannot be scripted|Cannot access (a |contents of )|must request permission|Missing host permission/i.test(message)) return 'blocked'; // the last is Firefox's
   if (/Another debugger is already attached/i.test(message)) return 'inspected';
   if (/not attached|Detached while/i.test(message)) return 'cancelled';
   if (message === GONE || /No tab with id|was removed|No frame/i.test(message)) return 'gone';
@@ -274,7 +274,9 @@ function cause(message) {
 const REFUSED = 'refused';
 const UNPICKED = 'unpicked'; // the reader cancelled "Copy part of the page": nothing to say
 const PLAIN = {
-  blocked: "Chrome doesn't let extensions capture this page. Its own pages, the Chrome Web Store, PDFs and files on your computer can't be captured.",
+  blocked: DEBUGGER
+    ? "Chrome doesn't let extensions capture this page. Its own pages, the Chrome Web Store, PDFs and files on your computer can't be captured."
+    : "Firefox doesn't let extensions capture this page. Its own pages, the Firefox Add-ons site, PDFs and files on your computer can't be captured.",
   inspected: 'DevTools, or another tool, is already inspecting this tab. Close it, then try again.',
   cancelled: `The capture was cancelled from Chrome's "started debugging this browser" bar. ${RELOAD}`,
   gone: 'The tab was closed, or went to another page, during the capture.',

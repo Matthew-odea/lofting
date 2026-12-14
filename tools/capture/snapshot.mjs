@@ -462,7 +462,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
       let last = null;
       for (const [i, c] of node.childNodes.entries()) {
         if (!c.lines) continue;
-        if (last !== null && c.lines[0] > last + 2 && !node.childNodes[i - 1]?.ends) starts.push(c); // the rest of a box's line ends its line itself
+        if (last !== null && c.lines[0] > last + 2 && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR') starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
         last = last === null ? c.lines[1] : Math.max(last, c.lines[1]);
       }
       // A line drops the space it starts with, which a no-break space (above) wouldn't, so take it off.

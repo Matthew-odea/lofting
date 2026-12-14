@@ -18,7 +18,7 @@ Ten public pages not tested before, captured the way the extension does it (`tab
 | IKEA product page (BILLY) | 21.8 | 14.3 | the rest is pictures the screenshot caught before they loaded |
 | Font Awesome 4 icon list | 6.6 | 6.6 | |
 | Wikipedia, a long table | | | not rendered: at 37,867px it's over Figma's 32,768px export limit |
-| Wikipedia article (Figma), sampled after the round above | 9.1 | 8.9 | a list inside an infobox cell gets double line spacing, so "Evan Wallace" lands a row down |
+| Wikipedia article (Figma), sampled after the round above | 9.1 | 8.9 | a list inside an infobox cell got double line spacing, so "Evan Wallace" landed a row down: fixed 14 Dec, below |
 
 Fixed, each with a case in `check-native.mjs`'s page that its snapshot checks:
 
@@ -38,6 +38,8 @@ Fixed, each with a case in `check-native.mjs`'s page that its snapshot checks:
 - **Wikipedia's paragraphs beside its infobox ran across it,** with a line's last word joined to the next line's first ("prototypeand"). `page.mjs` puts each line of a run of text in a span when the run shares a line with its neighbours (references), and the snapshot only narrowed and broke a paragraph beside a float when it had bare text. A span with no attributes but a style now counts as text.
 - **`[edit]` came out as `["edit]" / "`.** A `::before` or `::after` with alt text (`content: "[" / ""`) was copied as the whole value. Only the text before the alt text is drawn now; MDN's `\200b` markers were hit too.
 - **Wrapped text in Wikipedia's infobox overlapped its first line** ("; 10 years ago" drew over "September"). Figma starts what's in an inline box at the box's left edge, so a plain inline box over two lines (no background, border, padding or underline) holding only boxes and spaces goes in as its boxes, each where it was drawn. A plain span left empty (its space collapsed at a line break) is left out, and a space alone in an inline box is kept where it's drawn: Figma started the text after an empty box back at the left too.
+- **Lines in Wikipedia's infobox were spaced double** (14 Dec). Its lists there are lines ended by the page's own line breaks, and the snapshot added a second break at each, as it does for a paragraph beside a float. A line the page already breaks now gets no second one.
+- **In Firefox, a page Firefox keeps extensions off said "Missing host permission for the tab. Reload the tab, then try again."** (14 Dec), and counted as an unknown failure; Firefox's Add-ons site is one, where people try a new add-on first. It now says Firefox doesn't let extensions capture the page, as Chrome's does. Fourteen other sites (Wikipedia, GitHub, react.dev, shadcn/ui, Vercel, MDN, MUI, YouTube, figma.com, Stripe, Apple, Hacker News, BBC News, lofting.dev) all copied in Firefox that day.
 - **"Copy part of the page"** (0.3.3): Wikipedia's infobox alone pasted as a 310 x 793 frame, mean 4.5 against a screenshot of the element.
 
 ## The Chrome extension (11 Nov 2026)
