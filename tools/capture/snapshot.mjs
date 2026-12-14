@@ -262,6 +262,22 @@ export async function snapshot(title = document.title, given = {}, library = nul
       // A size is the box's own, never the plain <div>'s; an inline box has none (Figma's never gives one).
       if (p === 'width' || p === 'height' ? v !== 'auto' : v !== def[p]) styles[camel(p)] = v;
     }
+    // Chrome can report an auto margin as 0px once prepare() has changed the page, though the box still sits centred
+    // (shadcn's .container on its tasks page), and Figma's import then set it against the left edge. Measure it from
+    // where the box sits in its parent's content box. shortcut: block and column-flex parents only; a row's auto
+    // margins depend on its siblings.
+    const parent = el.parentElement && getComputedStyle(el.parentElement);
+    if (parent && (/^(block|flow-root|list-item)$/.test(parent.display) || (/flex/.test(parent.display) && /column/.test(parent.flexDirection)))) {
+      const map = el.computedStyleMap?.();
+      const pr = el.parentElement.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const inner = { Left: pr.left + parseFloat(parent.borderLeftWidth) + parseFloat(parent.paddingLeft), Right: pr.right - parseFloat(parent.borderRightWidth) - parseFloat(parent.paddingRight) };
+      for (const side of ['Left', 'Right']) {
+        if (String(map?.get(`margin-${side.toLowerCase()}`)) !== 'auto') continue;
+        const px = Math.max(0, side === 'Left' ? r.left - inner.Left : inner.Right - r.right);
+        if (px > 0.5) styles[`margin${side}`] = `${+px.toFixed(3)}px`;
+      }
+    }
     // page.mjs draws each list marker as a box of its own, and Figma's import drew the item's own as well: two bullets.
     if (el.querySelector(':scope > [data-pseudo="::marker"]')) styles.listStyleType = 'none';
     if (styles.webkitTextFillColor === cs.color) delete styles.webkitTextFillColor; // as Figma's: only where it isn't the text's colour
@@ -490,17 +506,24 @@ export async function snapshot(title = document.title, given = {}, library = nul
   // paints in its stacking context's order, so move it there, into that context's own layers, and order those as CSS
   // paints them: negative z-index first, positive last. Not past a box that clips, which would stop clipping it.
   const stacking = (s) => s.zIndex !== 'auto' || s.opacity !== '1' || s.transform !== 'none' || s.filter !== 'none' || s.isolation === 'isolate' || s.mixBlendMode !== 'normal' || /fixed|sticky/.test(s.position) || s.maskImage !== 'none' || s.clipPath !== 'none';
+  const SPACE = /^(width|height|min|max|margin|flex|align|justifySelf|grid(Row|Column)|boxSizing|order|float|clear)/; // what a box's room comes from
   const zOf = (n) => (n.nodeType === 1 && n.styles.zIndex ? +n.styles.zIndex : 0);
   const lift = (ctx) => {
     const lifted = [];
     const visit = (n, clipped) => {
-      n.childNodes = n.childNodes.filter((c) => {
-        if (c.nodeType !== 1) return true;
+      n.childNodes = n.childNodes.flatMap((c) => {
+        if (c.nodeType !== 1) return [c];
         const s = c.el && getComputedStyle(c.el);
-        if (n !== ctx && !clipped && c.styles.zIndex && c.styles.zIndex !== 'auto') return lifted.push(c), lift(c), false;
+        if (n !== ctx && !clipped && c.styles.zIndex && c.styles.zIndex !== 'auto') {
+          lifted.push(c);
+          lift(c);
+          // A box in the page's flow left a gap when lifted, which Figma's auto layout closed: everything under the
+          // toolbar of mui.com's template pages moved up 53px. An empty box of its size keeps its place.
+          return s && /absolute|fixed/.test(s.position) ? [] : [{ nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] }];
+        }
         if (s && stacking(s)) lift(c);
         else visit(c, clipped || (s && s.overflow !== 'visible'));
-        return true;
+        return [c];
       });
     };
     visit(ctx, false);

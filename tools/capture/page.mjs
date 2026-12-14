@@ -649,6 +649,18 @@ export const prepare = async ([fontNames, locale]) => {
       if (style.position === 'static') el.style.position = 'relative';
       el.style.backgroundImage = 'none';
       el.append(img);
+      // Figma's import ignores object-position and centres the photo: MUI's marketing template pins its dashboard
+      // screenshot to the top left, so the sidebar came out cut off. Off centre, size and place the photo in a box that
+      // clips it. shortcut: positions in % or px only ("left 10px top 5px" stays centred).
+      const at = cssSplit(style.backgroundPosition).at(-1).split(' ');
+      if (fit !== 'none' && at.join(' ') !== '50% 50%' && at.every((v) => /^-?[\d.]+(%|px)$/.test(v)) && (await img.decode().then(() => true, () => false))) {
+        const [w, h] = [el.clientWidth, el.clientHeight];
+        const scale = (fit === 'cover' ? Math.max : Math.min)(w / img.naturalWidth, h / img.naturalHeight);
+        const [dw, dh] = [img.naturalWidth * scale, img.naturalHeight * scale];
+        const [left, top] = at.map((v, i) => (v.endsWith('%') ? (([w, h][i] - [dw, dh][i]) * parseFloat(v)) / 100 : parseFloat(v)));
+        Object.assign(img.style, { inset: 'auto', left: `${left}px`, top: `${top}px`, width: `${dw}px`, height: `${dh}px`, objectFit: 'fill', borderRadius: '0' });
+        el.style.overflow = 'hidden';
+      }
       if (veil.length) {
         const over = document.createElement('div');
         over.style.cssText = `position:absolute;inset:0;border-radius:inherit;background-image:${veil.join(',')}`;
@@ -792,7 +804,11 @@ export const prepare = async ([fontNames, locale]) => {
   // clip inside a clip, which the converter ignores: a drawing built from clipped fills (a ship, half drawn and half
   // built) came out as bare rectangles of colour. A single clip is left alone: the chart and flag fixes above cover those. One that lets its
   // blur spill past its box (overflow: visible) is drawn with a margin, if it's positioned, so the margin moves nothing.
-  const PAINT = ['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity', 'stop-color', 'stop-opacity', 'flood-color', 'flood-opacity', 'mix-blend-mode', 'visibility', 'display', 'color'];
+  const PAINT = ['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity', 'stop-color', 'stop-opacity', 'flood-color', 'flood-opacity', 'mix-blend-mode', 'visibility', 'display', 'color',
+    // Its text too, or a chart's labels came out in the picture's default serif (MUI's dashboard template). shortcut: a
+    // picture can't load the page's web fonts, so they fall back to the family's generic (sans-serif); embed the font
+    // files if that shows.
+    'font-family', 'font-size', 'font-weight', 'font-style', 'letter-spacing', 'text-anchor', 'dominant-baseline'];
   for (const svg of document.body.querySelectorAll('svg')) {
     const box = svg.getBoundingClientRect();
     if (!svg.querySelector('filter, mask, [clip-path] [clip-path]') || svg.parentElement.closest('svg') || !box.width || !box.height) continue;

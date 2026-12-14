@@ -153,6 +153,9 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p id="inline">Inline <b>bold</b> <a href="#">link</a> 4.6<span>&nbsp;</span>billion end</p>
   <p id="boxed" style="width:300px">An orrery (<span style="border-bottom:1px dotted">/ˈɒr.ə.ri/</span> <span style="display:inline-block;width:18px;height:14px;background:#36c"></span>) is a mechanical model of the Solar System that shows the planets.</p>
   <div style="width:320px"><div style="float:right;width:120px;height:140px;background:#ccc"></div><p id="beside">Words that wrap beside <a href="#">the float</a> over a few short lines of text, then stop.</p><p id="spanned">One run of words that wraps beside the float over a few short lines<sup>[1]</sup></p><p id="broken">Figma<br>FigJam<br>Figma Slides</p></div>
+  <div style="display:flex;flex-direction:column;width:400px;padding:0 8px"><div id="centred" style="max-width:300px;width:100%;margin:0 auto">Centred</div></div>
+  <div id="lifts" style="display:flex;flex-direction:column"><div style="position:relative;z-index:5;height:30px;background:#eee">Raised bar</div><div>Under the raised bar</div></div>
+  <div id="pinned" style="width:200px;height:100px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='red'/%3E%3C/svg%3E&quot;) 0% 0% / cover"></div>
   <svg width="60" height="20" style="font:12px 'Helvetica Neue', Arial"><text id="label" x="0" y="15">Jan</text></svg>
   <svg width="20" height="20"><rect id="bright" width="20" height="20" fill="rgb(0, 100, 200)" style="filter:brightness(150%)"/></svg>
   <div class="MuiChip-root MuiChip-filled" style="display:inline-block">Chip</div>
@@ -366,6 +369,13 @@ function checkSnapshot(html) {
   // page.mjs puts each line of a run that shares a line with its neighbours in a span of its own, leaving no bare text.
   const broken = byId('broken');
   if (!broken || broken.childNodes.filter((c) => c.tag === 'BR').length !== 2) fail(`lines beside a float that end in their own line breaks got ${broken?.childNodes.filter((c) => c.tag === 'BR').length} breaks, not 2, so they're spaced double (Wikipedia's infobox lists)`);
+  const centred = byId('centred');
+  if (centred?.styles.marginLeft !== '50px' || centred?.styles.marginRight !== '50px') fail(`a box centred with auto margins has margins ${centred?.styles.marginLeft} and ${centred?.styles.marginRight}, not 50px, so Figma sets it against the left edge (shadcn's tasks page)`);
+  const room = byId('lifts')?.childNodes.find((c) => c.nodeType === 1);
+  if (room?.styles.height !== '30px' || room.childNodes.length) fail(`a raised bar lifted out of its column left ${room ? `a ${room.styles.height} box` : 'nothing'} in its place, so Figma moves what's under it up (mui.com's templates)`);
+  const pinned = byId('pinned');
+  const photo = pinned?.childNodes.find((c) => c.tag === 'IMG');
+  if (!photo || Math.round(photo.rect.y) !== Math.round(pinned.rect.y) || Math.round(photo.rect.height) !== 200 || pinned.styles.overflow !== 'hidden') fail(`a background photo pinned to the top left came out ${JSON.stringify(photo?.rect)} in ${JSON.stringify(pinned?.rect)}, not 200px tall at its top in a box that clips it, so Figma centres it (MUI's marketing template)`);
   const spanned = byId('spanned');
   if (!spanned || !(parseFloat(spanned.styles.width) < 300) || spanned.childNodes.filter((c) => c.tag === 'BR').length < 2) fail(`the paragraph beside the float whose lines are in spans is ${spanned?.styles.width} wide, with ${spanned?.childNodes.filter((c) => c.tag === 'BR').length} line breaks`);
   const bright = all.find(([n]) => n.content?.includes('id="bright"'))?.[0]?.content ?? '';
@@ -429,5 +439,5 @@ function checkSnapshot(html) {
   if (!cell || !/2016; ?10 ?years ago/.test(plain(textOf(cell))) || cell.childNodes.some((c) => c.tag === 'SPAN' && !c.childNodes.length) || cell.childNodes.some((c) => c.tag === 'SPAN' && c.rect.height > 30)) fail(`a plain span over two lines is still one box, which Figma starts at the left: ${JSON.stringify(cell?.childNodes.map((c) => [c.tag, Math.round(c.rect.height), textOf(c)]))}`);
   if (plain(textOf(byId('alt') ?? {})) !== '[edit]') fail(`a ::before with alt text came out "${plain(textOf(byId('alt') ?? {}))}", not "[edit]"`);
   if (textOf(byId('trail') ?? {}) !== 'About') fail(`a link's collapsed edge spaces came out as spaces: "${textOf(byId('trail') ?? {})}"`);
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines and edge spaces');
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines and edge spaces');
 }
