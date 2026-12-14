@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webflow or Framer to Figma: copy a published site into editable layers</title>
+<link rel="canonical" href="https://lofting.dev/webflow-framer-to-figma/">
+<meta name="description" content="Copy a Webflow, Framer, WordPress or Squarespace site into Figma as editable layers, from the published page. Free, from a Chrome or Firefox extension.">
+<meta property="og:title" content="Webflow or Framer to Figma, free">
+<meta property="og:description" content="Copy a published Webflow, Framer or WordPress site into Figma as editable layers.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/webflow-framer-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Webflow or Framer to Figma</h1>
+  <p>Webflow and Framer take a Figma design to the web. Going back is harder: once a site has been built and changed there, the Figma file is out of date. Lofting copies the published site, as your browser draws it, into Figma as editable layers. It works the same for WordPress, Squarespace, Wix or a site built by hand, because it reads the finished page, not the builder.</p>
+
+  <h2>How</h2>
+  <p>Open the site in Chrome or Firefox, click the Lofting button and wait for the tick. Then paste into Figma with Cmd+V. You get frames, text you can edit, pictures and icons, for the whole page, including what's below the fold. Animations are stopped where they are, and pictures that load as you scroll are loaded first.</p>
+  <p>To copy the whole site, right-click the button and choose "Copy the whole site". Lofting finds the pages, keeps one of each kind (one blog post, not fifty), and copies them into one paste, a frame per page. In Chrome, the same menu copies a page at a phone, tablet, laptop or desktop width, so you get the site's other layouts too.</p>
+
+  <h2>From a terminal</h2>
+  <p><code>npx lofting https://your-site.webflow.io --site</code> does the same from a Chrome window you don't see, and puts the copy on your clipboard.</p>
+
+  <h2>What to expect</h2>
+  <p>The layers are what the page draws, not the builder's own structure: Webflow's classes and Framer's components don't come across as Figma styles or components. Text, colours, pictures, spacing and auto layout do. The <a href="/features/">features page</a> has more, and the <a href="/copy-website-to-figma/">step-by-step guide</a> has pictures.</p>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">It's free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT), and it's <a href="https://www.npmjs.com/package/lofting">on npm</a>.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

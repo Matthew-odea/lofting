@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An alternative to Figma's Chrome extension, for Firefox and without signing in</title>
+<link rel="canonical" href="https://lofting.dev/figma-chrome-extension-alternative/">
+<meta name="description" content="Lofting and Figma's own Chrome extension both turn a web page into Figma layers. How they differ: browsers, signing in, plans, library components, and the command line.">
+<meta property="og:title" content="Lofting and Figma's Chrome extension">
+<meta property="og:description" content="Both turn a web page into Figma layers. Here's how they differ.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/figma-chrome-extension-alternative/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Lofting and Figma's Chrome extension</h1>
+  <p>Figma has its own Chrome extension that captures a web page and copies it, ready to paste into Figma. Lofting does the same job. Both copy the whole page or one part of it, and both paste with Cmd+V, with no plugin. This page says where they differ, from <a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figma's help article</a> as read on 14 December 2026.</p>
+  <div class="scroll"><table class="compare" style="min-width:0">
+    <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>Figma's extension</th></tr>
+    <tr><th scope="row">Browsers</th><td class=us>Chrome and Firefox</td><td>Chrome</td></tr>
+    <tr><th scope="row">Account</th><td class=us>None</td><td>You sign in with your Figma account</td></tr>
+    <tr><th scope="row">Plan</th><td class=us>Free, with no limit</td><td>Its help article lists every plan, Starter included, but also says capture turns on once you're signed in to a paid plan</td></tr>
+    <tr><th scope="row">Your library</th><td class=us>Layers are named after the page's components (MUI, shadcn/ui, Ant Design, Bootstrap, Mantine, Chakra), and paste as instances of your library's components with the same names</td><td>Connects your colour, number and string variables. The article doesn't mention components</td></tr>
+    <tr><th scope="row">A whole site</th><td class=us>Copies a site's pages, one of each kind, into one paste</td><td>The article describes a page or an element at a time</td></tr>
+    <tr><th scope="row">Command line and AI tools</th><td class=us><code>npx lofting &lt;url&gt;</code>, and an MCP server for Claude, Cursor and others</td><td>Figma's own MCP server has a capture route</td></tr>
+    <tr><th scope="row">Live code layers</th><td class=us>No</td><td>Yes, "Capture code" pastes a code layer</td></tr>
+  </table></div>
+  <p>If you already work in Chrome on a paid Figma plan and use variables, Figma's own extension is a good fit. Lofting is for Firefox, for no account at all, for pasting as your library's components, and for copying from a terminal or an AI assistant.</p>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">It's free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT), and it's <a href="https://www.npmjs.com/package/lofting">on npm</a>.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Localhost to Figma: copy the app you're building into Figma</title>
+<link rel="canonical" href="https://lofting.dev/localhost-to-figma/">
+<meta name="description" content="Copy a page running on your own computer, at localhost or any dev server, into Figma as editable layers. Free, from a Chrome or Firefox extension or npx lofting.">
+<meta property="og:title" content="Localhost to Figma, free">
+<meta property="og:description" content="Copy the app you're building, running on your own computer, into Figma as editable layers.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/localhost-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Localhost to Figma</h1>
+  <p>Lofting copies a page into Figma as editable layers: frames, text you can edit, pictures and icons. It reads the page your browser has open, so it works on <code>localhost</code>, a dev server on your network, a preview build, or a page behind a login, with nothing to deploy first.</p>
+
+  <h2>From your browser</h2>
+  <p>Open your app in Chrome or Firefox, click the Lofting button and wait for the tick. Then paste into Figma with Cmd+V. It copies the whole page, down to the footer, including panels that scroll inside the page. To copy one card or section, right-click the button, choose "Copy part of the page" and click it. In Chrome, the same menu copies at a phone, tablet, laptop or desktop width, or in light or dark mode, without changing your window.</p>
+
+  <h2>From a terminal</h2>
+  <p>With your dev server running, <code>npx lofting http://localhost:3000</code> puts the copy on your clipboard. It needs Node.js and Google Chrome. Add <code>--site</code> to copy the app's other pages too, one frame each.</p>
+
+  <h2>From your coding assistant</h2>
+  <p><code>npx lofting mcp</code> lets Claude Code, Cursor or another AI tool copy the screen it just built, so you can check it in Figma. In Claude Code: <code>claude mcp add lofting -- npx -y lofting mcp</code>.</p>
+
+  <h2>Why designers use it this way</h2>
+  <p>The screens in Figma drift from what was built. Copying the running app puts the real screens back in the file, named after their components when the app uses MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra. If your Figma library has components with the same names, they paste as instances of yours.</p>
+  <p>The copy goes to your clipboard and nowhere else. The <a href="/privacy/">privacy policy</a> says what the extension sends: one anonymous count a capture, which you can turn off.</p>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">It's free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT), and it's <a href="https://www.npmjs.com/package/lofting">on npm</a>.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>
