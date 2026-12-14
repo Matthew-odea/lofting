@@ -113,7 +113,7 @@ site's yellow. The store requires it.
 
 ## Firefox Add-ons
 
-Submitted 15 Nov 2026 as https://addons.mozilla.org/en-US/firefox/addon/lofting/ (desktop only, All Rights Reserved,
+Submitted 15 Nov 2026 as https://addons.mozilla.org/en-US/firefox/addon/lofting/ (desktop only, All Rights Reserved until 14 Dec 2026, now MIT,
 Web Development), with the privacy policy pasted as text, which is what that form takes. The notes to reviewers
 explain the innerHTML warnings: the capture rewrites the clicked tab's icons and form controls so Figma can draw them.
 
@@ -123,4 +123,4 @@ in light or dark mode, which need Chrome's debugger. Upload `out/lofting-capture
 (made by `node extension/pack.mjs`); it declares the anonymous counts as optional "technical and interaction data"
 (`data_collection_permissions`), which Firefox lets the reader turn off when installing, and the extension sends
 nothing unless it's on. Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
-`../page.mjs`, `../snapshot.mjs` and `../fonts.mjs`, built with `node extension/build.mjs`.
+`../page.mjs`, `../snapshot.mjs` and `../fonts.mjs`, built with `node extension/build.mjs`. AMO keeps a licence per version, and "Manage Authors & License" sets only the listed version's: after a new version is approved, save MIT there again if the listing shows All Rights Reserved.
