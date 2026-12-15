@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anima website to Figma: a free alternative</title>
+<link rel="canonical" href="https://lofting.dev/anima-website-to-figma-alternative/">
+<meta name="description" content="Anima's Buddy plugin brings a public website into Figma from a link. Lofting copies the page from your browser, logins included, free with no account.">
+<meta property="og:title" content="Anima website to Figma: a free alternative">
+<meta property="og:description" content="How Lofting and Anima's website to Figma import differ, from Anima's own pages.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/anima-website-to-figma-alternative/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can Anima import a website into Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anima's docs say you paste a URL into the chat of Buddy, its Figma plugin, and it brings the page onto your canvas as editable Figma layers. Its blog describes this for public websites."}},
+ {"@type": "Question", "name": "Is Anima's Figma plugin the same thing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anima's Figma to code plugin turns designs into code. Importing a website happens in Buddy, which is a separate Figma plugin."}},
+ {"@type": "Question", "name": "Can Lofting copy a page I'm logged in to?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lofting copies the page as your browser shows it, so pages behind a login and sites on localhost work. Nothing leaves your computer except an anonymous count you can turn off."}}
+]}
+</script>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  .two .block { padding: 24px 28px; }
+  .two h3 { margin-bottom: 10px; }
+  .two p + p { margin-top: 10px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Anima website to Figma: a free alternative</h1>
+  <p>Anima's website to Figma import lives in Buddy, its AI design agent, which runs as a Figma plugin. You paste a link into Buddy's chat and it builds the page on your canvas as layers. Lofting works from the browser instead. With the page open in Chrome or Firefox you click Lofting's button, then paste into Figma. Anima's side of this page comes from its docs, blog and pricing page, as we read them on 15 December 2026.</p>
+
+  <h2>URL to Figma, or page to Figma</h2>
+  <div class="two">
+    <section class="block yellow">
+      <h3>Lofting</h3>
+      <p>You start on the page itself. Lofting copies what your browser is showing, so a page you're signed in to, or a site running on localhost, copies the same way a public page does. Figma gets a plain paste, with no plugin.</p>
+    </section>
+    <section class="block green">
+      <h3>Anima's Buddy</h3>
+      <p>You start in Figma, with a link. Anima's blog describes it as cloning a public website, and its <a href="https://docs.animaapp.com/docs/buddy-figma-design-agent">docs</a> say Buddy needs no API keys or setup.</p>
+      <p>Since Buddy is a chat, you can then ask it to restyle the page with your design tokens, or to use your components.</p>
+    </section>
+  </div>
+
+  <h2>What Lofting's paste looks like</h2>
+  <p>Here is the tasks example from shadcn/ui's site, before and after. In Figma the table is built from layers rather than a picture, and the task titles are text you can edit.</p>
+  <div class="windows">
+    <figure><figcaption>shadcn/ui's tasks page</figcaption><img src="../img/anima-website-to-figma-alternative-tasks-page.jpg" width="1000" height="781" loading="lazy" alt="The tasks example on shadcn/ui's site in the browser: a heading, filter buttons and a table of tasks with status and priority."></figure>
+    <figure><figcaption>The same page in Figma</figcaption><img src="../img/anima-website-to-figma-alternative-tasks-figma.jpg" width="1000" height="781" loading="lazy" alt="The tasks page after Lofting pasted it into Figma, rendered at the same size."></figure>
+  </div>
+
+  <h2>Anima and Lofting compared</h2>
+  <div class="scroll"><table class="compare" style="min-width:0">
+    <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>Anima (Buddy)</th></tr>
+    <tr><th scope="row">Where you start</th><td class=us><span class="b yes"></span>The page, in Chrome or Firefox. Also a command line and an MCP server</td><td><span class="b yes"></span>A link, in a Figma plugin</td></tr>
+    <tr><th scope="row">Figma plan</th><td class=us><span class="b yes"></span>Any</td><td><span class="b yes"></span>Any, Free and Starter included</td></tr>
+    <tr><th scope="row">Price</th><td class=us><span class="b yes"></span>Free, with no limit</td><td><span class="b ask"></span>Its pages don't give Buddy's price or limits</td></tr>
+    <tr><th scope="row">Account</th><td class=us><span class="b yes"></span>None</td><td><span class="b ask"></span>Its pages don't say</td></tr>
+    <tr><th scope="row">Pages behind a login</th><td class=us><span class="b yes"></span>Yes, and localhost</td><td><span class="b half"></span>Buddy's pages describe public websites. Anima's Chrome extension captures private pages, for its code tools</td></tr>
+    <tr><th scope="row">Your components</th><td class=us><span class="b yes"></span>Layers named after the page's components, pasted as your library's when the names match</td><td><span class="b yes"></span>Reads your libraries' components, variables and tokens, and you can ask it to swap them in</td></tr>
+    <tr><th scope="row">A whole site</th><td class=us><span class="b yes"></span>One page of each kind, in one paste</td><td><span class="b ask"></span>Its pages don't say for Figma</td></tr>
+    <tr><th scope="row">Widths and dark mode</th><td class=us><span class="b half"></span>Chrome only: phone, tablet and desktop side by side, or dark mode</td><td><span class="b ask"></span>Its pages don't say</td></tr>
+    <tr><th scope="row">Turns designs into code</th><td class="us last"><span class="b no"></span>No</td><td><span class="b yes"></span>Its main Figma plugin does, with over 1.7 million installs</td></tr>
+  </table></div>
+  <p class="note">Anima's pages, read on 15 December 2026: <a href="https://docs.animaapp.com/docs/buddy-figma-design-agent">Buddy's docs</a> (updated 27 April 2026), <a href="https://animaapp.com/blog/ai-design-en/figma-import-image-html-code-to-layers/">Import to Figma</a> (18 June 2026), <a href="https://animaapp.com/blog/genai/figma-design-agent-review-features-pros-cons-best-alternative/">Figma Design Agent Review</a> (20 May 2026, for the Figma plans), <a href="https://animaapp.com/llms.txt">its site summary</a> (the plugin's installs and the Chrome extension) and <a href="https://www.animaapp.com/pricing">pricing</a>. If something here is out of date, write to <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <h2>Where Anima is ahead</h2>
+  <p>Anima writes code, and Lofting doesn't. Its Figma plugin turns designs into React or HTML. Its Playground clones a website into code, and can copy the result back into Figma with auto layout. Buddy can also restyle a page you've imported when you ask it to. Lofting has nothing like that.</p>
+  <p>Lofting is for when you want the page in Figma as it is, including pages behind a login, free and without an account. The <a href="/copy-website-to-figma/">guide to copying a website into Figma</a> goes through it step by step. For other routes, including Figma's own, read <a href="/blog/import-a-website-into-figma/">how to import a website into Figma</a>.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Can Anima import a website into Figma?</h3>
+    <p>Yes. Its docs say you paste a URL into Buddy's chat and the page arrives as editable Figma layers.</p>
+    <h3>Is Anima's Figma plugin the same thing?</h3>
+    <p>No. Anima's Figma to code plugin turns designs into code. Importing a website happens in Buddy, which is a separate plugin.</p>
+    <h3>Can Lofting copy a page I'm logged in to?</h3>
+    <p>Yes. It copies the page as your browser shows it. The copy goes to your clipboard and nowhere else.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). It isn't affiliated with Anima or Figma. See also the <a href="/builder-io-html-to-figma-alternative/">Builder.io HTML to Figma alternative</a> and the <a href="/codia-web2figma-alternative/">Codia Web2Figma alternative</a>.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

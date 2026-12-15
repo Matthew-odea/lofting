@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lofting blog</title>
+<link rel="canonical" href="https://lofting.dev/blog/">
+<meta name="description" content="Lofting's posts on HTML to Figma tools and on importing a website into Figma.">
+<meta property="og:title" content="Lofting blog">
+<meta property="og:description" content="What we've written about copying websites into Figma.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/blog/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+  .posts a { color: inherit; text-decoration: none; }
+  .posts figure { aspect-ratio: 16 / 10; background: #fff; }
+  .posts figure img { height: 100%; object-fit: cover; object-position: top; }
+  .posts h2 { font-size: 26px; margin: 22px 0 6px; }
+  .posts a:hover h2 { text-decoration: underline; }
+  .posts p { margin: 0; }
+  .posts figure img.fit { object-fit: contain; padding: 12px; }
+  @media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Blog</h1>
+  <p>We make Lofting, which copies web pages into Figma. These posts cover the tools for that job, ours and other people's.</p>
+  <div class="posts">
+    <article><a href="/blog/best-html-to-figma-tools/">
+      <figure><img class="fit" src="../img/blog-users-chart.svg" width="1000" height="454" loading="lazy" alt="Bar chart of how many Chrome users each HTML to Figma tool has: html.to.design has 800K and Lofting 12."></figure>
+      <h2>The best HTML to Figma plugins and extensions in 2026</h2>
+      <p>How nine tools compare on price and browsers, and which of them need a Figma plugin. Ours is one of the nine.</p>
+    </a></article>
+    <article><a href="/blog/import-a-website-into-figma/">
+      <figure><img src="../img/blog-card-import.jpg" width="800" height="500" loading="lazy" alt="MUI's checkout template after Lofting pasted it into Figma: an order summary beside a shipping address form."></figure>
+      <h2>Can you import a website into Figma?</h2>
+      <p>How to get a live website into Figma as layers you can edit.</p>
+    </a></article>
+  </div>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/copy-website-to-figma/">Copy a website into Figma</a> · <a href="/html-to-figma/">HTML to Figma</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

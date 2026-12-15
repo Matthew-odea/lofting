@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you import a website into Figma? Yes, four ways</title>
+<link rel="canonical" href="https://lofting.dev/blog/import-a-website-into-figma/">
+<meta name="description" content="Yes, you can import a website into Figma: from the page in your browser or from a URL. Four ways, and what comes through as editable layers and what doesn't.">
+<meta property="og:title" content="Can you import a website into Figma?">
+<meta property="og:description" content="Four ways to import a website into Figma, and what comes through as editable layers and what doesn't, with a worked example.">
+<meta property="og:image" content="https://lofting.dev/img/import-a-website-into-figma-mui-figma.jpg">
+<meta property="og:url" content="https://lofting.dev/blog/import-a-website-into-figma/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article",
+ "headline": "Can you import a website into Figma?",
+ "description": "Four ways to import a website into Figma, and what comes through as editable layers and what doesn't, with a worked example.",
+ "image": ["https://lofting.dev/img/import-a-website-into-figma-mui-figma.jpg", "https://lofting.dev/img/import-a-website-into-figma-mui-page.jpg"],
+ "datePublished": "2026-12-15", "dateModified": "2026-12-15",
+ "author": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/"},
+ "publisher": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/", "logo": {"@type": "ImageObject", "url": "https://lofting.dev/icon.png"}},
+ "mainEntityOfPage": "https://lofting.dev/blog/import-a-website-into-figma/"}
+</script>
+<style>
+  .byline { margin: 0 0 8px; font-size: 15px; }
+  .byline a { color: var(--soft); }
+  .ways { padding-left: 1.2em; }
+  .ways li + li { margin-top: 8px; }
+  .caption { margin: 14px 0 0; font-size: 15px; }
+  .pair-small { margin-top: 32px; }
+  .pair-small h3 { margin-bottom: 4px; }
+  .pair-small p { margin: 0; }
+  .pair-small .windows { margin-top: 16px; }
+  .pair-small .windows.stack { grid-template-columns: 1fr; gap: 16px; }
+  .lost { padding-left: 1.2em; }
+  .lost li + li { margin-top: 10px; }
+  .block.blue { background: #8fb0ff; }
+  .block ol { margin: 12px 0 0; padding-left: 1.2em; } .block ol li { color: #14161a; } .block ol li + li { margin-top: 6px; }
+  .block .button { margin-top: 20px; }
+</style>
+<body class="home">
+<header><img src="../../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <p class="byline"><a href="/blog/">Blog</a> · 15 December 2026 · by Lofting</p>
+  <h1>Can you import a website into Figma?</h1>
+  <p>Yes. You can import a website into Figma as editable layers, with frames, text you can type over, images and icons. You need a browser extension or a Figma plugin to do it, or you settle for a screenshot. We make one of the extensions, Lofting, so further down there's a real page next to its paste, with the parts that went wrong.</p>
+  <ul class="ways">
+    <li>A browser extension that copies the page, such as Lofting. You paste the result into Figma.</li>
+    <li>Figma's own Chrome extension, if you're on a paid Figma plan.</li>
+    <li>A Figma plugin that takes a URL, such as html.to.design's or Builder.io's.</li>
+    <li>A screenshot, when a picture will do.</li>
+  </ul>
+
+  <h2>Four ways to import a website into Figma</h2>
+
+  <h3 style="margin-top:32px">1. A browser extension: copy the page, then paste</h3>
+  <p>An extension reads the page as your browser has drawn it, after its CSS and scripts have run, and turns it into Figma layers. Because it works in your own browser, it can copy pages you're logged in to and sites running on your own computer. <a href="/">Lofting</a> is one, and it's free and works in Chrome and Firefox. You click its button, then press Cmd+V in Figma. When we looked on 10 December 2026 there were over 80 extensions like it in the Chrome Web Store, most with under 1,000 users. <a href="/blog/best-html-to-figma-tools/">The best HTML to Figma tools</a> compares the main ones.</p>
+
+  <h3 style="margin-top:32px">2. Figma's own Chrome extension</h3>
+  <p>Figma makes a Chrome extension that captures a web page, or one element of it, as editable design layers. Its <a href="https://help.figma.com/hc/en-us/articles/9067379354135">help article</a> (read 15 December 2026) says the capture "turns on automatically once you're signed in to a paid plan". It's Chrome only. There's a <a href="/figma-chrome-extension-alternative/">comparison of Figma's extension and Lofting</a>.</p>
+
+  <h3 style="margin-top:32px">3. URL to Figma, with a plugin</h3>
+  <p>Some Figma plugins take a web address and build the page in your file, so you stay in Figma. Both of these were read from their own pages on 15 December 2026:</p>
+  <ul>
+    <li><a href="https://html.to.design/">html.to.design</a>: open the plugin, paste the URL and import. Its pricing gives 10 free imports without an account, then 10 a month with a free account. For a page behind a login, it points you to its Chrome extension instead. More in <a href="/html-to-design-alternative/">the html.to.design alternative</a>.</li>
+    <li><a href="https://www.builder.io/blog/html-to-figma">Builder.io's Visual Copilot</a>: open the plugin's Import tab, paste a URL, choose a mobile width if you want one, and import. Its guide calls website import free. Its Chrome extension copies a section of a page into the plugin. We compare it with Lofting in <a href="/builder-io-html-to-figma-alternative/">the Builder.io alternative</a>.</li>
+  </ul>
+  <p>A plugin opens the address itself, so it sees the page as a logged-out visitor would. That's fine for a public site, but not for a dashboard behind a login or a site on localhost. Codia's Web2Figma plugin also takes a URL, and its site sends you to its Chrome extension for private pages (read 15 December 2026; see <a href="/codia-web2figma-alternative/">the Codia Web2Figma alternative</a>).</p>
+
+  <h3 style="margin-top:32px">4. A screenshot</h3>
+  <p>If you only need the page as a reference, to trace over or to put in a deck, paste a screenshot. Chrome can take one of the whole page: open DevTools, press Cmd+Shift+P (Ctrl+Shift+P on Windows) and run "Capture full size screenshot". You get one flat image, and you can't edit its text.</p>
+
+  <h2>How to import an existing website into Figma with Lofting</h2>
+  <div class="block blue" style="padding:28px">
+    <p>It takes three steps to import a web page into Figma this way.</p>
+    <ol>
+      <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</li>
+      <li>Open the page and click the Lofting button. Wait for the tick.</li>
+      <li>In Figma, in the desktop app or the browser, press Cmd+V (Ctrl+V on Windows).</li>
+    </ol>
+    <p style="margin-top:12px">Right-click the button to copy part of the page or the whole site, and in Chrome to copy at a phone or tablet width or in dark mode. The <a href="/copy-website-to-figma/">step-by-step guide to copying a website to Figma</a> has pictures of each.</p>
+  </div>
+
+  <h2>A worked example: MUI's dashboard</h2>
+  <p>MUI's public dashboard template, copied with Lofting on 14 December 2026 and pasted into Figma in the browser. The right-hand picture is the paste, exported from Figma at the page's size, so you can lay one over the other.</p>
+  <div class="windows">
+    <figure><figcaption>On the web</figcaption><img src="../../img/import-a-website-into-figma-mui-page.jpg" width="960" height="1198" loading="lazy" alt="MUI's dashboard template in the browser: a side menu, four figure cards with small line charts, a sessions chart, a bar chart, a table of pages and a product tree."></figure>
+    <figure><figcaption>Imported into Figma</figcaption><img src="../../img/import-a-website-into-figma-mui-figma.jpg" width="960" height="1198" loading="lazy" alt="The same dashboard as Figma layers after the paste. The layout, text, charts, table and photos all match the page."></figure>
+  </div>
+  <p class="caption">Everything down to the footer came through, charts, avatar and flags included, and each label is a text layer you can edit.</p>
+
+  <h2>What comes through as real layers</h2>
+  <ul>
+    <li>Each box on the page becomes a frame, with its fill, border, corners and shadow.</li>
+    <li>Text stays text, in the page's own font where Figma has it, so you can type over it.</li>
+    <li>Photos come in as images, and SVG icons as vectors.</li>
+    <li>Lofting copies down to the footer, not just what's on screen. In Chrome it also opens out panels that scroll inside the page.</li>
+    <li>On a site built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, they can paste as instances of yours. The <a href="/features/">features page</a> shows both close up.</li>
+  </ul>
+
+  <h2>What doesn't come through</h2>
+  <p>Look closely at the paste above and some things are off. Here are two of them, and one from shadcn/ui's dashboard, copied the same day.</p>
+
+  <div class="pair-small">
+    <h3>Chart fills</h3>
+    <p>The small line charts fade out under the line on the page. In Figma the fade became a solid fill.</p>
+    <div class="windows stack">
+      <figure><figcaption>On the web</figcaption><img src="../../img/import-a-website-into-figma-sparklines-page.jpg" width="1170" height="180" loading="lazy" alt="Three figure cards on MUI's dashboard. Under each small line chart, the colour fades to white."></figure>
+      <figure><figcaption>In Figma</figcaption><img src="../../img/import-a-website-into-figma-sparklines-figma.jpg" width="1170" height="180" loading="lazy" alt="The same three cards in Figma. The area under each line is a solid green, red or grey."></figure>
+    </div>
+  </div>
+
+  <div class="pair-small">
+    <h3>Cut-off text</h3>
+    <p>The page cuts long cell text short with "…". Figma lays the text out again with its own rules, so "Event Count" and "Views per User" show in full and "Average Time" is clipped mid-word instead.</p>
+    <div class="windows stack">
+      <figure><figcaption>On the web</figcaption><img src="../../img/import-a-website-into-figma-table-page.jpg" width="850" height="240" loading="lazy" alt="The table's header on the page reads Event Co…, Views per Us… and Average T…, each cut short with an ellipsis."></figure>
+      <figure><figcaption>In Figma</figcaption><img src="../../img/import-a-website-into-figma-table-figma.jpg" width="850" height="240" loading="lazy" alt="The same header in Figma reads Event Count and Views per User in full, and Average Tim, clipped without an ellipsis."></figure>
+    </div>
+  </div>
+
+  <div class="pair-small">
+    <h3>Values typed into form fields</h3>
+    <p>On shadcn/ui's dashboard, the Target and Limit numbers are text boxes you can type in. Their values didn't come through, so the columns are empty in Figma.</p>
+    <div class="windows stack">
+      <figure><figcaption>On the web</figcaption><img src="../../img/import-a-website-into-figma-inputs-page.jpg" width="1040" height="160" loading="lazy" alt="Two rows of shadcn/ui's table on the page, with 18 and 5, and 29 and 24, in the Target and Limit columns."></figure>
+      <figure><figcaption>In Figma</figcaption><img src="../../img/import-a-website-into-figma-inputs-figma.jpg" width="1040" height="160" loading="lazy" alt="The same two rows in Figma. The Target and Limit columns are empty."></figure>
+    </div>
+  </div>
+
+  <p style="margin-top:40px">Other things we've found don't import, from testing Lofting on public sites (all of it is in <a href="https://github.com/Matthew-odea/lofting/blob/main/tools/capture/QA.md">our test notes</a>):</p>
+  <ul class="lost">
+    <li>A site's own font that Figma doesn't have (Stripe's Söhne, react.dev's Optimistic) is drawn in a stand-in that's wider or narrower, so words shift along their line. Figma warns you about the missing font.</li>
+    <li>Each letter is placed where the browser drew it, but once you edit a text layer, Figma lays it out again, and a line can break in a different place.</li>
+    <li>Animations and videos come in as one frozen frame.</li>
+    <li>Figma's import drops <code>text-shadow</code> and blend modes. Repeating gradients don't come through either, and a rotated box that holds other boxes comes in straight.</li>
+    <li>Arrows drawn with CSS borders (GitHub's dropdown carets) go missing, and an embedded page inside a web component (MDN's live examples) stays a grey box.</li>
+    <li>In Firefox, a panel that scrolls inside the page is cut off where it ends on screen, and a picture drawn through a mask may come out unmasked. Firefox doesn't give extensions the debugger that Chrome uses for both.</li>
+  </ul>
+
+  <h2>Picking one</h2>
+  <p>For a page behind a login, or a site on localhost, use a browser extension, since a plugin can't reach it (more in <a href="/localhost-to-figma/">localhost to Figma</a>). For a public site, a URL plugin keeps you inside Figma. If you're on a paid Figma plan and lean on its variables, Figma's own extension connects to them. A published Webflow or Framer site is just a website, so any of these will do; we wrote up <a href="/webflow-framer-to-figma/">Webflow or Framer to Figma</a> separately. And if all you need is a picture, take a screenshot.</p>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). It also runs from a terminal: see <a href="/html-to-figma/">HTML to Figma</a>. The other tools' details were read from their own pages on 15 December 2026. If one is wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+</main>
+<footer>The pages pictured belong to MUI and shadcn. · <a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

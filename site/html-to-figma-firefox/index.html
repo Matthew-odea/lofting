@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML to Figma in Firefox: copy a website into Figma</title>
+<link rel="canonical" href="https://lofting.dev/html-to-figma-firefox/">
+<meta name="description" content="HTML to Figma in Firefox: Lofting is a free add-on that copies a web page into Figma as editable layers. html.to.design and Figma's own are Chrome only.">
+<meta property="og:title" content="HTML to Figma in Firefox">
+<meta property="og:description" content="Lofting is a free Firefox add-on that copies the page you're on into Figma as editable layers.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/html-to-figma-firefox/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lofting for Firefox", "url": "https://lofting.dev/html-to-figma-firefox/",
+  "description": "A Firefox add-on that copies a web page, part of one or a whole site into Figma as editable layers.",
+  "applicationCategory": "DesignApplication", "operatingSystem": "Firefox", "image": "https://lofting.dev/og.png",
+  "downloadUrl": "https://addons.mozilla.org/en-US/firefox/addon/lofting/",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "Is there an html.to.design extension for Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "Not any more. html.to.design's install page says there is no Firefox or Safari version, and its old listing on Firefox Add-ons is marked as disabled by Mozilla. Lofting is a free Firefox add-on that does the same job."}},
+  {"@type": "Question", "name": "Does Figma have a Firefox extension for capturing web pages?", "acceptedAnswer": {"@type": "Answer", "text": "Figma's capture extension is for Chrome, and Figma has no add-on on Firefox Add-ons (checked on 15 December 2026)."}},
+  {"@type": "Question", "name": "Is Lofting free in Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no limit on pages and no account to make. The code is MIT licensed."}},
+  {"@type": "Question", "name": "Can Lofting copy a page at phone width or in dark mode in Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "Only in Chrome. Both use Chrome's debugger, which Firefox doesn't give extensions, so in Firefox Lofting copies the page at your window's width, as it looks now."}}
+ ]}]
+</script>
+<style>
+  .shot { position: relative; margin: 40px 0 56px; padding: 36px 36px 52px; background: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); }
+  .shot figure { border-color: #14161a; box-shadow: 6px 6px 0 #14161a; transform: rotate(-1deg); }
+  .shot figcaption { border-color: #14161a; }
+  .shot .said { position: absolute; right: 28px; bottom: -22px; width: 398px; max-width: 72%; height: auto; border: 2px solid #14161a; border-radius: 8px; box-shadow: 5px 5px 0 #ffc93c; transform: rotate(2deg); }
+  .shot .tag { position: absolute; left: 36px; top: 8px; }
+  .compare.two { min-width: 0; }
+  .compare.two th[scope] { width: 34%; }
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .shot { padding: 32px 14px 44px; } .shot .said { right: 10px; } .others td:first-child { white-space: normal; } }
+  .scroll.fits::before { display: none; } /* these tables fit a phone, so no swipe hint */
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>HTML to Figma in Firefox</h1>
+  <p>Lofting is a free Firefox add-on that copies the web page you're on into Figma as layers you can edit. Text stays text, and the page's pictures and icons come with it. Not many HTML to Figma tools run in Firefox. Figma's own capture extension and html.to.design are both Chrome only, and the Firefox add-ons that do this have a few hundred users at most. Lofting needs no account, and you paste into Figma without a plugin.</p>
+  <p><a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+
+  <div class="shot">
+    <b class="tag">Firefox, copying part of a page</b>
+    <figure><img src="../img/html-to-figma-firefox-pick.jpg" width="1100" height="550" loading="lazy" alt="shadcn/ui's dashboard open in Firefox. Lofting has outlined the Total Visitors chart in blue, and a note under the pointer says: Click the part of the page to copy."></figure>
+    <img class="said" src="../img/html-to-figma-firefox-copied.png" width="398" height="58" loading="lazy" alt="Lofting's message after the click: Copied. Paste into Figma with Cmd+V. The capture changed this tab: reload it before using it again.">
+  </div>
+
+  <h2>Copy a web page to Figma in Firefox</h2>
+  <ol>
+    <li>Add Lofting from <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox Add-ons</a>.</li>
+    <li>Open the page you want. Pages you're logged in to work, and so do sites running on your own computer.</li>
+    <li>Click the Lofting button in the toolbar, or press Alt+Shift+L (Option+Shift+L on a Mac). The shortcut leaves open menus open, so they're copied as you see them.</li>
+    <li>When it says Copied, go to Figma and press Cmd+V, or Ctrl+V on Windows.</li>
+  </ol>
+  <p>For one part of the page, right-click the Lofting button, choose "Copy part of the page" and click the part you want. The up arrow widens the pick to the box around it.</p>
+  <p>For a whole site, choose "Copy the whole site" from the same menu. Firefox first asks whether Lofting may open that one site. You then pick pages from a grid of previews, and they paste side by side. The <a href="/copy-website-to-figma/">step-by-step guide to copying a website into Figma</a> has more on both.</p>
+
+  <h2>What Firefox can't do that Chrome can</h2>
+  <p class="narrow">Lofting runs the same code in both browsers. Some of it uses Chrome's debugger, and Firefox doesn't give extensions one.</p>
+  <div class="scroll fits"><table class="compare two">
+    <tr><th></th><th class="us">Firefox</th><th>Chrome</th></tr>
+    <tr><th scope="row">The whole page, down to the footer</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td></tr>
+    <tr><th scope="row">Part of the page</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td></tr>
+    <tr><th scope="row">A whole site</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td></tr>
+    <tr><th scope="row">Alt+Shift+L shortcut</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td></tr>
+    <tr><th scope="row">Panels that scroll inside the page</th><td class=us><span class="b half"></span>Cut off where they end on screen</td><td><span class="b yes"></span>Opened out in full</td></tr>
+    <tr><th scope="row">Masked pictures, canvases and videos</th><td class=us><span class="b half"></span>May come out unmasked or blank, and Lofting says so</td><td><span class="b yes"></span>Screenshotted</td></tr>
+    <tr><th scope="row">Phone, tablet or desktop width</th><td class=us><span class="b no"></span>No. It copies your window's width</td><td><span class="b yes"></span>Yes, one width or three side by side</td></tr>
+    <tr><th scope="row">Light or dark mode</th><td class="us last"><span class="b no"></span>No. It copies the page as it looks</td><td><span class="b yes"></span>Yes</td></tr>
+  </table></div>
+
+  <h2>html.to.design in Firefox, and the other add-ons</h2>
+  <p>html.to.design's own install page says "There is no Firefox or Safari version". It did have a Firefox add-on once (<a href="http://web.archive.org/web/20250615131502/https://addons.mozilla.org/en-US/firefox/addon/html-to-design/">archived listing, June 2025</a>), and <a href="https://addons.mozilla.org/api/v5/addons/addon/html-to-design/">Firefox Add-ons</a> now marks it as disabled by Mozilla. <a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figma's help article</a> has you install its extension from the Chrome Web Store, and Figma has no add-on on Firefox Add-ons.</p>
+  <p>We went through every add-on on Firefox Add-ons that mentions Figma. Besides Lofting, six say they copy a web page into Figma.</p>
+  <div class="scroll fits"><table class="others" style="margin:0">
+    <tr><th>Add-on</th><th>Users</th><th>Ratings</th></tr>
+    <tr><td><a href="https://addons.mozilla.org/en-US/firefox/addon/wireframeit/">Wireframeit (HTML to Figma)</a></td><td>609</td><td>1.8 from 5</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/en-US/firefox/addon/export-to-figma/">Export to Figma</a></td><td>170</td><td>5.0 from 1</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/en-US/firefox/addon/h2d-capture/">H2D Capture</a></td><td>34</td><td>5.0 from 2</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/en-US/firefox/addon/grazy-html2figma/">grazy-html2figma</a></td><td>7</td><td>None yet</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/en-US/firefox/addon/zipit-website-to-figma/">ZipIt</a></td><td>2</td><td>5.0 from 3</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/en-US/firefox/addon/latcap/">LatCap</a></td><td>0</td><td>None yet</td></tr>
+  </table></div>
+  <p class="note">User counts are Firefox Add-ons' daily average, from its public API. We read everything in this section on 15 December 2026. We haven't tried those six, so the table only shows what their listings say.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Is there an html.to.design extension for Firefox?</h3>
+    <p>Not any more. The old add-on is disabled, and html.to.design now supports Chrome and browsers built on it. Our <a href="/html-to-design-alternative/">free html.to.design alternative</a> page compares the two on price, accounts and features.</p>
+    <h3>Does Figma have a Firefox extension for capturing web pages?</h3>
+    <p>Figma's capture extension is for Chrome, and we found no add-on from Figma on Firefox Add-ons. <a href="/figma-chrome-extension-alternative/">Figma's Chrome extension and Lofting</a> says how the two differ.</p>
+    <h3>Is Lofting free in Firefox?</h3>
+    <p>Yes, with no limit on pages and no account. The code is MIT licensed and <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>. Lofting sends an anonymous count for each copy only if you leave Firefox's "technical and interaction data" option on when you install it.</p>
+    <h3>Can it copy at phone width or in dark mode in Firefox?</h3>
+    <p>Only in Chrome. Both use Chrome's debugger, which Firefox doesn't give extensions, so in Firefox Lofting copies the page at your window's width, as it looks now.</p>
+  </section>
+
+  <p><a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a></p>
+  <p class="note">For more tools side by side, Chrome ones included, see <a href="/blog/best-html-to-figma-tools/">the best HTML to Figma tools</a>. Lofting also runs in a terminal, as <a href="/html-to-figma/">HTML to Figma from the command line</a> explains. It isn't affiliated with Mozilla, Figma or html.to.design.</p>
+</main>
+<footer>The page pictured is shadcn/ui's dashboard example. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

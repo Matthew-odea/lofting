@@ -2,43 +2,95 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A free html.to.design alternative for Chrome and Firefox</title>
+<title>A free html.to.design alternative for Firefox and Chrome</title>
 <link rel="canonical" href="https://lofting.dev/html-to-design-alternative/">
-<meta name="description" content="Lofting and html.to.design both copy web pages into Figma. How they differ on price, browsers, accounts, screen widths, styles and your own components, from each product's own pages.">
-<meta property="og:title" content="A free html.to.design alternative">
+<meta name="description" content="html.to.design has no Firefox version. Lofting is a free html.to.design alternative for Firefox and Chrome, with no account and no import limit.">
+<meta property="og:title" content="A free html.to.design alternative for Firefox and Chrome">
 <meta property="og:description" content="How Lofting and html.to.design differ, from each product's own pages.">
 <meta property="og:image" content="https://lofting.dev/og.png">
 <meta property="og:url" content="https://lofting.dev/html-to-design-alternative/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Does html.to.design work in Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "No. Its extension installs from the Chrome Web Store, so it runs in Chrome and browsers built on it, and its install page says there is no Firefox or Safari version. Lofting works in Firefox and Chrome."}},
+ {"@type": "Question", "name": "Is html.to.design free?", "acceptedAnswer": {"@type": "Answer", "text": "It has 10 free imports, then 10 a month with a free account. Its PRO plan is $18 a user a month, or $12 billed yearly, with up to 1,000 imports in 30 days."}},
+ {"@type": "Question", "name": "Do I need an account to use the html.to.design extension?", "acceptedAnswer": {"@type": "Answer", "text": "You can capture a page without one, but you sign in to copy it to Figma or send it to the plugin. Lofting needs no account."}},
+ {"@type": "Question", "name": "Is there a free alternative to html.to.design?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting copies web pages into Figma as editable layers in Firefox and Chrome. It is free with no limit and no account, and MIT licensed."}}
+]}
+</script>
+<style>
+  .where { display: grid; gap: 18px; margin-top: 56px; padding: 28px 32px 32px; }
+  .where .flow { margin-top: 6px; }
+  .where h3 { margin: 0; font-size: 19px; }
+  .where .server { background: #ffb3c7; }
+  .where .note { margin: 0; color: #14161a; }
+  .pair-shots figure + figure { transform: rotate(1deg); }
+  .pair-shots figure:first-child { transform: rotate(-1deg); }
+  .scroll.fits::before { display: none; } /* this table fits a phone, so no swipe hint */
+  @media (max-width: 760px) { .fits .compare tr:first-child th { font-size: 16px; } .fits .compare th[scope] { width: 25%; } .fits .compare th, .fits .compare td { padding: 14px 6px; } .fits .compare th[scope] { padding-left: 0; } }
+</style>
 <body class="home">
-<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/privacy/">Privacy</a></nav></header>
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
-  <h1>A free alternative to html.to.design</h1>
-  <p>html.to.design and Lofting both copy web pages into Figma as editable layers. They differ on price, browsers and a few features. The table below comes from html.to.design's own pages, read on 9 December 2026. If html.to.design does what you need, use it.</p>
+  <h1>A free html.to.design alternative that works in Firefox</h1>
+  <p>html.to.design copies web pages into Figma from a Chrome extension and a Figma plugin. It has no Firefox version, and after 10 free imports you get 10 a month with an account. Lofting is a free html.to.design alternative for Firefox and Chrome. It copies the page you're on into Figma as editable layers, and it has no account and no limit. We took html.to.design's side of the table from its own pages on 15 December 2026, and where it does more than Lofting, the table says so.</p>
 
-  <div class="scroll"><table class="compare" style="min-width:0">
+  <div class="windows pair-shots">
+    <figure><figcaption>The page in the browser</figcaption><img src="../img/html-to-design-alternative-page.jpg" width="720" height="720" loading="lazy" alt="MUI's sign-in page example in the browser: a card with email and password fields, a Sign in button and buttons to sign in with Google or Facebook."></figure>
+    <figure><figcaption>Lofting's paste in Figma</figcaption><img src="../img/html-to-design-alternative-figma.jpg" width="720" height="720" loading="lazy" alt="The same sign-in page after Lofting copied it and it was pasted into Figma, rendered from the Figma file: the card, fields, buttons and icons as layers."></figure>
+  </div>
+
+  <h2>html.to.design compared with Lofting</h2>
+  <div class="scroll fits"><table class="compare" style="min-width:0">
     <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>html.to.design</th></tr>
-    <tr><th scope="row">Price</th><td class=us><span class="b yes"></span>Free, with no limit</td><td><span class="b half"></span>10 free imports, then 10 a month with a free account. Its paid plan, with up to 1000 imports a month, is $18 a user a month, or $12 billed yearly</td></tr>
-    <tr><th scope="row">Browsers</th><td class=us><span class="b yes"></span>Chrome and Firefox</td><td><span class="b half"></span>Chrome and other browsers built on Chromium, such as Edge, Arc and Brave</td></tr>
-    <tr><th scope="row">Account</th><td class=us><span class="b yes"></span>None</td><td><span class="b no"></span>You sign in to copy from its extension</td></tr>
-    <tr><th scope="row">Paste without a Figma plugin</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes, from its extension. Its plugin is needed for some import options</td></tr>
-    <tr><th scope="row">Several screen widths at once</th><td class=us><span class="b half"></span>In Chrome: phone, tablet and desktop in one paste. Firefox copies one width</td><td><span class="b yes"></span>Desktop, tablet and mobile together</td></tr>
-    <tr><th scope="row">Creates or applies your styles</th><td class=us><span class="b no"></span>No</td><td><span class="b yes"></span>Can create text styles, colour styles and variables, or apply your local styles</td></tr>
+    <tr><th scope="row">Price</th><td class=us><span class="b yes"></span>Free, with no limit</td><td><span class="b half"></span>10 free imports, then 10 a month with a free account. PRO is $18 a user a month, or $12 billed yearly, for up to 1,000 imports in 30 days</td></tr>
+    <tr><th scope="row">Browsers</th><td class=us><span class="b yes"></span>Firefox and Chrome</td><td><span class="b half"></span>Chrome, and browsers that install from the Chrome Web Store, such as Edge, Brave, Arc, Opera and Vivaldi. No Firefox or Safari version</td></tr>
+    <tr><th scope="row">Account</th><td class=us><span class="b yes"></span>None</td><td><span class="b no"></span>Needed to copy a capture to Figma or send it to the plugin</td></tr>
+    <tr><th scope="row">Where the copy is made</th><td class=us><span class="b yes"></span>In your browser. It goes to your clipboard and nowhere else</td><td><span class="b half"></span>On html.to.design's servers, when you copy to the clipboard</td></tr>
+    <tr><th scope="row">Paste without a Figma plugin</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes, from the extension. Styles and other import options need the plugin</td></tr>
+    <tr><th scope="row">Part of a page</th><td class=us><span class="b yes"></span>Yes, picked with the mouse</td><td><span class="b yes"></span>One or several parts</td></tr>
+    <tr><th scope="row">Screen widths</th><td class=us><span class="b half"></span>In Chrome: phone, tablet, laptop or desktop, or three side by side. Firefox copies the window's width</td><td><span class="b yes"></span>Five widths, from 390 to 1920 pixels, in one import</td></tr>
+    <tr><th scope="row">Light and dark mode</th><td class=us><span class="b half"></span>In Chrome only</td><td><span class="b yes"></span>Both in one import</td></tr>
+    <tr><th scope="row">Creates or applies your styles</th><td class=us><span class="b no"></span>No</td><td><span class="b yes"></span>Creates text styles, colour styles and variables, or applies your local styles</td></tr>
     <tr><th scope="row">Uses your library's components</th><td class=us><span class="b yes"></span>When the names match</td><td><span class="b ask"></span>Its pages don't say</td></tr>
-    <tr><th scope="row">Several pages of a site</th><td class=us><span class="b yes"></span>Picks one page of each kind from the sitemap</td><td><span class="b yes"></span>Several pages at once, from its plugin</td></tr>
+    <tr><th scope="row">Several pages of a site</th><td class=us><span class="b yes"></span>Picks one page of each kind from the sitemap, free</td><td><span class="b half"></span>A list of addresses at once on a paid plan, or a recorded click-through at one import a step</td></tr>
+    <tr><th scope="row">Keyboard shortcut</th><td class=us><span class="b yes"></span>Alt+Shift+L</td><td><span class="b yes"></span>Alt+Shift+E for the page, Alt+Shift+D for a part</td></tr>
     <tr><th scope="row">Works from an AI assistant</th><td class="us last"><span class="b yes"></span>An MCP server that runs without Figma open</td><td><span class="b yes"></span>An MCP server, with its Figma plugin open</td></tr>
   </table></div>
-  <p class="note">Sources: html.to.design's <a href="https://html.to.design/">home page</a>, <a href="https://html.to.design/docs/pro-plan/">plans</a>, <a href="https://html.to.design/docs/extension-copy-to-figma/">copying from the extension</a>, <a href="https://html.to.design/docs/free-features/">features</a> and <a href="https://html.to.design/docs/mcp-tab">MCP server</a>, read on 9 December 2026. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+  <p class="note">Sources, all read on 15 December 2026: html.to.design's <a href="https://html.to.design/">home page</a>, <a href="https://html.to.design/docs/pro-plan/">PRO plan</a>, <a href="https://html.to.design/docs/install-browser-extension/">installing the extension</a>, <a href="https://html.to.design/docs/extension-sign-in/">signing in</a>, <a href="https://html.to.design/docs/extension-copy-to-figma/">copying to Figma</a>, <a href="https://html.to.design/docs/what-is-the-browser-extension/">what the extension captures</a>, <a href="https://html.to.design/docs/import-options/">import options</a>, <a href="https://html.to.design/docs/bulk-import-url-list/">bulk imports</a> and <a href="https://html.to.design/docs/mcp-tab/">MCP server</a>. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 
-  <h2>Which one to pick</h2>
-  <p>html.to.design is the better fit if you want the import to build or reuse your text and colour styles. Lofting suits you if you work in Firefox, don't want another account, or copy more pages than a free plan allows. It's also the one to try if you want pasted layers to use your own Figma library's components.</p>
-  <p>Lofting works as an extension, a command line and an MCP server. The <a href="/copy-website-to-figma/">step-by-step guide</a> shows the extension, and <a href="/html-to-figma/">HTML to Figma</a> covers the other two.</p>
+  <section class="block yellow where" aria-label="Where each tool turns the page into Figma layers">
+    <h3>Lofting</h3>
+    <div class="flow" role="img" aria-label="Lofting: from the page, to your browser, to your clipboard, to Figma."><span>The page</span><i>&rarr;</i><span>Your browser</span><i>&rarr;</i><span>Your clipboard</span><i>&rarr;</i><span>Figma</span></div>
+    <h3>html.to.design, copying to the clipboard</h3>
+    <div class="flow" role="img" aria-label="html.to.design: from the page, to html.to.design's servers, to your clipboard, to Figma."><span>The page</span><i>&rarr;</i><span class="server">html.to.design's servers</span><i>&rarr;</i><span>Your clipboard</span><i>&rarr;</i><span>Figma</span></div>
+    <p class="note">html.to.design's <a href="https://html.to.design/docs/extension-copy-to-figma/">copying page</a> says "Copy to clipboard converts the page on html.to.design's servers". Lofting sends us one anonymous count for each copy, which you can turn off, and nothing from the page. The <a href="/privacy/">privacy policy</a> has the details.</p>
+  </section>
 
-  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <h2>html.to.design in Firefox</h2>
+  <p>html.to.design's install page says "There is no Firefox or Safari version". It once had a Firefox add-on, which Firefox Add-ons now marks as disabled by Mozilla. Lofting runs in Firefox, with the same menu for copying part of a page or a whole site, and the same shortcut. Copying at other widths or in dark mode needs Chrome. <a href="/html-to-figma-firefox/">HTML to Figma in Firefox</a> covers the rest, including the other Firefox add-ons and their user counts.</p>
+
+  <h2>When to use which</h2>
+  <p>html.to.design is the better fit if you want the import to make or reuse your text and colour styles, or to bring in five widths and both themes at once. If you work in Firefox, or copy more pages than its free plan allows, try Lofting. Lofting can also paste the page's components as your own Figma library's, when their names match.</p>
+  <p>The <a href="/copy-website-to-figma/">step-by-step guide to copying a website into Figma</a> shows the extension. Lofting also runs from a terminal and as an MCP server for AI tools, which <a href="/html-to-figma/">HTML to Figma from the command line</a> explains. For more tools compared, see <a href="/blog/best-html-to-figma-tools/">the best HTML to Figma tools</a>.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Does html.to.design work in Firefox?</h3>
+    <p>No. Its extension installs from the Chrome Web Store, so it runs in Chrome and browsers built on it, and its install page says there's no Firefox or Safari version. Lofting works in Firefox and Chrome.</p>
+    <h3>Is html.to.design free?</h3>
+    <p>For 10 imports, then 10 a month with a free account. Its PRO plan is $18 a user a month, or $12 billed yearly, with up to 1,000 imports in 30 days.</p>
+    <h3>Do I need an account to use the html.to.design extension?</h3>
+    <p>You can capture a page without one. To copy it to Figma or send it to the plugin, you sign in. Lofting has no account.</p>
+    <h3>Is there a free alternative to html.to.design?</h3>
+    <p>Lofting is free with no limit, and it's MIT licensed, so the code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>. The <a href="/features/">features page</a> shows what it copies.</p>
+  </section>
+
+  <p><a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a></p>
   <p class="note">Lofting isn't affiliated with html.to.design or Figma.</p>
 </main>
-<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+<footer>The page pictured is MUI's sign-in template. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
 </html>

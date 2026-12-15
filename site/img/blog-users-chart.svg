@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 454" width="1000" height="454" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="18">
+<rect width="1000" height="454" fill="#fff"/>
+<line x1="230" y1="16" x2="230" y2="442" stroke="#14161a" stroke-width="2"/>
+<text x="216" y="46" text-anchor="end" fill="#14161a">html.to.design</text>
+<rect x="230" y="28" width="620" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="860" y="47" fill="#14161a" font-weight="600">800K</text>
+<text x="216" y="92" text-anchor="end" fill="#14161a">Figma's own</text>
+<rect x="230" y="74" width="310" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="550" y="93" fill="#14161a" font-weight="600">400K</text>
+<text x="216" y="138" text-anchor="end" fill="#14161a">Builder.io</text>
+<rect x="230" y="120" width="39" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="279" y="139" fill="#14161a" font-weight="600">50K</text>
+<text x="216" y="184" text-anchor="end" fill="#14161a">Export to Figma</text>
+<rect x="230" y="166" width="8" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="248" y="185" fill="#14161a" font-weight="600">10K</text>
+<text x="216" y="230" text-anchor="end" fill="#14161a">Refore</text>
+<rect x="230" y="212" width="8" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="248" y="231" fill="#14161a" font-weight="600">10K</text>
+<text x="216" y="276" text-anchor="end" fill="#14161a">Wireframeit</text>
+<rect x="230" y="258" width="8" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="248" y="277" fill="#14161a" font-weight="600">10K</text>
+<text x="216" y="322" text-anchor="end" fill="#14161a">Copy to Figma</text>
+<rect x="230" y="304" width="6" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="246" y="323" fill="#14161a" font-weight="600">8K</text>
+<text x="216" y="368" text-anchor="end" fill="#14161a">Codia AI Web2Figma</text>
+<rect x="230" y="350" width="3" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="243" y="369" fill="#14161a" font-weight="600">3K</text>
+<text x="216" y="414" text-anchor="end" fill="#14161a" font-weight="600">Lofting</text>
+<rect x="230" y="396" width="3" height="26" rx="3" fill="#ffc93c" stroke="#14161a" stroke-width="2"/>
+<text x="243" y="415" fill="#14161a" font-weight="600">12</text>
+</svg>
