@@ -1,32 +1,60 @@
 # Lofting
 
-Lofting copies a web page, or a whole site, into Figma as layers you can edit: frames, real text, images and icons. Where it can tell, layers are named after the page's UI components, so an MUI button comes out as "Button / contained". It knows MUI, shadcn/ui, Ant Design, Bootstrap, Mantine and Chakra.
+Lofting copies a web page into Figma as layers you can edit. Click its button on any page, then paste into Figma. Text stays text, and images and icons come with it, so you can change the design rather than trace over a screenshot.
 
-It's free, with no account and no page limit. Site: https://lofting.dev
+It's free and open source, with no account and no limit. It works in Chrome and Firefox, and from the command line.
 
-## Get it
+| The page in Chrome | Pasted into Figma |
+| --- | --- |
+| ![shadcn/ui's dashboard example in the browser](site/img/copy-website-to-figma-shadcn-page.jpg) | ![The same dashboard after pasting it into Figma with Lofting](site/img/copy-website-to-figma-shadcn-figma.jpg) |
 
-- **Chrome:** https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli
-- **Firefox:** https://addons.mozilla.org/en-US/firefox/addon/lofting/
-- **Command line and MCP server:** `npx lofting <url>`, or `npx lofting mcp` for Claude, Cursor and other AI tools. Its own README is in [tools/capture/cli](tools/capture/cli/README.md).
+## Install
 
-With the extension, open a page, click the Lofting button, wait for the tick, then paste into Figma with Cmd+V (Ctrl+V on Windows). It works on pages behind a login, because it copies the tab you already have open. To copy several pages of one site, right-click the button and choose Copy the whole site.
+- [Add to Chrome](https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli)
+- [Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/lofting/)
+- Command line: `npx lofting <url>` (needs Node 20 or later and Chrome)
 
-## What's in this repo
+## How to use it
 
-- `tools/capture/` turns a live page into Figma layers. The code that runs in the page is in `page.mjs`, and the extension, the command line and the scripts here all share it.
-  - `extension/` is the Chrome and Firefox extension.
-  - `cli/` is the `lofting` npm package.
-  - `QA.md` records how close each tested site comes out, and what can't be fixed.
-- `site/` is lofting.dev, including its privacy policy.
-- `tools/video/` is the demo film, made in Remotion from real footage.
-- `tools/design-system/` has scripts that build a design system in Figma.
-- `tools/figma-playbook.md` covers checking a paste against its page, and Figma's quirks.
-- `plan.md` is what's being worked on next. `CLAUDE.md` is the detailed map of the repo.
+1. Open the page you want to copy. Pages you're logged in to and sites on localhost work too.
+2. Click the Lofting button, or press Alt+Shift+L, and wait for the tick.
+3. In Figma, press Cmd+V (Ctrl+V on Windows).
 
-## Run it from source
+Right-click the button for more:
 
-You need Node (tested on 23.10; the npm package needs 20 or later).
+- **Copy part of the page:** click a card, a form or a section, and only that is copied.
+- **Copy the whole site:** Lofting finds the site's pages, shows one of each kind, and pastes the ones you pick side by side.
+- **Copy at another width** (Chrome only): phone, tablet, laptop or desktop, or phone, tablet and desktop together in one paste.
+- **Copy in light or dark mode** (Chrome only).
+
+If the site is built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, the paste uses yours.
+
+## From the command line or an AI tool
+
+```bash
+npx lofting https://example.com          # copy one page to the clipboard
+npx lofting https://example.com --site   # copy the whole site
+npx lofting mcp                          # an MCP server for Claude, Cursor and others
+```
+
+More in the [command line's README](tools/capture/cli/README.md).
+
+## What it can't do
+
+- There's no Safari version.
+- In Firefox, a panel that scrolls inside the page is cut off where it ends on screen, and other widths and dark mode need Chrome.
+- Fonts Figma doesn't have are drawn in a stand-in font. Animations paste as one frozen frame.
+- Chrome and Firefox don't let extensions run on some pages, such as their own stores and settings.
+
+The full list, with how close each tested site comes out, is in [tools/capture/QA.md](tools/capture/QA.md).
+
+## Privacy
+
+The copy is made in your browser and goes only to your clipboard. The extension sends one anonymous count per copy, with nothing from the page, and you can turn it off. The command line sends nothing. Details: https://lofting.dev/privacy/
+
+## Working on the code
+
+You need Node (tested on 23.10).
 
 ```bash
 cd tools/capture
@@ -34,19 +62,16 @@ npm ci && npx playwright install chromium
 
 node extension/build.mjs                      # then load tools/capture/extension unpacked in chrome://extensions
 node capture.mjs https://example.com example  # one page, saved to out/example.html and .png
-node copy.mjs out/example.html                # onto the clipboard, ready to paste into Figma
+node copy.mjs out/example.html                # onto the clipboard, ready to paste into Figma (macOS)
 ```
 
-`copy.mjs` and saved logins need macOS.
+Where things are:
 
-## What it can't do
-
-There's no Safari version. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen, because Firefox doesn't let extensions resize the viewport. Rotated elements paste unrotated, and animations paste as one frozen frame. The extension rewrites the page while it captures, so reload the page afterwards. The full list is under "Known limits" in `tools/capture/QA.md`.
-
-## Privacy
-
-The copy is built in your browser and goes only to your clipboard. The extension sends one anonymous count per capture, which you can turn off. The command line sends nothing. The details are at https://lofting.dev/privacy/.
+- `tools/capture/page.mjs` is the converter that runs in the page. The extension, the command line and the scripts all share it.
+- `tools/capture/extension/` is the Chrome and Firefox extension, and `tools/capture/cli/` is the npm package.
+- `site/` is https://lofting.dev.
+- `CLAUDE.md` is the detailed map of the repo, and `plan.md` is what's being worked on next.
 
 ## Licence
 
-MIT: free to use, change and share, as long as the licence goes with it. The terms are in [LICENSE](LICENSE), and the npm package carries the same in [tools/capture/cli/LICENSE](tools/capture/cli/LICENSE). Lofting is not affiliated with Figma.
+MIT. See [LICENSE](LICENSE). Lofting isn't affiliated with Figma.
