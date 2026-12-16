@@ -39,15 +39,6 @@ npx lofting mcp                          # an MCP server for Claude, Cursor and 
 
 More in the [command line's README](tools/capture/cli/README.md).
 
-## What it can't do
-
-- There's no Safari version.
-- In Firefox, a panel that scrolls inside the page is cut off where it ends on screen, and other widths and dark mode need Chrome.
-- Fonts Figma doesn't have are drawn in a stand-in font. Animations paste as one frozen frame.
-- Chrome and Firefox don't let extensions run on some pages, such as their own stores and settings.
-
-The full list, with how close each tested site comes out, is in [tools/capture/QA.md](tools/capture/QA.md).
-
 ## Privacy
 
 The copy is made in your browser and goes only to your clipboard. The extension sends one anonymous count per copy, with nothing from the page, and you can turn it off. The command line sends nothing. Details: https://lofting.dev/privacy/
