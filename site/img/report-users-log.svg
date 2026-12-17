@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" width="1000" height="820" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="18" role="img">
+<title>Chrome users of each HTML to Figma extension with 1,000 or more, on a log scale</title>
+<rect width="1000" height="820" fill="#fff"/>
+<text x="330" y="772" text-anchor="middle" fill="#555b66" font-size="16">100</text>
+<line x1="472" y1="12" x2="472" y2="746" stroke="#e6e8ec" stroke-width="2"/>
+<text x="472" y="772" text-anchor="middle" fill="#555b66" font-size="16">1K</text>
+<line x1="615" y1="12" x2="615" y2="746" stroke="#e6e8ec" stroke-width="2"/>
+<text x="615" y="772" text-anchor="middle" fill="#555b66" font-size="16">10K</text>
+<line x1="758" y1="12" x2="758" y2="746" stroke="#e6e8ec" stroke-width="2"/>
+<text x="758" y="772" text-anchor="middle" fill="#555b66" font-size="16">100K</text>
+<line x1="900" y1="12" x2="900" y2="746" stroke="#e6e8ec" stroke-width="2"/>
+<text x="900" y="772" text-anchor="middle" fill="#555b66" font-size="16">1M</text>
+<line x1="330" y1="12" x2="330" y2="746" stroke="#14161a" stroke-width="2"/>
+<text x="316" y="38" text-anchor="end" fill="#14161a">html.to.design</text>
+<rect x="330" y="20" width="556" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="896" y="39" fill="#14161a" font-weight="600">800K</text>
+<text x="316" y="76" text-anchor="end" fill="#14161a">Figma&#39;s own</text>
+<rect x="330" y="58" width="513" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="853" y="77" fill="#14161a" font-weight="600">400K</text>
+<text x="316" y="114" text-anchor="end" fill="#14161a">Builder.io</text>
+<rect x="330" y="96" width="385" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="725" y="115" fill="#14161a" font-weight="600">50K</text>
+<text x="316" y="152" text-anchor="end" fill="#14161a">Web to Figma</text>
+<rect x="330" y="134" width="353" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="693" y="153" fill="#14161a" font-weight="600">30K</text>
+<text x="316" y="190" text-anchor="end" fill="#14161a">Export to Figma</text>
+<rect x="330" y="172" width="285" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="625" y="191" fill="#14161a" font-weight="600">10K</text>
+<text x="316" y="228" text-anchor="end" fill="#14161a">Refore</text>
+<rect x="330" y="210" width="285" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="625" y="229" fill="#14161a" font-weight="600">10K</text>
+<text x="316" y="266" text-anchor="end" fill="#14161a">Wireframeit</text>
+<rect x="330" y="248" width="285" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="625" y="267" fill="#14161a" font-weight="600">10K</text>
+<text x="316" y="304" text-anchor="end" fill="#14161a">HTML to Figma (Yashi, 2025)</text>
+<rect x="330" y="286" width="285" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="625" y="305" fill="#14161a" font-weight="600">10K</text>
+<text x="316" y="342" text-anchor="end" fill="#14161a">Copy to Figma</text>
+<rect x="330" y="324" width="271" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="611" y="343" fill="#14161a" font-weight="600">8K</text>
+<text x="316" y="380" text-anchor="end" fill="#14161a">Codia AI Web2Figma</text>
+<rect x="330" y="362" width="210" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="550" y="381" fill="#14161a" font-weight="600">3K</text>
+<text x="316" y="418" text-anchor="end" fill="#14161a">HTML to Figma (Yashi, 2026)</text>
+<rect x="330" y="400" width="210" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="550" y="419" fill="#14161a" font-weight="600">3K</text>
+<text x="316" y="456" text-anchor="end" fill="#14161a">H2D Capture</text>
+<rect x="330" y="438" width="185" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="525" y="457" fill="#14161a" font-weight="600">2K</text>
+<text x="316" y="494" text-anchor="end" fill="#14161a">HTML to Figma Helper</text>
+<rect x="330" y="476" width="185" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="525" y="495" fill="#14161a" font-weight="600">2K</text>
+<text x="316" y="532" text-anchor="end" fill="#14161a">html.tomake.design</text>
+<rect x="330" y="514" width="185" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="525" y="533" fill="#14161a" font-weight="600">2K</text>
+<text x="316" y="570" text-anchor="end" fill="#14161a">HTML to Figma Capture</text>
+<rect x="330" y="552" width="142" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="482" y="571" fill="#14161a" font-weight="600">1K</text>
+<text x="316" y="608" text-anchor="end" fill="#14161a">Copy web to Figma</text>
+<rect x="330" y="590" width="142" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="482" y="609" fill="#14161a" font-weight="600">1K</text>
+<text x="316" y="646" text-anchor="end" fill="#14161a">FigShot</text>
+<rect x="330" y="628" width="142" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="482" y="647" fill="#14161a" font-weight="600">1K</text>
+<text x="316" y="684" text-anchor="end" fill="#14161a">Figma Capture</text>
+<rect x="330" y="666" width="142" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="482" y="685" fill="#14161a" font-weight="600">1K</text>
+<text x="316" y="722" text-anchor="end" fill="#14161a">HTML to Figma: Import Webpages</text>
+<rect x="330" y="704" width="142" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="482" y="723" fill="#14161a" font-weight="600">1K</text>
+<text x="20" y="806" fill="#555b66" font-size="14">Chrome users, log scale. Chrome Web Store, read 10 December 2026. lofting.dev/blog/html-to-figma-extensions-2026</text>
+</svg>
