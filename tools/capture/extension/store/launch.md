@@ -321,3 +321,19 @@ Title: [Showoff Saturday] I made a free extension that copies any web page into 
 - **Edge add-ons:** Microsoft account for hello@ half made: stopped at Microsoft's press-and-hold human check. Not submitted.
 - **Figma Community:** two files ready in Lofting's drafts (shadcn/ui examples, MUI templates). Figma has restricted the account from sharing; not published, and Matt chose to leave it.
 
+
+## Links and authority (17 Dec 2026)
+
+Matt asked for all of these on 17 Dec 2026.
+
+- **Pull requests to lists** (from Matthew-odea, each saying I make it):
+  - awesome-shadcn-ui, under Tools: https://github.com/birobirobiro/awesome-shadcn-ui/pull/869. Its Vercel check fails because previews of outside pull requests need the owner's approval.
+  - awesome-mantine, under Miscellaneous (it has no tools section): https://github.com/xiaohanyu/awesome-mantine/pull/32
+  - MUI's Related projects page, which invites pull requests, as a new "Third-party design tools" section: https://github.com/mui/material-ui/pull/50138. Its CircleCI checks wait for a maintainer to approve them.
+  - The awesome-figma pull request from 9 Dec is still open with no comments.
+- **Report:** https://lofting.dev/blog/html-to-figma-extensions-2026/ counts 82 Chrome extensions and 6 Firefox add-ons, with the data as a CSV, written to be cited. Submitted to Sidebar (UX Collective's daily design links) from a new account, username `lofting`, for hello@ (password in the keychain as "Sidebar: hello@lofting.dev (Lofting)"); Sidebar says it emails if the link is approved.
+- **Emails from Matt's Gmail** (odeamatthew@gmail.com, as Gmail can't send as hello@; Matt agreed):
+  - Firefox Recommended Extensions nomination to amo-featured@mozilla.org. Mozilla said in October 2025 it would pick more in 2026; no date given.
+  - Figma's sharing restriction, to support+restricted@figma.com. Figma's AI support replied (request 2327337) that it can't lift it and to appeal to content-reviews@figma.com within six months, so an appeal went there the same day, giving both files and the MIT licences of shadcn/ui and MUI.
+- **Figma forum:** no new answers. Of the threads a search for importing websites finds, the open one is another maker's showcase of their own extension, and the rest are closed to replies.
+- **Show HN and r/FigmaDesign:** need Matt. HN refused a Show HN from the new `lofting` account on 6 Dec (new accounts can't post them for now), and its guidelines forbid generated or AI-edited text, so it has to be Matt's own account and Matt's own words. Points he could draw on, all checked: it's free and MIT with no account; Firefox has almost nothing else (6 add-ons, 818 users between them; Figma's and html.to.design's extensions are Chrome only); layers are named after the page's components (MUI, shadcn/ui, Ant Design, Bootstrap, Mantine, Chakra) and can paste as your library's; it copies a whole site, one page of each kind; the copy is made in the browser and goes only to the clipboard; `npx lofting` and an MCP server; the report's numbers. Expect questions on what it gets wrong (QA.md's known limits) and how it differs from Figma's own extension (/figma-chrome-extension-alternative/).
