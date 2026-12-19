@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovable to Figma: copy a Lovable app into Figma, free</title>
+<link rel="canonical" href="https://lofting.dev/lovable-to-figma/">
+<meta name="description" content="Lovable can't export to Figma, but you can copy a Lovable app into Figma as editable layers with Lofting, a free Chrome and Firefox extension. Works on private previews.">
+<meta property="og:title" content="Lovable to Figma, free">
+<meta property="og:description" content="Copy a Lovable app, preview or published, into Figma as editable layers.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/lovable-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can Lovable export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. Lovable's Figma docs are about bringing Figma designs into Lovable, through its Figma plugin, Figma's MCP server or a .fig file. To go the other way you need a tool that copies the running app, such as Lofting."}},
+ {"@type": "Question", "name": "Can I copy a Lovable preview that needs me to log in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the browser extension. Open the preview in the browser where you're signed in to Lovable and click the Lofting button. The command line and the MCP server open a browser without your logins, so give them the published lovable.app address instead."}},
+ {"@type": "Question", "name": "Is there a free way to export Lovable to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting is free with no limit and no account, in Chrome and Firefox. html.to.design and Export to Figma have free tiers of 10 imports or captures a month, and Figma's own Chrome extension needs a paid Figma plan."}},
+ {"@type": "Question", "name": "Will the layers be editable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Text comes in as text you can retype, boxes as frames with auto layout, and pictures and icons as images and vectors. The layers are what the page draws, not Lovable's own project files."}}
+]}
+</script>
+<style>
+  .stage.pink { background: #ff9fc6; }
+  figure.wide { margin-top: 24px; }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  .scroll.fits::before { display: none; } /* the table fits a phone, so no swipe hint */
+  main code { white-space: normal; overflow-wrap: anywhere; } /* the long install command would widen the page on a phone */
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .others td:first-child { white-space: normal; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Lovable to Figma</h1>
+  <p>Lovable doesn't have a button that sends your app to Figma. Its Figma integration only goes one way, from Figma into Lovable. Lofting goes the other way. It's a free extension for Chrome and Firefox: you click its button on the Lovable app and paste into Figma. It copies whatever your browser has open, so your private preview works as well as the published lovable.app site.</p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+
+  <div class="stage pink">
+    <div class="windows">
+      <figure><figcaption>Lovable app in Chrome</figcaption><img src="../img/lovable-to-figma-taskly-page.jpg" width="1000" height="625" alt="Taskly, Lovable's to-do list template, open in the browser: a sidebar of smart lists beside an inbox with three tasks, over a photo of a valley."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/lovable-to-figma-taskly-figma.jpg" width="1000" height="625" alt="The same Taskly page after Lofting pasted it into Figma, rendered at the same size."></figure>
+    </div>
+  </div>
+  <p class="caption">This is <a href="https://lovable.dev/templates/apps/productivity/to-do-list-app">Taskly, Lovable's to-do list template</a>, from its <a href="https://to-do-list-app-88b22efa.lovable.app">live demo</a>. We copied it on 19 December 2026 and rendered the Figma frame at the page's size. The one difference we found is the star emoji after "Try starring this task", which came out as a plain outline star.</p>
+
+  <h2>Copy a Lovable app to Figma</h2>
+  <ol>
+    <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</li>
+    <li>Open your app. It can be the preview in a new tab, which Lovable only shows you when you're signed in, or the published site at <code>your-app.lovable.app</code>.</li>
+        <li>Click the Lofting button and wait for the tick. If a menu or dialog should be in the copy, open it and press Alt+Shift+L instead (Option+Shift+L on a Mac), which copies without closing it.</li>
+    <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
+  </ol>
+  <p>It copies the whole page, down to the footer. To copy one card or section, right-click the button, choose "Copy part of the page" and click it. For every page of the app, choose "Copy the whole site" and pick pages from a grid of previews; each one pastes as its own frame. In Chrome the same menu copies the app at phone, tablet or desktop width.</p>
+
+  <figure class="wide"><figcaption>The pasted Taskly page in Figma</figcaption><img src="../img/lovable-to-figma-editor.jpg" width="1000" height="690" loading="lazy" alt="Figma with the pasted Taskly page. The first task's text is selected and the panel on the right shows it as a text layer in Nunito, Regular, 15, filling the width of its row."></figure>
+  <p class="caption">Each task is a text layer in the app's own font, Nunito, inside a frame with auto layout.</p>
+
+  <h2>What Lovable offers for Figma</h2>
+  <p>Lovable's <a href="https://docs.lovable.dev/integrations/figma">Figma integration</a> describes "Three ways to import Figma designs, tokens, and components into Lovable": its Figma plugin, Figma's MCP server and uploading a .fig file. All three bring a design into Lovable. We found nothing in Lovable's docs about sending an app back to Figma.</p>
+  <p>Publishing puts the app at <code>your-app.lovable.app</code>, and on <a href="https://docs.lovable.dev/features/publish">Free and Pro plans you can make it invite only</a>. A <a href="https://docs.lovable.dev/features/projects/preview">preview opened in a new tab</a> "requires logging in to Lovable with access to your project". So for a preview, use the extension in the browser you're signed in with. Anything that fetches the address on its own, such as a Figma plugin you give a URL to, gets Lovable's login page instead.</p>
+
+  <h2>Other ways to get Lovable into Figma</h2>
+  <div class="scroll fits"><table class="others" style="margin:0">
+    <tr><th>Tool</th><th>How</th><th>Price</th></tr>
+    <tr><td>Lofting</td><td>Chrome or Firefox extension, then Cmd+V. Also <code>npx lofting</code> and an MCP server</td><td>Free, with no limit or account</td></tr>
+    <tr><td><a href="https://html.to.design/docs/from-lovable-to-figma">html.to.design</a></td><td>Its extension captures the Lovable preview, then you paste it or send it to its Figma plugin. Chromium browsers only</td><td><a href="https://html.to.design/">10 imports with no account, then 10 a month</a> with a free account</td></tr>
+    <tr><td><a href="https://www.exporttofigma.com/tools/lovable-claude-code-to-figma">Export to Figma</a></td><td>Chrome extension (also on Firefox), then Cmd+V</td><td>10 captures a month free, or $12 a year</td></tr>
+    <tr><td><a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">Figma's own capture</a></td><td>Figma's Chrome extension, or an AI coding tool connected to Figma's MCP server</td><td>The extension needs a Professional plan or above. The MCP route works from the free Starter plan, with plan and seat limits</td></tr>
+  </table></div>
+  <p class="note">We read all four on 19 December 2026. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <h2>From Claude Code or Cursor</h2>
+  <p>If you took the code out of Lovable and carry on in a coding tool, <code>npx lofting mcp</code> lets Claude Code, Cursor or another AI tool copy a page itself and put it on your clipboard, ready to paste. In Claude Code: <code>claude mcp add lofting -- npx -y lofting mcp</code>. It opens the page in a Chrome window you don't see, without your logins, so point it at the published app or at <code>localhost</code>. The <a href="/localhost-to-figma/">localhost to Figma</a> page has more on that.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Can Lovable export to Figma?</h3>
+    <p>Not by itself. Lovable's Figma docs cover bringing Figma designs into Lovable, through its Figma plugin, Figma's MCP server or a .fig file. To go the other way you need a tool that copies the running app.</p>
+    <h3>Can I copy a Lovable preview that needs me to log in?</h3>
+    <p>Yes, with the browser extension. Open the preview in the browser where you're signed in to Lovable and click the button. The command line and the MCP server open a browser without your logins, so give them the published lovable.app address instead.</p>
+    <h3>Is there a free way to export Lovable to Figma?</h3>
+    <p>Lofting is free with no limit and no account, and it's <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). html.to.design gives 10 imports without an account and then 10 a month, Export to Figma gives 10 captures a month, and Figma's own extension needs a paid Figma plan.</p>
+    <h3>Will the layers be editable?</h3>
+    <p>Yes. Text comes in as text you can retype, boxes as frames with auto layout, and pictures and icons as images and vectors. They are what the page draws, not Lovable's project, so changes in Figma don't go back to Lovable. If the app uses shadcn/ui, Lofting names the layers after its components, and they paste as your library's components when the names match.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Built with v0 or Bolt instead? See <a href="/v0-to-figma/">v0 to Figma</a> and <a href="/bolt-to-figma/">Bolt to Figma</a>. Lofting isn't affiliated with Lovable or Figma.</p>
+</main>
+<footer>The app pictured is Lovable's Taskly template. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

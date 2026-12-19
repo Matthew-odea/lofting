@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolt to Figma: copy a Bolt.new app into Figma, free</title>
+<link rel="canonical" href="https://lofting.dev/bolt-to-figma/">
+<meta name="description" content="Copy a Bolt.new app into Figma as editable layers, from its bolt.host site or the preview. Free in Chrome and Firefox. Works for Replit apps and Claude artifacts too.">
+<meta property="og:title" content="Bolt to Figma, free">
+<meta property="og:description" content="Copy a Bolt.new app, or a Replit one, into Figma as editable layers.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/bolt-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can Bolt export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bolt's Figma integration imports a Figma frame into Bolt, using Anima, and its help pages describe no export. Lofting copies the running Bolt app into Figma instead."}},
+ {"@type": "Question", "name": "Can I copy the preview inside Bolt's editor?", "acceptedAnswer": {"@type": "Answer", "text": "Publishing the app and copying its bolt.host address is simplest; on Bolt's Free plan that address is public. A preview opened in its own tab works too, in the browser where you're signed in to Bolt."}},
+ {"@type": "Question", "name": "Can I export a Replit app to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Replit imports Figma frames but doesn't export to Figma. Open the app at its replit.app address, or the preview while you're signed in, and copy it with Lofting the same way."}},
+ {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no limit and no account. Lofting is open source under the MIT licence."}}
+]}
+</script>
+<style>
+  .stage.yellow { background: #ffc93c; }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  .scroll.fits::before { display: none; } /* the table fits a phone, so no swipe hint */
+  main code { white-space: normal; overflow-wrap: anywhere; } /* the long install command would widen the page on a phone */
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .others td:first-child { white-space: normal; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Bolt to Figma</h1>
+  <p>Bolt.new builds an app from a prompt, and it can start from a Figma frame. It can't give you the result as a Figma file, though. Lofting, a free Chrome and Firefox extension, copies the app you have open into Figma as layers you can edit, with the text as text and the layout as auto layout. It reads the page in your browser, so your published bolt.host site and a preview you're signed in to both work.</p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+
+  <div class="stage yellow">
+    <div class="windows">
+      <figure><figcaption>Bolt app in Chrome</figcaption><img src="../img/bolt-to-figma-vantage-page.jpg" width="1000" height="625" alt="Vantage, an analytics dashboard template from Bolt: four figures with small trend lines, a streaming revenue chart and a live activity feed."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/bolt-to-figma-vantage-figma.jpg" width="1000" height="625" alt="The same Vantage dashboard after Lofting pasted it into Figma, rendered at the same size."></figure>
+    </div>
+  </div>
+  <p class="caption"><a href="https://bolt.new/resources/templates/revenue-dashboard">Vantage</a> is one of Bolt's own templates, made to be forked. Its revenue chart redraws every two seconds and there's a ticking clock in the top bar. The copy keeps them as they were when we clicked. We copied <a href="https://template-vantage-dashboard.bolt.host">its live demo</a> on 19 December 2026 and rendered the Figma frame at the page's size.</p>
+
+  <h2>Copy a Bolt app to Figma</h2>
+  <ol>
+    <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</li>
+    <li>Open the app in its own tab. A published Bolt app lives at an address ending in <code>bolt.host</code>.</li>
+    <li>Click the Lofting button and wait for the tick.</li>
+    <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
+  </ol>
+  <p>Lofting copies the whole page, down to the footer. Right-click the button to copy one part of it, or the whole site as one frame per page. In Chrome, the same menu copies at phone, tablet or desktop width.</p>
+
+  <h2>What Bolt does with Figma</h2>
+  <p>Bolt's <a href="https://support.bolt.new/integrations/figma">Figma help page</a> is about going from Figma to Bolt: "Bolt uses Anima to handle turning Figma designs into apps." Its <a href="https://bolt.new/figma">Bolt and Figma page</a> talks about imports too. We found nothing in Bolt's help about sending an app to Figma.</p>
+  <p>On Bolt's <a href="https://support.bolt.new/bolt-cloud/hosting/publish">Free plan, every published site is public</a>. The project link inside Bolt <a href="https://support.bolt.new/collaboration/sharing">only works</a> for you and the people you've invited, signed in to Bolt. The extension runs in your signed-in browser, so it can copy either. The command line and MCP server aren't signed in to anything, so give them the bolt.host address.</p>
+
+  <h2>Replit, Claude artifacts and Figma Make</h2>
+  <p><a href="https://docs.replit.com/build/figma-to-app">Replit imports Figma frames</a> but has no export to Figma. Its apps publish to a <a href="https://docs.replit.com/features/publishing/overview">replit.app address</a> that can be public, password protected, or limited to your workspace or the people you invite. Claude's artifacts <a href="https://support.claude.com/en/articles/17153992-create-and-use-artifacts">export to formats such as PDF, PowerPoint and HTML</a>, and Anthropic's help names no Figma export. An artifact open in your browser can be copied like any other page. Figma Make is different: Figma's help explains how to <a href="https://help.figma.com/hc/en-us/articles/35060759685015">copy a Make preview as design layers</a>, on Professional plans and above.</p>
+
+  <h2>Other ways to get Bolt into Figma</h2>
+  <div class="scroll fits"><table class="others" style="margin:0">
+    <tr><th>Tool</th><th>How</th><th>Price</th></tr>
+    <tr><td>Lofting</td><td>Chrome or Firefox extension, then Cmd+V. Also <code>npx lofting</code> and an MCP server</td><td>Free, with no limit or account</td></tr>
+    <tr><td><a href="https://html.to.design/blog/from-bolt-to-figma">html.to.design</a></td><td>Its Chrome extension spots Bolt previews and captures them; its Figma plugin imports them. Chromium browsers only</td><td><a href="https://html.to.design/">10 imports with no account, then 10 a month</a> with a free account</td></tr>
+    <tr><td><a href="https://www.exporttofigma.com/tools/lovable-claude-code-to-figma">Export to Figma</a></td><td>Chrome extension (also on Firefox), then Cmd+V</td><td>10 captures a month free, or $12 a year</td></tr>
+    <tr><td><a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">Figma's own capture</a></td><td>Figma's Chrome extension, or an AI coding tool connected to Figma's MCP server</td><td>The extension needs a Professional plan or above. The MCP route works from the free Starter plan, with plan and seat limits</td></tr>
+  </table></div>
+  <p class="note">We read all four on 19 December 2026. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <h2>From an AI coding tool</h2>
+  <p><code>npx lofting mcp</code> lets Claude Code, Cursor and other AI tools copy a page to your clipboard themselves. In Claude Code: <code>claude mcp add lofting -- npx -y lofting mcp</code>. It runs on your computer, so it suits an app you've downloaded from Bolt and run locally; see <a href="/localhost-to-figma/">localhost to Figma</a>. Bolt itself takes MCP servers by web address, so Lofting's isn't one you add inside Bolt.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Can Bolt export to Figma?</h3>
+    <p>No. Bolt's Figma integration imports a Figma frame into Bolt, using Anima, and its help pages describe no export. Copy the running app instead.</p>
+    <h3>Can I copy the preview inside Bolt's editor?</h3>
+    <p>Publishing and copying the bolt.host address is simplest. A preview opened in its own tab works too, in the browser where you're signed in to Bolt.</p>
+    <h3>Can I export a Replit app to Figma?</h3>
+    <p>Replit imports Figma frames but doesn't export to Figma. Open the app at its replit.app address, or the preview while you're signed in, and copy it the same way.</p>
+    <h3>Is it free?</h3>
+    <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Built with Lovable or v0? See <a href="/lovable-to-figma/">Lovable to Figma</a> and <a href="/v0-to-figma/">v0 to Figma</a>. Lofting isn't affiliated with Bolt, StackBlitz, Replit, Anthropic or Figma.</p>
+</main>
+<footer>The app pictured is Bolt's Vantage template. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v0 to Figma: export a v0 app to Figma as editable layers</title>
+<link rel="canonical" href="https://lofting.dev/v0-to-figma/">
+<meta name="description" content="v0 imports from Figma but has no export to Figma. Copy a v0 app or its vercel.app deployment into Figma as editable layers with Lofting, free in Chrome and Firefox.">
+<meta property="og:title" content="v0 to Figma, free">
+<meta property="og:description" content="Copy a v0 app into Figma as editable layers, from its preview or its vercel.app deployment.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/v0-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can v0 export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "No. v0's Figma integration imports a Figma design into v0, on paid v0 plans, and its docs describe no export. Asked about it on Vercel's community forum in March 2026, a reply said the feature didn't exist yet. Lofting copies the running v0 app into Figma instead."}},
+ {"@type": "Question", "name": "Is there a v0 to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Vercel. Lofting needs no Figma plugin: it puts the copy on your clipboard and you paste it with Cmd+V."}},
+ {"@type": "Question", "name": "Does it work on a protected Vercel preview?", "acceptedAnswer": {"@type": "Answer", "text": "With the browser extension, yes, as long as you can open the preview in that browser. The command line and MCP server use a browser without your logins, so give them a public address."}},
+ {"@type": "Question", "name": "Will the shadcn/ui components come through?", "acceptedAnswer": {"@type": "Answer", "text": "As layers named after the shadcn/ui components Lofting recognises, such as Button or Card. If your Figma library has components with the same names, they paste as instances of yours."}},
+ {"@type": "Question", "name": "Why does Figma say a font is missing?", "acceptedAnswer": {"@type": "Answer", "text": "In our copy of the SalesOps template, Figma marked the font as missing because it came through as DM Sans 9pt. The text still looked right. To edit it, pick DM Sans in Figma's font menu."}}
+]}
+</script>
+<style>
+  figure.wide { margin-top: 24px; }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  .scroll.fits::before { display: none; } /* the table fits a phone, so no swipe hint */
+  main code { white-space: normal; overflow-wrap: anywhere; } /* the long install command would widen the page on a phone */
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .others td:first-child { white-space: normal; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>v0 to Figma</h1>
+  <p>v0 can turn a Figma design into an app, but it can't send the app back to Figma. Lofting, a free extension for Chrome and Firefox, copies the page you have open into Figma as layers you can edit. Open your v0 app, either the preview or the deployed vercel.app site, and click the Lofting button. Then paste into Figma. You don't need a Figma plugin or an account, and there's no monthly limit.</p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+
+  <div class="stage">
+    <div class="windows">
+      <figure><figcaption>v0 app in Chrome</figcaption><img src="../img/v0-to-figma-salesops-page.jpg" width="1000" height="625" alt="SalesOps, a dark sales dashboard made with v0: four figures across the top, a revenue trend chart and a pipeline by stage."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/v0-to-figma-salesops-figma.jpg" width="1000" height="625" alt="The same SalesOps dashboard after Lofting pasted it into Figma, rendered at the same size."></figure>
+    </div>
+  </div>
+  <p class="caption">The <a href="https://v0.app/templates/9q2Mfgu6cDi">SalesOps Dashboard</a> is a community template on v0, published for anyone to fork. We copied its <a href="https://v0-sales-operations-dashboard.vercel.app">deployed demo</a> on 19 December 2026 and rendered the pasted frame at the page's size. Its 122 text layers all paste as text you can retype.</p>
+
+  <h2>Copy a v0 app to Figma</h2>
+  <ol>
+    <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</li>
+    <li>Open the app in its own tab: the deployment at <code>your-app.vercel.app</code>, or the preview from v0.</li>
+    <li>Click the Lofting button and wait for the tick.</li>
+    <li>Paste into Figma with Cmd+V, or Ctrl+V on Windows.</li>
+  </ol>
+  <p>Right-click the button for more. "Copy part of the page" takes one card or chart. "Copy the whole site" lets you pick the app's pages from a grid of previews and pastes them side by side. In Chrome you can also copy at phone, tablet or desktop width, or in light or dark mode, without touching your window.</p>
+
+  <h2>What v0 does with Figma</h2>
+  <p>v0's <a href="https://v0.app/docs/figma">Figma docs</a> say: "Paste a Figma link into v0 and turn the design into a working app." It's an import, and "available on paid v0 plans". We read v0's docs on Figma, templates, deployments, design mode and MCP, and none of them mention exporting to Figma. Someone asked about it on <a href="https://community.vercel.com/t/exporting-v0-generated-designs-back-to-figma/35325">Vercel's community forum</a> in March 2026, wanting to stop rebuilding v0's output by hand in Figma. The reply: "I don't believe that feature exists yet, but awesome idea!" A <a href="https://forum.figma.com/suggest-a-feature-11/can-we-get-a-direct-integration-with-v0-dev-48065">request on Figma's forum</a> for a direct v0 integration has no replies.</p>
+  <p>When you publish, <a href="https://v0.app/docs/deployments">v0 deploys the app to a vercel.app address</a>. Vercel's <a href="https://vercel.com/docs/deployment-protection">deployment protection</a> can put previews behind a Vercel login. The extension copies the page as your browser shows it, so a protected preview works once you've signed in to Vercel in that browser.</p>
+
+  <h2>Other v0 to Figma tools</h2>
+  <div class="scroll fits"><table class="others" style="margin:0">
+    <tr><th>Tool</th><th>How</th><th>Price</th></tr>
+    <tr><td>Lofting</td><td>Chrome or Firefox extension, then Cmd+V. Also <code>npx lofting</code> and an MCP server</td><td>Free, with no limit or account</td></tr>
+    <tr><td><a href="https://html.to.design/blog/from-v0-to-figma-use-ai-gen-code-for-design/">html.to.design</a></td><td>Its Chrome extension captures the page, and its Figma plugin imports it. Chromium browsers only</td><td><a href="https://html.to.design/">10 imports with no account, then 10 a month</a> with a free account</td></tr>
+    <tr><td><a href="https://www.builder.io/blog/html-to-figma">Builder.io</a></td><td>A URL into its Figma plugin, or its Chrome extension for pages behind a login</td><td>Website import is free, its post says</td></tr>
+    <tr><td><a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">Figma's own capture</a></td><td>Figma's Chrome extension, or an AI coding tool connected to Figma's MCP server</td><td>The extension needs a Professional plan or above. The MCP route works from the free Starter plan, with plan and seat limits</td></tr>
+  </table></div>
+  <p class="note">We read all four on 19 December 2026. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <h2>From Claude Code, Cursor or the terminal</h2>
+  <p>If you've pulled the v0 code down and run it with <code>npm run dev</code>, <code>npx lofting http://localhost:3000</code> copies it to your clipboard. <code>npx lofting mcp</code> gives the same to Claude Code, Cursor and other AI tools, so they can copy the screen they just changed. Neither is signed in to anything, so use a public or local address. More on <a href="/localhost-to-figma/">localhost to Figma</a>.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Can v0 export to Figma?</h3>
+    <p>No. v0's Figma integration only imports, on paid plans, and its docs describe no export. Copy the running app instead.</p>
+    <h3>Is there a v0 to Figma plugin?</h3>
+    <p>Not from Vercel. Lofting doesn't need a Figma plugin: the copy goes on your clipboard and you paste it.</p>
+    <h3>Does it work on a protected Vercel preview?</h3>
+    <p>With the extension, yes, as long as you can open the preview in that browser. The command line and MCP server use a browser without your logins, so give them a public address.</p>
+    <h3>Will the shadcn/ui components come through?</h3>
+    <p>As layers named after the shadcn/ui components Lofting recognises, such as Button or Card. If your Figma library has components with the same names, they paste as instances of yours.</p>
+    <h3>Why does Figma say a font is missing?</h3>
+    <p>In our copy of SalesOps, Figma marked the font as missing because it came through as "DM Sans 9pt". The text still looked right. To edit it, pick DM Sans in Figma's font menu.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Using Lovable or Bolt? See <a href="/lovable-to-figma/">Lovable to Figma</a> and <a href="/bolt-to-figma/">Bolt to Figma</a>. Lofting isn't affiliated with Vercel or Figma.</p>
+</main>
+<footer>The app pictured is the SalesOps Dashboard template on v0. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

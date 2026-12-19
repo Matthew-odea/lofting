@@ -39,7 +39,7 @@ npx lofting https://example.com --site   # copy the whole site
 npx lofting mcp                          # an MCP server for Claude, Cursor and others
 ```
 
-More in the [command line's README](tools/capture/cli/README.md).
+More in the [command line's README](tools/capture/cli/README.md). The MCP server is also listed on [Glama](https://glama.ai/mcp/servers/Matthew-odea/lofting).
 
 ## Privacy
 
