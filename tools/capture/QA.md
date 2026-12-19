@@ -2,6 +2,23 @@
 
 How close `capture.mjs` comes to each page it was tested on, and what it can't get right. Each frame was pasted into Figma, rendered 1:1 with `get_screenshot`, and compared with the page's `.png`. These are the public test sites (`screens/mui-dashboard.mjs`, `google-icons.mjs`, `tailwind.mjs`, `wikipedia.mjs`); re-run them after changing `capture.mjs`, and add the app's own sets once they've been compared the same way.
 
+## Twelve open-source sites (19 Dec 2026)
+
+Faults found copying 12 open-source admin templates and UI kits for the Figma Community files on lofting.dev/figma-files. Each fix has a case in `check-native.mjs`'s page, and each was pasted into a Figma draft in Chrome through the command line's snapshot, rendered 1:1 (the plugin API's `exportAsync`) and compared by `diff.py` with a full-page screenshot. A page whose sidebar runs the window's height was compared with a screenshot taken in a window as tall as the page, which is what the copy now gives. Mean difference before and after:
+
+| fault | page | before | after |
+| --- | --- | --- | --- |
+| The body was cut off at the window's height. Ant Design Pro and Tabler set `height: 100%` on the body, the page runs on past it, and the snapshot sends the body clipping. The body now reaches the page's foot. | Tabler dashboard | 7.8 | 3.3 |
+| A fixed background painted over the page. Ant Design Pro's background has `z-index: 0`, and the snapshot lifted it above the layout after it; left in place with the z-index, Figma still painted it on top. A z-index of 0 now stays in the page's order, without the z-index. | Ant Design Pro analysis | 7.2 | 5.6 |
+| A sidebar stopped at the window's height (`height: 100vh`, or `max-height: 100vh` on AdminLTE 4's sticky one). A fixed or sticky box running from near the window's top to its foot is now stretched to the page's foot, as a page laid out at its full height would draw it. | AdminLTE Dashboard v2; CoreUI dashboard | 14.5; 23.4 | 2.5; 3.1 |
+| Tabler's charts were empty. Not an animation: ApexCharts gives every line `stroke-dasharray="0"`, and `bakeDashes()` redrew each as dashes of nothing. A pattern of zeros now draws a solid line. | Tabler dashboard | (above) | (above) |
+| With the lines back, every chart drew black: ApexCharts writes its colours into each shape's inline style as `color(srgb …)`, which Figma's SVG import reads as black. The inline style's colours now go in as `rgba()`. A `color(srgb …)` in an HTML element's style came through right. | Tabler dashboard | 3.8 | 3.3 |
+| Words joined where a line wrapped ("componentsand"). `page.mjs` puts each line of a wrapped run in its own span; the snapshot dropped the space each line broke at, as a collapsed space, and Figma joins the spans. That space is now kept, as a plain space Figma can break at. | Mantine hero headers | 3.1 | 2.9 |
+| Icon fonts were missing. Bootstrap Icons (AdminLTE) draw from a `::before`, which only Font Awesome's were drawn from; any `::before` of one private-use character now is, from the font file the page loaded. CoreUI's icons and logo come from a sprite's `<symbol>`s, copied in unscaled: 512-unit icons in 20px boxes. They're now scaled into the `<use>`'s box. | AdminLTE (icons); CoreUI dashboard | 2.5; 3.9 | 2.2; 3.1 |
+| Ticked checkboxes and switched-on toggles came out unticked and off (daisyUI's theme generator). Their tick and knob are a `::before` on the `<input>`, and what's inside an input isn't drawn. A box with the input's styles now stands in for it, before it so the page's `input:checked + …` rules still apply (daisyUI's tabs), and a tick cut by a `clip-path: polygon()`, which Figma ignores, is drawn as an SVG polygon. | daisyUI theme generator | 2.6 | 2.6 |
+
+Rendering with `exportAsync` drew a clipping frame's overflow, so the body cut-off shows on the canvas but not in those renders; Tabler's "before" was read off the canvas. Still different: daisyUI's price slider (a range input's thumb) and its score ring; Radix's playground (20,842px tall) was checked in the snapshot only ("art and technique" keeps its space), not pasted. The command line's `capture.mjs` path (the repo's screen sets) takes icon fonts only by name (`ICON_FONT`), so it doesn't get Bootstrap Icons.
+
 ## Complex pages sampled (10 Dec 2026)
 
 Ten public pages not tested before, captured the way the extension does it (`tab.mjs`'s steps and `snapshot.mjs`'s snapshot, in a headless Chromium at 1440 wide), pasted into Figma in Chrome, rendered 1:1 and compared with a full-page screenshot by `diff.py`. Mean difference before and after this round's fixes:
