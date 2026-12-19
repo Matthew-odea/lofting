@@ -1,6 +1,6 @@
 {
   "name": "lofting-button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Copy to Figma button for docs sites: readers copy an example into Figma as editable layers, with nothing to install.",
   "keywords": [
     "figma",
