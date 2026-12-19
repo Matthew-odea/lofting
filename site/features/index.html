@@ -12,6 +12,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<style>
+  /* The Copy to Figma button's demo: a review card, as a component library's docs might show one, and the button. */
+  .democard { left: 60px; top: 70px; width: 400px; padding: 20px; font-size: 15px; line-height: 1.45; }
+  .democard .top { display: flex; align-items: center; gap: 12px; }
+  .democard .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #1f5eff; color: #fff; font-weight: 600; }
+  .democard .who { display: grid; }
+  .democard .who b { font-weight: 600; }
+  .democard .who span { color: #555b66; font-size: 13px; }
+  .democard .status { margin-left: auto; padding: 2px 10px; border-radius: 999px; background: #e3f5dc; color: #22652c; font-size: 13px; font-weight: 600; }
+  .democard p { margin: 14px 0 16px; color: #14161a; }
+  .democard .actions { display: flex; gap: 8px; }
+  .democard button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid #d9dde5; background: #fff; color: #14161a; }
+  .democard button.primary { background: #14161a; border-color: #14161a; color: #fff; }
+  lofting-copy { --lofting-font-size: 15px; --lofting-background: var(--button); --lofting-border: 2px solid var(--edge); --lofting-radius: 8px; --lofting-padding: 6px 14px; --lofting-hover-background: #ffd666; }
+  lofting-copy::part(button) { font-weight: 600; }
+</style>
+<script src="/button.js" defer></script>
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
@@ -105,6 +122,22 @@ Components found (MUI): Box, AppBar, Toolbar, Button, SvgIcon, IconButton, Divid
 Paste into Figma with Cmd+V.</pre>
       <b class="tag" style="left:60px;top:270px">Add it to Claude Code</b>
       <pre class="callout term" style="left:60px;top:300px;width:430px;transform:rotate(-1.5deg)"><span class="cmd">$ claude mcp add lofting -- npx -y lofting mcp</span></pre>
+    </div>
+  </section>
+
+  <section class="feature" id="button">
+    <div>
+      <h2>A Copy to Figma button for your docs</h2>
+      <p>If you write docs for a component library, add a button beside each example. Readers copy that example into Figma as editable layers, with no extension to install. Try it on the card here, then paste into a Figma file.</p>
+      <p><a href="/copy-to-figma-button/">How to add it to your docs</a></p>
+    </div>
+    <div class="pane green">
+      <div class="callout democard" id="demo-card">
+        <div class="top"><span class="avatar">AL</span><span class="who"><b>Ada Lovelace</b><span>Design lead</span></span><span class="status">Approved</span></div>
+        <p>The checkout flow looks right on desktop. Two small notes on the phone layout, left as comments.</p>
+        <div class="actions"><button type="button" class="primary">Reply</button><button type="button">Mark as read</button></div>
+      </div>
+      <lofting-copy for="demo-card" name="Review card" style="left:60px;top:300px"></lofting-copy>
     </div>
   </section>
 

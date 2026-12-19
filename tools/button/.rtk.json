@@ -1,0 +1,10 @@
+{
+  "tagFormat": "lofting-button-{version}",
+  "resources": [
+    {
+      "path": "tools/button/package.json",
+      "type": "json",
+      "params": { "property": "version", "post_release_value": "0.1.1" }
+    }
+  ]
+}

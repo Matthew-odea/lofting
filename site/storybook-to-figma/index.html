@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storybook to Figma: copy stories into Figma as editable layers, free</title>
+<link rel="canonical" href="https://lofting.dev/storybook-to-figma/">
+<meta name="description" content="A free Storybook addon that copies the story on screen, or every story of a component, into Figma as editable layers. Click Copy to Figma, then paste. It works on a local Storybook too.">
+<meta property="og:title" content="Storybook to Figma, free">
+<meta property="og:description" content="A Storybook addon that copies stories into Figma as editable layers: click, then paste.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/storybook-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can I export Storybook to Figma for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The lofting-storybook addon is free and open source, and needs no account. It puts stories on your clipboard, and you paste them into Figma."}},
+ {"@type": "Question", "name": "Does it work on a Storybook running on localhost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The addon runs inside your Storybook, so a local one on any port works, and so does a deployed one. The addon uploads nothing."}},
+ {"@type": "Question", "name": "Do the stories become Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each story pastes as a frame of plain layers, with layers named after the UI components it recognises, such as Button or Card. To generate Figma components with variants from your stories, story.to.design does that, on a paid plan."}},
+ {"@type": "Question", "name": "Which Storybook versions and frameworks does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Storybook 10.1 and later. It copies what the browser draws rather than reading your components' code, so it shouldn't depend on the framework. We have tested it with React stories on Storybook 10.6 and 11.0."}},
+ {"@type": "Question", "name": "Do changed controls carry into the copy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for the story on screen, as long as Storybook can put them in the address bar, which it does for plain values such as text, numbers and switches."}}
+]}
+</script>
+<style>
+  figure.wide { margin-top: 24px; }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  main code { white-space: normal; overflow-wrap: anywhere; }
+  main pre { overflow-x: auto; }
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .others td:first-child { white-space: normal; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Storybook to Figma</h1>
+  <p>Lofting's Storybook addon adds a Copy to Figma button to Storybook's toolbar. Click it and the story on screen goes on your clipboard as Figma layers, with text you can still edit. Paste it into Figma with Cmd+V. A second button, Copy all stories, copies every story of the component in one go, a frame for each. The addon is free and runs inside your own Storybook, including one on localhost.</p>
+  <p><a class="button" href="https://www.npmjs.com/package/lofting-storybook">Get it on npm</a></p>
+
+  <div class="stage">
+    <div class="windows">
+      <figure><figcaption>Storybook, with the addon's two buttons</figcaption><img src="../img/storybook-to-figma-story.jpg" width="1000" height="625" alt="Storybook showing an MUI Button story. The toolbar has two new buttons: Copy to Figma and Copy all stories."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/storybook-to-figma-figma.jpg" width="1000" height="625" alt="Figma with the three Button stories pasted side by side and the Card story below. The layers panel lists frames named Button / Contained, Button / Outlined and Button / Disabled."></figure>
+    </div>
+  </div>
+  <p class="caption">A small Storybook with MUI's Button and Card, run on our own machine on 19 December 2026. Copy all stories on the Button gave the three frames at the top. Copy to Figma on the Card story gave the one below. Inside each frame, the button's layer is named Button / contained / containedPrimary after MUI's own names.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Add the package: <code>npm install --save-dev lofting-storybook</code></li>
+    <li>Add it to the addons in <code>.storybook/main.js</code> (or <code>main.ts</code>): <code>addons: ['lofting-storybook']</code></li>
+    <li>Restart Storybook. The two buttons appear in the toolbar above any story.</li>
+  </ol>
+
+  <h2>Copy a story to Figma</h2>
+  <ol>
+    <li>Open the story in Storybook. Change its controls first if you want another state.</li>
+    <li>Click Copy to Figma. The button says when it's copied, usually in a second or two.</li>
+    <li>Paste into Figma with Cmd+V, or Ctrl+V on Windows.</li>
+  </ol>
+  <p>Copy all stories works the same way and pastes one frame per story, side by side, each named <code>Component / Story</code>, such as <code>Button / Outlined</code>. The frame is the size of the story itself, without the empty preview around it.</p>
+  <p>To leave the story you're looking at untouched, the addon opens each story a second time out of sight, at your preview's size, and copies that one. The result goes straight to your clipboard; the addon sends nothing over the network.</p>
+
+  <h2>Other ways to get Storybook into Figma</h2>
+  <div class="scroll"><table class="others" style="margin:0">
+    <tr><th>Tool</th><th>What you get in Figma</th><th>Price</th></tr>
+    <tr><td>Lofting</td><td>Each story as a frame of editable layers, named after its UI components. A snapshot: paste again when the story changes</td><td>Free and open source. You don't need an account</td></tr>
+    <tr><td><a href="https://divriots.com/story.to.design/">story.to.design</a></td><td>A Figma plugin that builds Figma components with variants from your stories' args, and flags them when the stories change. A local Storybook needs their desktop agent, <a href="https://divriots.com/story.to.design/docs/local-mode/">on localhost:6006 only</a></td><td>Team plan $149 or $199 a month, depending on billing; free trial, but <a href="https://divriots.com/story.to.design/docs/local-mode/">not for a local Storybook</a></td></tr>
+    <tr><td><a href="https://storybook.js.org/docs/sharing/design-integrations">Storybook Connect</a></td><td>Links a story to a Figma component you already have, so you can view it from Figma. It adds no layers</td><td>Needs your Storybook <a href="https://storybook.js.org/docs/sharing/design-integrations">published on Chromatic</a></td></tr>
+    <tr><td><a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">Figma's own capture</a></td><td>Any web page as layers, including a story opened on its own</td><td>The extension needs a Professional plan or above</td></tr>
+  </table></div>
+  <p>If you want a Figma library that stays in step with your code, use story.to.design: Lofting makes no Figma components. Lofting suits a quick copy of how a story looks today, say to compare it with the design or to start a new screen from it.</p>
+  <p class="note">We read these on 19 December 2026. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Can I export Storybook to Figma for free?</h3>
+    <p>Yes. The addon is free and open source, and needs no account.</p>
+    <h3>Does it work on a Storybook running on localhost?</h3>
+    <p>Yes. The addon runs inside your Storybook, so a local one on any port works, and so does a deployed one. The addon uploads nothing.</p>
+    <h3>Do the stories become Figma components?</h3>
+    <p>No. Each story pastes as a frame of plain layers, named after the UI components Lofting recognises (MUI, shadcn/ui, Ant Design, Bootstrap, Mantine and Chakra). For Figma components with variants made from your stories, story.to.design does that, on a paid plan.</p>
+    <h3>Which Storybook versions and frameworks does it support?</h3>
+    <p>Storybook 10.1 and later. It copies what the browser draws rather than reading your components' code, so it shouldn't depend on the framework. We have tested it with React stories on Storybook 10.6 and 11.0.</p>
+    <h3>Do changed controls carry into the copy?</h3>
+    <p>Yes, for the story on screen, as long as Storybook can put them in the address bar, which it does for plain values such as text, numbers and switches.</p>
+  </section>
+
+  <p><a class="button" href="https://www.npmjs.com/package/lofting-storybook">Get it on npm</a></p>
+  <p class="note">To copy a whole app rather than one story, use the <a href="/">Lofting extension</a> for Chrome and Firefox, or <code>npx lofting</code> in a terminal. Lofting isn't affiliated with Storybook, Chromatic, ‹div›RIOTS or Figma.</p>
+</main>
+<footer>The components pictured are MUI's Button and Card. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

@@ -577,6 +577,10 @@ export function crop(doc, el) {
   const box = { x: 0, y: 0, width, height };
   const body = doc.root.childNodes.find((c) => c.tag === 'BODY');
   if (body) Object.assign(body, { rect: { ...box }, childNodes: [part] });
+  // Figma lays the frame out from these styles, not the boxes: the page's size, padding and the part's margins would put
+  // it where it was on the page (a body that centres it with flex and auto margins, Storybook's, came out off the frame).
+  if (body) Object.assign(body.styles, { width: `${width}px`, height: `${height}px`, minHeight: '0px', paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px' });
+  for (const side of ['Top', 'Right', 'Bottom', 'Left']) delete part.styles?.[`margin${side}`];
   Object.assign(doc.root, { rect: { ...box }, childNodes: [body ?? part] });
   Object.assign(doc.root.styles, { width: `${width}px`, height: `${height}px` });
   return Object.assign(doc, { documentRect: { ...box }, viewportRect: { ...box } });

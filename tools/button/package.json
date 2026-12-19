@@ -1,0 +1,48 @@
+{
+  "name": "lofting-button",
+  "version": "0.1.0",
+  "description": "A Copy to Figma button for docs sites: readers copy an example into Figma as editable layers, with nothing to install.",
+  "keywords": [
+    "figma",
+    "copy-to-figma",
+    "html-to-figma",
+    "docs",
+    "web-component"
+  ],
+  "homepage": "https://lofting.dev/copy-to-figma-button/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Matthew-odea/lofting.git",
+    "directory": "tools/button"
+  },
+  "bugs": {
+    "url": "https://github.com/Matthew-odea/lofting/issues"
+  },
+  "author": "Lofting (https://lofting.dev)",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./button.js": "./dist/button.js",
+    "./button-converter.js": "./dist/button-converter.js"
+  },
+  "unpkg": "dist/button.js",
+  "jsdelivr": "dist/button.js",
+  "sideEffects": true,
+  "files": [
+    "dist",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  }
+}

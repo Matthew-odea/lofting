@@ -1,6 +1,8 @@
-// node site/build.mjs: writes site/privacy/index.html from the extension's privacy policy, so there is one copy to edit.
+// node site/build.mjs: writes site/privacy/index.html from the extension's privacy policy, so there is one copy to edit,
+// and the Copy to Figma button's files (button.js, button-converter.js) from tools/button.
 // shortcut: handles only what privacy.md uses (a heading, paragraphs, **bold**, `code`, <address>); use a Markdown package if it grows.
 import { readFileSync, writeFileSync } from 'node:fs';
+await import('../tools/button/build.mjs');
 const here = new URL('.', import.meta.url);
 const md = readFileSync(new URL('../tools/capture/extension/store/privacy.md', here), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

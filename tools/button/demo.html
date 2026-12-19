@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy to Figma button: test page</title>
+<!-- A docs page as a component library might have one: shadcn-style examples in plain CSS, MUI-style ones whose CSS a
+     script inserts (as Emotion does in production, leaving its <style> tags empty), a web component and a canvas.
+     Serve tools/button/ and open demo.html; the button loads from dist/, so build first. -->
+<style>
+  :root { --radius: 8px; --border: #e4e4e7; --fg: #09090b; --muted: #71717a; --primary: #18181b; }
+  body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: var(--fg); background: #fafafa; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 24px; }
+  .example { display: grid; gap: 8px; margin: 0 0 32px; }
+  .preview { padding: 32px; background: #fff; border: 1px solid var(--border); border-radius: 12px; display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .toolbar { display: flex; justify-content: flex-end; }
+  /* shadcn-style */
+  .card { width: 340px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .05); padding: 24px; display: grid; gap: 16px; }
+  .card h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 500; }
+  .input { height: 36px; border: 1px solid var(--border); border-radius: var(--radius); padding: 0 12px; font: inherit; }
+  .check { display: flex; align-items: center; gap: 8px; }
+  .box { width: 16px; height: 16px; border-radius: 4px; background: var(--primary); position: relative; }
+  .box::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .btn { height: 36px; border: 0; border-radius: var(--radius); background: var(--primary); color: #fff; font: inherit; font-weight: 500; padding: 0 16px; }
+  .badge { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 600; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .example:nth-of-type(2) .preview { background: #f4f4f5; } /* counts siblings: the copy must keep them */
+</style>
+<style id="emotion"></style>
+<body>
+<main>
+  <h1>Components</h1>
+
+  <section class="example">
+    <div class="preview" id="login"><div class="card">
+      <div><h3>Sign in</h3><p>Enter your email to get a link.</p></div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" value="ada@example.com"></div>
+      <div class="check"><span class="box"></span><span>Remember me</span></div>
+      <div class="row"><button class="btn">Send link</button><span class="badge">Beta</span></div>
+    </div></div>
+    <div class="toolbar"><lofting-copy for="login" name="Login card"></lofting-copy></div>
+  </section>
+
+  <section class="example">
+    <div class="preview" id="mui">
+      <button class="MuiButton-root MuiButton-contained MuiButton-containedPrimary">Contained</button>
+      <button class="MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary">Outlined</button>
+      <div class="MuiChip-root MuiChip-filled"><span class="MuiChip-label">Chip</span></div>
+      <span class="MuiSwitch-root"><span class="MuiSwitch-track"></span><span class="MuiSwitch-thumb"></span></span>
+    </div>
+    <div class="toolbar"><lofting-copy for="#mui" name="MUI buttons"></lofting-copy></div>
+  </section>
+
+  <section class="example">
+    <div class="preview" id="other">
+      <demo-rating></demo-rating>
+      <canvas id="spark" width="160" height="40"></canvas>
+    </div>
+    <lofting-copy for="other">Copy these to Figma</lofting-copy>
+  </section>
+</main>
+<script>
+  // As Emotion does in production: rules go into the sheet, not the tag's text.
+  const sheet = document.getElementById('emotion').sheet;
+  for (const rule of [
+    '.MuiButton-root { font: 500 14px/1.75 Roboto, Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .02857em; border-radius: 4px; padding: 6px 16px; cursor: pointer; }',
+    '.MuiButton-contained { background: #1976d2; color: #fff; border: 0; box-shadow: 0 3px 1px -2px rgb(0 0 0 / .2), 0 2px 2px 0 rgb(0 0 0 / .14), 0 1px 5px 0 rgb(0 0 0 / .12); }',
+    '.MuiButton-outlined { background: transparent; color: #1976d2; border: 1px solid rgb(25 118 210 / .5); }',
+    '.MuiChip-root { display: inline-flex; align-items: center; height: 32px; border-radius: 16px; background: rgb(0 0 0 / .08); font: 13px Roboto, Helvetica, Arial, sans-serif; }',
+    '.MuiChip-label { padding: 0 12px; }',
+    '.MuiSwitch-root { position: relative; display: inline-block; width: 58px; height: 38px; }',
+    '.MuiSwitch-track { position: absolute; left: 12px; top: 12px; width: 34px; height: 14px; border-radius: 7px; background: #1976d2; opacity: .5; }',
+    '.MuiSwitch-thumb { position: absolute; left: 29px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: #1976d2; box-shadow: 0 2px 1px -1px rgb(0 0 0 / .2); }',
+  ]) sheet.insertRule(rule, sheet.cssRules.length);
+
+  customElements.define('demo-rating', class extends HTMLElement {
+    connectedCallback() {
+      this.attachShadow({ mode: 'open' }).innerHTML = '<style>span { color: #f59e0b; font-size: 22px; letter-spacing: 2px; } i { color: #d4d4d8; font-style: normal; }</style><span>★★★★</span><i>★</i>';
+    }
+  });
+
+  const g = document.getElementById('spark').getContext('2d');
+  g.strokeStyle = '#16a34a'; g.lineWidth = 2; g.beginPath();
+  [30, 22, 26, 12, 18, 8, 14, 4].forEach((y, i) => (i ? g.lineTo(i * 22, y + 4) : g.moveTo(0, y + 4)));
+  g.stroke();
+</script>
+<script type="module" src="dist/index.js"></script>
+</body>
+</html>

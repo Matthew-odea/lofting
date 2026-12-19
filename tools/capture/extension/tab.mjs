@@ -164,6 +164,8 @@ export const unmask = async ([i, src]) => (alone?.remove(), (alone = null), src 
 // box around it, ↓ goes back, Esc cancels, and so does waiting 5 minutes. False when cancelled. The page sees none of
 // the clicks or keys meanwhile.
 let picked = null;
+// The part to copy, by selector, in place of pick(): the Storybook addon's story root.
+export const choose = (selector) => void (picked = document.querySelector(selector));
 export function pick() {
   return new Promise((done) => {
     const box = onTop(document.createElement('div'));

@@ -66,6 +66,13 @@ libraries it recognised, how long it took, Lofting's version, and whether it ran
 server. It never sends the page's address, its title or anything on it, and nothing that tells one person from
 another. Turn the counts off with `--no-count`, or by setting `LOFTING_NO_COUNT=1` or `DO_NOT_TRACK=1`.
 
+**The Copy to Figma button.** Some websites, lofting.dev among them, put a "Copy to Figma" button beside an example. It
+does nothing until you click it. Then, in your browser, it loads Lofting's converter (from that website, or from
+lofting.dev if the website doesn't serve it), reads the example as the extension reads a page, fetching the website's
+own stylesheets, fonts and pictures again from the addresses it loaded them from, and puts the copy on your clipboard.
+Nothing from the example goes to Lofting or anywhere else, and the button sends no counts. The website's own privacy
+policy covers the rest of that website.
+
 **This website.** lofting.dev counts its visits with Cloudflare Web Analytics, which sets no cookies and doesn't follow
 you to other sites. Its home page has a demo film from YouTube. The page loads nothing from YouTube until you press
 play; then the film plays from youtube-nocookie.com, YouTube's privacy-enhanced mode, and YouTube's own privacy policy

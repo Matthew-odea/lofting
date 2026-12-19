@@ -1,0 +1,10 @@
+{
+  "tagFormat": "lofting-storybook-{version}",
+  "resources": [
+    {
+      "path": "tools/storybook-addon/package.json",
+      "type": "json",
+      "params": { "property": "version", "post_release_value": "0.1.1" }
+    }
+  ]
+}

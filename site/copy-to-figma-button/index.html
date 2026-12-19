@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy to Figma button for docs sites: free and open source</title>
+<link rel="canonical" href="https://lofting.dev/copy-to-figma-button/">
+<meta name="description" content="Add a Copy to Figma button beside each example on your component library's docs. Readers paste the example into Figma as editable layers, with nothing to install. Free, MIT licensed.">
+<meta property="og:title" content="A Copy to Figma button for your docs">
+<meta property="og:description" content="Readers copy an example from your docs into Figma as editable layers, with nothing to install.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/copy-to-figma-button/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Do my readers need the Lofting extension?", "acceptedAnswer": {"@type": "Answer", "text": "No. The button runs on your page, in the reader's browser. They click it and paste into Figma, in the browser or the desktop app."}},
+ {"@type": "Question", "name": "Does it work with React, Vue or Svelte?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The button is a custom element, <lofting-copy>, so it works in any framework or in plain HTML. Import the lofting-button package once and use the element wherever an example is."}},
+ {"@type": "Question", "name": "Does the button send my examples anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The copy is made in the reader's browser and goes to their clipboard. The button sends nothing to Lofting and counts nothing."}},
+ {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. It's MIT licensed, the same as the Lofting extension."}}
+]}
+</script>
+<style>
+  main pre { white-space: pre; }
+  main code { white-space: normal; overflow-wrap: anywhere; } /* a long command would widen the page on a phone */
+  .example { margin: 32px 0 8px; border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); overflow: hidden; }
+  .example .preview { display: flex; justify-content: center; padding: 40px 20px; background: #8fb0ff; }
+  .example .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-top: 2px solid var(--edge); font-size: 15px; color: var(--soft); }
+  lofting-copy { --lofting-font-size: 15px; --lofting-background: var(--button); --lofting-border: 2px solid var(--edge); --lofting-radius: 8px; --lofting-padding: 6px 14px; --lofting-hover-background: #ffd666; }
+  lofting-copy::part(button) { font-weight: 600; }
+  /* The example: a review card, as a component library's docs might show one. */
+  .review { width: 340px; max-width: 100%; padding: 20px; background: #fff; border: 1px solid #d9dde5; border-radius: 12px; box-shadow: 0 8px 24px rgb(20 22 26 / 0.12); font-size: 15px; line-height: 1.45; color: #14161a; }
+  .review header { display: flex; align-items: center; gap: 12px; max-width: none; margin: 0; padding: 0; }
+  .review .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #1f5eff; color: #fff; font-weight: 600; }
+  .review .who { display: grid; }
+  .review .who b { font-weight: 600; }
+  .review .who span { color: #555b66; font-size: 13px; }
+  .review .status { margin-left: auto; padding: 2px 10px; border-radius: 999px; background: #e3f5dc; color: #22652c; font-size: 13px; font-weight: 600; }
+  .review p { margin: 14px 0 16px; color: #14161a; }
+  .review .actions { display: flex; gap: 8px; }
+  .review button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid #d9dde5; background: #fff; color: #14161a; }
+  .review button.primary { background: #14161a; border-color: #14161a; color: #fff; }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>A Copy to Figma button for your docs</h1>
+  <p>Put a "Copy to Figma" button beside each example in your component library's docs. A reader clicks it, then pastes into Figma, and the example arrives as editable layers: text they can retype, frames with auto layout, and vectors for icons. They don't need an extension or an account. It's the same converter as the <a href="/">Lofting extension</a>, and it's free and open source (MIT).</p>
+
+  <div class="example">
+    <div class="preview">
+      <div class="review" id="review-card">
+        <header><span class="avatar">AL</span><span class="who"><b>Ada Lovelace</b><span>Design lead</span></span><span class="status">Approved</span></header>
+        <p>The checkout flow looks right on desktop. Two small notes on the phone layout, left as comments.</p>
+        <div class="actions"><button type="button" class="primary">Reply</button><button type="button">Mark as read</button></div>
+      </div>
+    </div>
+    <div class="bar"><span>Click the button, then paste into a Figma file.</span><lofting-copy for="review-card" name="Review card"></lofting-copy></div>
+  </div>
+  <p class="note">The button copies only the card, at the size you see it, and leaves the page as it was.</p>
+
+  <h2>Add it to your docs</h2>
+  <p>With a script tag, put the script on the page once, then a <code>&lt;lofting-copy&gt;</code> after each example. Its <code>for</code> names the example by its id, or by any CSS selector:</p>
+  <pre>&lt;script src="https://lofting.dev/button.js" defer&gt;&lt;/script&gt;
+
+&lt;div id="signup-card"&gt;…&lt;/div&gt;
+&lt;lofting-copy for="signup-card"&gt;&lt;/lofting-copy&gt;</pre>
+  <p>Without <code>for</code>, it copies the element just before it. With npm, <code>npm install lofting-button</code> and import it once. In React:</p>
+  <pre>import 'lofting-button';
+
+export function Example({ id, children }) {
+  return (
+    &lt;&gt;
+      &lt;div id={id}&gt;{children}&lt;/div&gt;
+      &lt;lofting-copy for={id}&gt;&lt;/lofting-copy&gt;
+    &lt;/&gt;
+  );
+}</pre>
+  <p>Vue, Svelte, Astro and the rest take the same element. Put your own label inside it (<code>&lt;lofting-copy for="x"&gt;Open in Figma&lt;/lofting-copy&gt;</code>) and set <code>name</code> to name the Figma frame; otherwise the frame takes the page's title.</p>
+
+  <h2>Make it match your site</h2>
+  <p>The button is a plain, outlined button in your page's font and text colour, so it fits most sites as it is. To change it, set any of these CSS variables on <code>lofting-copy</code>: <code>--lofting-color</code>, <code>--lofting-background</code>, <code>--lofting-hover-background</code>, <code>--lofting-border</code>, <code>--lofting-radius</code>, <code>--lofting-padding</code>, <code>--lofting-font-size</code> and <code>--lofting-focus</code>. For anything else, style <code>lofting-copy::part(button)</code> and <code>lofting-copy::part(status)</code>, the message beside it. The one on this page sets five of the variables and a bold weight.</p>
+  <p>It's a real button, so it works from the keyboard and shows a focus ring, and screen readers hear "Copied. Paste into Figma." when the copy is ready.</p>
+
+  <h2>How it works</h2>
+  <p>The script that draws the button is about 6 KB (under 3 KB compressed). The first click loads the converter, about 620 KB (about 200 KB compressed), from beside the button's script: from lofting.dev with the script tag, or from your own site when you bundle the npm package.</p>
+  <p>The converter changes the page it reads, so it never reads yours. It reads a hidden copy: your page's styles, the example's parent elements, and the example itself at the size it's drawn. It turns that into Figma's own page-capture format and puts it on the clipboard, which both Figma's web app and its desktop app paste as layers. Our test cards took under a second.</p>
+  <p>What doesn't come through yet: text typed into input fields shows as an empty field in Figma, pictures from another site that doesn't allow other sites to read them are left out, and fonts added by a script (rather than by CSS) fall back to another font. We've tested the button in Chrome. If your site sets a Content-Security-Policy, it has to allow the button's script.</p>
+
+  <h2>Privacy</h2>
+  <p>Everything happens in the reader's browser. The button fetches only the converter and the files your page already uses (its stylesheets, fonts and pictures, mostly from the browser's cache), and puts the copy on the reader's clipboard. It sends nothing to Lofting, sets no cookies and counts nothing. If a bundler leaves the converter out of your build, the button loads it from lofting.dev instead. <a href="/privacy/">Lofting's privacy policy</a> covers the button too.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Do my readers need the Lofting extension?</h3>
+    <p>No. The button runs on your page, in the reader's browser. They click it and paste into Figma, in the browser or the desktop app.</p>
+    <h3>Does it work with React, Vue or Svelte?</h3>
+    <p>Yes. The button is a custom element, <code>&lt;lofting-copy&gt;</code>, so it works in any framework or in plain HTML. Import the <a href="https://www.npmjs.com/package/lofting-button">lofting-button</a> package once and use the element wherever an example is.</p>
+    <h3>Does the button send my examples anywhere?</h3>
+    <p>No. The copy is made in the reader's browser and goes to their clipboard. The button sends nothing to Lofting and counts nothing.</p>
+    <h3>What does it cost?</h3>
+    <p>Nothing. It's MIT licensed, the same as the Lofting extension, and the code is <a href="https://github.com/Matthew-odea/lofting/tree/main/tools/button">on GitHub</a>.</p>
+  </section>
+
+  <p class="note">To copy whole pages or sites from any website, use the <a href="/">Lofting extension</a> instead. Lofting isn't affiliated with Figma.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+<script src="/button.js" defer></script>
+</body>
+</html>

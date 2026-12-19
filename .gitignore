@@ -9,3 +9,7 @@ tools/capture/extension/pages.js
 /out/
 tools/video/public/audio/
 tools/capture/cli/dist/
+tools/button/dist/
+site/button.js
+site/button-converter.js
+site/button-licenses.txt
