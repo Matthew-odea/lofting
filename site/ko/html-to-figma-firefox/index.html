@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firefox에서 HTML을 피그마로 변환하기: 웹사이트를 Figma로 복사</title>
+<link rel="canonical" href="https://lofting.dev/ko/html-to-figma-firefox/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/html-to-figma-firefox/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/html-to-figma-firefox/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/html-to-figma-firefox/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/html-to-figma-firefox/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/html-to-figma-firefox/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/html-to-figma-firefox/">
+<meta name="description" content="Firefox에서 HTML을 피그마로: Lofting은 웹 페이지를 편집 가능한 Figma 레이어로 복사하는 무료 부가 기능이에요. html.to.design과 Figma 자체 도구는 Chrome에서만 돼요.">
+<meta property="og:title" content="Firefox에서 HTML을 피그마로 변환하기">
+<meta property="og:description" content="Lofting은 지금 보고 있는 페이지를 편집 가능한 Figma 레이어로 복사하는 무료 Firefox 부가 기능이에요.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/ko/html-to-figma-firefox/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lofting for Firefox", "url": "https://lofting.dev/ko/html-to-figma-firefox/",
+  "description": "웹 페이지 전체나 일부, 또는 사이트 전체를 편집 가능한 Figma 레이어로 복사하는 Firefox 부가 기능이에요.",
+  "applicationCategory": "DesignApplication", "operatingSystem": "Firefox", "image": "https://lofting.dev/og.png",
+  "downloadUrl": "https://addons.mozilla.org/ko/firefox/addon/lofting/",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "html.to.design 확장 프로그램이 Firefox에도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 없어요. 예전 부가 기능은 사용 중지됐고, html.to.design은 이제 Chrome과 Chrome 기반 브라우저만 지원해요. html.to.design과 Lofting을 가격, 계정, 기능으로 비교한 페이지도 있어요."}},
+  {"@type": "Question", "name": "Figma에 웹 페이지 캡처용 Firefox 확장 프로그램이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Figma의 캡처 확장 프로그램은 Chrome용이고, Firefox 부가 기능 사이트에서 Figma가 만든 부가 기능은 찾지 못했어요(2026년 12월 15일 확인)."}},
+  {"@type": "Question", "name": "Firefox에서도 Lofting은 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 페이지 수 제한도 계정도 없어요. 코드는 MIT 라이선스로 GitHub에 있어요. Lofting은 설치할 때 Firefox의 \"technical and interaction data\"(기술 및 상호 작용 데이터) 옵션을 켜 둔 경우에만 복사 한 번당 익명 통계를 보내요."}},
+  {"@type": "Question", "name": "Firefox에서도 휴대폰 너비나 다크 모드로 복사할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome에서만 돼요. 둘 다 Chrome의 디버거를 쓰는데 Firefox는 확장 프로그램에 디버거를 열어 주지 않아요. 그래서 Firefox에서는 지금 창 너비 그대로, 지금 보이는 모습대로 복사해요."}}
+ ]}]
+</script>
+<style>
+  .shot { position: relative; margin: 40px 0 56px; padding: 36px 36px 52px; background: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); }
+  .shot figure { border-color: #14161a; box-shadow: 6px 6px 0 #14161a; transform: rotate(-1deg); }
+  .shot figcaption { border-color: #14161a; }
+  .shot .said { position: absolute; right: 28px; bottom: -22px; width: 398px; max-width: 72%; height: auto; border: 2px solid #14161a; border-radius: 8px; box-shadow: 5px 5px 0 #ffc93c; transform: rotate(2deg); }
+  .shot .tag { position: absolute; left: 36px; top: 8px; }
+  .compare.two { min-width: 0; }
+  .compare.two th[scope] { width: 34%; }
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .shot { padding: 32px 14px 44px; } .shot .said { right: 10px; } .others td:first-child { white-space: normal; } }
+  .scroll.fits::before { display: none; } /* these tables fit a phone, so no swipe hint */
+</style>
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/ko/">Lofting</a><nav><a href="/features/">기능</a><a href="/ko/#compare">비교</a><a href="/privacy/">개인정보</a></nav></header>
+<main>
+  <h1>Firefox에서 HTML을 피그마로 변환하기</h1>
+  <p>Lofting은 지금 보고 있는 웹 페이지를 편집 가능한 Figma 레이어로 복사하는 무료 Firefox 부가 기능이에요. 텍스트는 텍스트 그대로, 페이지의 이미지와 아이콘도 같이 와요. Firefox에서 돌아가는 HTML to Figma 도구는 많지 않아요. Figma 자체 캡처 확장 프로그램과 html.to.design은 둘 다 Chrome에서만 되고, 같은 일을 하는 Firefox 부가 기능은 사용자가 많아야 몇백 명이에요. Lofting은 계정이 필요 없고, 플러그인 없이 Figma에 붙여 넣어요.</p>
+  <p><a class="button" href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox에 추가</a></p>
+
+  <div class="shot">
+    <b class="tag">Firefox에서 페이지 일부 복사하기</b>
+    <figure><img src="/img/html-to-figma-firefox-pick.jpg" width="1100" height="550" loading="lazy" alt="Firefox에 열린 shadcn/ui 대시보드. Lofting이 Total Visitors 차트를 파란 테두리로 표시했고, 포인터 아래에 'Click the part of the page to copy.'(복사할 부분을 클릭하세요)라는 안내가 떠 있어요."></figure>
+    <img class="said" src="/img/html-to-figma-firefox-copied.png" width="398" height="58" loading="lazy" alt="클릭한 뒤 Lofting이 띄운 메시지: 'Copied. Paste into Figma with Cmd+V. The capture changed this tab: reload it before using it again.'(복사됐어요. Cmd+V로 Figma에 붙여 넣으세요. 캡처하면서 이 탭이 바뀌었으니 다시 쓰기 전에 새로 고침하세요.)">
+  </div>
+
+  <h2>Firefox에서 웹 페이지를 피그마로 복사하기</h2>
+  <ol>
+    <li><a href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox 부가 기능</a> 사이트에서 Lofting을 추가하세요.</li>
+    <li>원하는 페이지를 여세요. 로그인해야 보이는 페이지도, 내 컴퓨터에서 돌아가는 사이트도 돼요.</li>
+    <li>툴바의 Lofting 버튼을 누르거나 Alt+Shift+L(Mac은 Option+Shift+L)을 누르세요. 단축키를 쓰면 열려 있는 메뉴가 닫히지 않아서 보이는 그대로 복사돼요.</li>
+    <li>"Copied"(복사됨)가 뜨면 Figma로 가서 Cmd+V를 누르세요. Windows에서는 Ctrl+V예요.</li>
+  </ol>
+  <p>페이지 일부만 복사하려면 Lofting 버튼을 오른쪽 클릭하고 "Copy part of the page"(페이지 일부 복사)를 고른 다음 원하는 부분을 클릭하세요. 위쪽 화살표를 누르면 그 부분을 감싼 상위 박스까지 넓어져요.</p>
+  <p>사이트 전체는 같은 메뉴에서 "Copy the whole site"(사이트 전체 복사)를 고르세요. Firefox가 먼저 Lofting이 그 사이트를 열어도 되는지 물어봐요. 그다음 미리보기 목록에서 페이지를 고르면 나란히 붙여 넣어져요. 둘 다 <a href="/ko/copy-website-to-figma/">웹사이트를 피그마로 가져오는 방법</a>에 더 자세히 나와 있어요.</p>
+
+  <h2>Chrome에선 되고 Firefox에선 안 되는 것</h2>
+  <p class="narrow">Lofting은 두 브라우저에서 같은 코드로 돌아가요. 다만 일부 기능은 Chrome의 디버거를 쓰는데, Firefox는 확장 프로그램에 디버거를 열어 주지 않아요.</p>
+  <div class="scroll fits"><table class="compare two">
+    <tr><th></th><th class="us">Firefox</th><th>Chrome</th></tr>
+    <tr><th scope="row">푸터까지 페이지 전체</th><td class=us><span class="b yes"></span>돼요</td><td><span class="b yes"></span>돼요</td></tr>
+    <tr><th scope="row">페이지 일부</th><td class=us><span class="b yes"></span>돼요</td><td><span class="b yes"></span>돼요</td></tr>
+    <tr><th scope="row">사이트 전체</th><td class=us><span class="b yes"></span>돼요</td><td><span class="b yes"></span>돼요</td></tr>
+    <tr><th scope="row">Alt+Shift+L 단축키</th><td class=us><span class="b yes"></span>돼요</td><td><span class="b yes"></span>돼요</td></tr>
+    <tr><th scope="row">페이지 안에서 스크롤되는 패널</th><td class=us><span class="b half"></span>화면에 보이는 데까지만</td><td><span class="b yes"></span>끝까지 펼쳐서</td></tr>
+    <tr><th scope="row">마스크된 이미지, 캔버스, 동영상</th><td class=us><span class="b half"></span>마스크가 빠지거나 빈칸으로 나올 수 있고, Lofting이 알려 줘요</td><td><span class="b yes"></span>스크린샷으로</td></tr>
+    <tr><th scope="row">휴대폰, 태블릿, 데스크톱 너비</th><td class=us><span class="b no"></span>안 돼요. 창 너비 그대로 복사해요</td><td><span class="b yes"></span>돼요. 한 가지 너비나 세 가지를 나란히</td></tr>
+    <tr><th scope="row">라이트·다크 모드</th><td class="us last"><span class="b no"></span>안 돼요. 보이는 그대로 복사해요</td><td><span class="b yes"></span>돼요</td></tr>
+  </table></div>
+
+  <h2>Firefox용 html.to.design과 다른 부가 기능</h2>
+  <p>html.to.design의 설치 안내 페이지에는 "There is no Firefox or Safari version"(Firefox나 Safari 버전은 없다)이라고 나와 있어요. 예전엔 Firefox 부가 기능이 있었지만(<a href="http://web.archive.org/web/20250615131502/https://addons.mozilla.org/en-US/firefox/addon/html-to-design/">2025년 6월 보관 페이지</a>), 지금 <a href="https://addons.mozilla.org/api/v5/addons/addon/html-to-design/">Firefox 부가 기능</a>에는 Mozilla가 사용 중지한 것으로 표시돼 있어요. <a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figma 도움말(영어)</a>도 Chrome 웹 스토어에서 확장 프로그램을 설치하라고 안내하고, Firefox 부가 기능 사이트에는 Figma가 만든 부가 기능이 없어요.</p>
+  <p>Firefox 부가 기능 사이트에서 Figma가 언급된 부가 기능을 전부 살펴봤어요. Lofting 말고 웹 페이지를 Figma로 복사한다는 부가 기능은 6개예요.</p>
+  <div class="scroll fits"><table class="others" style="margin:0">
+    <tr><th>부가 기능</th><th>사용자</th><th>평점</th></tr>
+    <tr><td><a href="https://addons.mozilla.org/ko/firefox/addon/wireframeit/">Wireframeit (HTML to Figma)</a></td><td>609</td><td>1.8 (5개)</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ko/firefox/addon/export-to-figma/">Export to Figma</a></td><td>170</td><td>5.0 (1개)</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ko/firefox/addon/h2d-capture/">H2D Capture</a></td><td>34</td><td>5.0 (2개)</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ko/firefox/addon/grazy-html2figma/">grazy-html2figma</a></td><td>7</td><td>아직 없음</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ko/firefox/addon/zipit-website-to-figma/">ZipIt</a></td><td>2</td><td>5.0 (3개)</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ko/firefox/addon/latcap/">LatCap</a></td><td>0</td><td>아직 없음</td></tr>
+  </table></div>
+  <p class="note">사용자 수는 Firefox 부가 기능 공개 API의 일평균 값이에요. 이 섹션의 내용은 모두 2026년 12월 15일에 확인했어요. 이 6개는 직접 써 보지 않아서, 표에는 각 소개 페이지에 적힌 내용만 담았어요.</p>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <h3>html.to.design 확장 프로그램이 Firefox에도 있나요?</h3>
+    <p>지금은 없어요. 예전 부가 기능은 사용 중지됐고, html.to.design은 이제 Chrome과 Chrome 기반 브라우저만 지원해요. <a href="/ko/html-to-design-alternative/">무료 html.to.design 대안</a> 페이지에서 가격, 계정, 기능을 비교해 뒀어요.</p>
+    <h3>Figma에 웹 페이지 캡처용 Firefox 확장 프로그램이 있나요?</h3>
+    <p>Figma의 캡처 확장 프로그램은 Chrome용이고, Firefox 부가 기능 사이트에서 Figma가 만든 부가 기능은 찾지 못했어요(2026년 12월 15일 확인). 둘의 차이는 <a href="/figma-chrome-extension-alternative/">Figma Chrome 확장 프로그램과 Lofting(영어)</a>에 정리해 뒀어요.</p>
+    <h3>Firefox에서도 Lofting은 무료인가요?</h3>
+    <p>네. 페이지 수 제한도 계정도 없어요. 코드는 MIT 라이선스로 <a href="https://github.com/Matthew-odea/lofting">GitHub</a>에 있어요. Lofting은 설치할 때 Firefox의 "technical and interaction data"(기술 및 상호 작용 데이터) 옵션을 켜 둔 경우에만 복사 한 번당 익명 통계를 보내요.</p>
+    <h3>Firefox에서도 휴대폰 너비나 다크 모드로 복사할 수 있나요?</h3>
+    <p>Chrome에서만 돼요. 둘 다 Chrome의 디버거를 쓰는데 Firefox는 확장 프로그램에 디버거를 열어 주지 않아요. 그래서 Firefox에서는 지금 창 너비 그대로, 지금 보이는 모습대로 복사해요.</p>
+  </section>
+
+  <p><a class="button" href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox에 추가</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko">Chrome에 추가</a></p>
+  <p class="note">Chrome용까지 포함해 더 많은 도구를 비교하려면 <a href="/blog/best-html-to-figma-tools/">HTML to Figma 도구 추천(영어)</a>을 보세요. Lofting은 터미널에서도 돌아가요. <a href="/html-to-figma/">명령줄에서 HTML을 피그마로(영어)</a>에 방법이 있어요. Lofting은 Mozilla, Figma, html.to.design과 관계가 없어요.</p>
+</main>
+<footer>사진 속 페이지는 shadcn/ui의 대시보드 예제예요. · <a href="/ko/">Lofting</a> · <a href="/privacy/">개인정보</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="언어"><a href="/html-to-figma-firefox/" hreflang="en" lang="en">English</a> · <a href="/ja/html-to-figma-firefox/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/html-to-figma-firefox/" hreflang="ko" lang="ko" aria-current="page">한국어</a> · <a href="/pt-br/html-to-figma-firefox/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/html-to-figma-firefox/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>

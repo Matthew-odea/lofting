@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹사이트를 피그마로 가져오는 방법 (무료, 단계별)</title>
+<link rel="canonical" href="https://lofting.dev/ko/copy-website-to-figma/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/copy-website-to-figma/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/copy-website-to-figma/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/copy-website-to-figma/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/copy-website-to-figma/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/copy-website-to-figma/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/copy-website-to-figma/">
+<meta name="description" content="무료 Chrome·Firefox 확장 프로그램으로 웹사이트를 편집 가능한 Figma 레이어로 가져와요. 페이지 하나, 일부분, 사이트 전체, 모바일 너비까지 돼요.">
+<meta property="og:title" content="웹사이트를 피그마로 가져오는 방법">
+<meta property="og:description" content="웹 페이지나 사이트 전체를 편집 가능한 Figma 레이어로 복사해요. 버튼을 누르고 붙여 넣기만 하면 돼요.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/ko/copy-website-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "웹사이트를 피그마로 가져오는 방법",
+ "description": "무료 Chrome·Firefox 확장 프로그램 Lofting으로 웹 페이지를 편집 가능한 프레임, 텍스트, 이미지, 아이콘으로 Figma에 가져와요.",
+ "image": "https://lofting.dev/pasted.png", "totalTime": "PT1M",
+ "tool": [{"@type": "HowToTool", "name": "Chrome 또는 Firefox"}, {"@type": "HowToTool", "name": "Figma (데스크톱 앱 또는 브라우저)"}],
+ "step": [
+  {"@type": "HowToStep", "position": 1, "name": "브라우저에 Lofting 추가하기", "text": "Chrome 웹 스토어나 Firefox 부가 기능 사이트에서 Lofting을 추가하세요.", "url": "https://lofting.dev/ko/copy-website-to-figma/#steps"},
+  {"@type": "HowToStep", "position": 2, "name": "페이지 열기", "text": "원하는 페이지를 여세요. 로그인해야 보이는 페이지나 내 컴퓨터에서 돌아가는 사이트도 괜찮아요.", "url": "https://lofting.dev/ko/copy-website-to-figma/#steps"},
+  {"@type": "HowToStep", "position": 3, "name": "Lofting 버튼 누르기", "text": "툴바의 Lofting 버튼을 누르거나 Alt+Shift+L을 누르고, 체크 표시가 뜰 때까지 기다리세요. 푸터까지 페이지 전체를 복사해요.", "url": "https://lofting.dev/ko/copy-website-to-figma/#steps", "image": "https://lofting.dev/copied.png"},
+  {"@type": "HowToStep", "position": 4, "name": "피그마에 붙여 넣기", "text": "아무 Figma 파일이나 열고 Cmd+V를 누르세요. Windows에서는 Ctrl+V예요. Figma 데스크톱 앱과 브라우저용 Figma 둘 다 돼요.", "url": "https://lofting.dev/ko/copy-website-to-figma/#steps", "image": "https://lofting.dev/pasted.png"}
+ ]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "웹사이트를 피그마로 무료 변환하는 도구가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting은 무료고, 페이지 수 제한도 계정도 없어요. MIT 라이선스 오픈 소스예요."}},
+ {"@type": "Question", "name": "웹사이트를 피그마로 가져오려면 플러그인이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. Lofting은 복사한 내용을 클립보드에 넣어 두니까 평소처럼 붙여 넣으면 돼요. Figma에는 아무것도 설치하지 않아요."}},
+ {"@type": "Question", "name": "로그인해야 보이는 페이지나 localhost 사이트도 복사되나요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 돼요. 브라우저에 보이는 그대로 복사하니까 로그인이 필요한 페이지나 내 컴퓨터에서 돌아가는 사이트도 돼요."}},
+ {"@type": "Question", "name": "웹사이트 전체를 피그마로 가져올 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 버튼의 오른쪽 클릭 메뉴에서 Copy the whole site(사이트 전체 복사)를 고르세요. 미리보기 목록에서 페이지를 고르면 페이지마다 프레임 하나로 붙여 넣어져요."}},
+ {"@type": "Question", "name": "모바일 너비로 웹사이트를 피그마에 가져올 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome에서는 돼요. Lofting 버튼을 오른쪽 클릭하고 Copy at another width(다른 너비로 복사)를 고른 다음 Phone(390px), Tablet(768px), Laptop(1280px), Desktop(1440px) 중 하나를 고르거나, 휴대폰·태블릿·데스크톱 세 가지를 나란히 복사하세요. 창 크기는 그대로예요. Firefox는 확장 프로그램이 페이지 너비를 바꾸지 못하게 해요."}},
+ {"@type": "Question", "name": "어떤 브라우저에서 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome과 Firefox요. 다른 너비로 복사하기와 라이트·다크 모드로 복사하기는 Chrome에서만 돼요. Safari는 지원하지 않아요."}}
+]}
+</script>
+<style>
+  /* The button's right-click menu, typed out as a plain list on a coloured stage. */
+  .menu-stage { margin-top: 24px; padding: 32px; background: #ffc93c; border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); }
+  .menu { list-style: none; margin: 0; padding: 8px 0; max-width: 470px; background: #fff; border: 2px solid #14161a; border-radius: 10px; box-shadow: 6px 6px 0 #14161a; font-size: 16px; line-height: 1.4; }
+  .menu li { padding: 6px 18px; color: #14161a; }
+  .menu ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .menu ul li { padding: 4px 0 4px 22px; color: #555b66; }
+  .menu .tag { margin-left: 8px; font-size: 12px; white-space: nowrap; }
+  .menu-stage p { margin: 20px 0 0; font-size: 15px; color: #14161a; }
+  figure.wide { margin-top: 24px; }
+  .caption { margin: 14px 0 0; font-size: 15px; }
+  kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 6px; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 4px; background: #fff; white-space: nowrap; }
+  @media (max-width: 760px) { .menu-stage { padding: 20px 16px; } }
+</style>
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/ko/">Lofting</a><nav><a href="/features/">기능</a><a href="/ko/#compare">비교</a><a href="/privacy/">개인정보</a></nav></header>
+<main>
+  <h1>웹사이트를 피그마로 가져오는 방법</h1>
+  <p>웹사이트를 편집 가능한 프레임, 텍스트, 이미지, 아이콘으로 Figma에 가져올 수 있어요. Lofting은 Chrome과 Firefox에서 쓰는 무료 확장 프로그램이에요. 아무 페이지에서나 버튼을 누르고 Figma에 붙여 넣으면 돼요. Figma에 설치할 것도, 만들 계정도 없어요.</p>
+
+  <h2 id="steps">웹 페이지 하나를 피그마로 복사하기</h2>
+  <ol>
+    <li><a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko">Chrome</a>이나 <a href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox</a>에 Lofting을 추가하세요.</li>
+    <li>원하는 페이지를 여세요. 로그인해야 보이는 페이지나 내 컴퓨터에서 돌아가는 사이트도 괜찮아요.</li>
+    <li>툴바의 Lofting 버튼을 누르거나 <kbd>Alt+Shift+L</kbd>(Mac은 <kbd>Option+Shift+L</kbd>)을 누르고, 체크 표시가 뜰 때까지 기다리세요. 페이지 안에서 따로 스크롤되는 패널까지, 푸터까지 페이지 전체를 복사해요.</li>
+    <li>아무 Figma 파일이나 열고 Cmd+V를 누르세요. Windows에서는 Ctrl+V예요. Figma 데스크톱 앱과 브라우저용 Figma 둘 다 돼요.</li>
+  </ol>
+  <div class="windows">
+    <figure><img src="/copied.png" width="1280" height="800" loading="lazy" alt="브라우저에 열린 대시보드 페이지. 'Copied. Paste into Figma with Cmd+V.'라는 메시지가 떠 있어요."></figure>
+    <figure><img src="/pasted.png" width="1280" height="800" loading="lazy" alt="같은 대시보드를 Figma에 붙여 넣은 모습. 레이어 패널에 레이어가 나열돼 있어요."></figure>
+  </div>
+
+  <h2>Figma에 들어오는 것</h2>
+  <p>페이지는 프레임 하나로 들어와요. 텍스트는 텍스트 그대로라서 선택해서 고쳐 쓸 수 있고, 페이지의 이미지와 아이콘도 같이 와요. MUI, shadcn/ui, Ant Design, Bootstrap, Mantine, Chakra로 만든 사이트라면 레이어마다 "Button / contained"처럼 컴포넌트 이름이 붙어서, 레이어 패널에서 버튼을 이름으로 찾을 수 있어요. 내 Figma 라이브러리에 이름이 같은 컴포넌트가 있으면 그걸로 붙여 넣어요.</p>
+  <div class="windows">
+    <figure><figcaption>웹에서</figcaption><img src="/img/copy-website-to-figma-shadcn-page.jpg" width="960" height="800" loading="lazy" alt="브라우저에 열린 shadcn/ui 대시보드 예제의 윗부분: 제목, 숫자 카드 네 개, 방문자 차트."></figure>
+    <figure><figcaption>Figma에 붙여 넣은 모습</figcaption><img src="/img/copy-website-to-figma-shadcn-figma.jpg" width="960" height="800" loading="lazy" alt="Lofting으로 복사해 Figma에 붙여 넣은 같은 대시보드를 Figma에서 실제 크기로 내보낸 이미지. 페이지와 똑같아요."></figure>
+  </div>
+  <p class="caption">shadcn/ui의 공개 대시보드 예제를 2026년 12월 14일에 복사했어요. 오른쪽 이미지는 붙여 넣은 결과를 Figma에서 같은 크기로 내보낸 거예요.</p>
+  <p>붙여 넣은 결과를 직접 열어 보고 싶다면 Figma Community의 <a href="https://www.figma.com/community/file/1715971727898994934/shadcn-ui-examples-copied-into-figma-with-lofting">shadcn/ui 예제</a>나 <a href="https://www.figma.com/community/file/1715972518845734136/mui-templates-copied-into-figma-with-lofting">MUI 템플릿</a>을 보세요. 둘 다 Lofting으로 복사한 페이지가 담긴 무료 파일이에요.</p>
+
+  <h2>나머지 기능은 오른쪽 클릭 메뉴에</h2>
+  <p>Lofting 버튼을 오른쪽 클릭하면 메뉴가 나와요. 메뉴 항목은 영어로 나와요. Firefox에서는 처음 두 항목만 보여요. 나머지는 Chrome의 디버거를 쓰는데, Firefox는 확장 프로그램에 디버거를 열어 주지 않거든요.</p>
+  <div class="menu-stage">
+    <ul class="menu" aria-label="Lofting 버튼의 오른쪽 클릭 메뉴">
+      <li>Copy part of the page (페이지 일부 복사)</li>
+      <li>Copy the whole site (사이트 전체 복사)</li>
+      <li>Copy at another width (다른 너비로 복사) <b class="tag">Chrome</b>
+        <ul><li>Phone (390px)</li><li>Tablet (768px)</li><li>Laptop (1280px)</li><li>Desktop (1440px)</li><li>Phone, tablet and desktop, side by side</li></ul>
+      </li>
+      <li>Copy in light or dark mode (라이트·다크 모드로 복사) <b class="tag">Chrome</b>
+        <ul><li>Light mode</li><li>Dark mode</li></ul>
+      </li>
+    </ul>
+    <p>버전 0.3.4에 나오는 메뉴 항목을 그대로 옮겨 적었어요. 괄호 안은 우리말 뜻이에요.</p>
+  </div>
+
+  <h3 style="margin-top:40px">페이지 일부만</h3>
+  <p>"Copy part of the page"를 고르고 카드, 폼 등 원하는 부분을 클릭하세요. ↑를 누르면 그 부분을 감싼 상위 박스로 넓어지고, ↓를 누르면 돌아오고, Esc를 누르면 취소돼요. 고른 부분만 프레임 하나로 복사돼요.</p>
+
+  <h3 style="margin-top:28px" id="whole-site">웹사이트 전체를 피그마로 가져오기</h3>
+  <p>"Copy the whole site"를 고르세요. 한 사이트에서 두 번째 페이지를 복사하면 Lofting이 먼저 물어보는데, 그때 수락해도 돼요. 그 사이트의 페이지를 열어도 되는지 권한을 묻고, 사이트맵을 읽거나 링크를 따라가서 페이지를 종류별로 하나씩 미리보기와 함께 보여 줘요. 고른 페이지는 페이지마다 프레임 하나씩, 주소를 이름으로 달고 나란히 붙여 넣어져요. 페이지당 5~8초쯤 걸려요.</p>
+
+  <h3 style="margin-top:28px">휴대폰, 태블릿, 데스크톱 너비로</h3>
+  <p>"Copy at another width"(Chrome)를 쓰면 페이지가 휴대폰(390px), 태블릿(768px), 노트북(1280px), 데스크톱(1440px)에서 보이는 모습 그대로 복사돼요. 창 크기는 바뀌지 않아요. "Phone, tablet and desktop, side by side"를 고르면 그중 세 가지 너비를 한 번에, 너비마다 프레임 하나씩 붙여 넣어요. 너비를 바꿀 때마다 Lofting이 탭을 새로고침해요.</p>
+  <figure class="wide"><img src="/img/copy-website-to-figma-widths.jpg" width="1400" height="511" loading="lazy" alt="세 가지 너비로 본 shadcn/ui 대시보드 예제: 390픽셀 휴대폰은 메뉴 버튼과 세로로 쌓인 텍스트, 768픽셀 태블릿은 한 줄에 카드 하나, 1440픽셀 데스크톱은 한 줄에 카드 네 개."></figure>
+  <p class="caption">390, 768, 1440픽셀 너비로 본 페이지예요. 나란히 복사할 때 쓰는 세 가지 너비예요. 2026년 12월 15일에 찍은 페이지 스크린샷이고, 붙여 넣은 결과는 아니에요.</p>
+
+  <h3 style="margin-top:28px">라이트·다크 모드</h3>
+  <p>이것도 Chrome에서만 돼요. Lofting이 페이지에 시스템이 라이트나 다크 모드를 쓴다고 알려 주고, 그때 페이지가 보여 주는 모습을 복사해요. 사이트 안의 전환 버튼으로만 테마가 바뀌는 사이트는 바뀌지 않아요.</p>
+
+  <h3 style="margin-top:28px">단축키</h3>
+  <p><kbd>Alt+Shift+L</kbd>(Mac은 <kbd>Option+Shift+L</kbd>)은 두 브라우저 모두에서 돼요. 페이지에 메뉴가 열려 있을 때 유용해요. 툴바를 클릭하면 메뉴가 닫히지만, 단축키를 쓰면 열린 채로 복사돼요.</p>
+
+  <h2>직접 보기</h2>
+  <a class="film" href="https://youtu.be/IzptXQfgDfc"><img src="/img/howto.jpg" width="1280" height="720" loading="lazy" alt="사용법 영상 재생: 대시보드와 사이트 전체를 단계별로 Figma에 복사하는 장면"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">1분짜리 영상이고, 단계마다 화면에 나와요. 음성이 없어서 소리를 꺼도 괜찮아요.</p>
+
+  <h2>안 되는 경우</h2>
+  <p>Safari는 지원하지 않아요. Chrome은 Chrome 웹 스토어나 Chrome 설정 같은 일부 페이지에서 어떤 확장 프로그램도 실행하지 못하게 하고, Firefox도 자체 페이지와 Firefox 부가 기능 사이트에서는 확장 프로그램을 막아요. 그래서 이런 페이지는 복사할 수 없어요. Firefox에서는 페이지 안에서 따로 스크롤되는 패널이 화면에 보이는 데까지만 복사돼요. Figma에 없는 폰트처럼 똑같이 옮겨지지 않는 것도 있어요. <a href="/blog/import-a-website-into-figma/">Figma로 가져오면 그대로 오는 것과 안 오는 것(영어)</a>에서 이미지와 함께 하나씩 정리해 뒀어요.</p>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <h3>웹사이트를 피그마로 무료 변환하는 도구가 있나요?</h3>
+    <p>Lofting은 무료고, 페이지 수 제한도 계정도 없어요. MIT 라이선스 오픈 소스이고, 코드는 <a href="https://github.com/Matthew-odea/lofting">GitHub</a>에 있어요.</p>
+    <h3>웹사이트를 피그마로 가져오려면 플러그인이 필요한가요?</h3>
+    <p>아니요. Lofting은 복사한 내용을 클립보드에 넣어 두니까 평소처럼 붙여 넣으면 돼요. Figma에는 아무것도 설치하지 않아요.</p>
+    <h3>로그인해야 보이는 페이지나 localhost 사이트도 복사되나요?</h3>
+    <p>둘 다 돼요. 브라우저에 보이는 그대로 복사하니까 로그인이 필요한 페이지나 내 컴퓨터에서 돌아가는 사이트도 돼요. 자세한 건 <a href="/localhost-to-figma/">localhost를 피그마로 복사하기(영어)</a>에 있어요.</p>
+    <h3>웹사이트 전체를 피그마로 가져올 수 있나요?</h3>
+    <p>네. 버튼의 오른쪽 클릭 메뉴에서 Copy the whole site(사이트 전체 복사)를 고르세요. 미리보기 목록에서 페이지를 고르면 페이지마다 프레임 하나로 붙여 넣어져요. 자세한 건 <a href="#whole-site">위에</a> 있어요.</p>
+    <h3>모바일 너비로 웹사이트를 피그마에 가져올 수 있나요?</h3>
+    <p>Chrome에서는 돼요. Lofting 버튼을 오른쪽 클릭하고 Copy at another width(다른 너비로 복사)를 고른 다음 Phone(390px), Tablet(768px), Laptop(1280px), Desktop(1440px) 중 하나를 고르거나, 휴대폰·태블릿·데스크톱 세 가지를 나란히 복사하세요. 창 크기는 그대로예요. Firefox는 확장 프로그램이 페이지 너비를 바꾸지 못하게 해요.</p>
+    <h3>어떤 브라우저에서 되나요?</h3>
+    <p>Chrome과 Firefox요. 다른 너비로 복사하기와 라이트·다크 모드로 복사하기는 Chrome에서만 돼요. Safari는 지원하지 않아요.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko">Chrome에 추가</a> <a class="button" href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox에 추가</a></p>
+  <p class="note">Lofting은 터미널과 AI 도구에서도 돌아가요(<a href="/html-to-figma/">HTML to Figma, 영어</a>). Firefox를 쓴다면 <a href="/ko/html-to-figma-firefox/">Firefox에서 HTML을 피그마로 변환하기</a>를, Webflow나 Framer 사이트라면 <a href="/webflow-framer-to-figma/">전용 페이지(영어)</a>를 보세요. 비교: <a href="/ko/html-to-design-alternative/">html.to.design 대안</a>, <a href="/figma-chrome-extension-alternative/">Figma Chrome 확장 프로그램(영어)</a>, <a href="/blog/best-html-to-figma-tools/">HTML to Figma 도구 추천(영어)</a>. 전체 기능: <a href="/features/">기능 페이지(영어)</a>.</p>
+</main>
+<footer>사진 속 페이지는 shadcn과 MUI의 것이에요. · <a href="/ko/">Lofting</a> · <a href="/privacy/">개인정보</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="언어"><a href="/copy-website-to-figma/" hreflang="en" lang="en">English</a> · <a href="/ja/copy-website-to-figma/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/copy-website-to-figma/" hreflang="ko" lang="ko" aria-current="page">한국어</a> · <a href="/pt-br/copy-website-to-figma/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/copy-website-to-figma/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>

@@ -171,3 +171,12 @@ pre { margin: 16px 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-mo
 .film:hover b { transform: translate(-50%, calc(-50% + 2px)); box-shadow: 0 2px 0 var(--button-fg); }
 .film-note { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--soft); }
 iframe[src*="youtube-nocookie"] { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 24px; border: 2px solid var(--edge); border-radius: 18px; }
+
+/* Translated pages (/ja/, /ko/, /pt-br/, /es/): the language switcher in the footer, and Japanese and Korean type. Neither typeface has CJK letters, so name system ones, and undo the Latin heading tightening. */
+footer .langs { margin-top: 12px; }
+footer .langs [aria-current] { color: var(--fg); font-weight: 600; text-decoration: none; }
+:lang(ja) body { font-family: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; line-height: 1.75; line-break: strict; word-break: auto-phrase; }
+:lang(ko) body { font-family: "IBM Plex Sans", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; }
+:lang(ja) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
+:lang(ko) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
+@media (max-width: 480px) { html:not([lang="en"]) header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; } } /* longer nav words in Spanish and Portuguese */

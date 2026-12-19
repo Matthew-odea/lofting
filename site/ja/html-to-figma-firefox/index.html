@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirefoxでHTMLをFigmaに変換する方法：ウェブサイトをそのまま取り込み</title>
+<link rel="canonical" href="https://lofting.dev/ja/html-to-figma-firefox/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/html-to-figma-firefox/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/html-to-figma-firefox/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/html-to-figma-firefox/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/html-to-figma-firefox/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/html-to-figma-firefox/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/html-to-figma-firefox/">
+<meta name="description" content="FirefoxでHTMLをFigmaに変換するなら、無料アドオンのLoftingでウェブページを編集できるレイヤーとして取り込めます。html.to.designとFigma純正の拡張機能はChromeのみです。">
+<meta property="og:title" content="FirefoxでHTMLをFigmaに変換する">
+<meta property="og:description" content="Loftingは、開いているページを編集できるFigmaレイヤーとしてコピーする、Firefoxの無料アドオンです。">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/ja/html-to-figma-firefox/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lofting for Firefox", "url": "https://lofting.dev/ja/html-to-figma-firefox/", "inLanguage": "ja",
+  "description": "ウェブページ、その一部、またはサイト全体を、編集できるFigmaレイヤーとしてコピーするFirefoxアドオン。",
+  "applicationCategory": "DesignApplication", "operatingSystem": "Firefox", "image": "https://lofting.dev/og.png",
+  "downloadUrl": "https://addons.mozilla.org/ja/firefox/addon/lofting/",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+ {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [
+  {"@type": "Question", "name": "html.to.designのFirefox版はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "今はありません。html.to.designのインストール方法のページには、FirefoxとSafariの版はないと書かれていて、Firefox Add-onsにあった以前の掲載はMozillaによって無効にされています。Loftingは同じことができるFirefoxの無料アドオンです。"}},
+  {"@type": "Question", "name": "Figmaには、ウェブページをキャプチャするFirefoxの拡張機能はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "Figmaのキャプチャ拡張機能はChrome用で、Firefox Add-onsにFigmaのアドオンはありません（2026年12月15日に確認）。"}},
+  {"@type": "Question", "name": "LoftingはFirefoxでも無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ページ数の制限もアカウント登録もありません。コードはMITライセンスです。"}},
+  {"@type": "Question", "name": "Firefoxでも、スマホ幅やダークモードでコピーできますか？", "acceptedAnswer": {"@type": "Answer", "text": "Chromeだけです。どちらもChromeのデバッガーを使う機能で、Firefoxは拡張機能にデバッガーを使わせないため、Firefoxのウィンドウの幅で、今見えているとおりにコピーします。"}}
+ ]}]
+</script>
+<style>
+  .shot { position: relative; margin: 40px 0 56px; padding: 36px 36px 52px; background: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); }
+  .shot figure { border-color: #14161a; box-shadow: 6px 6px 0 #14161a; transform: rotate(-1deg); }
+  .shot figcaption { border-color: #14161a; }
+  .shot .said { position: absolute; right: 28px; bottom: -22px; width: 398px; max-width: 72%; height: auto; border: 2px solid #14161a; border-radius: 8px; box-shadow: 5px 5px 0 #ffc93c; transform: rotate(2deg); }
+  .shot .tag { position: absolute; left: 36px; top: 8px; }
+  .compare.two { min-width: 0; }
+  .compare.two th[scope] { width: 34%; }
+  .others td:first-child { white-space: nowrap; }
+  @media (max-width: 760px) { .shot { padding: 32px 14px 44px; } .shot .said { right: 10px; } .others td:first-child { white-space: normal; } }
+  .scroll.fits::before { display: none; } /* these tables fit a phone, so no swipe hint */
+</style>
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/ja/">Lofting</a><nav><a href="/features/">機能</a><a href="/ja/#compare">比較</a><a href="/privacy/">プライバシー</a></nav></header>
+<main>
+  <h1>FirefoxでHTMLをFigmaに変換する</h1>
+  <p>Loftingは、開いているウェブページを編集できるFigmaレイヤーとしてコピーする、Firefoxの無料アドオンです。テキストはテキストのまま入り、ページの画像やアイコンも一緒に入ります。HTMLをFigmaに変換するツールで、Firefoxで動くものは多くありません。Figma純正のキャプチャ拡張機能もhtml.to.designもChromeのみで、Firefoxにある同種のアドオンは、多くても利用者が数百人ほどです。Loftingはアカウント登録がいらず、Figmaにはプラグインなしで貼り付けられます。</p>
+  <p><a class="button" href="https://addons.mozilla.org/ja/firefox/addon/lofting/">Firefoxに追加</a></p>
+
+  <div class="shot">
+    <b class="tag">Firefoxでページの一部をコピーしているところ</b>
+    <figure><img src="/img/html-to-figma-firefox-pick.jpg" width="1100" height="550" loading="lazy" alt="Firefoxで開いたshadcn/uiのダッシュボード。LoftingがTotal Visitorsのグラフを青い枠で囲み、ポインタの下に「Click the part of the page to copy」（コピーする部分をクリック）と出ている。"></figure>
+    <img class="said" src="/img/html-to-figma-firefox-copied.png" width="398" height="58" loading="lazy" alt="クリック後のLoftingのメッセージ：「Copied. Paste into Figma with Cmd+V. The capture changed this tab: reload it before using it again.」（コピーしました。Cmd+VでFigmaに貼り付けてください。キャプチャでこのタブが変わったので、続けて使う前に再読み込みしてください）">
+  </div>
+
+  <h2>FirefoxでウェブページをFigmaに取り込む</h2>
+  <ol>
+    <li><a href="https://addons.mozilla.org/ja/firefox/addon/lofting/">Firefox Add-ons</a>からLoftingを追加します。</li>
+    <li>取り込みたいページを開きます。ログインが必要なページも、自分のパソコンで動かしているサイトも使えます。</li>
+    <li>ツールバーのLoftingボタンを押すか、Alt+Shift+L（MacはOption+Shift+L）を押します。ショートカットならページ上のメニューが開いたままなので、見えているとおりにコピーできます。</li>
+    <li>「Copied」と出たら、Figmaに移ってCmd+V（WindowsはCtrl+V）を押します。</li>
+  </ol>
+  <p>ページの一部だけほしいときは、Loftingボタンを右クリックして「Copy part of the page」（ページの一部をコピー）を選び、ほしい部分をクリックします。↑キーを押すと、選択が外側の枠まで広がります。</p>
+  <p>サイト全体なら、同じメニューから「Copy the whole site」（サイト全体をコピー）を選びます。最初に、そのサイトを開いてよいかFirefoxが確認します。そのあとプレビューの一覧からページを選ぶと、横に並んで貼り付けられます。どちらも<a href="/ja/copy-website-to-figma/">ウェブサイトをFigmaに取り込む方法</a>で詳しく説明しています。</p>
+
+  <h2>Chromeでできて、Firefoxでできないこと</h2>
+  <p class="narrow">Loftingはどちらのブラウザでも同じコードで動いています。ただ一部の機能はChromeのデバッガーを使っていて、Firefoxは拡張機能にデバッガーを使わせません。</p>
+  <div class="scroll fits"><table class="compare two">
+    <tr><th></th><th class="us">Firefox</th><th>Chrome</th></tr>
+    <tr><th scope="row">フッターまでページ全体</th><td class=us><span class="b yes"></span>できる</td><td><span class="b yes"></span>できる</td></tr>
+    <tr><th scope="row">ページの一部</th><td class=us><span class="b yes"></span>できる</td><td><span class="b yes"></span>できる</td></tr>
+    <tr><th scope="row">サイト全体</th><td class=us><span class="b yes"></span>できる</td><td><span class="b yes"></span>できる</td></tr>
+    <tr><th scope="row">ショートカットAlt+Shift+L</th><td class=us><span class="b yes"></span>できる</td><td><span class="b yes"></span>できる</td></tr>
+    <tr><th scope="row">ページの中でスクロールするパネル</th><td class=us><span class="b half"></span>画面に見えている所で切れる</td><td><span class="b yes"></span>全部広げてコピー</td></tr>
+    <tr><th scope="row">マスクされた画像、canvas、動画</th><td class=us><span class="b half"></span>マスクが外れたり空になったりすることがあり、そのときはLoftingが知らせる</td><td><span class="b yes"></span>スクリーンショットで取り込む</td></tr>
+    <tr><th scope="row">スマホ、タブレット、デスクトップの幅</th><td class=us><span class="b no"></span>できない。ウィンドウの幅でコピー</td><td><span class="b yes"></span>できる。1つの幅でも、3つ並べても</td></tr>
+    <tr><th scope="row">ライトモード、ダークモード</th><td class="us last"><span class="b no"></span>できない。今の見た目でコピー</td><td><span class="b yes"></span>できる</td></tr>
+  </table></div>
+
+  <h2>Firefoxでのhtml.to.designと、ほかのアドオン</h2>
+  <p>html.to.designのインストール方法のページには「There is no Firefox or Safari version」（FirefoxとSafariの版はありません）と書かれています。以前はFirefoxのアドオンもありましたが（<a href="http://web.archive.org/web/20250615131502/https://addons.mozilla.org/en-US/firefox/addon/html-to-design/">2025年6月のアーカイブ</a>）、今は<a href="https://addons.mozilla.org/api/v5/addons/addon/html-to-design/">Firefox Add-ons</a>でMozillaにより無効とされています。<a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figmaのヘルプ記事</a>（英語）でも拡張機能はChromeウェブストアから入れる手順で、Firefox Add-onsにFigmaのアドオンはありません。</p>
+  <p>Firefox Add-onsでFigmaに触れているアドオンをすべて見てみました。Lofting以外で、ウェブページをFigmaにコピーできるとしているのは6つです。</p>
+  <div class="scroll fits"><table class="others" style="margin:0">
+    <tr><th>アドオン</th><th>利用者数</th><th>評価</th></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/wireframeit/">Wireframeit (HTML to Figma)</a></td><td>609</td><td>1.8（5件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/export-to-figma/">Export to Figma</a></td><td>170</td><td>5.0（1件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/h2d-capture/">H2D Capture</a></td><td>34</td><td>5.0（2件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/grazy-html2figma/">grazy-html2figma</a></td><td>7</td><td>まだなし</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/zipit-website-to-figma/">ZipIt</a></td><td>2</td><td>5.0（3件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/latcap/">LatCap</a></td><td>0</td><td>まだなし</td></tr>
+  </table></div>
+  <p class="note">利用者数はFirefox Add-onsの1日あたりの平均で、公開APIから取得しました。このセクションの内容はすべて2026年12月15日に確認したものです。この6つは試していないので、表は掲載ページに書かれていることだけを載せています。</p>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <h3>html.to.designのFirefox版はありますか？</h3>
+    <p>今はありません。以前のアドオンは無効になっていて、html.to.designが対応しているのはChromeとChromeベースのブラウザです。価格、アカウント、機能の違いは<a href="/ja/html-to-design-alternative/">html.to.designの代わりに使える無料ツール</a>のページで比べています。</p>
+    <h3>Figmaには、ウェブページをキャプチャするFirefoxの拡張機能はありますか？</h3>
+    <p>Figmaのキャプチャ拡張機能はChrome用で、Firefox Add-onsにFigmaのアドオンは見当たりませんでした。2つの違いは<a href="/figma-chrome-extension-alternative/">FigmaのChrome拡張機能とLofting</a>（英語）にまとめています。</p>
+    <h3>LoftingはFirefoxでも無料ですか？</h3>
+    <p>はい。ページ数の制限もアカウント登録もありません。コードはMITライセンスで、<a href="https://github.com/Matthew-odea/lofting">GitHub</a>にあります。インストール時にFirefoxの「technical and interaction data」（技術データと操作データ）の送信をオンのままにした場合だけ、Loftingはコピー1回ごとに匿名の集計を送ります。</p>
+    <h3>Firefoxでも、スマホ幅やダークモードでコピーできますか？</h3>
+    <p>Chromeだけです。どちらもChromeのデバッガーを使う機能で、Firefoxは拡張機能にデバッガーを使わせないため、Firefoxのウィンドウの幅で、今見えているとおりにコピーします。</p>
+  </section>
+
+  <p><a class="button" href="https://addons.mozilla.org/ja/firefox/addon/lofting/">Firefoxに追加</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ja">Chromeに追加</a></p>
+  <p class="note">Chromeのものも含めてほかのツールと比べるなら、<a href="/blog/best-html-to-figma-tools/">HTMLをFigmaにするおすすめツール</a>（英語）をどうぞ。Loftingはターミナルからも使えます。詳しくは<a href="/html-to-figma/">コマンドラインでHTMLをFigmaに</a>（英語）で説明しています。LoftingはMozilla、Figma、html.to.designとは関係ありません。</p>
+</main>
+<footer>画像のページはshadcn/uiのダッシュボードの例です。 · <a href="/ja/">Lofting</a> · <a href="/privacy/">プライバシー</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="言語"><a href="/html-to-figma-firefox/" hreflang="en" lang="en">English</a> · <a href="/ja/html-to-figma-firefox/" hreflang="ja" lang="ja" aria-current="page">日本語</a> · <a href="/ko/html-to-figma-firefox/" hreflang="ko" lang="ko">한국어</a> · <a href="/pt-br/html-to-figma-firefox/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/html-to-figma-firefox/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>

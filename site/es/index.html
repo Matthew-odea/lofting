@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lofting: pasa cualquier página web a Figma como capas editables</title>
+<meta name="description" content="Una extensión gratis para Chrome y Firefox que pasa a Figma la página web que tienes abierta, o un sitio entero, como capas editables. De HTML a Figma con un clic, sin plugin y sin cuenta.">
+<link rel="canonical" href="https://lofting.dev/es/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lofting", "url": "https://lofting.dev/es/",
+ "description": "Una extensión del navegador que copia una página web en Figma como capas editables: frames, texto, imágenes e iconos, con las capas nombradas según sus componentes.",
+ "applicationCategory": "DesignApplication", "operatingSystem": "Chrome, Firefox", "image": "https://lofting.dev/og.png",
+ "downloadUrl": "https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=es",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<meta property="og:title" content="Lofting">
+<meta property="og:description" content="Pasa una página web a Figma como capas que puedes editar. Haz clic en el botón y pega.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/es/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/es/">Lofting</a><nav><a href="/features/">Funciones</a><a href="#compare">Comparativa</a><a href="/privacy/">Privacidad</a></nav></header>
+<main>
+  <section class="hero">
+    <img src="/icon.png" alt="">
+    <h1>Lofting</h1>
+    <p>Pasa una página web a Figma como capas que puedes editar. Haz clic en el botón y pega.</p>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=es">Instalar en Chrome</a>
+    <a class="button" href="https://addons.mozilla.org/es-ES/firefox/addon/lofting/">Instalar en Firefox</a>
+    <small>Gratis y sin cuenta.</small>
+  </section>
+
+  <div class="stage">
+    <svg class="arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 40 C 36 6, 80 4, 110 34 M110 34 l-16 -3 M110 34 l-3 -16"/></svg>
+  <div class="windows">
+    <figure><figcaption>1. Haz clic en el botón</figcaption><img src="/copied.png" width="1280" height="800" alt="Un dashboard abierto en el navegador con el aviso de la extensión: Copied. Paste into Figma with Cmd+V. (Copiado. Pega en Figma con Cmd+V.)"></figure>
+    <figure><figcaption>2. Pega en Figma</figcaption><img src="/pasted.png" width="1280" height="800" alt="El mismo dashboard pegado en Figma, con sus capas en el panel de capas."></figure>
+  </div>
+    <b class="toast">Copied. Paste into Figma with Cmd+V.</b>
+  </div>
+
+  <h2>Lo que llega a Figma</h2>
+  <div class="three four">
+    <div><div class="pane mini yellow" aria-hidden="true"><img class="page" src="/img/long.jpg" alt="" style="left:24px;top:22px;width:104px"><i class="ring" style="left:24px;top:22px;width:104px;height:65px"></i><b class="tag" style="left:142px;top:22px">En pantalla</b><b class="tag" style="left:142px;top:116px">También se copia</b></div><h3>La página entera</h3><p>Todo, hasta el pie de página, incluidos los paneles con scroll propio. Te llegan frames, texto editable, imágenes e iconos.</p></div>
+    <div><div class="pane mini blue" aria-hidden="true"><ul class="callout layers" style="left:22px;top:26px;width:250px;transform:rotate(-2deg)"><li>Card</li><li class="in1">CardHeader</li><li class="in2 on">Badge / outline</li></ul></div><h3>Capas con su nombre</h3><p>Un botón hecho con MUI, Ant Design, Bootstrap, Mantine, shadcn/ui o Chakra llega con el nombre "Button / contained".</p></div>
+    <div><div class="pane mini pink" aria-hidden="true"><div class="callout" style="left:10px;top:-64px;width:276px;transform:rotate(-2deg)"><img src="/img/card.png" alt="" style="display:block;width:276px"><i class="instance" style="left:15px;top:123px;width:128px;height:40px"></i></div><b class="tag" style="left:176px;top:128px;background:#9747ff">Instancia</b></div><h3>Tus propios componentes</h3><p>Si tu biblioteca de Figma tiene componentes con los mismos nombres, se pueden pegar como instancias reales de esos componentes, con sus variantes y su texto.</p></div>
+    <div><div class="pane mini green" aria-hidden="true"><div class="crop" style="left:22px;top:44px;width:300px;height:110px"><img src="/img/sites-pasted.jpg" alt="" style="width:300px"></div><b class="tag" style="left:22px;top:14px">8 páginas, un solo pegado</b></div><h3>El sitio entero</h3><p>Elige las páginas de un sitio en una cuadrícula de vistas previas y se pegan una al lado de otra, cada una en su frame y con su dirección como nombre.</p></div>
+  </div>
+
+  <p class="more"><a class="button" href="/features/">Verlas de cerca (en inglés) <span aria-hidden="true">&rarr;</span></a></p>
+
+  <h2 id="film">Míralo en acción</h2>
+  <a class="film" href="https://youtu.be/lYWTSbUcJ-8"><img src="/img/film.jpg" width="1280" height="720" loading="lazy" alt="Ver la demo: la extensión copia un dashboard y un sitio entero, y luego se pegan en Figma"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">Solo se carga desde YouTube cuando lo reproduces.</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/lYWTSbUcJ-8?autoplay=1';
+      f.title = 'Demo de Lofting';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
+
+  <h2 id="compare">Comparativa</h2>
+  <p class="narrow">Hay otras herramientas que copian páginas web en Figma, y Figma tiene la suya. Si alguna hace lo que necesitas, úsala.</p>
+  <div class="scroll"><table class="compare">
+    <tr><th></th><th class="us"><b class="tag sticker">La nuestra</b>Lofting</th><th>La de Figma</th><th>html.to.design</th><th>Builder.io</th></tr>
+    <tr><th scope="row">Funciona también en Firefox</th><td class=us><span class="b yes"></span>Chrome y Firefox</td><td><span class="b no"></span>Solo Chrome</td><td><span class="b no"></span>Chrome y navegadores basados en Chrome</td><td><span class="b no"></span>Solo Chrome</td></tr>
+    <tr><th scope="row">Gratis</th><td class=us><span class="b yes"></span>Sin límite</td><td><span class="b half"></span>Su ayuda menciona todos los planes, pero dice que para capturar hace falta uno de pago</td><td><span class="b half"></span>10 importaciones, y después 10 al mes con cuenta</td><td><span class="b yes"></span>Importar es gratis</td></tr>
+    <tr><th scope="row">Nada que instalar en Figma</th><td class=us><span class="b yes"></span>Va por el portapapeles</td><td><span class="b yes"></span>También por el portapapeles</td><td><span class="b yes"></span>Pega desde su extensión, después de iniciar sesión</td><td><span class="b no"></span>Necesita su plugin</td></tr>
+    <tr><th scope="row">Usa los componentes de tu biblioteca</th><td class=us><span class="b yes"></span>Si los nombres coinciden</td><td><span class="b ask"></span>Su página de ayuda no lo dice</td><td><span class="b ask"></span>Su web no lo dice</td><td><span class="b ask"></span>Su guía no lo dice</td></tr>
+    <tr><th scope="row">Se puede usar desde un asistente de IA</th><td class=us><span class="b yes"></span>Un servidor MCP y una línea de comandos</td><td><span class="b yes"></span>Su servidor MCP, si el sitio publicado lleva su script</td><td><span class="b yes"></span>Su servidor MCP, con su plugin de Figma abierto</td><td><span class="b ask"></span>Su guía no lo dice</td></tr>
+    <tr><th scope="row">Se puede instalar hoy</th><td class=us><span class="b yes"></span>Chrome y Firefox</td><td><span class="b yes"></span>Sí</td><td><span class="b yes"></span>Sí</td><td><span class="b yes"></span>Sí</td></tr>
+    <tr><th scope="row">Hace algo que Lofting no</th><td class="us last"></td><td>Pega una página como capa de código en vivo</td><td>Importa desde un enlace y puede aplicar tus estilos locales</td><td>Convierte un diseño de Figma en código</td></tr>
+  </table></div>
+  <p class="note">Datos de la web de cada producto, consultados el 14 de noviembre de 2026. La fila del asistente de IA es del 28 de noviembre de 2026, y la columna de html.to.design la revisamos otra vez el 9 de diciembre de 2026 (<a href="/es/html-to-design-alternative/">más sobre html.to.design</a>). Si algo está mal, escríbenos: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <div class="pair">
+    <section class="block pink">
+      <h2>Lo que no hace</h2>
+      <ul class="wont">
+        <li>Funcionar en Safari.</li>
+        <li>Pegar los componentes de tu biblioteca en la app de escritorio de Figma sin un pequeño programa auxiliar, que de momento solo existe para Mac. En Figma en el navegador no hay que instalar nada.</li>
+      </ul>
+    </section>
+    <section class="block green">
+      <h2>No vemos tus páginas</h2>
+      <p>La copia va a tu portapapeles y a ningún otro sitio. Recibimos un recuento anónimo por cada captura, por ejemplo cuántas capas salieron, nunca la dirección de la página ni nada de lo que contiene, y lo puedes desactivar. Lee la <a href="/privacy/">política de privacidad</a> (en inglés).</p>
+      <div class="flow" role="img" aria-label="La copia va de la página a tu portapapeles y de ahí a Figma. Nunca pasa por nuestro servidor."><span>La página</span><i>&rarr;</i><span>Tu portapapeles</span><i>&rarr;</i><span>Figma</span><span class="none">Nuestro servidor</span></div>
+    </section>
+  </div>
+
+  <section class="why" id="why">
+    <div class="ship"><img src="/img/ship.svg" width="1000" height="380" alt="Un barco dibujado de popa a proa. La popa es un dibujo de líneas blancas sobre papel azul, el centro son las cuadernas desnudas con una escalera apoyada y la proa es un casco amarillo terminado sobre sus picaderos, con una bandera."><b class="tag" style="left:5.5%;top:15%">El dibujo</b><b class="tag" style="right:5%;bottom:7%">El barco de verdad</b></div>
+    <div class="cols">
+      <h2 class="big">Estamos en 2026. Diseñar debería ser tan fácil como programar.</h2>
+      <div>
+        <p>En un astillero, el trazado (en inglés, lofting) consiste en dibujar las curvas del casco a tamaño real en el suelo de la sala de gálibos, para que cada pieza se corte exactamente igual que en el dibujo. Queremos lo mismo entre un producto y su archivo de diseño.</p>
+        <p>Programar se ha vuelto rápido. Una página que funciona puede estar lista en una tarde, y el archivo de diseño se queda atrás. Lofting empieza por ahí: con un botón, la página real está en Figma.</p>
+        <p>Las otras herramientas para esto eran incómodas o de pago. Esta es gratis y no pide cuenta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>Preguntas</h2>
+    <h3>¿Cómo paso una página web a Figma?</h3>
+    <p>Instala Lofting en tu navegador, abre la página y haz clic en el botón de Lofting en la barra de herramientas. Cuando diga Copied (copiado), pega en cualquier archivo de Figma con Cmd+V, o Ctrl+V en Windows. La página entera llega como frames, texto editable, imágenes e iconos.</p>
+    <h3>¿Es un conversor de HTML a Figma gratis?</h3>
+    <p>Sí. Lofting es gratis, sin límite de páginas y sin cuenta.</p>
+    <h3>¿Necesito un plugin de Figma?</h3>
+    <p>No. La copia va por el portapapeles, así que la pegas como cualquier otra cosa. Funciona en la app de escritorio de Figma y en Figma en el navegador.</p>
+    <h3>¿Puede copiar una página que pide iniciar sesión?</h3>
+    <p>Sí. Copia la página tal como la ves en el navegador, así que también funcionan las páginas con inicio de sesión y los sitios que corren en tu propio equipo. La página nunca sale de tu equipo.</p>
+    <h3>¿Puede pegar los componentes de mi sistema de diseño?</h3>
+    <p>Si tu biblioteca de Figma tiene componentes con los mismos nombres que los de la página, como el Button de MUI, se pegan como instancias de los tuyos, con sus variantes y su texto. En la app de escritorio de Figma hace falta un pequeño programa auxiliar, que de momento solo existe para Mac.</p>
+    <h3>¿Funciona en Firefox y Safari?</h3>
+    <p>Funciona en Chrome y Firefox. En Firefox, los paneles con scroll propio se cortan donde terminan en pantalla. Safari no es compatible.</p>
+    <h3>¿Puede copiar un sitio entero?</h3>
+    <p>Sí. Haz clic derecho en el botón de Lofting y elige Copy the whole site (copiar el sitio entero), o di que sí cuando te lo proponga al copiar una segunda página del mismo sitio. Te muestra las páginas del sitio, una de cada tipo, con una vista previa y lo que tardará cada una. Las que elijas se pegan una al lado de otra, cada una en su frame.</p>
+    <h3>¿Puedo usarlo desde la línea de comandos o un asistente de IA?</h3>
+    <p>Sí. <code>npx lofting &lt;url&gt;</code> copia una página al portapapeles, y <code>npx lofting mcp</code> deja que Claude, Cursor u otra herramienta de IA lo haga por ti. Necesita Node.js y Google Chrome, y no puede copiar páginas que piden iniciar sesión. En la <a href="/features/#cli">página de funciones</a> (en inglés) se explica cómo configurarlo. Está <a href="https://www.npmjs.com/package/lofting">en npm</a> y el código está <a href="https://github.com/Matthew-odea/lofting">en GitHub</a>.</p>
+    <h3>¿En qué se diferencia de html.to.design o de la extensión de Figma?</h3>
+    <p>Lofting funciona también en Firefox, es gratis sin límite y puede usar los componentes de tu biblioteca. html.to.design puede importar una página directamente desde un enlace y aplicar tus estilos locales de texto y color, cosa que Lofting no hace. El resto está en la <a href="#compare">comparativa</a> de arriba, y hay una página que <a href="/es/html-to-design-alternative/">compara Lofting con html.to.design más a fondo</a>.</p>
+  </section>
+
+  <section class="block yellow closing">
+    <h2>Próximamente</h2>
+    <p>Esta extensión es lo primero que sale de Lofting. Vienen tres cosas más.</p>
+    <div class="chips"><a href="/features/">Un informe de dónde se ha alejado tu producto del diseño</a><a href="/features/">Un archivo de Figma que refleja lo que está publicado</a><a href="/features/">También tus variables</a></div>
+  </section>
+</main>
+<footer><a href="/es/copy-website-to-figma/">Pasar una página web a Figma</a> · <a href="/es/html-to-figma-firefox/">De HTML a Figma en Firefox</a> · <a href="/es/html-to-design-alternative/">Alternativa a html.to.design</a> · <a href="/privacy/">Privacidad</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a> · <a href="/ja/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/" hreflang="ko" lang="ko">한국어</a> · <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/" hreflang="es" lang="es" aria-current="page">Español</a></nav></footer>
+</body>
+</html>

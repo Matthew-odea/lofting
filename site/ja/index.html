@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lofting：ウェブサイトをFigmaに取り込む無料の拡張機能</title>
+<meta name="description" content="開いているウェブページやサイト全体を、編集できるFigmaレイヤーとして取り込むChromeとFirefoxの無料拡張機能です。HTMLをワンクリックでFigmaに。プラグインもアカウントもいりません。">
+<link rel="canonical" href="https://lofting.dev/ja/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lofting", "url": "https://lofting.dev/ja/", "inLanguage": "ja",
+ "description": "ウェブページを編集できるFigmaレイヤーとしてコピーするブラウザ拡張機能。フレーム、テキスト、画像、アイコンを、コンポーネント名のついたレイヤーで貼り付けられます。",
+ "applicationCategory": "DesignApplication", "operatingSystem": "Chrome, Firefox", "image": "https://lofting.dev/og.png",
+ "downloadUrl": "https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ja",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<meta property="og:title" content="Lofting">
+<meta property="og:description" content="ウェブページを、編集できるFigmaレイヤーとしてコピー。ボタンを押して、Figmaに貼り付けるだけです。">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/ja/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/ja/">Lofting</a><nav><a href="/features/">機能</a><a href="/ja/#compare">比較</a><a href="/privacy/">プライバシー</a></nav></header>
+<main>
+  <section class="hero">
+    <img src="/icon.png" alt="">
+    <h1>Lofting</h1>
+    <p>ウェブページを、編集できるFigmaレイヤーとしてコピー。ボタンを押して、Figmaに貼り付けるだけです。</p>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ja">Chromeに追加</a>
+    <a class="button" href="https://addons.mozilla.org/ja/firefox/addon/lofting/">Firefoxに追加</a>
+    <small>無料。アカウント登録もいりません。</small>
+  </section>
+
+  <div class="stage">
+    <svg class="arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 40 C 36 6, 80 4, 110 34 M110 34 l-16 -3 M110 34 l-3 -16"/></svg>
+  <div class="windows">
+    <figure><figcaption>1. ボタンを押す</figcaption><img src="/copied.png" width="1280" height="800" alt="ブラウザで開いたダッシュボードのページ。「Copied. Paste into Figma with Cmd+V.」（コピーしました。Cmd+VでFigmaに貼り付けてください）と表示されている。"></figure>
+    <figure><figcaption>2. Figmaに貼り付ける</figcaption><img src="/pasted.png" width="1280" height="800" alt="同じダッシュボードをFigmaに貼り付けたところ。レイヤーパネルにレイヤーが並んでいる。"></figure>
+  </div>
+    <b class="toast">Copied. Paste into Figma with Cmd+V.</b>
+  </div>
+
+  <h2>Figmaに取り込まれるもの</h2>
+  <div class="three four">
+    <div><div class="pane mini yellow" aria-hidden="true"><img class="page" src="/img/long.jpg" alt="" style="left:24px;top:22px;width:104px"><i class="ring" style="left:24px;top:22px;width:104px;height:65px"></i><b class="tag" style="left:142px;top:22px">画面に見えている部分</b><b class="tag" style="left:142px;top:116px">その下もコピー</b></div><h3>ページ全体</h3><p>フッターまで全部です。ページの中でスクロールするパネルも入ります。フレーム、編集できるテキスト、画像、アイコンとして取り込まれます。</p></div>
+    <div><div class="pane mini blue" aria-hidden="true"><ul class="callout layers" style="left:22px;top:26px;width:250px;transform:rotate(-2deg)"><li>Card</li><li class="in1">CardHeader</li><li class="in2 on">Badge / outline</li></ul></div><h3>レイヤーに本来の名前</h3><p>MUI、Ant Design、Bootstrap、Mantine、shadcn/ui、Chakraで作られたボタンなら、レイヤー名は「Button / contained」になります。</p></div>
+    <div><div class="pane mini pink" aria-hidden="true"><div class="callout" style="left:10px;top:-64px;width:276px;transform:rotate(-2deg)"><img src="/img/card.png" alt="" style="display:block;width:276px"><i class="instance" style="left:15px;top:123px;width:128px;height:40px"></i></div><b class="tag" style="left:176px;top:128px;background:#9747ff">インスタンス</b></div><h3>自分のコンポーネント</h3><p>Figmaのライブラリに同じ名前のコンポーネントがあれば、そのインスタンスとして貼り付けられます。バリアントもテキストもそのままです。</p></div>
+    <div><div class="pane mini green" aria-hidden="true"><div class="crop" style="left:22px;top:44px;width:300px;height:110px"><img src="/img/sites-pasted.jpg" alt="" style="width:300px"></div><b class="tag" style="left:22px;top:14px">8ページを1回で貼り付け</b></div><h3>サイト全体</h3><p>サイトのページをプレビューの一覧から選ぶと、1ページ1フレームで横に並んで貼り付けられます。フレーム名はページのURLです。</p></div>
+  </div>
+
+  <p class="more"><a class="button" href="/features/">詳しく見る（英語） <span aria-hidden="true">&rarr;</span></a></p>
+
+  <h2 id="film">動画で見る</h2>
+  <a class="film" href="https://youtu.be/lYWTSbUcJ-8"><img src="/img/film.jpg" width="1280" height="720" loading="lazy" alt="デモ動画を再生：拡張機能でダッシュボードとサイト全体をコピーし、Figmaに貼り付けるところ"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">YouTubeから読み込むのは、再生ボタンを押したときだけです。</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/lYWTSbUcJ-8?autoplay=1';
+      f.title = 'Loftingのデモ';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
+
+  <h2 id="compare">ほかのツールとの比較</h2>
+  <p class="narrow">ウェブページをFigmaに取り込むツールはほかにもあり、Figma自身も出しています。そちらで足りるなら、そちらを使ってください。</p>
+  <div class="scroll"><table class="compare">
+    <tr><th></th><th class="us"><b class="tag sticker">これ</b>Lofting</th><th>Figma純正</th><th>html.to.design</th><th>Builder.io</th></tr>
+    <tr><th scope="row">Firefoxでも使える</th><td class=us><span class="b yes"></span>ChromeとFirefox</td><td><span class="b no"></span>Chromeのみ</td><td><span class="b no"></span>ChromeとChromeベースのブラウザ</td><td><span class="b no"></span>Chromeのみ</td></tr>
+    <tr><th scope="row">無料</th><td class=us><span class="b yes"></span>回数制限なし</td><td><span class="b half"></span>ヘルプには全プランが載っているが、キャプチャは有料プランが必要とある</td><td><span class="b half"></span>10回まで。その後はアカウント登録で月10回</td><td><span class="b yes"></span>インポートは無料</td></tr>
+    <tr><th scope="row">Figma側に何も入れなくていい</th><td class=us><span class="b yes"></span>クリップボード経由</td><td><span class="b yes"></span>こちらもクリップボード</td><td><span class="b yes"></span>拡張機能から貼り付け（要ログイン）</td><td><span class="b no"></span>専用プラグインが必要</td></tr>
+    <tr><th scope="row">ライブラリのコンポーネントを使う</th><td class=us><span class="b yes"></span>名前が一致すれば</td><td><span class="b ask"></span>ヘルプに記載なし</td><td><span class="b ask"></span>サイトに記載なし</td><td><span class="b ask"></span>ガイドに記載なし</td></tr>
+    <tr><th scope="row">AIアシスタントから使える</th><td class=us><span class="b yes"></span>MCPサーバーとコマンドライン</td><td><span class="b yes"></span>MCPサーバー（公開中のサイトに専用スクリプトを入れた場合）</td><td><span class="b yes"></span>MCPサーバー（Figmaプラグインを開いた状態で）</td><td><span class="b ask"></span>ガイドに記載なし</td></tr>
+    <tr><th scope="row">今すぐ入れられる</th><td class=us><span class="b yes"></span>ChromeとFirefox</td><td><span class="b yes"></span>はい</td><td><span class="b yes"></span>はい</td><td><span class="b yes"></span>はい</td></tr>
+    <tr><th scope="row">Loftingにできないこと</th><td class="us last"></td><td>ページを生きたコードのレイヤーとして貼り付ける</td><td>URLから直接インポートでき、ローカルスタイルも適用できる</td><td>Figmaのデザインをコードに変換する</td></tr>
+  </table></div>
+  <p class="note">各製品の公式ページを2026年11月14日に確認しました。AIアシスタントの行は2026年11月28日、html.to.designの列は2026年12月9日に確認し直しています（<a href="/ja/html-to-design-alternative/">html.to.designとの比較</a>）。間違いがあれば教えてください：<a href="mailto:hello@lofting.dev">hello@lofting.dev</a></p>
+
+  <div class="pair">
+    <section class="block pink">
+      <h2>できないこと</h2>
+      <ul class="wont">
+        <li>Safariでは使えません。</li>
+        <li>Figmaのデスクトップアプリにライブラリのコンポーネントとして貼り付けるには、小さな補助アプリが必要です。今のところMac版だけです。ブラウザ版のFigmaなら何も入れなくて大丈夫です。</li>
+      </ul>
+    </section>
+    <section class="block green">
+      <h2>ページの中身は見ていません</h2>
+      <p>コピーはクリップボードに入るだけで、ほかのどこにも送られません。こちらに届くのは、コピー1回ごとの匿名の集計（作られたレイヤーの数など）だけです。ページのURLや内容は届きませんし、この集計もオフにできます。詳しくは<a href="/privacy/">プライバシーポリシー</a>（英語）をどうぞ。</p>
+      <div class="flow" role="img" aria-label="コピーはページからクリップボード、そしてFigmaへ。Loftingのサーバーには送られません。"><span>ページ</span><i>&rarr;</i><span>クリップボード</span><i>&rarr;</i><span>Figma</span><span class="none">Loftingのサーバー</span></div>
+    </section>
+  </div>
+
+  <section class="why" id="why">
+    <div class="ship"><img src="/img/ship.svg" width="1000" height="380" alt="船尾から船首まで描かれた1隻の船。船尾は青い紙に白い線で描いた図面、中央は肋骨だけの骨組みにはしごが立てかけてあり、船首は盤木の上に載った完成済みの黄色い船体で、旗を掲げている。"><b class="tag" style="left:5.5%;top:15%">図面</b><b class="tag" style="right:5%;bottom:7%">本物</b></div>
+    <div class="cols">
+      <h2 class="big">2026年です。デザインもコードと同じくらい手軽でいいはずです。</h2>
+      <div>
+        <p>造船の「ロフティング（現図）」は、船体の曲線を原寸で床に描く作業です。そうしておけば、どの部材も図面どおりに切り出せます。プロダクトとデザインファイルの間にも、それと同じ関係をつくりたいと考えています。</p>
+        <p>コードを書くのは速くなりました。昼に考えたページが夕方には動いていて、デザインファイルのほうが追いつきません。Loftingはまずその差を埋めます。ボタンひとつで、実際のページがFigmaに入ります。</p>
+        <p>これまでのツールは使いにくいか、有料でした。Loftingは無料で、アカウントもいりません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>よくある質問</h2>
+    <h3>ウェブサイトをFigmaに取り込むには？</h3>
+    <p>ブラウザにLoftingを追加し、ページを開いてツールバーのLoftingボタンを押します。「Copied」と出たら、どのFigmaファイルでもCmd+V（WindowsはCtrl+V）で貼り付けます。ページ全体が、フレーム、編集できるテキスト、画像、アイコンとして入ります。</p>
+    <h3>HTMLをFigmaに変換するツールとして無料で使えますか？</h3>
+    <p>はい。Loftingは無料です。ページ数の制限もなく、アカウント登録もいりません。</p>
+    <h3>Figmaのプラグインは必要ですか？</h3>
+    <p>いりません。コピーはクリップボード経由なので、ほかのものと同じように貼り付けるだけです。Figmaのデスクトップアプリでもブラウザ版でも使えます。</p>
+    <h3>ログインが必要なページもコピーできますか？</h3>
+    <p>できます。ブラウザに表示されているとおりにコピーするので、ログインが必要なページも、自分のパソコンで動かしているサイトも大丈夫です。ページがパソコンの外に出ることはありません。</p>
+    <h3>デザインシステムのコンポーネントで貼り付けられますか？</h3>
+    <p>MUIのButtonのように、ページと同じ名前のコンポーネントがFigmaのライブラリにあれば、そのインスタンスとして貼り付けられます。バリアントもテキストもそのままです。Figmaのデスクトップアプリでは小さな補助アプリが必要で、今のところMac版だけです。</p>
+    <h3>FirefoxやSafariでも使えますか？</h3>
+    <p>ChromeとFirefoxで使えます。Firefoxでは、ページの中でスクロールするパネルが画面に見えている所で切れます。Safariには対応していません。</p>
+    <h3>サイト全体をコピーできますか？</h3>
+    <p>できます。Loftingボタンを右クリックして「Copy the whole site」（サイト全体をコピー）を選ぶか、同じサイトで2ページ目をコピーしたときに出る提案で「はい」を選びます。サイトのページが種類ごとに1つずつ、プレビューとかかる時間つきで表示されます。選んだページは1ページ1フレームで横に並んで貼り付けられます。</p>
+    <h3>コマンドラインやAIアシスタントから使えますか？</h3>
+    <p>使えます。<code>npx lofting &lt;url&gt;</code>でページをクリップボードにコピーでき、<code>npx lofting mcp</code>を使えばClaudeやCursorなどのAIツールに任せられます。Node.jsとGoogle Chromeが必要で、ログインが必要なページはコピーできません。設定方法は<a href="/features/#cli">機能のページ</a>（英語）にあります。<a href="https://www.npmjs.com/package/lofting">npm</a>で公開していて、コードは<a href="https://github.com/Matthew-odea/lofting">GitHub</a>にあります。</p>
+    <h3>html.to.designやFigma純正の拡張機能とは何が違いますか？</h3>
+    <p>LoftingはFirefoxでも使えて、回数制限なしで無料、ライブラリのコンポーネントも使えます。html.to.designはURLから直接ページをインポートでき、ローカルのテキストスタイルやカラースタイルも適用できます。これはLoftingにはできません。ほかの点は上の<a href="#compare">比較表</a>に、詳しくは<a href="/ja/html-to-design-alternative/">html.to.designとの比較</a>にまとめています。</p>
+  </section>
+
+  <section class="block yellow closing">
+    <h2>これから出るもの</h2>
+    <p>この拡張機能は、Loftingの最初のツールです。あと3つ準備しています。</p>
+    <div class="chips"><a href="/features/">プロダクトとデザインのずれを知らせるレポート</a><a href="/features/">リリースした内容を映すFigmaファイル</a><a href="/features/">変数も取り込み</a></div>
+  </section>
+</main>
+<footer><a href="/ja/copy-website-to-figma/">ウェブサイトをFigmaに取り込む方法</a> · <a href="/ja/html-to-design-alternative/">html.to.designの代わり</a> · <a href="/ja/html-to-figma-firefox/">FirefoxでHTMLをFigmaに</a> · <a href="/privacy/">プライバシー</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a> · <a href="/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a> · <a href="/ko/" hreflang="ko" lang="ko">한국어</a> · <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>html.to.design 대안: Firefox에서도 되는 무료 확장 프로그램</title>
+<link rel="canonical" href="https://lofting.dev/ko/html-to-design-alternative/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/html-to-design-alternative/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/html-to-design-alternative/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/html-to-design-alternative/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/html-to-design-alternative/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/html-to-design-alternative/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/html-to-design-alternative/">
+<meta name="description" content="html.to.design 확장 프로그램은 Firefox 버전이 없어요. Lofting은 Firefox와 Chrome에서 쓰는 무료 html.to.design 대안이에요. 계정도, 횟수 제한도 없어요.">
+<meta property="og:title" content="html.to.design 대안: Firefox에서도 되는 무료 확장 프로그램">
+<meta property="og:description" content="Lofting과 html.to.design이 어떻게 다른지, 각 제품의 공식 페이지를 바탕으로 정리했어요.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/ko/html-to-design-alternative/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "html.to.design은 Firefox에서 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "안 돼요. 확장 프로그램을 Chrome 웹 스토어에서 설치하니까 Chrome과 Chrome 기반 브라우저에서만 돌아가고, 설치 안내 페이지에도 Firefox나 Safari 버전은 없다고 나와 있어요. Lofting은 Firefox와 Chrome에서 돼요."}},
+ {"@type": "Question", "name": "html.to.design은 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "10번까지 무료로 가져올 수 있고, 그다음엔 무료 계정으로 매달 10번이에요. PRO 요금제는 사용자 1명당 월 18달러(연간 결제 시 12달러)이고, 30일에 최대 1,000번까지 가져올 수 있어요."}},
+ {"@type": "Question", "name": "html.to.design 확장 프로그램을 쓰려면 계정이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "페이지 캡처는 계정 없이 돼요. Figma로 복사하거나 플러그인으로 보내려면 로그인해야 해요. Lofting은 계정이 없어요."}},
+ {"@type": "Question", "name": "html.to.design을 대신할 무료 도구가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting은 Firefox와 Chrome에서 웹 페이지를 편집 가능한 Figma 레이어로 복사해요. 제한 없이 무료이고, MIT 라이선스라 코드는 GitHub에 있어요."}}
+]}
+</script>
+<style>
+  .where { display: grid; gap: 18px; margin-top: 56px; padding: 28px 32px 32px; }
+  .where .flow { margin-top: 6px; }
+  .where h3 { margin: 0; font-size: 19px; }
+  .where .server { background: #ffb3c7; }
+  .where .note { margin: 0; color: #14161a; }
+  .pair-shots figure + figure { transform: rotate(1deg); }
+  .pair-shots figure:first-child { transform: rotate(-1deg); }
+  .scroll.fits::before { display: none; } /* this table fits a phone, so no swipe hint */
+  @media (max-width: 760px) { .fits .compare tr:first-child th { font-size: 16px; } .fits .compare th[scope] { width: 25%; } .fits .compare th, .fits .compare td { padding: 14px 6px; } .fits .compare th[scope] { padding-left: 0; } }
+</style>
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/ko/">Lofting</a><nav><a href="/features/">기능</a><a href="/ko/#compare">비교</a><a href="/privacy/">개인정보</a></nav></header>
+<main>
+  <h1>Firefox에서도 되는 무료 html.to.design 대안</h1>
+  <p>html.to.design(htmltodesign이라고 검색하기도 해요)은 Chrome 확장 프로그램과 Figma 플러그인으로 웹 페이지를 Figma에 가져와요. Firefox 버전은 없고, 무료로 10번 가져온 다음에는 계정이 있어야 매달 10번씩 쓸 수 있어요. Lofting은 Firefox와 Chrome에서 쓰는 무료 html.to.design 대안이에요. 지금 보고 있는 페이지를 편집 가능한 Figma 레이어로 복사하고, 계정도 횟수 제한도 없어요. 표의 html.to.design 쪽 내용은 2026년 12월 15일에 html.to.design 공식 페이지에서 가져왔고, html.to.design이 더 잘하는 부분은 표에 그대로 적었어요.</p>
+
+  <div class="windows pair-shots">
+    <figure><figcaption>브라우저에 열린 페이지</figcaption><img src="/img/html-to-design-alternative-page.jpg" width="720" height="720" loading="lazy" alt="브라우저에 열린 MUI 로그인 페이지 예제: 이메일과 비밀번호 입력란, Sign in 버튼, Google이나 Facebook으로 로그인하는 버튼이 있는 카드."></figure>
+    <figure><figcaption>Lofting으로 Figma에 붙여 넣은 모습</figcaption><img src="/img/html-to-design-alternative-figma.jpg" width="720" height="720" loading="lazy" alt="Lofting으로 복사해 Figma에 붙여 넣은 같은 로그인 페이지를 Figma 파일에서 렌더링한 모습: 카드, 입력란, 버튼, 아이콘이 레이어로 들어와 있어요."></figure>
+  </div>
+
+  <h2>html.to.design과 Lofting 비교</h2>
+  <div class="scroll fits"><table class="compare" style="min-width:0">
+    <tr><th></th><th class="us"><b class="tag sticker">우리</b>Lofting</th><th>html.to.design</th></tr>
+    <tr><th scope="row">가격</th><td class=us><span class="b yes"></span>무료, 제한 없음</td><td><span class="b half"></span>무료 10번, 그다음엔 무료 계정으로 매달 10번. PRO는 사용자 1명당 월 18달러(연간 결제 시 12달러), 30일에 최대 1,000번</td></tr>
+    <tr><th scope="row">브라우저</th><td class=us><span class="b yes"></span>Firefox와 Chrome</td><td><span class="b half"></span>Chrome, 그리고 Edge, Brave, Arc, Opera, Vivaldi처럼 Chrome 웹 스토어에서 설치하는 브라우저. Firefox나 Safari 버전은 없음</td></tr>
+    <tr><th scope="row">계정</th><td class=us><span class="b yes"></span>필요 없음</td><td><span class="b no"></span>캡처를 Figma로 복사하거나 플러그인으로 보낼 때 필요</td></tr>
+    <tr><th scope="row">변환이 일어나는 곳</th><td class=us><span class="b yes"></span>내 브라우저. 클립보드로만 가요</td><td><span class="b half"></span>클립보드로 복사할 때는 html.to.design 서버</td></tr>
+    <tr><th scope="row">Figma 플러그인 없이 붙여 넣기</th><td class=us><span class="b yes"></span>돼요</td><td><span class="b yes"></span>확장 프로그램에서 돼요. 스타일 같은 가져오기 옵션은 플러그인 필요</td></tr>
+    <tr><th scope="row">페이지 일부</th><td class=us><span class="b yes"></span>돼요. 마우스로 골라요</td><td><span class="b yes"></span>한 군데 또는 여러 군데</td></tr>
+    <tr><th scope="row">화면 너비</th><td class=us><span class="b half"></span>Chrome에서는 휴대폰, 태블릿, 노트북, 데스크톱 중 하나나 세 가지를 나란히. Firefox는 창 너비 그대로</td><td><span class="b yes"></span>390~1920픽셀 사이 5가지 너비를 한 번에</td></tr>
+    <tr><th scope="row">라이트·다크 모드</th><td class=us><span class="b half"></span>Chrome에서만</td><td><span class="b yes"></span>한 번에 둘 다</td></tr>
+    <tr><th scope="row">스타일 생성·적용</th><td class=us><span class="b no"></span>안 돼요</td><td><span class="b yes"></span>텍스트 스타일, 색상 스타일, 변수를 만들거나 로컬 스타일을 적용</td></tr>
+    <tr><th scope="row">내 라이브러리 컴포넌트 사용</th><td class=us><span class="b yes"></span>이름이 같으면</td><td><span class="b ask"></span>공식 페이지에 안 나와요</td></tr>
+    <tr><th scope="row">사이트의 여러 페이지</th><td class=us><span class="b yes"></span>사이트맵에서 종류별로 한 페이지씩 골라요. 무료</td><td><span class="b half"></span>유료 요금제에서 주소 목록을 한 번에, 또는 클릭 과정을 녹화해서 단계마다 1번씩 가져오기</td></tr>
+    <tr><th scope="row">단축키</th><td class=us><span class="b yes"></span>Alt+Shift+L</td><td><span class="b yes"></span>페이지는 Alt+Shift+E, 일부는 Alt+Shift+D</td></tr>
+    <tr><th scope="row">AI 어시스턴트에서 사용</th><td class="us last"><span class="b yes"></span>Figma를 안 열어도 되는 MCP 서버</td><td><span class="b yes"></span>MCP 서버. Figma 플러그인을 열어 둬야 해요</td></tr>
+  </table></div>
+  <p class="note">출처는 모두 2026년 12월 15일에 확인한 html.to.design 페이지예요(모두 영어): <a href="https://html.to.design/">홈페이지</a>, <a href="https://html.to.design/docs/pro-plan/">PRO 요금제</a>, <a href="https://html.to.design/docs/install-browser-extension/">확장 프로그램 설치</a>, <a href="https://html.to.design/docs/extension-sign-in/">로그인</a>, <a href="https://html.to.design/docs/extension-copy-to-figma/">Figma로 복사</a>, <a href="https://html.to.design/docs/what-is-the-browser-extension/">확장 프로그램이 캡처하는 것</a>, <a href="https://html.to.design/docs/import-options/">가져오기 옵션</a>, <a href="https://html.to.design/docs/bulk-import-url-list/">일괄 가져오기</a>, <a href="https://html.to.design/docs/mcp-tab/">MCP 서버</a>. 틀린 내용이 있으면 알려 주세요: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <section class="block yellow where" aria-label="각 도구가 페이지를 Figma 레이어로 바꾸는 곳">
+    <h3>Lofting</h3>
+    <div class="flow" role="img" aria-label="Lofting: 페이지에서 내 브라우저, 클립보드를 거쳐 Figma로."><span>페이지</span><i>&rarr;</i><span>내 브라우저</span><i>&rarr;</i><span>클립보드</span><i>&rarr;</i><span>Figma</span></div>
+    <h3>html.to.design, 클립보드로 복사할 때</h3>
+    <div class="flow" role="img" aria-label="html.to.design: 페이지에서 html.to.design 서버, 클립보드를 거쳐 Figma로."><span>페이지</span><i>&rarr;</i><span class="server">html.to.design 서버</span><i>&rarr;</i><span>클립보드</span><i>&rarr;</i><span>Figma</span></div>
+    <p class="note">html.to.design의 <a href="https://html.to.design/docs/extension-copy-to-figma/">복사 안내 페이지(영어)</a>에는 "Copy to clipboard converts the page on html.to.design's servers"(클립보드로 복사하면 html.to.design 서버에서 페이지를 변환한다)라고 나와 있어요. Lofting이 저희에게 보내는 건 복사 한 번당 익명 통계 하나뿐이고(끌 수 있어요), 페이지 내용은 아무것도 보내지 않아요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침(영어)</a>에 있어요.</p>
+  </section>
+
+  <h2>Firefox용 html.to.design 확장 프로그램</h2>
+  <p>html.to.design의 설치 안내 페이지에는 "There is no Firefox or Safari version"(Firefox나 Safari 버전은 없다)이라고 나와 있어요. 예전엔 Firefox 부가 기능이 있었지만, 지금 Firefox 부가 기능 사이트에는 Mozilla가 사용 중지한 것으로 표시돼 있어요. Lofting은 Firefox에서 돌아가고, 페이지 일부나 사이트 전체를 복사하는 메뉴도, 단축키도 똑같아요. 다른 너비나 다크 모드로 복사하려면 Chrome이 필요해요. 나머지는 다른 Firefox 부가 기능과 사용자 수까지 <a href="/ko/html-to-figma-firefox/">Firefox에서 HTML을 피그마로 변환하기</a>에 정리해 뒀어요.</p>
+
+  <h2>어떤 걸 써야 할까요</h2>
+  <p>가져오면서 텍스트·색상 스타일을 만들거나 기존 스타일을 다시 쓰고 싶다면, 또는 5가지 너비와 두 테마를 한 번에 가져오고 싶다면 html.to.design이 더 잘 맞아요. Firefox를 쓰거나 무료 요금제보다 많은 페이지를 복사한다면 Lofting을 써 보세요. Lofting은 페이지의 컴포넌트를 내 Figma 라이브러리 컴포넌트로 붙여 넣을 수도 있어요. 이름이 같을 때요.</p>
+  <p>확장 프로그램 사용법은 <a href="/ko/copy-website-to-figma/">웹사이트를 피그마로 가져오는 방법</a>에 있어요. Lofting은 터미널에서도, AI 도구용 MCP 서버로도 돌아가요. 자세한 건 <a href="/html-to-figma/">명령줄에서 HTML을 피그마로(영어)</a>를 보세요. 더 많은 도구 비교는 <a href="/blog/best-html-to-figma-tools/">HTML to Figma 도구 추천(영어)</a>에 있어요.</p>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <h3>html.to.design은 Firefox에서 되나요?</h3>
+    <p>안 돼요. 확장 프로그램을 Chrome 웹 스토어에서 설치하니까 Chrome과 Chrome 기반 브라우저에서만 돌아가고, 설치 안내 페이지에도 Firefox나 Safari 버전은 없다고 나와 있어요. Lofting은 Firefox와 Chrome에서 돼요.</p>
+    <h3>html.to.design은 무료인가요?</h3>
+    <p>10번까지 무료로 가져올 수 있고, 그다음엔 무료 계정으로 매달 10번이에요. PRO 요금제는 사용자 1명당 월 18달러(연간 결제 시 12달러)이고, 30일에 최대 1,000번까지 가져올 수 있어요.</p>
+    <h3>html.to.design 확장 프로그램을 쓰려면 계정이 필요한가요?</h3>
+    <p>페이지 캡처는 계정 없이 돼요. Figma로 복사하거나 플러그인으로 보내려면 로그인해야 해요. Lofting은 계정이 없어요.</p>
+    <h3>html.to.design을 대신할 무료 도구가 있나요?</h3>
+    <p>Lofting은 Firefox와 Chrome에서 웹 페이지를 편집 가능한 Figma 레이어로 복사해요. 제한 없이 무료이고, MIT 라이선스라 코드는 <a href="https://github.com/Matthew-odea/lofting">GitHub</a>에 있어요. 무엇을 복사하는지는 <a href="/features/">기능 페이지(영어)</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <p><a class="button" href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox에 추가</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko">Chrome에 추가</a></p>
+  <p class="note">Lofting은 html.to.design이나 Figma와 관계가 없어요.</p>
+</main>
+<footer>사진 속 페이지는 MUI의 로그인 템플릿이에요. · <a href="/ko/">Lofting</a> · <a href="/privacy/">개인정보</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="언어"><a href="/html-to-design-alternative/" hreflang="en" lang="en">English</a> · <a href="/ja/html-to-design-alternative/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/html-to-design-alternative/" hreflang="ko" lang="ko" aria-current="page">한국어</a> · <a href="/pt-br/html-to-design-alternative/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/html-to-design-alternative/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>

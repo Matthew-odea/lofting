@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lofting: 웹사이트를 피그마로 가져오는 무료 확장 프로그램</title>
+<meta name="description" content="지금 보고 있는 웹 페이지나 사이트 전체를 편집 가능한 Figma 레이어로 복사하는 무료 Chrome·Firefox 확장 프로그램이에요. 클릭 한 번으로 HTML을 피그마로 옮겨요. 플러그인도, 계정도 필요 없어요.">
+<link rel="canonical" href="https://lofting.dev/ko/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lofting", "url": "https://lofting.dev/ko/",
+ "description": "웹 페이지를 편집 가능한 Figma 레이어로 복사하는 브라우저 확장 프로그램이에요. 프레임, 텍스트, 이미지, 아이콘이 들어오고, 레이어 이름은 컴포넌트 이름을 따라요.",
+ "applicationCategory": "DesignApplication", "operatingSystem": "Chrome, Firefox", "image": "https://lofting.dev/og.png",
+ "downloadUrl": "https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<meta property="og:title" content="Lofting">
+<meta property="og:description" content="웹 페이지를 편집 가능한 Figma 레이어로 복사해요. 버튼을 누르고 붙여 넣기만 하면 돼요.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/ko/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/ko/">Lofting</a><nav><a href="/features/">기능</a><a href="#compare">비교</a><a href="/privacy/">개인정보</a></nav></header>
+<main>
+  <section class="hero">
+    <img src="/icon.png" alt="">
+    <h1>Lofting</h1>
+    <p>웹 페이지를 편집 가능한 Figma 레이어로 복사해요. 버튼을 누르고, 피그마에 붙여 넣으면 끝이에요.</p>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko">Chrome에 추가</a>
+    <a class="button" href="https://addons.mozilla.org/ko/firefox/addon/lofting/">Firefox에 추가</a>
+    <small>무료, 계정 없이 써요.</small>
+  </section>
+
+  <div class="stage">
+    <svg class="arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 40 C 36 6, 80 4, 110 34 M110 34 l-16 -3 M110 34 l-3 -16"/></svg>
+  <div class="windows">
+    <figure><figcaption>1. 버튼 누르기</figcaption><img src="/copied.png" width="1280" height="800" alt="브라우저에 열린 대시보드 페이지. 'Copied. Paste into Figma with Cmd+V.'라는 메시지가 떠 있어요."></figure>
+    <figure><figcaption>2. 피그마에 붙여 넣기</figcaption><img src="/pasted.png" width="1280" height="800" alt="같은 대시보드를 Figma에 붙여 넣은 모습. 레이어 패널에 레이어가 나열돼 있어요."></figure>
+  </div>
+    <b class="toast">Copied. Paste into Figma with Cmd+V.</b>
+  </div>
+
+  <h2>Figma에 들어오는 것</h2>
+  <div class="three four">
+    <div><div class="pane mini yellow" aria-hidden="true"><img class="page" src="/img/long.jpg" alt="" style="left:24px;top:22px;width:104px"><i class="ring" style="left:24px;top:22px;width:104px;height:65px"></i><b class="tag" style="left:142px;top:22px">화면에 보이는 부분</b><b class="tag" style="left:142px;top:116px">나머지도 복사</b></div><h3>페이지 전체</h3><p>푸터까지 전부, 페이지 안에서 따로 스크롤되는 패널도 포함해요. 프레임, 편집 가능한 텍스트, 이미지, 아이콘으로 들어와요.</p></div>
+    <div><div class="pane mini blue" aria-hidden="true"><ul class="callout layers" style="left:22px;top:26px;width:250px;transform:rotate(-2deg)"><li>Card</li><li class="in1">CardHeader</li><li class="in2 on">Badge / outline</li></ul></div><h3>이름이 붙은 레이어</h3><p>MUI, Ant Design, Bootstrap, Mantine, shadcn/ui, Chakra로 만든 버튼은 "Button / contained" 같은 이름으로 들어와요.</p></div>
+    <div><div class="pane mini pink" aria-hidden="true"><div class="callout" style="left:10px;top:-64px;width:276px;transform:rotate(-2deg)"><img src="/img/card.png" alt="" style="display:block;width:276px"><i class="instance" style="left:15px;top:123px;width:128px;height:40px"></i></div><b class="tag" style="left:176px;top:128px;background:#9747ff">인스턴스</b></div><h3>내 컴포넌트 그대로</h3><p>Figma 라이브러리에 이름이 같은 컴포넌트가 있으면, 배리언트와 텍스트까지 맞춘 진짜 인스턴스로 붙여 넣을 수 있어요.</p></div>
+    <div><div class="pane mini green" aria-hidden="true"><div class="crop" style="left:22px;top:44px;width:300px;height:110px"><img src="/img/sites-pasted.jpg" alt="" style="width:300px"></div><b class="tag" style="left:22px;top:14px">8페이지를 한 번에</b></div><h3>사이트 전체</h3><p>미리보기 목록에서 페이지를 고르면, 페이지마다 프레임 하나씩 주소 이름을 달고 나란히 붙여 넣어져요.</p></div>
+  </div>
+
+  <p class="more"><a class="button" href="/features/">자세히 보기(영어) <span aria-hidden="true">&rarr;</span></a></p>
+
+  <h2 id="film">직접 보기</h2>
+  <a class="film" href="https://youtu.be/lYWTSbUcJ-8"><img src="/img/film.jpg" width="1280" height="720" loading="lazy" alt="데모 영상 재생: 확장 프로그램이 대시보드와 사이트 전체를 복사하고, Figma에 붙여 넣는 장면"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">재생 버튼을 눌러야 YouTube에서 불러와요.</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/lYWTSbUcJ-8?autoplay=1';
+      f.title = 'Lofting 데모';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
+
+  <h2 id="compare">다른 도구와 비교</h2>
+  <p class="narrow">웹 페이지를 Figma로 복사하는 도구는 여럿 있고, Figma도 직접 하나 만들었어요. 필요한 걸 해 주는 도구가 있다면 그걸 쓰세요.</p>
+  <div class="scroll"><table class="compare">
+    <tr><th></th><th class="us"><b class="tag sticker">우리</b>Lofting</th><th>Figma 자체 도구</th><th>html.to.design</th><th>Builder.io</th></tr>
+    <tr><th scope="row">Firefox에서도 작동</th><td class=us><span class="b yes"></span>Chrome과 Firefox</td><td><span class="b no"></span>Chrome만</td><td><span class="b no"></span>Chrome과 Chrome 기반 브라우저</td><td><span class="b no"></span>Chrome만</td></tr>
+    <tr><th scope="row">무료</th><td class=us><span class="b yes"></span>제한 없이</td><td><span class="b half"></span>도움말에 모든 요금제가 나오지만, 캡처는 유료 요금제가 필요하다고 해요</td><td><span class="b half"></span>10번 가져오기, 그다음엔 계정이 있으면 매달 10번</td><td><span class="b yes"></span>가져오기는 무료</td></tr>
+    <tr><th scope="row">Figma에 따로 설치할 게 없음</th><td class=us><span class="b yes"></span>클립보드로 옮겨요</td><td><span class="b yes"></span>마찬가지로 클립보드</td><td><span class="b yes"></span>로그인하면 확장 프로그램에서 붙여 넣기</td><td><span class="b no"></span>플러그인 필요</td></tr>
+    <tr><th scope="row">내 라이브러리 컴포넌트 사용</th><td class=us><span class="b yes"></span>이름이 같으면</td><td><span class="b ask"></span>도움말에 안 나와요</td><td><span class="b ask"></span>사이트에 안 나와요</td><td><span class="b ask"></span>가이드에 안 나와요</td></tr>
+    <tr><th scope="row">AI 어시스턴트에서 사용</th><td class=us><span class="b yes"></span>MCP 서버와 명령줄</td><td><span class="b yes"></span>MCP 서버. 라이브 사이트에 스크립트를 넣어야 해요</td><td><span class="b yes"></span>MCP 서버. Figma 플러그인을 열어 둬야 해요</td><td><span class="b ask"></span>가이드에 안 나와요</td></tr>
+    <tr><th scope="row">지금 바로 설치 가능</th><td class=us><span class="b yes"></span>Chrome과 Firefox</td><td><span class="b yes"></span>네</td><td><span class="b yes"></span>네</td><td><span class="b yes"></span>네</td></tr>
+    <tr><th scope="row">우리가 못 하는 것</th><td class="us last"></td><td>페이지를 라이브 코드 레이어로 붙여 넣기</td><td>링크로 가져오기, 로컬 스타일 적용</td><td>Figma 디자인을 코드로 변환</td></tr>
+  </table></div>
+  <p class="note">각 제품의 공식 페이지를 2026년 11월 14일에 확인했고, AI 어시스턴트 행은 2026년 11월 28일, html.to.design 열은 2026년 12월 9일에 다시 확인했어요(<a href="/ko/html-to-design-alternative/">html.to.design 자세히 보기</a>). 틀린 내용이 있으면 알려 주세요: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <div class="pair">
+    <section class="block pink">
+      <h2>안 되는 것</h2>
+      <ul class="wont">
+        <li>Safari에서는 안 돼요.</li>
+        <li>Figma 데스크톱 앱에 내 라이브러리 컴포넌트로 붙여 넣으려면 작은 도우미 앱이 필요하고, 지금은 Mac용만 있어요. 브라우저용 Figma에서는 설치할 게 없어요.</li>
+      </ul>
+    </section>
+    <section class="block green">
+      <h2>페이지 내용은 저희가 못 봐요</h2>
+      <p>복사한 내용은 클립보드로만 가요. 저희가 받는 건 복사 한 번당 익명 통계 하나뿐이에요. 레이어가 몇 개 만들어졌는지 같은 정보만 들어 있고, 페이지 주소나 내용은 절대 포함되지 않아요. 이것도 끌 수 있어요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침(영어)</a>에 있어요.</p>
+      <div class="flow" role="img" aria-label="복사한 내용은 페이지에서 클립보드를 거쳐 Figma로 가요. 저희 서버로는 가지 않아요."><span>페이지</span><i>&rarr;</i><span>클립보드</span><i>&rarr;</i><span>Figma</span><span class="none">저희 서버</span></div>
+    </section>
+  </div>
+
+  <section class="why" id="why">
+    <div class="ship"><img src="/img/ship.svg" width="1000" height="380" alt="선미부터 선수까지 그린 배. 선미는 파란 종이 위 흰 선화, 가운데는 사다리가 기대 있는 뼈대, 선수는 받침목 위에 올라 깃발을 단 노란 선체로 완성돼 있어요."><b class="tag" style="left:5.5%;top:15%">도면</b><b class="tag" style="right:5%;bottom:7%">실물</b></div>
+    <div class="cols">
+      <h2 class="big">2026년이에요. 디자인도 코드만큼 쉬워야죠.</h2>
+      <div>
+        <p>조선소에서 로프팅(lofting)은 선체의 곡선을 바닥에 실제 크기로 그리는 작업이에요. 그래야 모든 부품을 도면과 똑같이 잘라 낼 수 있거든요. 저희는 제품과 디자인 파일 사이도 그렇게 맞아떨어지길 바라요.</p>
+        <p>코드는 빨라졌어요. 오후면 돌아가는 페이지가 나오는데, 디자인 파일은 뒤처지죠. Lofting은 그 틈을 메우는 것부터 시작해요. 버튼 하나로 실제 페이지를 Figma에 옮겨요.</p>
+        <p>기존 도구는 번거롭거나 유료였어요. Lofting은 무료고, 계정도 필요 없어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>자주 묻는 질문</h2>
+    <h3>웹사이트를 피그마로 어떻게 가져오나요?</h3>
+    <p>브라우저에 Lofting을 추가하고, 페이지를 연 다음 툴바의 Lofting 버튼을 누르세요. "Copied"(복사됨)가 뜨면 아무 Figma 파일에 Cmd+V로 붙여 넣으면 돼요. Windows에서는 Ctrl+V예요. 페이지 전체가 프레임, 편집 가능한 텍스트, 이미지, 아이콘으로 들어와요.</p>
+    <h3>무료로 HTML을 피그마로 변환할 수 있나요?</h3>
+    <p>네. Lofting은 무료고, 페이지 수 제한도 없고, 계정을 만들 필요도 없어요.</p>
+    <h3>Figma 플러그인이 필요한가요?</h3>
+    <p>아니요. 클립보드로 옮기니까 평소처럼 붙여 넣으면 돼요. Figma 데스크톱 앱과 브라우저용 Figma 둘 다 돼요.</p>
+    <h3>로그인해야 보이는 페이지도 복사되나요?</h3>
+    <p>네. 브라우저에 보이는 그대로 복사하니까 로그인이 필요한 페이지나 내 컴퓨터에서 돌아가는 사이트도 돼요. 페이지는 내 컴퓨터 밖으로 나가지 않아요.</p>
+    <h3>디자인 시스템 컴포넌트로 붙여 넣을 수 있나요?</h3>
+    <p>Figma 라이브러리에 페이지와 이름이 같은 컴포넌트(예: MUI의 Button)가 있으면, 배리언트와 텍스트까지 맞춘 내 컴포넌트의 인스턴스로 붙여 넣어져요. Figma 데스크톱 앱에서는 작은 도우미 앱이 필요하고, 지금은 Mac용만 있어요.</p>
+    <h3>Firefox와 Safari에서도 되나요?</h3>
+    <p>Chrome과 Firefox에서 돼요. Firefox에서는 페이지 안에서 따로 스크롤되는 패널이 화면에 보이는 데까지만 복사돼요. Safari는 지원하지 않아요.</p>
+    <h3>사이트 전체를 복사할 수 있나요?</h3>
+    <p>네. Lofting 버튼을 오른쪽 클릭하고 "Copy the whole site"(사이트 전체 복사)를 고르세요. 한 사이트에서 두 번째 페이지를 복사하면 Lofting이 먼저 물어보기도 하는데, 그때 수락해도 돼요. 사이트의 페이지를 종류별로 하나씩, 미리보기와 걸리는 시간과 함께 보여 줘요. 고른 페이지는 페이지마다 프레임 하나씩 나란히 붙여 넣어져요.</p>
+    <h3>명령줄이나 AI 어시스턴트에서도 쓸 수 있나요?</h3>
+    <p>네. <code>npx lofting &lt;url&gt;</code>로 페이지를 클립보드에 복사하고, <code>npx lofting mcp</code>를 쓰면 Claude, Cursor 같은 AI 도구가 대신 해 줘요. Node.js와 Google Chrome이 필요하고, 로그인이 필요한 페이지는 복사하지 못해요. 설정 방법은 <a href="/features/#cli">기능 페이지(영어)</a>에 있어요. <a href="https://www.npmjs.com/package/lofting">npm</a>에 올라가 있고, 코드는 <a href="https://github.com/Matthew-odea/lofting">GitHub</a>에 있어요.</p>
+    <h3>html.to.design이나 Figma 자체 확장 프로그램과 뭐가 다른가요?</h3>
+    <p>Lofting은 Firefox에서도 되고, 제한 없이 무료이고, 내 라이브러리 컴포넌트를 쓸 수 있어요. html.to.design은 링크만으로 페이지를 가져오고 로컬 텍스트·색상 스타일을 적용할 수 있는데, Lofting은 이걸 못 해요. 나머지는 위의 <a href="#compare">비교표</a>에 있고, <a href="/ko/html-to-design-alternative/">html.to.design 비교</a>도 따로 정리해 뒀어요.</p>
+  </section>
+
+  <section class="block yellow closing">
+    <h2>준비 중</h2>
+    <p>이 확장 프로그램은 Lofting의 첫 번째 도구예요. 세 가지가 더 나올 예정이에요.</p>
+    <div class="chips"><a href="/features/">제품이 디자인과 어디서 어긋났는지 보여 주는 리포트</a><a href="/features/">출시된 그대로를 따라가는 Figma 파일</a><a href="/features/">변수까지</a></div>
+  </section>
+</main>
+<footer><a href="/ko/copy-website-to-figma/">웹사이트를 피그마로 가져오기</a> · <a href="/ko/html-to-design-alternative/">html.to.design 대안</a> · <a href="/ko/html-to-figma-firefox/">Firefox에서 HTML을 피그마로</a> · <a href="/privacy/">개인정보</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="언어"><a href="/" hreflang="en" lang="en">English</a> · <a href="/ja/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a> · <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="/es/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>

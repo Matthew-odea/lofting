@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como copiar um site para o Figma, grátis e passo a passo</title>
+<link rel="canonical" href="https://lofting.dev/pt-br/copy-website-to-figma/">
+<link rel="alternate" hreflang="en" href="https://lofting.dev/copy-website-to-figma/">
+<link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/copy-website-to-figma/">
+<link rel="alternate" hreflang="ko" href="https://lofting.dev/ko/copy-website-to-figma/">
+<link rel="alternate" hreflang="pt-BR" href="https://lofting.dev/pt-br/copy-website-to-figma/">
+<link rel="alternate" hreflang="es" href="https://lofting.dev/es/copy-website-to-figma/">
+<link rel="alternate" hreflang="x-default" href="https://lofting.dev/copy-website-to-figma/">
+<meta name="description" content="Copie um site para o Figma como camadas editáveis com uma extensão gratuita para Chrome e Firefox: uma página, parte dela, o site inteiro ou na largura de celular.">
+<meta property="og:title" content="Como copiar um site para o Figma">
+<meta property="og:description" content="Copie qualquer página da web, ou um site inteiro, para o Figma como camadas editáveis. Clique no botão e cole no Figma.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/pt-br/copy-website-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "Como copiar um site para o Figma", "inLanguage": "pt-BR",
+ "description": "Copie uma página da web aberta no navegador para o Figma como frames, texto, imagens e ícones editáveis com a extensão gratuita Lofting para Chrome e Firefox.",
+ "image": "https://lofting.dev/pasted.png", "totalTime": "PT1M",
+ "tool": [{"@type": "HowToTool", "name": "Chrome ou Firefox"}, {"@type": "HowToTool", "name": "Figma, no app desktop ou no navegador"}],
+ "step": [
+  {"@type": "HowToStep", "position": 1, "name": "Adicione o Lofting ao navegador", "text": "Adicione o Lofting ao Chrome ou ao Firefox pela Chrome Web Store ou pelos Complementos do Firefox.", "url": "https://lofting.dev/pt-br/copy-website-to-figma/#steps"},
+  {"@type": "HowToStep", "position": 2, "name": "Abra a página", "text": "Abra a página que você quer. Pode ser uma página em que você está logado ou um site rodando no seu próprio computador.", "url": "https://lofting.dev/pt-br/copy-website-to-figma/#steps"},
+  {"@type": "HowToStep", "position": 3, "name": "Clique no botão do Lofting", "text": "Clique no botão do Lofting na barra de ferramentas, ou aperte Alt+Shift+L, e espere aparecer o sinal de pronto. Ele copia a página inteira, até o rodapé.", "url": "https://lofting.dev/pt-br/copy-website-to-figma/#steps", "image": "https://lofting.dev/copied.png"},
+  {"@type": "HowToStep", "position": 4, "name": "Cole no Figma", "text": "Abra qualquer arquivo do Figma e aperte Cmd+V, ou Ctrl+V no Windows. Funciona no app desktop do Figma e no Figma pelo navegador.", "url": "https://lofting.dev/pt-br/copy-website-to-figma/#steps", "image": "https://lofting.dev/pasted.png"}
+ ]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR", "mainEntity": [
+ {"@type": "Question", "name": "Existe um conversor de site para Figma gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "O Lofting é grátis, sem limite de páginas e sem conta. É open source, com licença MIT."}},
+ {"@type": "Question", "name": "Preciso de um plugin do Figma para copiar um site para o Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O Lofting coloca a cópia na sua área de transferência, então você cola como qualquer outra coisa. Nada é instalado no Figma."}},
+ {"@type": "Question", "name": "Dá para copiar uma página em que estou logado, ou um site em localhost?", "acceptedAnswer": {"@type": "Answer", "text": "As duas coisas funcionam. A extensão copia a página do jeito que o seu navegador mostra, então páginas que pedem login e sites rodando no seu próprio computador também funcionam."}},
+ {"@type": "Question", "name": "Dá para clonar um site inteiro no Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Dá, com Copy the whole site (copiar o site inteiro), no menu do botão direito. Você escolhe as páginas numa grade de prévias, e cada uma é colada no seu próprio frame."}},
+ {"@type": "Question", "name": "Dá para copiar um site para o Figma na largura de celular?", "acceptedAnswer": {"@type": "Answer", "text": "No Chrome, dá. Clique com o botão direito no botão do Lofting, escolha Copy at another width (copiar em outra largura) e depois Phone (390px), Tablet (768px), Laptop (1280px), Desktop (1440px) ou as três, celular, tablet e desktop, lado a lado. Sua janela continua do mesmo jeito. O Firefox não deixa as extensões mudarem a largura da página."}},
+ {"@type": "Question", "name": "Em quais navegadores funciona?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome e Firefox. Copiar em outra largura ou no modo claro ou escuro só funciona no Chrome. O Safari não é suportado."}}
+]}
+</script>
+<style>
+  /* The button's right-click menu, typed out as a plain list on a coloured stage. */
+  .menu-stage { margin-top: 24px; padding: 32px; background: #ffc93c; border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); }
+  .menu { list-style: none; margin: 0; padding: 8px 0; max-width: 470px; background: #fff; border: 2px solid #14161a; border-radius: 10px; box-shadow: 6px 6px 0 #14161a; font-size: 16px; line-height: 1.4; }
+  .menu li { padding: 6px 18px; color: #14161a; }
+  .menu ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .menu ul li { padding: 4px 0 4px 22px; color: #555b66; }
+  .menu .tag { margin-left: 8px; font-size: 12px; white-space: nowrap; }
+  .menu .gloss { color: #555b66; font-size: 14px; }
+  .menu-stage p { margin: 20px 0 0; font-size: 15px; color: #14161a; }
+  figure.wide { margin-top: 24px; }
+  .caption { margin: 14px 0 0; font-size: 15px; }
+  kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 6px; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 4px; background: #fff; white-space: nowrap; }
+  @media (max-width: 760px) { .menu-stage { padding: 20px 16px; } }
+</style>
+<body class="home">
+<header><img src="/icon.png" alt=""><a href="/pt-br/">Lofting</a><nav><a href="/features/">Recursos</a><a href="/pt-br/#compare">Comparação</a><a href="/privacy/">Privacidade</a></nav></header>
+<main>
+  <h1>Como copiar um site para o Figma</h1>
+  <p>Dá para copiar um site para o Figma como frames, texto, imagens e ícones que você pode editar. O Lofting é um conversor gratuito de site para Figma, para Chrome e Firefox: clique no botão dele em qualquer página e cole no Figma. Não precisa instalar nada no Figma nem criar conta.</p>
+
+  <h2 id="steps">Copie uma página da web para o Figma</h2>
+  <ol>
+    <li>Adicione o Lofting ao <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=pt-BR">Chrome</a> ou ao <a href="https://addons.mozilla.org/pt-BR/firefox/addon/lofting/">Firefox</a>.</li>
+    <li>Abra a página que você quer. Pode ser uma página em que você está logado ou um site rodando no seu próprio computador.</li>
+    <li>Clique no botão do Lofting na barra de ferramentas, ou aperte <kbd>Alt+Shift+L</kbd> (<kbd>Option+Shift+L</kbd> no Mac), e espere o sinal de pronto. Ele copia a página inteira até o rodapé, inclusive os painéis com rolagem própria.</li>
+    <li>Abra qualquer arquivo do Figma e aperte Cmd+V, ou Ctrl+V no Windows. Funciona no app desktop do Figma e no Figma pelo navegador.</li>
+  </ol>
+  <div class="windows">
+    <figure><img src="/copied.png" width="1280" height="800" loading="lazy" alt="Um dashboard aberto no navegador com a mensagem do Lofting, em inglês: Copied. Paste into Figma with Cmd+V. (Copiado. Cole no Figma com Cmd+V.)"></figure>
+    <figure><img src="/pasted.png" width="1280" height="800" loading="lazy" alt="O mesmo dashboard colado no Figma, com as camadas listadas no painel de camadas."></figure>
+  </div>
+
+  <h2>O que você recebe no Figma</h2>
+  <p>A página chega como um frame só. Texto continua sendo texto, então dá para selecionar e escrever por cima, e as imagens e os ícones da página vêm junto. Se o site foi feito com MUI, shadcn/ui, Ant Design, Bootstrap, Mantine ou Chakra, cada camada leva o nome do componente, como "Button / contained", e você acha um botão pelo nome no painel de camadas. Se a sua biblioteca do Figma tem componentes com os mesmos nomes, o Figma usa os seus ao colar.</p>
+  <div class="windows">
+    <figure><figcaption>Na web</figcaption><img src="/img/copy-website-to-figma-shadcn-page.jpg" width="960" height="800" loading="lazy" alt="O topo do exemplo de dashboard do shadcn/ui no navegador: um título, uma fileira de quatro cards com números e um gráfico de visitantes."></figure>
+    <figure><figcaption>Colado no Figma</figcaption><img src="/img/copy-website-to-figma-shadcn-figma.jpg" width="960" height="800" loading="lazy" alt="O mesmo dashboard depois de copiado pelo Lofting e colado no Figma, exportado do Figma em tamanho real. Fica igual à página."></figure>
+  </div>
+  <p class="caption">Exemplo público de dashboard do shadcn/ui, copiado em 14 de dezembro de 2026. A imagem da direita é o que foi colado, exportado do Figma no mesmo tamanho.</p>
+  <p>Para ver com calma como fica depois de colado, abra os <a href="https://www.figma.com/community/file/1715971727898994934/shadcn-ui-examples-copied-into-figma-with-lofting">exemplos do shadcn/ui</a> ou os <a href="https://www.figma.com/community/file/1715972518845734136/mui-templates-copied-into-figma-with-lofting">templates do MUI</a> no Figma Community. Os dois são arquivos gratuitos com páginas copiadas com o Lofting.</p>
+
+  <h2>O resto fica no botão direito</h2>
+  <p>O botão do Lofting tem um menu de botão direito. O menu está em inglês. No Firefox só aparecem os dois primeiros itens, porque os outros usam o depurador do Chrome, e o Firefox não dá isso às extensões.</p>
+  <div class="menu-stage">
+    <ul class="menu" aria-label="O menu de botão direito do Lofting">
+      <li>Copy part of the page <span class="gloss">(copiar parte da página)</span></li>
+      <li>Copy the whole site <span class="gloss">(copiar o site inteiro)</span></li>
+      <li>Copy at another width <span class="gloss">(copiar em outra largura)</span> <b class="tag">Chrome</b>
+        <ul><li>Phone (390px)</li><li>Tablet (768px)</li><li>Laptop (1280px)</li><li>Desktop (1440px)</li><li>Phone, tablet and desktop, side by side</li></ul>
+      </li>
+      <li>Copy in light or dark mode <span class="gloss">(copiar no modo claro ou escuro)</span> <b class="tag">Chrome</b>
+        <ul><li>Light mode</li><li>Dark mode</li></ul>
+      </li>
+    </ul>
+    <p>Os itens do menu, escritos como aparecem na versão 0.3.4.</p>
+  </div>
+
+  <h3 style="margin-top:40px">Parte da página</h3>
+  <p>Escolha "Copy part of the page" e clique num card, num formulário ou no que você quiser. Aperte ↑ para pegar a caixa em volta, ↓ para voltar ou Esc para cancelar. Só essa parte é copiada, num frame próprio.</p>
+
+  <h3 style="margin-top:28px" id="whole-site">Clonar um site inteiro no Figma</h3>
+  <p>Escolha "Copy the whole site", ou aceite quando o Lofting oferecer, depois que você copiar uma segunda página do mesmo site. Ele pede permissão para abrir as páginas do site, lê o sitemap ou segue os links e mostra uma página de cada tipo, com prévia. As páginas que você escolher são coladas lado a lado, um frame por página, cada uma com o endereço como nome. Cada página leva uns 5 a 8 segundos.</p>
+
+  <h3 style="margin-top:28px">Na largura de celular, tablet ou desktop</h3>
+  <p>"Copy at another width" (só no Chrome) copia a página como ela fica num celular (390px), num tablet (768px), num laptop (1280px) ou num desktop (1440px). Sua janela continua do tamanho que está. "Phone, tablet and desktop, side by side" cola três dessas larguras de uma vez, um frame para cada. O Lofting recarrega a aba entre uma largura e outra.</p>
+  <figure class="wide"><img src="/img/copy-website-to-figma-widths.jpg" width="1400" height="511" loading="lazy" alt="O exemplo de dashboard do shadcn/ui em três larguras: celular com 390 pixels, com botão de menu e texto empilhado; tablet com 768 pixels, com os cards numa coluna; e desktop com 1440 pixels, com quatro cards numa fileira."></figure>
+  <p class="caption">A página com 390, 768 e 1440 pixels de largura, as três larguras que a cópia lado a lado usa. São capturas de tela da página tiradas em 15 de dezembro de 2026, não do que foi colado.</p>
+
+  <h3 style="margin-top:28px">Modo claro ou escuro</h3>
+  <p>Esse também é só no Chrome. O Lofting diz para a página que o seu sistema prefere o modo claro ou o escuro e copia o que a página mostrar. Um site que só troca de tema pelo próprio botão não vai mudar.</p>
+
+  <h3 style="margin-top:28px">O atalho de teclado</h3>
+  <p><kbd>Alt+Shift+L</kbd>, ou <kbd>Option+Shift+L</kbd> no Mac, funciona nos dois navegadores. Ajuda quando tem um menu aberto na página: clicar na barra de ferramentas fecharia o menu, o atalho não fecha.</p>
+
+  <h2>Veja funcionando</h2>
+  <a class="film" href="https://youtu.be/IzptXQfgDfc"><img src="/img/howto.jpg" width="1280" height="720" loading="lazy" alt="Assistir ao vídeo tutorial: copiando um dashboard e um site inteiro para o Figma, passo a passo"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">Um minuto, com cada passo na tela. Não tem narração, então dá para ver sem som.</p>
+
+  <h2>Quando não funciona</h2>
+  <p>O Safari não é suportado. O Chrome não deixa nenhuma extensão rodar em algumas páginas, como a Chrome Web Store e as configurações do próprio Chrome, e o Firefox mantém as extensões fora das páginas dele e do site de Complementos do Firefox, então essas páginas não podem ser copiadas. No Firefox, um painel com rolagem própria é cortado onde termina na tela. Algumas coisas não vêm exatamente iguais, como fontes que o Figma não tem: <a href="/blog/import-a-website-into-figma/">o que entra no Figma e o que não entra</a> (em inglês) mostra cada caso com imagens.</p>
+
+  <section class="faq">
+    <h2>Perguntas</h2>
+    <h3>Existe um conversor de site para Figma gratuito?</h3>
+    <p>O Lofting é grátis, sem limite de páginas e sem conta. É open source, com licença MIT, e o código está <a href="https://github.com/Matthew-odea/lofting">no GitHub</a>.</p>
+    <h3>Preciso de um plugin do Figma para copiar um site para o Figma?</h3>
+    <p>Não. O Lofting coloca a cópia na sua área de transferência, então você cola como qualquer outra coisa. Nada é instalado no Figma.</p>
+    <h3>Dá para copiar uma página em que estou logado, ou um site em localhost?</h3>
+    <p>As duas coisas funcionam. A extensão copia a página do jeito que o seu navegador mostra, então páginas que pedem login e sites rodando no seu próprio computador também funcionam. Tem mais sobre <a href="/localhost-to-figma/">copiar localhost para o Figma</a> (em inglês).</p>
+    <h3>Dá para clonar um site inteiro no Figma?</h3>
+    <p>Dá, com Copy the whole site (copiar o site inteiro), no menu do botão direito. Você escolhe as páginas numa grade de prévias, e cada uma é colada no seu próprio frame. Mais detalhes <a href="#whole-site">acima</a>.</p>
+    <h3>Dá para copiar um site para o Figma na largura de celular?</h3>
+    <p>No Chrome, dá. Clique com o botão direito no botão do Lofting, escolha Copy at another width (copiar em outra largura) e depois Phone (390px), Tablet (768px), Laptop (1280px), Desktop (1440px) ou as três, celular, tablet e desktop, lado a lado. Sua janela continua do mesmo jeito. O Firefox não deixa as extensões mudarem a largura da página.</p>
+    <h3>Em quais navegadores funciona?</h3>
+    <p>Chrome e Firefox. Copiar em outra largura ou no modo claro ou escuro só funciona no Chrome. O Safari não é suportado.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=pt-BR">Adicionar ao Chrome</a> <a class="button" href="https://addons.mozilla.org/pt-BR/firefox/addon/lofting/">Adicionar ao Firefox</a></p>
+  <p class="note">O Lofting também roda no terminal e a partir de ferramentas de IA (<a href="/html-to-figma/">HTML to Figma</a>, em inglês). Quem usa Firefox pode preferir <a href="/pt-br/html-to-figma-firefox/">HTML para Figma no Firefox</a>, e sites de Webflow e Framer têm <a href="/webflow-framer-to-figma/">uma página própria</a> (em inglês). Comparações: <a href="/pt-br/html-to-design-alternative/">alternativa ao html.to.design</a>, <a href="/figma-chrome-extension-alternative/">a extensão do Figma para Chrome</a> (em inglês), <a href="/blog/best-html-to-figma-tools/">as melhores ferramentas de HTML para Figma</a> (em inglês). Todos os recursos: <a href="/features/">página de recursos</a> (em inglês).</p>
+</main>
+<footer>As páginas das imagens são do shadcn e do MUI. · <a href="/pt-br/">Lofting</a> · <a href="/privacy/">Privacidade</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a><nav class="langs" aria-label="Idioma"><a href="/copy-website-to-figma/" hreflang="en" lang="en">English</a> · <a href="/ja/copy-website-to-figma/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/copy-website-to-figma/" hreflang="ko" lang="ko">한국어</a> · <a href="/pt-br/copy-website-to-figma/" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português (Brasil)</a> · <a href="/es/copy-website-to-figma/" hreflang="es" lang="es">Español</a></nav></footer>
+</body>
+</html>
