@@ -1,0 +1,4 @@
+extension.test.js
+*.vsix
+.gitignore
+node_modules/playwright-core/types/**

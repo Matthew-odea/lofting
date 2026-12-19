@@ -1,0 +1,56 @@
+{
+  "name": "lofting",
+  "displayName": "Lofting: Copy Websites to Figma",
+  "description": "Copy a web page, or your localhost app, into Figma as editable layers, named after its UI components.",
+  "version": "0.1.0",
+  "publisher": "lofting",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://lofting.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Matthew-odea/lofting.git",
+    "directory": "tools/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/Matthew-odea/lofting/issues"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "figma",
+    "html to figma",
+    "website to figma",
+    "localhost",
+    "design"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lofting.copyUrl",
+        "title": "Copy URL to Figma",
+        "category": "Lofting"
+      },
+      {
+        "command": "lofting.copySite",
+        "title": "Copy Whole Site",
+        "category": "Lofting"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx @vscode/vsce@4 package"
+  },
+  "dependencies": {
+    "lofting": "0.1.6"
+  }
+}
