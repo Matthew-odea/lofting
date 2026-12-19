@@ -273,6 +273,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
     from.forEach((src, i) => {
       const cs = getComputedStyle(src);
       for (const p of SVG_PAINT) to[i].setAttribute(p, srgb(cs.getPropertyValue(p)));
+      // Its own inline style too, which wins over the attributes: ApexCharts writes the colours it read from the page
+      // there, as color(srgb …) on Tabler, and its charts came out black.
+      const inline = to[i].getAttribute('style');
+      if (inline) to[i].setAttribute('style', srgb(inline));
       // A gradient fill page.mjs swapped for its first stop, for our own layers (shadcn's chart areas came out solid).
       for (const p of ['fill', 'stroke']) if (src.dataset?.[`${p}Url`]) to[i].setAttribute(p, src.dataset[`${p}Url`]), to[i].style.removeProperty(p);
       if (src instanceof SVGTextContentElement) {
