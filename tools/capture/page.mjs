@@ -56,13 +56,15 @@ export const findIcons = (pattern) => {
     keys.add(el.dataset.iconKey);
   }
   // Font Awesome draws each icon as a ::before holding one private-use character (Loxo's <i class="fa-solid">).
-  // The converter has no glyph for it and drew the first letter on the page instead: a "J" for each icon.
+  // The converter has no glyph for it and drew the first letter on the page instead: a "J" for each icon. So do other
+  // icon fonts (Bootstrap Icons on AdminLTE), which Figma doesn't have either, so any ::before of one private-use
+  // character counts.
   for (const el of everyElement()) {
     const before = getComputedStyle(el, '::before');
     const char = /^"(.)"( \/ ".*")?$/u.exec(before.content)?.[1]; // with alt text too: "\f007" / ""
-    if (!char || before.display === 'none' || !/Font ?Awesome/.test(before.fontFamily)) continue;
+    if (!char || before.display === 'none' || !(/Font ?Awesome/.test(before.fontFamily) || /[\uE000-\uF8FF\u{F0000}-\u{10FFFD}]/u.test(char))) continue;
     const family = before.fontFamily.split(',')[0].replace(/["']/g, '').trim();
-    el.dataset.icon = [...el.classList].find((c) => /^fa-/.test(c) && !/^fa-(solid|regular|light|thin|duotone|brands|sharp|fw|2?xs|sm|lg|2?xl|\dx)$/.test(c)) ?? 'fa';
+    el.dataset.icon = [...el.classList].find((c) => /^fa-/.test(c) && !/^fa-(solid|regular|light|thin|duotone|brands|sharp|fw|2?xs|sm|lg|2?xl|\dx)$/.test(c)) ?? [...el.classList].findLast((c) => c.includes('-')) ?? 'fa';
     el.dataset.iconPseudo = '';
     el.dataset.iconKey = ['fa', family, before.fontWeight, char.codePointAt(0)].join('|');
     keys.add(el.dataset.iconKey);
@@ -404,7 +406,18 @@ export const prepare = async ([fontNames, locale]) => {
     if (!ref) continue;
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const [x, y] = ['x', 'y'].map((a) => parseFloat(use.getAttribute(a)) || 0);
-    if (x || y) g.setAttribute('transform', `translate(${x} ${y})`);
+    // A <symbol> with a viewBox is drawn scaled into the <use>'s box (by default its whole <svg>): unscaled, CoreUI's
+    // 512-unit icons drew far larger than their 20px boxes, so they were missing, and its logo showed one chevron.
+    // Figma ignores a nested <svg>'s viewBox, so the scale goes on the group. shortcut: centred and fitted
+    // (preserveAspectRatio's default); a symbol asking for another fit is drawn that way too.
+    const view = ref.tagName === 'symbol' && ref.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
+    if (view?.length === 4 && view[2] && view[3]) {
+      const own = use.ownerSVGElement;
+      const vb = own.viewBox.baseVal;
+      const [w, h] = ['width', 'height'].map((a) => (use.hasAttribute(a) ? use[a].baseVal.value : vb?.[a] || own[a].baseVal.value));
+      const k = Math.min(w / view[2], h / view[3]);
+      g.setAttribute('transform', `translate(${x + (w - view[2] * k) / 2 - view[0] * k} ${y + (h - view[3] * k) / 2 - view[1] * k}) scale(${k})`);
+    } else if (x || y) g.setAttribute('transform', `translate(${x} ${y})`);
     for (const n of ref.tagName === 'symbol' ? ref.childNodes : [ref]) g.append(n.cloneNode(true));
     for (const n of g.querySelectorAll('[id]')) n.removeAttribute('id');
     use.replaceWith(g);

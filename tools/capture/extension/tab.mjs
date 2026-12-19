@@ -11,7 +11,8 @@ import { fontFamily, ICON_FONT, iconGlyphs } from '../fonts.mjs';
 // and the icon fonts' bytes. The page's list of what it loaded leaves out fonts that another site's stylesheet asked for
 // (Google Fonts), so take every @font-face rule, reading another site's stylesheet by fetching it, and keep the faces the
 // page loaded. They come from the browser's cache. Fonts load with CORS, so the page's origin can read them.
-async function pageFonts() {
+// families: icon fonts by their CSS names, kept whatever their files call themselves.
+async function pageFonts(families) {
   const rules = [];
   const read = async (sheet) => {
     let list;
@@ -36,15 +37,15 @@ async function pageFonts() {
   const WEIGHTS = { '': '400', normal: '400', bold: '700' };
   const face = (family, range, weight, style) => [family.replace(/["']/g, ''), range || 'U+0-10FFFF', WEIGHTS[weight] ?? weight, style || 'normal'].join('|');
   const loaded = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => face(f.family, f.unicodeRange, f.weight, f.style)));
-  const urls = new Set(rules.filter(({ rule: { style: s } }) => loaded.has(face(s.fontFamily, s.unicodeRange, s.fontWeight, s.fontStyle))).map((r) => r.url));
+  const urls = new Map(rules.filter(({ rule: { style: s } }) => loaded.has(face(s.fontFamily, s.unicodeRange, s.fontWeight, s.fontStyle))).map((r) => [r.url, r.rule.style.fontFamily.replace(/["']/g, '')]));
   const fontNames = {};
   const iconFonts = [];
-  await Promise.all([...urls].map(async (url) => {
+  await Promise.all([...urls].map(async ([url, family]) => {
     try {
       const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
       const font = create(bytes);
       fontNames[new URL(url).pathname.split('/').pop()] = fontFamily(font);
-      if (ICON_FONT.test(font.familyName)) iconFonts.push({ familyName: font.familyName, bytes, url });
+      if (ICON_FONT.test(font.familyName) || families.has(family)) iconFonts.push({ familyName: font.familyName, family, bytes, url });
     } catch {} // a font fontkit can't read
   }));
   return { fontNames, iconFonts };
@@ -87,8 +88,8 @@ export async function before() {
   steps.freeze();
   steps.liftDialogs();
   let iconFonts;
-  ({ fontNames, iconFonts } = await pageFonts());
   const { wanted, embedded, files } = steps.findIcons(ICON_FONT.source);
+  ({ fontNames, iconFonts } = await pageFonts(new Set(wanted.filter((k) => k.startsWith('fa|')).map((k) => k.split('|')[1]))));
   for (const { familyName, data } of embedded) iconFonts.push({ familyName, bytes: Uint8Array.from(atob(data), (c) => c.charCodeAt(0)) });
   missing = steps.placeIcons(iconGlyphs(wanted, iconFonts, files));
   steps.bakeDashes();

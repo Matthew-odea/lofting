@@ -44,7 +44,7 @@ export function iconGlyphs(wanted, iconFonts, faceFiles) {
       // Split into subsets by character range, so find the file of the right weight that has this character.
       const [, family, weight, code] = key.split('|');
       // Version 4's "FontAwesome" is only a name for version 7's files, which call themselves "Font Awesome 7 Pro".
-      const all = iconFonts.filter((f) => /Font ?Awesome/.test(f.familyName));
+      const all = iconFonts.filter((f) => /Font ?Awesome/.test(f.familyName) || f.family === family); // or another icon font, by its CSS name
       const own = all.filter((f) => f.familyName.startsWith(family));
       const files = (own.length ? own : all).map((f) => (f.font ??= create(f.bytes)));
       const font = [...files.filter((f) => `${f['OS/2']?.usWeightClass}` === weight), ...files].find((f) => f.hasGlyphForCodePoint(+code));

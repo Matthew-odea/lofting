@@ -116,6 +116,7 @@ const dir = mkdtempSync(`${tmpdir()}/native-`);
 const ring = 'border:1px solid transparent;outline:2px solid transparent;box-shadow:#fff 0 0 0 2px, #0a7 0 0 0 4px';
 writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.googleapis.com/css2?family=Inter&family=Fira+Code&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>html, body { height: 100% }</style>
 <body style="margin:0;font:16px Inter, sans-serif">
 <aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"></aside>
@@ -181,6 +182,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div style="position:relative"><div id="zero" style="position:absolute;inset:0;z-index:0;background:#fcc"></div><div style="position:relative">Over a z-index 0 background</div></div>
   <svg width="40" height="10"><path id="nodash" d="M0 5H40" stroke="#000" stroke-dasharray="0" style="stroke: color(srgb 0.0227556 0.435319 0.819751)"/></svg>
   <p id="wrapped" style="width:150px"><b>Bold</b> words that wrap over a few short lines</p>
+  <i id="bi" class="bi bi-gear"></i>
+  <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -475,5 +478,8 @@ function checkSnapshot(html) {
   if (/color\(srgb/.test(nodash)) fail(`an SVG's inline style keeps color(srgb …), which Figma draws black (Tabler's charts): ${nodash}`);
   const wrapped = plain(textOf(byId('wrapped') ?? {})).trim();
   if (wrapped !== 'Bold words that wrap over a few short lines') fail(`a run split into a span a line lost the spaces it wrapped at, so Figma joins the words (Mantine, Radix): "${wrapped}"`);
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, and spaces where split lines wrap');
+  if (!all.some(([n]) => n.owningReactComponent === 'Icon / bi-gear' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Bootstrap Icons icon (a ::before in an icon font Figma lacks) isn't drawn as an SVG (AdminLTE)");
+  const sym = all.find(([n]) => n.content?.includes('id="usesym"'))?.[0]?.content ?? '';
+  if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before and a scaled sprite symbol');
 }
