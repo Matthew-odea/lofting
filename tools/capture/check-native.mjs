@@ -180,6 +180,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <span id="tick" class="tick"></span><span id="spun" style="display:inline-block;transform:rotate(90deg)"><svg id="chevron" width="24" height="12"><rect width="24" height="12"/></svg></span>
   <div style="position:relative"><div id="zero" style="position:absolute;inset:0;z-index:0;background:#fcc"></div><div style="position:relative">Over a z-index 0 background</div></div>
   <svg width="40" height="10"><path id="nodash" d="M0 5H40" stroke="#000" stroke-dasharray="0" style="stroke: color(srgb 0.0227556 0.435319 0.819751)"/></svg>
+  <p id="wrapped" style="width:150px"><b>Bold</b> words that wrap over a few short lines</p>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -472,5 +473,7 @@ function checkSnapshot(html) {
   const nodash = all.find(([n]) => n.content?.includes('id="nodash"'))?.[0]?.content ?? '';
   if (!/ d="M0 5H40"/.test(nodash)) fail(`a line with stroke-dasharray="0" lost its shape, so ApexCharts' charts come out empty (Tabler): ${nodash}`);
   if (/color\(srgb/.test(nodash)) fail(`an SVG's inline style keeps color(srgb …), which Figma draws black (Tabler's charts): ${nodash}`);
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style');
+  const wrapped = plain(textOf(byId('wrapped') ?? {})).trim();
+  if (wrapped !== 'Bold words that wrap over a few short lines') fail(`a run split into a span a line lost the spaces it wrapped at, so Figma joins the words (Mantine, Radix): "${wrapped}"`);
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, and spaces where split lines wrap');
 }

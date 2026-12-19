@@ -248,7 +248,24 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const drawn = (node, from, to) => (edge.setStart(node, from), edge.setEnd(node, to), [...edge.getClientRects()].some((r) => r.width > 0));
     const first = nodes[0].data.length - nodes[0].data.trimStart().length;
     const last = nodes.at(-1).data.length - nodes.at(-1).data.trimEnd().length;
-    if (/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : ''));
+    // Unless the line broke at it, with words on the other side: page.mjs puts each line of a wrapped run in a span of
+    // its own (Mantine's headings and lists), and without the space Figma joined the lines' words ("componentsand"). A
+    // plain space, which Figma can break at.
+    const wraps = (node, ahead) => {
+      let block = node.parentElement;
+      while (block.parentElement && /^inline/.test(getComputedStyle(block).display)) block = block.parentElement;
+      const walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      walk.currentNode = node;
+      let other;
+      while ((other = ahead ? walk.nextNode() : walk.previousNode()) && !other.data.trim());
+      if (!other) return false;
+      edge.selectNodeContents(node);
+      const here = [...edge.getClientRects()].filter((r) => r.width > 0);
+      edge.selectNodeContents(other);
+      const there = [...edge.getClientRects()].filter((r) => r.width > 0);
+      return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + 2 : there.at(-1).top < here[0].top - 2);
+    };
+    if (/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? ' ' : ''));
     const node = lined({ nodeType: 3, id: id(), text: value, rect: rectOf(range.getBoundingClientRect()), lineCount: Math.max(1, lines.size) }, boxes);
     Object.defineProperty(node, 'dom', { value: nodes }); // for splitting it into lines
     return node;
