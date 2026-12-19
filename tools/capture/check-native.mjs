@@ -225,14 +225,22 @@ async function throughExtension() {
     // extension reads from the browser's cache. Only here: capture.mjs's file:// page has no other site. From a real
     // server: Playwright's routes let any page read what they serve, and keep it out of the cache.
     other = createServer((req, res) => {
+      // The second, a PNG, comes back from the debugger as base64 (an SVG as text).
+      if (req.url === '/evicted.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGM4w3AGghjgLABftAmRA1RMbgAAAABJRU5ErkJggg==', 'base64'));
       if (req.url !== '/') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2"><rect width="3" height="2" fill="#c0c"/></svg>');
-      const foreign = `<img id="foreign" src="http://localhost:${other.address().port}/pic.svg" style="width:30px;height:20px">`;
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "connect-src 'self'" }).end(readFileSync(`${dir}/page.html`, 'utf8') + foreign);
+      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('');
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `connect-src 'self' http://localhost:${other.address().port}` }).end(readFileSync(`${dir}/page.html`, 'utf8') + foreign);
     });
     await new Promise((r) => other.listen(0, '127.0.0.1', r));
     await page.goto(`http://127.0.0.1:${other.address().port}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     const { html, snapshot, covered } = await worker.evaluate(async (library) => {
+      // One of them gone from the cache, so it's fetched again and read back in small chunks, each base64 on its own.
+      // The fetch obeys the page's connect-src, hence the other site in it; the page still can't read it (no CORS).
+      const send = chrome.debugger.sendCommand.bind(chrome.debugger);
+      chrome.debugger.sendCommand = (target, method, params) =>
+        method === 'Page.getResourceContent' && params.url.includes('evicted') ? Promise.reject(new Error('evicted'))
+          : send(target, method, method === 'IO.read' ? { ...params, size: 40 } : params);
       const [tab] = await chrome.tabs.query({ url: 'http://127.0.0.1/*' });
       return self.capture(tab, { layers: true, library });
     }, library);
@@ -449,6 +457,12 @@ function checkSnapshot(html) {
   if (decode(field('figmeta')).source !== 'make-local') fail("a page with design-system tags isn't marked as the source Figma links components for");
   const foreign = byId('foreign');
   if (!foreign || !doc.assets[foreign.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site, which won't let the page read it, isn't in the assets");
+  if (!doc.assets[byId('evicted')?.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site that was gone from the cache isn't in the assets");
+  // Figma's paste drops the whole page over one picture that isn't strict base64 (vite.dev's guide, 19 Dec 2026).
+  for (const { url, blob } of Object.values(doc.assets)) {
+    const b64 = blob?.base64Blob?.split(',')[1] ?? '';
+    if (Buffer.from(b64, 'base64').toString('base64') !== b64) fail(`${url}'s picture isn't strict base64, so Figma makes no frame: …${b64.slice(-12)}`);
+  }
   if (!(maskedEdge < 64)) fail(`the masked picture's left edge, faded out by its mask, came out ${maskedEdge}/255 opaque: something was drawn over it`);
   if (!all.some(([n]) => n.owningReactComponent === 'Chip / filled')) fail('the MUI chip isn\'t named "Chip / filled"');
   if (!doc.fonts.inter?.usages.length) fail('Inter isn\'t among its fonts');
@@ -486,5 +500,5 @@ function checkSnapshot(html) {
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];
   if (!ticked?.childNodes.some((c) => c.childNodes?.some((d) => /<polygon/.test(d.content ?? '')))) fail(`a checkbox's ::before tick (cut by a clip-path polygon) isn't drawn, so daisyUI's checkboxes come out unticked: ${JSON.stringify(ticked)?.slice(0, 300)}`);
   if (!/Shown after a checked box/.test(words)) fail('what the page shows after a checked input went missing, so daisyUI\'s tab content was lost');
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before a scaled sprite symbol and a ticked ::before checkbox');
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, pictures from another site (one gone from the cache), WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before a scaled sprite symbol and a ticked ::before checkbox');
 }

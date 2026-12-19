@@ -211,10 +211,16 @@ async function cached(debuggee, urls) {
   const again = async (url) => {
     const { resource } = await send('Network.loadNetworkResource', { frameId, url, options: { disableCache: false, includeCredentials: true } });
     if (!resource.success) throw new Error(resource.netErrorName);
+    // Each chunk comes base64-encoded on its own, so they're joined as bytes: joined as text, a chunk's padding lands
+    // mid-string, and Figma's paste drops the whole page over it (vite.dev's guide, 19 Dec 2026).
     let [data, base64Encoded] = ['', false];
-    for (let eof = false; !eof; ) ({ data: data, base64Encoded, eof } = await send('IO.read', { handle: resource.stream }).then((c) => ({ ...c, data: data + c.data })));
+    for (let eof = false; !eof; ) {
+      const chunk = await send('IO.read', { handle: resource.stream });
+      ({ base64Encoded, eof } = chunk);
+      data += base64Encoded ? atob(chunk.data) : chunk.data;
+    }
     await send('IO.close', { handle: resource.stream });
-    return { content: data, base64Encoded };
+    return { content: base64Encoded ? btoa(data) : data, base64Encoded };
   };
   for (const url of urls) {
     try {
