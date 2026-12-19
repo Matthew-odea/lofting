@@ -179,6 +179,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.tick{position:relative;display:inline-block;width:18px;height:18px;background:#1976d2}.tick::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}</style>
   <span id="tick" class="tick"></span><span id="spun" style="display:inline-block;transform:rotate(90deg)"><svg id="chevron" width="24" height="12"><rect width="24" height="12"/></svg></span>
   <div style="position:relative"><div id="zero" style="position:absolute;inset:0;z-index:0;background:#fcc"></div><div style="position:relative">Over a z-index 0 background</div></div>
+  <svg width="40" height="10"><path id="nodash" d="M0 5H40" stroke="#000" stroke-dasharray="0" style="stroke: color(srgb 0.0227556 0.435319 0.819751)"/></svg>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -468,5 +469,8 @@ function checkSnapshot(html) {
   if (Math.round(byId('side')?.rect.height) !== doc.documentRect.height) fail(`a sidebar of height: 100vh stops at ${byId('side')?.rect.height}px, not the page's foot (AdminLTE)`);
   const zero = all.find(([n]) => n.attributes?.id === 'zero');
   if (!zero || zero[0].styles.zIndex || zero[1].at(-1).tag === 'HTML' || zero[1].at(-1).tag === 'BODY') fail('a z-index 0 background was lifted, or kept its z-index, so Figma paints it over the content after it (Ant Design Pro)');
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, and a z-index 0 background');
+  const nodash = all.find(([n]) => n.content?.includes('id="nodash"'))?.[0]?.content ?? '';
+  if (!/ d="M0 5H40"/.test(nodash)) fail(`a line with stroke-dasharray="0" lost its shape, so ApexCharts' charts come out empty (Tabler): ${nodash}`);
+  if (/color\(srgb/.test(nodash)) fail(`an SVG's inline style keeps color(srgb …), which Figma draws black (Tabler's charts): ${nodash}`);
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style');
 }

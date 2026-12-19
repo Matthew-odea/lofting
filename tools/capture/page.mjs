@@ -981,7 +981,9 @@ export const bakeDashes = () => {
     const m = new DOMMatrix(transform);
     return !!(m.b || m.c);
   };
-  const dashed = [...document.querySelectorAll('svg *')].filter((s) => s instanceof SVGGeometryElement && getComputedStyle(s).strokeDasharray !== 'none');
+  // A pattern of zeros draws a solid line, as CSS says: ApexCharts gives every chart line stroke-dasharray="0", and
+  // drawn as dashes of nothing Tabler's charts came out empty.
+  const dashed = [...document.querySelectorAll('svg *')].filter((s) => s instanceof SVGGeometryElement && getComputedStyle(s).strokeDasharray.split(/[\s,]+/).some((d) => parseFloat(d) > 0));
   const drawn = dashed.map((s) => {
     const style = getComputedStyle(s);
     const length = s.getTotalLength();
