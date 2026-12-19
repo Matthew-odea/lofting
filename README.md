@@ -8,6 +8,8 @@ It's free and open source, with no account and no limit. It works in Chrome and 
 | --- | --- |
 | ![shadcn/ui's dashboard example in the browser](site/img/copy-website-to-figma-shadcn-page.jpg) | ![The same dashboard after pasting it into Figma with Lofting](site/img/copy-website-to-figma-shadcn-figma.jpg) |
 
+To look through a paste yourself, open [shadcn/ui's examples](https://www.figma.com/community/file/1715971727898994934/shadcn-ui-examples-copied-into-figma-with-lofting) or [MUI's templates](https://www.figma.com/community/file/1715972518845734136/mui-templates-copied-into-figma-with-lofting) on Figma Community.
+
 ## Install
 
 - [Add to Chrome](https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli)
