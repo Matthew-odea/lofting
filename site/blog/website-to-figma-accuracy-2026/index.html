@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website to Figma accuracy test 2026: 8 pages, 5 tools, scored</title>
+<link rel="canonical" href="https://lofting.dev/blog/website-to-figma-accuracy-2026/">
+<meta name="description" content="We copied 8 public web pages into Figma with Lofting, html.to.design, Export to Figma, Builder.io and Anima, then compared each result with the live page, pixel by pixel. Scores, pictures and the data as a CSV.">
+<meta property="og:title" content="How close does each website to Figma tool get? We measured it">
+<meta property="og:description" content="8 public pages, 6 ways to copy them into Figma, each result compared with the live page. Lofting lost on 3 of the 8 pages.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/blog/website-to-figma-accuracy-2026/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article",
+ "headline": "How close does each website to Figma tool get? We measured it",
+ "description": "8 public web pages copied into Figma with Lofting, html.to.design, Export to Figma, Builder.io and Anima on 19 December 2026, each result rendered from Figma and compared with a screenshot of the live page.",
+ "image": "https://lofting.dev/og.png",
+ "datePublished": "2026-12-19", "dateModified": "2026-12-19",
+ "author": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/"},
+ "publisher": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/", "logo": {"@type": "ImageObject", "url": "https://lofting.dev/icon.png"}},
+ "mainEntityOfPage": "https://lofting.dev/blog/website-to-figma-accuracy-2026/"}
+</script>
+<style>
+  .byline { margin: 0 0 8px; font-size: 15px; }
+  .byline a { color: var(--soft); }
+  .findings { padding-left: 1.2em; }
+  .findings li + li { margin-top: 10px; }
+  .chart { margin-top: 24px; background: #fff; }
+  .chart img { padding: 12px 8px 4px; }
+  .chart + .note { margin-top: 10px; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  td.best { font-weight: 700; }
+  .windows { margin-top: 24px; }
+  .windows figure { margin: 0; }
+  .windows + .note { margin-top: 10px; }
+  .cite { background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 14px 18px; font-size: 15px; color: var(--fg); }
+  pre { overflow-x: auto; font-size: 14px; }
+  @media (max-width: 760px) { .chart { overflow-x: auto; } .chart img { width: 640px; max-width: none; } table { font-size: 14px; } .scroll { overflow-x: auto; } }
+</style>
+<body class="home">
+<header><img src="../../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <p class="byline"><a href="/blog/">Blog</a> · 19 December 2026 · by Lofting</p>
+  <h1>How close does each website to Figma tool get? We measured it</h1>
+  <p>Every tool that copies a web page into Figma says the result looks like the page. We checked. On 19 December 2026 we copied 8 public web pages into Figma with five tools, rendered each result from Figma, and compared it with a screenshot of the live page taken just before. The scores, every picture's source and the raw numbers are in <a href="accuracy.csv">a CSV file</a>.</p>
+  <p>We make <a href="/">Lofting</a>, one of the five. We publish its results the same way as everyone else's, including the three pages where another tool did better and the one it couldn't copy at all.</p>
+
+  <h2>How we tested</h2>
+  <p>We picked 8 public pages that anyone can open, most of them from open-source projects, so the test can be run again:</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Name here</th><th>Page</th><th>Why</th></tr>
+    <tr><td>marketing</td><td><a href="https://getbootstrap.com/docs/5.3/examples/product/">Bootstrap's Product example</a></td><td>A marketing home page with rotated pictures</td></tr>
+    <tr><td>docs</td><td><a href="https://vite.dev/guide/">Vite's Getting Started guide</a></td><td>A long docs page with code blocks</td></tr>
+    <tr><td>dashboard</td><td><a href="https://ui.shadcn.com/examples/dashboard">shadcn/ui's dashboard example</a></td><td>Cards, a chart and a table</td></tr>
+    <tr><td>form</td><td><a href="https://getbootstrap.com/docs/5.3/examples/checkout/">Bootstrap's Checkout example</a></td><td>Inputs, selects, checkboxes and radios</td></tr>
+    <tr><td>blog</td><td><a href="https://svelte.dev/blog/svelte-5-is-alive">"Svelte 5 is alive" on Svelte's blog</a></td><td>A long article in a serif web font</td></tr>
+    <tr><td>shop</td><td><a href="https://theme-dawn-demo.myshopify.com/products/studio-denim">A product in Shopify's Dawn theme demo</a></td><td>Product photos, variant buttons, a price</td></tr>
+    <tr><td>heavy CSS</td><td><a href="https://tailwindcss.com/">Tailwind CSS's home page</a></td><td>Gradients, blur, transforms and dark panels</td></tr>
+    <tr><td>fonts and icons</td><td><a href="https://fonts.google.com/specimen/Inter">Inter on Google Fonts</a></td><td>A web font at many sizes, and icon fonts</td></tr>
+  </table>
+  </div>
+  <ul>
+    <li>Every page was copied at 1440 pixels wide. Just before each tool copied a page, a script took a full-page screenshot of the same page in a fresh headless Chromium at 1440 by 900, scrolling to the bottom first so lazy images loaded.</li>
+    <li>We used each tool the way its own help pages describe, with its default settings, as a new user would. The one setting we changed was the width, where a tool had one: html.to.design's plugin starts at 1920, so we chose 1440.</li>
+    <li>Browser extensions ran in a clean Chrome profile. Figma plugins ran in Figma in the browser, in new drafts on a free Figma account.</li>
+    <li>We rendered each result from Figma at its real size (Figma's own PNG export, at 1x) and compared it with the screenshot using the same <a href="https://github.com/Matthew-odea/lofting/blob/main/tools/capture/diff.py">diff script</a> we use to check our own pastes.</li>
+  </ul>
+  <p>Each result gets four numbers:</p>
+  <ul>
+    <li>Difference is the average difference per pixel between the render and the screenshot, on a scale of 0 to 255. 0 is identical. Where a render is shorter than the page we fill the missing part with grey, so anything left out counts against it.</li>
+    <li>For bad bands, we cut the page into strips 200 pixels tall and count the share whose difference is over 12. That's the level at which our diff script flags a strip as visibly wrong.</li>
+    <li>Text kept is the share of the page's words that turn up in real, editable text layers. This is here because a tool that pasted a screenshot would score well on difference and be useless for editing. None of the five did that.</li>
+    <li>Time is the seconds from starting the copy to the layers being in Figma.</li>
+  </ul>
+  <p>Figma in the browser can't use fonts installed on your computer, so a page set in a system font, such as Apple's SF Pro, gets a stand-in font in every tool's result. That costs every tool the same few points.</p>
+
+  <h2>What we found</h2>
+  <ul class="findings">
+    <li>Three tools came out close to the live page on most pages: html.to.design, Lofting and Export to Figma. On the four pages all five tools copied, their average differences were 3.9, 3.9 and 4.4.</li>
+    <li>Builder.io (17.8) and Anima (29.9) were further off. Builder.io's pastes had no pictures on any page. Anima's average is pulled up by one page, where it made a frame one screen tall and hid the rest of the article.</li>
+    <li>Lofting had the lowest difference on 4 of the 8 pages, html.to.design's plugin on 3 and Export to Figma on 2 (Lofting and html.to.design tied on the dashboard).</li>
+    <li>Lofting lost on the marketing page, the shop page and Google Fonts, and couldn't copy Vite's docs at all: Figma accepted the paste and made nothing.</li>
+    <li>Export to Figma couldn't start on the Shopify page, because the page's own CSS hides the extension's toolbar.</li>
+    <li>Every tool kept the text as text. None pasted a screenshot.</li>
+    <li>Lofting was the quickest, at a median of 4 seconds a page, and Anima the slowest at about 6 minutes, because it builds a phone, a tablet and a desktop frame every time.</li>
+    <li>Free plans set how much we could test: Anima's gave us 5 chats, so it has 5 pages. We couldn't test Codia or Figma's own capture. Why is further down.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <p>The difference for each tool on each page. Lower is closer to the live page, and the lowest on each page is in bold.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Page</th><th class="n">Lofting</th><th class="n">html.to.design</th><th class="n">Export to Figma</th><th class="n">Builder.io</th><th class="n">Anima</th></tr>
+    <tr><td>marketing</td><td class="n">8.0</td><td class="n">3.5</td><td class="n best">3.3</td><td class="n">19.5</td><td class="n">5.1</td></tr>
+    <tr><td>docs</td><td class="n">failed</td><td class="n best">7.1</td><td class="n">7.5</td><td class="n">10.0</td><td class="n">9.1</td></tr>
+    <tr><td>dashboard</td><td class="n best">1.8</td><td class="n best">1.8</td><td class="n">2.1</td><td class="n">13.7</td><td class="n">6.3</td></tr>
+    <tr><td>form</td><td class="n best">2.0</td><td class="n">2.6</td><td class="n">2.8</td><td class="n">18.9</td><td class="n">12.2</td></tr>
+    <tr><td>blog</td><td class="n best">3.8</td><td class="n">7.6</td><td class="n">9.5</td><td class="n">19.0</td><td class="n">96.0</td></tr>
+    <tr><td>shop</td><td class="n">4.3</td><td class="n best">2.0</td><td class="n">failed</td><td class="n">48.9</td><td class="n">not run</td></tr>
+    <tr><td>heavy CSS</td><td class="n best">6.8</td><td class="n">7.3</td><td class="n">9.5</td><td class="n">47.6</td><td class="n">not run</td></tr>
+    <tr><td>fonts and icons</td><td class="n">12.5</td><td class="n">12.4</td><td class="n best">12.1</td><td class="n">31.1</td><td class="n">not run</td></tr>
+  </table>
+  </div>
+  <p class="note">Mean difference per pixel, 0 to 255, rendered from Figma at 1440 wide on 19 December 2026. html.to.design here is its Figma plugin. We also ran its browser extension on two pages; see below. Anima ran out of free chats after 5 pages. The CSV has the bad-band share, text kept, layer counts and times for every cell.</p>
+
+  <figure class="chart"><img src="../../img/accuracy-difference.svg" width="1000" height="350" loading="lazy" alt="Bar chart of average difference from the live page on the four pages every tool copied (marketing, dashboard, form and blog), lower is closer: html.to.design 3.9, Lofting 3.9, Export to Figma 4.4, Builder.io 17.8, Anima 29.9."></figure>
+  <p class="note">Only the four pages that all five tools copied, so each bar covers the same pages. Anima's bar includes its blog result of 96.0; without that page its average over the other three is 7.9.</p>
+
+  <figure class="chart"><img src="../../img/accuracy-time.svg" width="1000" height="350" loading="lazy" alt="Bar chart on a log scale of the median time to copy one page into Figma: Lofting 4 seconds, Export to Figma 8 seconds, html.to.design 18 seconds, Builder.io 32 seconds, Anima 6 minutes."></figure>
+  <p class="note">Median over the pages each tool copied. For Lofting and Export to Figma this is the copy alone: pasting into Figma took a few seconds more, which we didn't time. For Builder.io it's the copy plus the paste into its plugin. Anima's times run from 3 to 15 minutes.</p>
+
+  <p>On editable text, the five were close. Every tool kept 94% to 100% of the words on most pages as text layers. The dashboard scores lower for four of them (about 75%) because the page has screen-reader labels, such as "Drag to reorder", that you never see; Anima turned those into text layers and the others left them out. Builder.io kept 68% on Vite's docs.</p>
+
+  <h2>What the differences look like</h2>
+  <h3>Marketing page: rotated pictures</h3>
+  <p>The top of Bootstrap's Product example, with its two tilted phone pictures. Export to Figma and html.to.design drew them as on the page. Lofting drew both phones upright, which is most of its 8.0. Anima wrapped the menu labels onto two lines.</p>
+  <div class="windows">
+    <figure><figcaption>The page in Chrome</figcaption><img src="../../img/accuracy-marketing-page.jpg" width="720" height="450" loading="lazy" alt="Bootstrap's Product example: a dark menu bar, the heading Designed for engineers, and two phone pictures tilted at an angle."></figure>
+    <figure><figcaption>Lofting</figcaption><img src="../../img/accuracy-marketing-lofting.jpg" width="720" height="450" loading="lazy" alt="Lofting's paste: the same heading and menu, but both phone pictures stand upright instead of tilted, and the left one covers part of the heading."></figure>
+    <figure><figcaption>Export to Figma</figcaption><img src="../../img/accuracy-marketing-export-to-figma.jpg" width="720" height="450" loading="lazy" alt="Export to Figma's paste: almost identical to the page, with both phones tilted."></figure>
+    <figure><figcaption>html.to.design (plugin)</figcaption><img src="../../img/accuracy-marketing-html-to-design-plugin.jpg" width="720" height="450" loading="lazy" alt="html.to.design's import: almost identical to the page, with both phones tilted."></figure>
+    <figure><figcaption>Builder.io</figcaption><img src="../../img/accuracy-marketing-builder-io.jpg" width="720" height="450" loading="lazy" alt="Builder.io's import: the heading breaks onto three lines and runs under a large dark phone shape, and the logo and cart icon are missing from the menu."></figure>
+    <figure><figcaption>Anima</figcaption><img src="../../img/accuracy-marketing-anima.jpg" width="720" height="450" loading="lazy" alt="Anima's import: close to the page, but the menu labels Enterprise, Support and Pricing wrap onto two lines."></figure>
+  </div>
+  <p class="note">Each picture is the top 1440 by 900 pixels of the page or of the tool's frame, rendered from Figma, shrunk to half size.</p>
+
+  <h3>Blog article: a serif web font</h3>
+  <p>Svelte's blog sets its articles in a serif web font. Lofting kept it. html.to.design swapped it for a sans serif, and Export to Figma for a different serif with other line breaks, so whole paragraphs moved. Lofting has its own fault here: where a line wrapped, it joined two words, so "on signals" became "onsignals".</p>
+  <div class="windows">
+    <figure><figcaption>The page in Chrome</figcaption><img src="../../img/accuracy-blog-page.jpg" width="720" height="250" loading="lazy" alt="Three paragraphs of the Svelte 5 article in a serif font."></figure>
+    <figure><figcaption>Lofting</figcaption><img src="../../img/accuracy-blog-lofting.jpg" width="720" height="250" loading="lazy" alt="Lofting's paste: the same serif font and line breaks, with two places where words at a line break run together."></figure>
+    <figure><figcaption>Export to Figma</figcaption><img src="../../img/accuracy-blog-export-to-figma.jpg" width="720" height="250" loading="lazy" alt="Export to Figma's paste: a different serif with different line breaks, and one line where two pieces of text overlap."></figure>
+    <figure><figcaption>html.to.design (plugin)</figcaption><img src="../../img/accuracy-blog-html-to-design-plugin.jpg" width="720" height="250" loading="lazy" alt="html.to.design's import: the paragraphs set in a sans serif font instead of the serif."></figure>
+  </div>
+  <p class="note">Part of the article, 1450 to 1950 pixels from the top, at half size.</p>
+
+  <h3>Shop page: photos and variant buttons</h3>
+  <p>On Shopify's Dawn demo, html.to.design came closest at 2.0. Lofting (4.3) dropped the two colour buttons, Denim and Sueded, and wrote the colour as text instead. Builder.io lost every product photo and most of the layout.</p>
+  <div class="windows">
+    <figure><figcaption>The page in Chrome</figcaption><img src="../../img/accuracy-shop-page.jpg" width="720" height="450" loading="lazy" alt="A Dawn theme product page: a large photo of a blue bag, and beside it the name Studio Bag, a price, two colour buttons, a quantity box and a Buy it now button."></figure>
+    <figure><figcaption>Lofting</figcaption><img src="../../img/accuracy-shop-lofting.jpg" width="720" height="450" loading="lazy" alt="Lofting's paste: the photo, name, price and buttons are there, but the two colour buttons are replaced by the words Denim Oyster."></figure>
+    <figure><figcaption>html.to.design (plugin)</figcaption><img src="../../img/accuracy-shop-html-to-design-plugin.jpg" width="720" height="450" loading="lazy" alt="html.to.design's import: almost identical to the page, including the colour buttons."></figure>
+    <figure><figcaption>Builder.io</figcaption><img src="../../img/accuracy-shop-builder-io.jpg" width="720" height="450" loading="lazy" alt="Builder.io's import: no photo, the logo missing, and the product details squeezed into a narrow column on the right."></figure>
+  </div>
+  <p class="note">The top 1440 by 900 pixels, at half size. Export to Figma couldn't copy this page and Anima had no free chats left for it.</p>
+
+  <h3>Google Fonts: the same score for everyone</h3>
+  <p>Three tools scored between 12.1 and 12.5 on Inter's page on Google Fonts, and the same strips were off in all three. The reason is the font, not the tools: Figma's copy of Inter is spaced differently from the one Google Fonts serves, so every large specimen line comes out wider. No copy tool can fix that.</p>
+  <div class="windows">
+    <figure><figcaption>The page in Chrome</figcaption><img src="../../img/accuracy-fonts-icons-page.jpg" width="720" height="250" loading="lazy" alt="A large sample sentence in Inter: Whereas disregard and contempt for human rights have resulted."></figure>
+    <figure><figcaption>Lofting, rendered in Figma</figcaption><img src="../../img/accuracy-fonts-icons-lofting.jpg" width="720" height="250" loading="lazy" alt="The same sentence as Figma draws it in its own Inter, with wider letter spacing, so each line is longer."></figure>
+  </div>
+  <p class="note">300 to 800 pixels from the top, at half size.</p>
+
+  <h2>Each tool's best and worst page</h2>
+  <ul>
+    <li>html.to.design (<a href="https://www.figma.com/community/plugin/1159123024924461424">Figma plugin</a>): best on the shop (2.0), worst on Google Fonts (12.4). It imported all 8 pages. It swaps fonts it can't find, which cost it on the blog. Each import took 15 to 29 seconds, and it names every frame "FREE version". Without an account it gives <a href="https://html.to.design/docs/pro-plan/">10 imports in all</a>, then 10 a month with a free account.</li>
+    <li>Lofting: best on the dashboard (1.8), worst on Google Fonts (12.5), and Vite's docs failed. Copies took 2 to 6 seconds, with no account and no limit.</li>
+    <li>Export to Figma (<a href="https://exporttofigma.com">exporttofigma.com</a>): best on the dashboard (2.1), worst on Google Fonts (12.1), and the shop failed. It's the closest of all on the marketing page. It needs an account, and the free plan has <a href="https://exporttofigma.com">10 exports a month</a>; we used 8.</li>
+    <li>Builder.io (<a href="https://www.figma.com/community/plugin/747985167520967365/">Figma plugin</a> and <a href="https://www.builder.io/c/docs/chrome-extension">Chrome extension</a>): best on Vite's docs (10.0), worst on the shop (48.9). No picture made it into Figma on any page, and long pages came out taller than the original, with sections out of place. It needs a Builder.io account before the plugin will import.</li>
+    <li>Anima (<a href="https://www.figma.com/community/plugin/1616481120325792817/">Buddy plugin</a>): best on the marketing page (5.1), worst on the blog (96.0). Buddy is a chat: you <a href="https://docs.animaapp.com/docs/buddy-figma-design-agent">paste a link into it</a>, and it makes three frames, for phone, tablet and desktop. That took 3 to 15 minutes a page. On the blog the desktop frame was 900 pixels tall and clipped the article below the first screen; the layers were all there, and once we made the frame tall enough by hand it scored 9.7. The free plan showed 5 chats; <a href="https://www.animaapp.com/pricing">Anima's pricing page</a> lists 5 Figma design imports a month on Free.</li>
+  </ul>
+  <p>We also ran <a href="https://html.to.design/docs/what-is-the-browser-extension/">html.to.design's browser extension</a> on two pages, all its last free imports allowed. Copying to the clipboard needs a sign-in, so we used its other route: download a .h2d file, then drop it into the plugin. It scored 1.9 on the marketing page and 6.8 on Vite's docs, the best results on either page. One catch: its default "Browser theme" setting captured both pages in dark mode, because the computer we used is set to dark, so we compared those two with the pages in dark mode.</p>
+
+  <h2>Where Lofting lost</h2>
+  <ul>
+    <li>Vite's docs: Lofting copied the page (about 2 MB) twice, and both times Figma took the paste and made no frame, with no error. Export to Figma's copy of the same page pasted fine. We haven't found the cause yet.</li>
+    <li>The marketing page: Lofting drew the tilted phone pictures upright and the logo as a plain circle, scoring 8.0 against Export to Figma's 3.3.</li>
+    <li>The shop: Lofting left out the colour buttons, scoring 4.3 against html.to.design's 2.0.</li>
+    <li>Google Fonts: 12.5, against 12.1 for Export to Figma. Close enough to call it level, but still behind.</li>
+  </ul>
+  <p>We tested the version in the Chrome Web Store, 0.3.4. Fixes for tilted boxes and for words joined at line breaks are in <a href="https://github.com/Matthew-odea/lofting">Lofting's code</a> but weren't in that version, so they aren't counted here.</p>
+
+  <h2>What we couldn't test</h2>
+  <ul>
+    <li>Codia AI Web2Figma: its plugin <a href="https://codia.ai/docs/plugin-html-to-design">needs a sign-in</a>. We signed up by email, and the account waits for a link in a verification email that we couldn't reach from the test computer in time. Its free plan has <a href="https://codia.ai/pricing/figma_plugin/ai_design_html">10 credits a month</a>. We'll add it when we can.</li>
+    <li>Figma's own capture: the help pages disagree about who can use it. <a href="https://help.figma.com/hc/en-us/articles/9067379354135">One</a> says code to canvas "turns on automatically once you're signed in to a paid plan"; <a href="https://help.figma.com/hc/en-us/articles/40826832449303">another</a> lists all plans. Its extension also asks Chrome for extra permissions, to read the page and write to the clipboard, before its first capture, and our test setup couldn't grant those without a person at the keyboard. So it isn't in this round.</li>
+    <li>Builder.io's link import: its guides show <a href="https://www.builder.io/blog/html-to-figma">importing a page by its address</a> in the plugin. For us it failed with "Failed to import webpage" every time, signed in or not, and the plugin suggested its Chrome extension instead. So Builder.io's results come from that route: the extension's Copy Layout, pasted into the plugin.</li>
+  </ul>
+
+  <h2>Results we re-ran</h2>
+  <p>Before publishing we re-ran anything that looked like our mistake rather than the tool's:</p>
+  <ul>
+    <li>Export to Figma on the blog: the first render came out 4,851 pixels tall because a hidden "Skip to main content" layer hung outside the frame and our export drew it. We copied the page again (the copy was the same) and rendered only what's inside the frame, as Figma shows it. 9.5 is from that run.</li>
+    <li>Lofting on Vite's docs: we copied and pasted it a second time. It failed again.</li>
+    <li>Export to Figma on the shop: we checked why its toolbar never showed. The page's stylesheet hides every empty <code>div</code>, and the extension's toolbar sits in an empty one, so it's a real failure.</li>
+    <li>Builder.io on Google Fonts: the first paste never reached the plugin because of a bug in our script. The second worked, and that's the one scored.</li>
+    <li>Anima on the blog: we didn't copy it again (no chats were left), but we scored the frame both as delivered and resized by hand, and give both above.</li>
+    <li>html.to.design's extension: scored against the dark-mode page, as explained above, since that's what it captured.</li>
+  </ul>
+
+  <h2>Run it yourself</h2>
+  <p>The scripts are in <a href="https://github.com/Matthew-odea/lofting/tree/main/tools/capture/bench">tools/capture/bench</a> in Lofting's repository. The page list is <code>pages.json</code>. You need Node, Python 3 with Pillow and NumPy, and Chrome.</p>
+  <pre>node bench/ref.mjs out/bench/&lt;tool&gt;/ref          # screenshot each live page at 1440
+# copy each page with the tool, then in Figma in the browser:
+python3 bench/figma.py get &lt;file&gt; &lt;frame id&gt; out/bench/&lt;tool&gt;/&lt;page&gt;
+python3 bench/report.py out/bench &gt; accuracy.csv   # scores, times and notes</pre>
+  <p><code>run_ext.py</code> drives a clipboard extension in a headless Chrome without touching your own clipboard, and <code>plugin.py</code> waits for a plugin's layers to stop changing. Pages change, so expect your numbers to move a little.</p>
+
+  <h2>Use the data, with a link back</h2>
+  <p><a href="accuracy.csv">accuracy.csv</a> has one row for each tool and page: the address, when it ran, the difference, bad bands, text kept, layers, time, whether it needed an account, the free-plan limit, and a note where something went wrong. Use it or quote from it, with a link to this page.</p>
+  <p class="cite">Lofting, "How close does each website to Figma tool get? We measured it", 19 December 2026, https://lofting.dev/blog/website-to-figma-accuracy-2026/</p>
+  <p class="note">If a figure is wrong, or you get different results, tell us at <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>. Lofting isn't affiliated with any of the other tools here, or with Figma.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

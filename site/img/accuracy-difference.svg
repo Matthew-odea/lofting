@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="18" role="img">
+<title>Average difference from the live page, lower is closer</title>
+<rect width="1000" height="350" fill="#fff"/>
+<line x1="230" y1="12" x2="230" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="230" y="272" text-anchor="middle" fill="#555b66" font-size="14">0</text>
+<line x1="337" y1="12" x2="337" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="337" y="272" text-anchor="middle" fill="#555b66" font-size="14">5</text>
+<line x1="443" y1="12" x2="443" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="443" y="272" text-anchor="middle" fill="#555b66" font-size="14">10</text>
+<line x1="550" y1="12" x2="550" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="550" y="272" text-anchor="middle" fill="#555b66" font-size="14">15</text>
+<line x1="657" y1="12" x2="657" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="657" y="272" text-anchor="middle" fill="#555b66" font-size="14">20</text>
+<line x1="763" y1="12" x2="763" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="763" y="272" text-anchor="middle" fill="#555b66" font-size="14">25</text>
+<line x1="870" y1="12" x2="870" y2="250" stroke="#d9dce1" stroke-width="1"/>
+<text x="870" y="272" text-anchor="middle" fill="#555b66" font-size="14">30</text>
+<line x1="230" y1="12" x2="230" y2="250" stroke="#14161a" stroke-width="2"/>
+<text x="216" y="39" text-anchor="end" fill="#14161a">html.to.design</text>
+<rect x="230" y="20" width="83" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="323" y="39" fill="#14161a" font-weight="600">3.9</text>
+<text x="216" y="85" text-anchor="end" fill="#14161a">Lofting</text>
+<rect x="230" y="66" width="83" height="26" rx="3" fill="#ffc93c" stroke="#14161a" stroke-width="2"/>
+<text x="323" y="85" fill="#14161a" font-weight="600">3.9</text>
+<text x="216" y="131" text-anchor="end" fill="#14161a">Export to Figma</text>
+<rect x="230" y="112" width="94" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="334" y="131" fill="#14161a" font-weight="600">4.4</text>
+<text x="216" y="177" text-anchor="end" fill="#14161a">Builder.io</text>
+<rect x="230" y="158" width="379" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="619" y="177" fill="#14161a" font-weight="600">17.8</text>
+<text x="216" y="223" text-anchor="end" fill="#14161a">Anima</text>
+<rect x="230" y="204" width="638" height="26" rx="3" fill="#8fb0ff" stroke="#14161a" stroke-width="2"/>
+<text x="878" y="223" fill="#14161a" font-weight="600">29.9</text>
+<text x="20" y="318" fill="#555b66" font-size="14">Mean pixel difference (0 to 255) on the 4 pages every tool copied, rendered from Figma at 1440 wide. 19 December 2026.</text>
+<text x="20" y="338" fill="#555b66" font-size="14">lofting.dev/blog/website-to-figma-accuracy-2026</text>
+</svg>

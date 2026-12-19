@@ -1,0 +1,10 @@
+{
+  "marketing": "https://getbootstrap.com/docs/5.3/examples/product/",
+  "docs": "https://vite.dev/guide/",
+  "dashboard": "https://ui.shadcn.com/examples/dashboard",
+  "form": "https://getbootstrap.com/docs/5.3/examples/checkout/",
+  "blog": "https://svelte.dev/blog/svelte-5-is-alive",
+  "shop": "https://theme-dawn-demo.myshopify.com/products/studio-denim",
+  "heavy-css": "https://tailwindcss.com/",
+  "fonts-icons": "https://fonts.google.com/specimen/Inter"
+}
