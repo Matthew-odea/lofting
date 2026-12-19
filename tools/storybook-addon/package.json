@@ -1,6 +1,6 @@
 {
   "name": "lofting-storybook",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Copy Storybook stories into Figma as editable layers: the story on screen, or every story of a component as one paste.",
   "keywords": [
     "storybook-addon",
