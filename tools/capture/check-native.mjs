@@ -25,6 +25,9 @@ import { fontFamily } from './fonts.mjs';
 // A font file's name that isn't one (react.dev's Optimistic Text calls itself ".\x7f") leaves the page's own.
 const named = (familyName) => fontFamily({ familyName, getName: () => undefined });
 if (named('.\x7f') !== undefined || named('Inter') !== 'Inter') throw new Error(`a font file's junk name came out ${JSON.stringify(named('.\x7f'))}`);
+// Google Fonts' files for a family with an optical size axis name it after the smallest size (a v0 app's DM Sans).
+for (const [file, family] of [['DM Sans 9pt', 'DM Sans'], ['Newsreader 16pt', 'Newsreader'], ['Playfair 5pt SemiExpanded Light', 'Playfair'], ['Inter Display', 'Inter Display'], ['PT Sans', 'PT Sans']])
+  if (named(file) !== family) throw new Error(`the font file named "${file}" came out ${JSON.stringify(named(file))}, not "${family}"`);
 
 // A library as Figma's API describes it: one component set named after MUI's button, with its properties' ids.
 const BUTTON = {

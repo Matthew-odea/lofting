@@ -124,3 +124,115 @@ in light or dark mode, which need Chrome's debugger. Upload `out/lofting-capture
 (`data_collection_permissions`), which Firefox lets the reader turn off when installing, and the extension sends
 nothing unless it's on. Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
 `../page.mjs`, `../snapshot.mjs` and `../fonts.mjs`, built with `node extension/build.mjs`. AMO keeps a licence per version, and "Manage Authors & License" sets only the listed version's: after a new version is approved, save MIT there again if the listing shows All Rights Reserved.
+
+## Opera add-ons
+
+https://addons.opera.com/developer/package/310893/ (Google sign-in as hello@). Opera refuses a package holding
+`helper/install.sh` ("Invalid type on file"), so it takes `out/lofting-capture-<version>-opera.zip`: the Chrome package
+without `helper/` and without `nativeMessaging`. Each version needs a description for every language in the package,
+the source link for its tag and the build steps; "Copy metadata from version" on upload carries them over, so change
+the tag in both.
+
+## Other languages
+
+The name and short description come from the package's `_locales`. The longer descriptions below are short
+translations of the English one, written 19 Dec 2026 for 0.3.5 (not checked by a native speaker). The menu items and
+"Copied" stay in English because the extension shows them in English. Chrome and Opera take the text as it is; Firefox
+takes it with its third paragraph and last paragraph swapped for the Firefox ones under it (panels cut off where they
+end on screen; counts only with Firefox's data choice on), and without the paragraph about Chrome's debugger.
+
+### Spanish (es)
+
+> Lofting copia la página que tienes abierta como capas editables: marcos, texto que puedes editar, imágenes e iconos, con los nombres de los propios componentes de la página cuando puede reconocerlos.
+>
+> 1. Abre la página que quieras y haz clic en el botón de Lofting.
+> 2. Espera a que aparezca la marca en el botón, o "Copied" en la página.
+> 3. Cambia a Figma, en el navegador o en la app de escritorio, y pulsa Cmd+V (Ctrl+V en Windows).
+>
+> Copia la página entera, no solo la parte que se ve en pantalla. Funciona en páginas en las que has iniciado sesión y en sitios que se ejecutan en tu propio ordenador (localhost).
+>
+> Para copiar una parte de la página, haz clic derecho en el botón de Lofting y elige "Copy part of the page". Para copiar un sitio entero, elige "Copy the whole site": las páginas que elijas se pegan una al lado de otra, un marco por página.
+>
+> Mientras copia, Chrome muestra un aviso de que Lofting está depurando el navegador. La extensión usa el depurador de Chrome para tomar las capturas y medidas que necesita, y solo mientras copia.
+>
+> La copia va a tu portapapeles y a ningún otro sitio. La extensión envía un recuento anónimo por cada copia, nunca la dirección de la página ni nada de lo que contiene; puedes desactivarlo en sus opciones.
+
+Firefox's third and last paragraphs:
+
+> Copia la página entera, no solo la parte que se ve en pantalla. Un panel que se desplaza dentro de la página se corta donde termina en pantalla, porque Firefox no deja que las extensiones agranden la página. Funciona en páginas en las que has iniciado sesión y en sitios que se ejecutan en tu propio ordenador (localhost).
+>
+> La copia va a tu portapapeles y a ningún otro sitio. La extensión envía un recuento anónimo por cada copia, nunca la dirección de la página ni nada de lo que contiene, y solo si dejas activada la opción de Firefox de datos técnicos y de interacción; puedes desactivarla al instalarla, en sus permisos o en sus opciones.
+
+### Japanese (ja)
+
+> Loftingは、開いているページを編集できるレイヤーとしてコピーします。フレーム、編集できるテキスト、画像、アイコンがそろい、判別できる場合はページのコンポーネント名がレイヤー名になります。
+>
+> 1. コピーしたいページを開き、Loftingのボタンをクリックします。
+> 2. ボタンにチェックマークが付くか、ページに「Copied」と表示されるまで待ちます。
+> 3. ブラウザ版またはデスクトップアプリのFigmaに切り替え、Cmd+V（WindowsではCtrl+V）を押します。
+>
+> 画面に見えている部分だけでなく、ページ全体をコピーします。ログインが必要なページや、自分のパソコンで動いているサイト（localhost）でも使えます。
+>
+> ページの一部だけをコピーするには、Loftingのボタンを右クリックして「Copy part of the page」を選びます。サイト全体をコピーするには「Copy the whole site」を選びます。選んだページは1ページにつき1フレームで、横に並べて貼り付けられます。
+>
+> コピー中、ChromeにはLoftingがブラウザをデバッグしているという表示が出ます。拡張機能は必要なスクリーンショットとサイズを取るためにChromeのデバッガーを使い、使うのはコピー中だけです。
+>
+> コピーはクリップボードにだけ送られ、ほかには送られません。拡張機能はコピーごとに匿名のカウントを1件送信しますが、ページのアドレスや内容は送りません。オプションでオフにできます。
+
+Firefox's third and last paragraphs:
+
+> 画面に見えている部分だけでなく、ページ全体をコピーします。ただし、Firefoxでは拡張機能がページを広げられないため、ページ内でスクロールするパネルは画面上で見えている端で切れます。ログインが必要なページや、自分のパソコンで動いているサイト（localhost）でも使えます。
+>
+> コピーはクリップボードにだけ送られ、ほかには送られません。拡張機能はコピーごとに匿名のカウントを1件送信しますが、ページのアドレスや内容は送りません。送信するのは、Firefoxの「技術データと操作データ」の選択をオンにしている場合だけです。インストール時、権限の設定、またはオプションでオフにできます。
+
+### Korean (ko)
+
+> Lofting은 지금 보고 있는 페이지를 편집 가능한 레이어로 복사합니다. 프레임, 편집할 수 있는 텍스트, 이미지와 아이콘이 들어 있고, 알아볼 수 있는 경우 페이지의 컴포넌트 이름이 레이어 이름이 됩니다.
+>
+> 1. 원하는 페이지를 열고 Lofting 버튼을 클릭합니다.
+> 2. 버튼에 체크 표시가 나타나거나 페이지에 "Copied"가 표시될 때까지 기다립니다.
+> 3. 브라우저나 데스크톱 앱에서 Figma로 전환한 뒤 Cmd+V(Windows에서는 Ctrl+V)를 누릅니다.
+>
+> 화면에 보이는 부분만이 아니라 페이지 전체를 복사합니다. 로그인한 페이지와 내 컴퓨터에서 실행 중인 사이트(localhost)에서도 작동합니다.
+>
+> 페이지의 일부만 복사하려면 Lofting 버튼을 마우스 오른쪽 버튼으로 클릭하고 "Copy part of the page"를 선택하세요. 사이트 전체를 복사하려면 "Copy the whole site"를 선택하세요. 선택한 페이지는 페이지마다 프레임 하나씩 나란히 붙여 넣어집니다.
+>
+> 복사하는 동안 Chrome에 Lofting이 브라우저를 디버깅하고 있다는 알림이 표시됩니다. 확장 프로그램은 필요한 스크린샷과 크기를 얻기 위해 Chrome 디버거를 사용하며, 복사하는 동안에만 사용합니다.
+>
+> 복사본은 클립보드로만 가고 다른 곳으로는 보내지지 않습니다. 확장 프로그램은 복사할 때마다 익명 집계 하나를 보내지만, 페이지 주소나 내용은 보내지 않습니다. 옵션에서 끌 수 있습니다.
+
+Firefox's third and last paragraphs:
+
+> 화면에 보이는 부분만이 아니라 페이지 전체를 복사합니다. 다만 Firefox는 확장 프로그램이 페이지를 늘리지 못하게 하므로, 페이지 안에서 스크롤되는 패널은 화면에 보이는 끝에서 잘립니다. 로그인한 페이지와 내 컴퓨터에서 실행 중인 사이트(localhost)에서도 작동합니다.
+>
+> 복사본은 클립보드로만 가고 다른 곳으로는 보내지지 않습니다. 확장 프로그램은 복사할 때마다 익명 집계 하나를 보내지만, 페이지 주소나 내용은 보내지 않으며, Firefox의 '기술 및 상호 작용 데이터' 항목을 켜 둔 경우에만 보냅니다. 설치할 때, 권한 설정에서 또는 옵션에서 끌 수 있습니다.
+
+### Brazilian Portuguese (pt_BR)
+
+> O Lofting copia a página que você está vendo como camadas editáveis: frames, texto que você pode editar, imagens e ícones, com os nomes dos próprios componentes da página quando consegue reconhecê-los.
+>
+> 1. Abra a página que quiser e clique no botão do Lofting.
+> 2. Espere o sinal de visto no botão, ou "Copied" na página.
+> 3. Vá para o Figma, no navegador ou no app para desktop, e pressione Cmd+V (Ctrl+V no Windows).
+>
+> Ele copia a página inteira, não só a parte que aparece na tela. Funciona em páginas em que você está logado e em sites rodando no seu próprio computador (localhost).
+>
+> Para copiar uma parte da página, clique com o botão direito no botão do Lofting e escolha "Copy part of the page". Para copiar um site inteiro, escolha "Copy the whole site": as páginas que você escolher são coladas lado a lado, um frame por página.
+>
+> Enquanto copia, o Chrome mostra um aviso de que o Lofting está depurando o navegador. A extensão usa o depurador do Chrome para tirar as capturas de tela e as medidas de que precisa, e só enquanto copia.
+>
+> A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima a cada cópia, nunca o endereço da página nem nada do que há nela; dá para desativar nas opções.
+
+Firefox's third and last paragraphs:
+
+> Ele copia a página inteira, não só a parte que aparece na tela. Um painel que rola dentro da página é cortado onde termina na tela, porque o Firefox não deixa as extensões aumentarem a página. Funciona em páginas em que você está logado e em sites rodando no seu próprio computador (localhost).
+>
+> A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima a cada cópia, nunca o endereço da página nem nada do que há nela, e só se você deixar ativada a opção do Firefox de dados técnicos e de interação; dá para desativar ao instalar, nas permissões ou nas opções.
+
+## Submitted versions
+
+- 0.3.5, 19 Dec 2026: the font fix (DM Sans and other Google fonts named after an optical size, such as "DM Sans 9pt",
+  now paste as the family) and the translated name and description. Chrome: pending review, publishing automatically
+  once it passes, with the four translated descriptions. Firefox: awaiting review, with the source zip, release notes
+  and notes to reviewers; the listing has the translated name, summary and description in es-ES, ja, ko and pt-BR.
+  Opera: submitted for moderation, with 0.3.4 still waiting there, with the translated descriptions.
