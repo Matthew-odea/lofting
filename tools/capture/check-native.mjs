@@ -173,6 +173,9 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <span id="chev" class="chev">Next</span>
   <div id="cell" style="width:160px">September 27, 2016<span><span>;</span><span> </span><span>10</span> <span>years ago</span></span></div>
   <style>.alt::before{content:"[" / ""}.alt::after{content:"]" / ""}</style><span id="alt" class="alt">edit</span>
+  <input id="typed" placeholder="Name"><input id="hint" placeholder="Search"><input id="pass" type="password">
+  <style>.tick{position:relative;display:inline-block;width:18px;height:18px;background:#1976d2}.tick::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}</style>
+  <span id="tick" class="tick"></span><span id="spun" style="display:inline-block;transform:rotate(90deg)"><svg id="chevron" width="24" height="12"><rect width="24" height="12"/></svg></span>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -187,6 +190,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <script>
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
+document.getElementById('typed').value = 'Typed after load'; document.getElementById('pass').value = 'secret';
 document.getElementById('modal').showModal(); document.getElementById('upper').showModal(); document.querySelector('#upper button').focus({ focusVisible: true })</script>`);
 writeFileSync(`${dir}/native-check.mjs`, `export const baseUrl = 'file://${dir}/page.html';\nexport default [{ name: 'page', path: '' }];`);
 
@@ -372,6 +376,18 @@ function checkSnapshot(html) {
   // page.mjs puts each line of a run that shares a line with its neighbours in a span of its own, leaving no bare text.
   const broken = byId('broken');
   if (!broken || broken.childNodes.filter((c) => c.tag === 'BR').length !== 2) fail(`lines beside a float that end in their own line breaks got ${broken?.childNodes.filter((c) => c.tag === 'BR').length} breaks, not 2, so they're spaced double (Wikipedia's infobox lists)`);
+  // Figma's import draws an input's value or placeholder only when told its type; a password's value stays off it.
+  const [typed, hint, pass] = ['typed', 'hint', 'pass'].map(byId);
+  if (typed?.attributes.type !== 'text' || typed.attributes.value !== 'Typed after load' || hint?.attributes.type !== 'text' || hint.attributes.placeholder !== 'Search') fail(`the text fields came out ${JSON.stringify([typed?.attributes, hint?.attributes])}, so Figma draws them empty`);
+  if (!pass || 'value' in pass.attributes) fail('the password field\'s value is in it');
+  // A rotated box goes in at its own size, with the corners it's drawn at: given its bounding box, Figma drew a
+  // checkbox's tick unrotated, as an L.
+  const tick = byId('tick')?.childNodes.find((c) => c.tag === 'FIGMA-PSEUDO');
+  const near = (a, b) => Math.abs(a - b) < 0.5;
+  const t = tick?.rect;
+  if (!t?.quad || !near(t.width, 7) || !near(t.height, 12) || !near(t.quad.p1.x - t.x, 3.5 + 2.5 * Math.SQRT1_2) || !near(t.quad.p1.y - t.y, 6 - 9.5 * Math.SQRT1_2)) fail(`the checkbox's rotated tick came out ${JSON.stringify(t)}`);
+  const chevron = byId('chevron');
+  if (!chevron || !near(chevron.rect.width, 24) || !near(chevron.rect.height, 12) || !/width="24px"/.test(chevron.content)) fail(`an icon in a box turned 90° came out ${JSON.stringify(chevron?.rect)}, at its turned size`);
   const centred = byId('centred');
   if (centred?.styles.marginLeft !== '50px' || centred?.styles.marginRight !== '50px') fail(`a box centred with auto margins has margins ${centred?.styles.marginLeft} and ${centred?.styles.marginRight}, not 50px, so Figma sets it against the left edge (shadcn's tasks page)`);
   const room = byId('lifts')?.childNodes.find((c) => c.nodeType === 1);
@@ -442,5 +458,5 @@ function checkSnapshot(html) {
   if (!cell || !/2016; ?10 ?years ago/.test(plain(textOf(cell))) || cell.childNodes.some((c) => c.tag === 'SPAN' && !c.childNodes.length) || cell.childNodes.some((c) => c.tag === 'SPAN' && c.rect.height > 30)) fail(`a plain span over two lines is still one box, which Figma starts at the left: ${JSON.stringify(cell?.childNodes.map((c) => [c.tag, Math.round(c.rect.height), textOf(c)]))}`);
   if (plain(textOf(byId('alt') ?? {})) !== '[edit]') fail(`a ::before with alt text came out "${plain(textOf(byId('alt') ?? {}))}", not "[edit]"`);
   if (textOf(byId('trail') ?? {}) !== 'About') fail(`a link's collapsed edge spaces came out as spaces: "${textOf(byId('trail') ?? {})}"`);
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines and edge spaces');
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes');
 }

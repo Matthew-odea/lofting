@@ -128,7 +128,58 @@ export async function snapshot(title = document.title, given = {}, library = nul
   const pending = [];
   const ctx = document.createElement('canvas').getContext('2d');
   const [sx, sy] = [scrollX, scrollY];
-  const rectOf = (r) => ({ x: r.x + sx, y: r.y + sy, width: r.width, height: r.height });
+  // A rotated, scaled or skewed box, as Figma's own capture gives it (capture.js, read 19 Dec 2026): its untransformed
+  // rect, with the corners it's drawn at as a quad, and what's inside it in its untransformed space. Given its bounding
+  // box instead, Figma ignored the transform: a checkbox tick (a ::after with two borders, rotate(45deg)) drew as an L.
+  // A translation alone stays as it was, at its bounding box, where Figma draws it right.
+  // shortcut: 2D only; a 3D transform keeps its bounding box, as before.
+  let up = null; // the transforms of the boxes the element sits in, in the window
+  const transformOf = (el, cs, width, height) => {
+    if (cs.transform === 'none' && cs.rotate === 'none' && cs.scale === 'none') return null;
+    try {
+      const [ox, oy] = cs.transformOrigin.split(' ').map(parseFloat);
+      const px = (v, of) => (v.endsWith('%') ? (parseFloat(v) / 100) * of : parseFloat(v));
+      const [tx = '0px', ty = '0px'] = cs.translate === 'none' ? [] : cs.translate.split(' ');
+      const m = new DOMMatrix(`translate(${ox}px, ${oy}px) translate(${px(tx, width)}px, ${px(ty, height)}px)${cs.rotate === 'none' ? '' : ` rotate(${cs.rotate})`}${cs.scale === 'none' ? '' : ` scale(${cs.scale.split(' ').join(', ')})`}`)
+        .multiply(new DOMMatrix(cs.transform === 'none' ? undefined : cs.transform)).translate(-ox, -oy);
+      return m.is2D && (Math.abs(m.a - 1) > 1e-6 || Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6 || Math.abs(m.d - 1) > 1e-6) ? m : null;
+    } catch {
+      return null; // rotate about an axis, scale in 3D
+    }
+  };
+  // A box in the window, in the untransformed space of the boxes it sits in: its middle taken back through their
+  // transforms, and its size from its bounding box where that can be solved (not at 45°, where any size fits).
+  const unproject = (r) => {
+    if (!up) return r;
+    const mid = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(up.inverse());
+    const [a, b, c, d] = [up.a, up.b, up.c, up.d].map(Math.abs);
+    const det = a * d - b * c;
+    let { width, height } = r;
+    const w = (r.width * d - r.height * c) / det;
+    const h = (r.height * a - r.width * b) / det;
+    if (Math.abs(det) > 1e-6 && w > 0 && h > 0) [width, height] = [w, h];
+    return new DOMRect(mid.x - width / 2, mid.y - height / 2, width, height);
+  };
+  const rectOf = (r) => {
+    r = unproject(r);
+    return { x: r.x + sx, y: r.y + sy, width: r.width, height: r.height };
+  };
+  // An element's rect, and the transforms what's inside it sits in.
+  const place = (el, cs, box) => {
+    const size = el instanceof HTMLElement ? [el.offsetWidth, el.offsetHeight] : el instanceof SVGSVGElement ? [parseFloat(cs.width), parseFloat(cs.height)] : [];
+    const m = size.every(Number.isFinite) && size.length && transformOf(el, cs, ...size);
+    if (!m) return { rect: rectOf(box), inner: up };
+    const [width, height] = size;
+    const mid = up ? new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(up.inverse()) : { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const half = new DOMPoint(width / 2, height / 2).matrixTransform(m);
+    const [x, y] = [mid.x - half.x, mid.y - half.y];
+    const corner = (px, py) => {
+      const p = new DOMPoint(px, py).matrixTransform(m);
+      return { x: p.x + x + sx, y: p.y + y + sy, z: 0 };
+    };
+    const quad = { p1: corner(0, 0), p2: corner(width, 0), p3: corner(width, height), p4: corner(0, height) };
+    return { rect: { x: x + sx, y: y + sy, width, height, quad }, inner: (up ?? new DOMMatrix()).translate(x, y).multiply(m).translate(-x, -y) };
+  };
 
   const asset = (url) => {
     if (!url || assets[url]) return;
@@ -215,7 +266,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     return `rgba(${r}, ${g}, ${b}, ${alpha ? (alpha[2] ? alpha[1] / 100 : +alpha[1]) : 1})`;
   });
 
-  const svg = (el) => {
+  const svg = (el, width, height) => {
     const copy = el.cloneNode(true);
     const from = [el, ...el.querySelectorAll('*')];
     const to = [copy, ...copy.querySelectorAll('*')];
@@ -242,13 +293,21 @@ export async function snapshot(title = document.title, given = {}, library = nul
         to[i].style?.removeProperty('filter');
       }
     });
-    const box = el.getBoundingClientRect();
-    copy.setAttribute('width', `${box.width}px`);
-    copy.setAttribute('height', `${box.height}px`);
+    copy.setAttribute('width', `${width}px`);
+    copy.setAttribute('height', `${height}px`);
     return copy.outerHTML;
   };
 
+  // What's inside an element sits in its transforms, until the element is done.
   const element = (el) => {
+    const outer = up;
+    try {
+      return build(el);
+    } finally {
+      up = outer;
+    }
+  };
+  const build = (el) => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || el.dataset?.captureCover !== undefined) return null; // the extension's picture over the window
     const tag = el.tagName.toUpperCase();
@@ -284,7 +343,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const attributes = {};
     for (const { name, value } of el.attributes) if (!/^(class|style|on)/.test(name) && !name.startsWith('data-')) attributes[name] = value;
     const box = el.getBoundingClientRect();
-    const node = { nodeType: 1, id: id(), tag, attributes, styles, rect: rectOf(box), childNodes: [] };
+    const { rect, inner } = place(el, cs, box);
+    const node = { nodeType: 1, id: id(), tag, attributes, styles, rect, childNodes: [] };
+    up = inner;
     // Figma's import clips a <details> whatever its overflow, which cut off MDN's sidebar chevrons, hung out to its
     // left. As a <div> it clips only when the page does.
     if (tag === 'DETAILS' && cs.overflow === 'visible') node.tag = 'DIV';
@@ -310,14 +371,19 @@ export async function snapshot(title = document.title, given = {}, library = nul
     }
     if (tag === 'SVG') {
       if (!shows(box)) return null;
-      node.content = svg(el);
+      node.content = svg(el, rect.width, rect.height);
       return node;
     }
     if (el instanceof HTMLImageElement) {
       attributes.currentSrc = el.currentSrc || el.src;
       asset(attributes.currentSrc);
     }
-    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) attributes.value = el.value;
+    // Figma's import draws an input's value or placeholder only when it's told the input's type, which Figma's own
+    // capture always gives: an <input> with no type attribute came out empty. A password's value stays off the
+    // clipboard, as in Figma's; page.mjs puts its dots in the placeholder.
+    if (el instanceof HTMLInputElement) attributes.type ??= el.type;
+    if (el instanceof HTMLInputElement && el.type === 'password') delete attributes.value;
+    else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) attributes.value = el.value;
     for (const url of cs.backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)) asset(new URL(url[1], location.href).href);
     let run = [];
     const inline = (n) => n?.nodeType === Node.ELEMENT_NODE && /^inline/.test(getComputedStyle(n).display);
@@ -571,6 +637,7 @@ export function crop(doc, el) {
   const { x, y, width, height } = part.rect;
   const shift = (n) => {
     if (n.rect) n.rect = { ...n.rect, x: n.rect.x - x, y: n.rect.y - y };
+    if (n.rect?.quad) n.rect.quad = Object.fromEntries(Object.entries(n.rect.quad).map(([k, p]) => [k, { ...p, x: p.x - x, y: p.y - y }]));
     n.childNodes?.forEach(shift);
   };
   shift(part);
