@@ -75,7 +75,7 @@ signing up, say how and why you built it, be there to answer, and don't ask anyo
 > There's also a command line and MCP server. `npx lofting <url>` (or `--site`) runs the same page code in a headless
 > Chrome through Playwright and puts the snapshot on your clipboard. `npx lofting mcp` gives Claude, Cursor and other
 > MCP clients `copy_page`, `copy_site` and `list_site_pages`; you still do the paste. Its Chrome isn't signed in to
-> anything, so pages behind a login need the extension. It sends nothing anywhere.
+> anything, so pages behind a login need the extension. It sends one anonymous count a copy (`--no-count` turns it off).
 >
 > What it can't do: Safari. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen,
 > because Firefox doesn't let extensions resize the viewport. The page is rewritten while it's captured, so you reload

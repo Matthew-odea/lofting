@@ -1,4 +1,4 @@
-// What site/worker.js keeps of a count the extension sends: the fields it knows, checked and cut to size, with the day.
+// What site/worker.js keeps of a count the extension or the lofting command line (cli/src/run.mjs) sends: the fields it knows, checked and cut to size, with the day.
 const KITS = new Set(['MUI', 'Mantine', 'Ant Design', 'Bootstrap', 'Chakra', 'shadcn/ui']);
 const ERRORS = new Set(['blocked', 'inspected', 'cancelled', 'gone', 'timeout', 'again', 'refused', 'other']);
 const whole = (n) => (Number.isFinite(n) ? Math.min(Math.max(Math.round(n), 0), 1e7) : null);
@@ -9,7 +9,7 @@ export function row(body) {
   return [
     new Date().toISOString().slice(0, 10),
     /^\d+(\.\d+){0,3}$/.test(body.v) ? body.v : null,
-    ['chrome', 'firefox'].includes(body.browser) ? body.browser : null,
+    ['chrome', 'firefox', 'cli', 'mcp'].includes(body.browser) ? body.browser : null,
     Number(body.ok),
     ERRORS.has(body.error) ? body.error : null,
     whole(body.layers),
