@@ -1,0 +1,42 @@
+<style>
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 14px; color: var(--figma-color-text, #222); background: var(--figma-color-bg, #fff); }
+  label, p { display: block; margin: 0 0 10px; }
+  select, button { font: inherit; width: 100%; box-sizing: border-box; padding: 7px 8px; border-radius: 5px; margin-top: 4px; }
+  select { border: 1px solid var(--figma-color-border, #ccc); background: inherit; color: inherit; }
+  button { border: 0; cursor: pointer; }
+  #swap { background: var(--figma-color-bg-brand, #0d99ff); color: var(--figma-color-text-onbrand, #fff); }
+  .quiet { background: none; color: var(--figma-color-text-secondary, #666); text-decoration: underline; padding: 4px 0; text-align: left; }
+  #out { white-space: pre-wrap; color: var(--figma-color-text-secondary, #555); }
+</style>
+<label>Swap to components from
+  <select id="library"><option value="">This file</option></select>
+</label>
+<p id="scope"></p>
+<button id="swap">Swap to instances</button>
+<p></p>
+<p id="out">Layers that Lofting named after a component, such as “Button / contained”, become instances of the same component. Anything without a match stays as it is. One undo puts it all back.</p>
+<button class="quiet" id="remember">Remember this file as a library</button>
+<button class="quiet" id="forget" hidden>Forget the chosen library</button>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const post = (msg) => parent.postMessage({ pluginMessage: msg }, '*');
+  const list = (map) => Object.entries(map).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(', ');
+  $('swap').onclick = () => post({ type: 'swap', library: $('library').value });
+  $('remember').onclick = () => post({ type: 'remember' });
+  $('forget').onclick = () => post({ type: 'forget', library: $('library').value });
+  $('library').onchange = () => ($('forget').hidden = !$('library').value);
+  onmessage = ({ data: { pluginMessage: m } }) => {
+    if (m.type === 'libraries') {
+      const chosen = $('library').value;
+      $('library').innerHTML = '<option value="">This file</option>' + m.names.map((n) => `<option>${n.replace(/</g, '&lt;')}</option>`).join('');
+      if (m.names.includes(chosen)) $('library').value = chosen;
+      $('forget').hidden = !$('library').value;
+      $('scope').textContent = m.selected ? `In the ${m.selected} selected layer${m.selected > 1 ? 's' : ''}.` : 'On the whole page. Select a pasted frame to swap only in it.';
+    }
+    if (m.type === 'busy' || m.type === 'done') $('out').textContent = m.text;
+    if (m.type === 'result') {
+      const { swapped, unmatched, kept } = m.result;
+      $('out').textContent = [`Swapped ${swapped} layer${swapped === 1 ? '' : 's'} for instances.`, Object.keys(unmatched).length && `Not in the library: ${list(unmatched)}.`, Object.keys(kept).length && `Left as they were: ${list(kept)}.`].filter(Boolean).join('\n\n');
+    }
+  };
+</script>
