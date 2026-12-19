@@ -11,8 +11,10 @@ export const ICON_FONT = new RegExp(/Material (Icons|Symbols|Design Icons)|Googl
 // IBM Plex Mono "plexMono"), which neither Google Fonts nor Figma knows (see prepare). A variable font's first family
 // name can be its default instance's ("Mona Sans ExtraLight"), which Figma lacks.
 // A name that isn't one (react.dev's Optimistic Text calls itself ".\x7f") is no name: the page's own stays.
+// Google Fonts names a family with an optical size axis after its smallest size, "DM Sans 9pt", "Newsreader 16pt",
+// "Playfair 5pt SemiExpanded Light", which Figma lacks (a v0 app's text all came out missing), so drop it.
 export const fontFamily = (font) => {
-  const name = font.familyName === 'System Font' ? 'SF Pro' : (font.getName('preferredFamily') ?? font.familyName); // macOS's own file for Apple's font
+  const name = (font.familyName === 'System Font' ? 'SF Pro' : (font.getName('preferredFamily') ?? font.familyName))?.replace(/ \d+(\.\d+)?pt\b.*$/, ''); // macOS's own file for Apple's font
   return /^[\p{L}\p{N}][\p{L}\p{N} ._'&+-]*$/u.test(name ?? '') ? name : undefined;
 };
 
