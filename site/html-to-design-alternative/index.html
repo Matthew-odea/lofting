@@ -26,6 +26,9 @@
  {"@type": "Question", "name": "Is there a free alternative to html.to.design?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting copies web pages into Figma as editable layers in Firefox and Chrome. It is free with no limit and no account, and MIT licensed."}}
 ]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "Free html.to.design alternative: copy a web page into Figma", "description": "Lofting, a free Chrome and Firefox extension, copies MUI's sign-in template into Figma as editable layers named after its components: click the button, paste with Cmd+V, and the text stays editable.", "thumbnailUrl": "https://lofting.dev/img/html-to-design-alternative-film.jpg", "uploadDate": "2026-12-19", "duration": "PT27S", "embedUrl": "https://www.youtube.com/embed/OOgT3lPaZwk", "url": "https://youtu.be/OOgT3lPaZwk"}
+</script>
 <style>
   .where { display: grid; gap: 18px; margin-top: 56px; padding: 28px 32px 32px; }
   .where .flow { margin-top: 6px; }
@@ -47,6 +50,22 @@
     <figure><figcaption>The page in the browser</figcaption><img src="../img/html-to-design-alternative-page.jpg" width="720" height="720" loading="lazy" alt="MUI's sign-in page example in the browser: a card with email and password fields, a Sign in button and buttons to sign in with Google or Facebook."></figure>
     <figure><figcaption>Lofting's paste in Figma</figcaption><img src="../img/html-to-design-alternative-figma.jpg" width="720" height="720" loading="lazy" alt="The same sign-in page after Lofting copied it and it was pasted into Figma, rendered from the Figma file: the card, fields, buttons and icons as layers."></figure>
   </div>
+
+  <h2 id="film">See it work</h2>
+  <a class="film" href="https://youtu.be/OOgT3lPaZwk"><img src="../img/html-to-design-alternative-film.jpg" width="1280" height="720" loading="lazy" alt="Play the video: MUI's sign-in page copied with Lofting, pasted into Figma, its layers and the heading retyped"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">It loads from YouTube only when you press play.</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/OOgT3lPaZwk?autoplay=1';
+      f.title = 'A free html.to.design alternative';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
 
   <h2>html.to.design compared with Lofting</h2>
   <div class="scroll fits"><table class="compare" style="min-width:0">

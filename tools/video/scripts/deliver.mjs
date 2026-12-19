@@ -1,6 +1,6 @@
 // Everything to ship, into ../../out/video/: the sound, both cuts as H.264 MP4s, a poster for each, a contact sheet and a
 // picture of the sound.
-//   node scripts/deliver.mjs [render|stills|all|howto|howto-short]
+//   node scripts/deliver.mjs [render|stills|all|howto|howto-short|page <slug>]
 // `howto` (npm run deliver:howto) makes the how-to instead: its sound, lofting-howto-16x9.mp4, its thumbnail and a contact
 // sheet of a frame from each step. `howto-short` (npm run deliver:howto-short) makes the 9:16 YouTube Short the same way,
 // as lofting-howto-short.mp4, without a thumbnail (a Short's comes from its frames).
@@ -16,6 +16,16 @@ const run = (cmd, args) => {
   console.log(`\n$ ${cmd} ${args.join(' ')}`);
   execFileSync(cmd, args, { stdio: 'inherit' });
 };
+if (mode === 'page') {
+  // A search page's film (src/pages.ts): its sound, page-<slug>-16x9.mp4, its thumbnail and a contact sheet.
+  const slug = process.argv[3];
+  const sheet = JSON.parse(execFileSync('npx', ['tsx', '-e', "import {PAGE_SHEET} from './src/pages'; console.log(JSON.stringify(PAGE_SHEET))"], { encoding: 'utf8' }));
+  run('npx', ['tsx', 'scripts/audio.ts', `page-${slug}`]);
+  run('npx', ['remotion', 'render', 'src/index.ts', `Page-${slug}`, `${OUT}page-${slug}-16x9.mp4`, '--codec=h264', '--crf=20', '--pixel-format=yuv420p', '--color-space=bt709', '--audio-codec=aac', '--audio-bitrate=192k', '--concurrency=2', '--log=error']);
+  run('npx', ['remotion', 'still', 'src/index.ts', `Page-${slug}-thumb`, `${OUT}page-${slug}-thumb.png`, '--log=error']);
+  run('node', ['scripts/stills.mjs', `Page-${slug}`, sheet.join(','), `${OUT}page-${slug}-contact-sheet.png`]);
+  process.exit(0);
+}
 if (mode === 'howto' || mode === 'howto-short') {
   const short = mode === 'howto-short';
   const format = short ? '9x16' : '16x9';

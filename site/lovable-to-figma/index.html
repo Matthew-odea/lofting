@@ -20,6 +20,9 @@
  {"@type": "Question", "name": "Will the layers be editable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Text comes in as text you can retype, boxes as frames with auto layout, and pictures and icons as images and vectors. The layers are what the page draws, not Lovable's own project files."}}
 ]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "Lovable to Figma: copy your Lovable app into Figma (free)", "description": "Lofting, a free Chrome and Firefox extension, copies Taskly, Lovable's to-do list template, into Figma as editable layers: click the button, paste with Cmd+V, and the text stays editable.", "thumbnailUrl": "https://lofting.dev/img/lovable-to-figma-film.jpg", "uploadDate": "2026-12-19", "duration": "PT27S", "embedUrl": "https://www.youtube.com/embed/QawnuHsac6U", "url": "https://youtu.be/QawnuHsac6U"}
+</script>
 <style>
   .stage.pink { background: #ff9fc6; }
   figure.wide { margin-top: 24px; }
@@ -55,6 +58,22 @@
 
   <figure class="wide"><figcaption>The pasted Taskly page in Figma</figcaption><img src="../img/lovable-to-figma-editor.jpg" width="1000" height="690" loading="lazy" alt="Figma with the pasted Taskly page. The first task's text is selected and the panel on the right shows it as a text layer in Nunito, Regular, 15, filling the width of its row."></figure>
   <p class="caption">Each task is a text layer in the app's own font, Nunito, inside a frame with auto layout.</p>
+
+  <h2 id="film">See it work</h2>
+  <a class="film" href="https://youtu.be/QawnuHsac6U"><img src="../img/lovable-to-figma-film.jpg" width="1280" height="720" loading="lazy" alt="Play the video: Lovable's Taskly app copied with Lofting, pasted into Figma, its layers and a task's text retyped"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">It loads from YouTube only when you press play.</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/QawnuHsac6U?autoplay=1';
+      f.title = 'Lovable to Figma';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
 
   <h2>What Lovable offers for Figma</h2>
   <p>Lovable's <a href="https://docs.lovable.dev/integrations/figma">Figma integration</a> describes "Three ways to import Figma designs, tokens, and components into Lovable": its Figma plugin, Figma's MCP server and uploading a .fig file. All three bring a design into Lovable. We found nothing in Lovable's docs about sending an app back to Figma.</p>

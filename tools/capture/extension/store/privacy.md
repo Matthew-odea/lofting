@@ -74,8 +74,8 @@ Nothing from the example goes to Lofting or anywhere else, and the button sends 
 policy covers the rest of that website.
 
 **This website.** lofting.dev counts its visits with Cloudflare Web Analytics, which sets no cookies and doesn't follow
-you to other sites. Its home page has a demo film from YouTube. The page loads nothing from YouTube until you press
-play; then the film plays from youtube-nocookie.com, YouTube's privacy-enhanced mode, and YouTube's own privacy policy
+you to other sites. Its home page, and the pages about Lovable, v0, Bolt and html.to.design, each have a short film from YouTube. A
+page loads nothing from YouTube until you press play; then the film plays from youtube-nocookie.com, YouTube's privacy-enhanced mode, and YouTube's own privacy policy
 applies to it.
 
 Lofting is not affiliated with Figma.

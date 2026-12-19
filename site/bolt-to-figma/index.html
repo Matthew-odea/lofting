@@ -20,6 +20,9 @@
  {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no limit and no account. Lofting is open source under the MIT licence."}}
 ]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "Bolt to Figma: copy your Bolt app into Figma (free)", "description": "Lofting, a free Chrome and Firefox extension, copies Vantage, one of Bolt's templates, into Figma as editable layers: click the button, paste with Cmd+V, and the text stays editable.", "thumbnailUrl": "https://lofting.dev/img/bolt-to-figma-film.jpg", "uploadDate": "2026-12-19", "duration": "PT27S", "embedUrl": "https://www.youtube.com/embed/1520EQzhxlE", "url": "https://youtu.be/1520EQzhxlE"}
+</script>
 <style>
   .stage.yellow { background: #ffc93c; }
   .caption { margin: 18px 0 0; font-size: 15px; }
@@ -51,6 +54,22 @@
     <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
   </ol>
   <p>Lofting copies the whole page, down to the footer. Right-click the button to copy one part of it, or the whole site as one frame per page. In Chrome, the same menu copies at phone, tablet or desktop width.</p>
+
+  <h2 id="film">See it work</h2>
+  <a class="film" href="https://youtu.be/1520EQzhxlE"><img src="../img/bolt-to-figma-film.jpg" width="1280" height="720" loading="lazy" alt="Play the video: Bolt's Vantage dashboard copied with Lofting, pasted into Figma, its layers and a heading retyped"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">It loads from YouTube only when you press play.</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/1520EQzhxlE?autoplay=1';
+      f.title = 'Bolt to Figma';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
 
   <h2>What Bolt does with Figma</h2>
   <p>Bolt's <a href="https://support.bolt.new/integrations/figma">Figma help page</a> is about going from Figma to Bolt: "Bolt uses Anima to handle turning Figma designs into apps." Its <a href="https://bolt.new/figma">Bolt and Figma page</a> talks about imports too. We found nothing in Bolt's help about sending an app to Figma.</p>

@@ -5,9 +5,11 @@ import {Film} from './Film';
 import {HowTo, Thumb} from './HowToFilm';
 import {HOWTO_CUTS} from './howto';
 import {LAYOUTS} from './layouts';
+import {PageFilmView, PageThumb} from './PageFilm';
+import {PAGE_FILMS, PAGE_LAYOUT, PAGE_TOTAL} from './pages';
 import {FPS, TOTAL} from './timeline';
 
-/** Two cuts of the demo from one scene tree: 16:9 for the site, the stores and Product Hunt; 1:1 for feeds. Then the how-to, its thumbnail and its YouTube Short. */
+/** Two cuts of the demo from one scene tree: 16:9 for the site, the stores and Product Hunt; 1:1 for feeds. Then the how-to, its thumbnail and its YouTube Short, and the search pages' films and thumbnails (src/pages.ts). */
 export const Root: React.FC = () => (
   <>
     {(['16x9', '1x1'] as const).map((format) => (
@@ -17,5 +19,11 @@ export const Root: React.FC = () => (
       <Composition key={format} id={`HowTo-${format}`} component={HowTo} width={HOWTO_CUTS[format].layout.width} height={HOWTO_CUTS[format].layout.height} fps={FPS} durationInFrames={HOWTO_CUTS[format].total} defaultProps={{audio: true, format}} />
     ))}
     <Still id="HowTo-thumb" component={Thumb} width={1280} height={720} />
+    {Object.keys(PAGE_FILMS).map((slug) => (
+      <React.Fragment key={slug}>
+        <Composition id={`Page-${slug}`} component={PageFilmView} width={PAGE_LAYOUT.width} height={PAGE_LAYOUT.height} fps={FPS} durationInFrames={PAGE_TOTAL} defaultProps={{slug, audio: true}} />
+        <Still id={`Page-${slug}-thumb`} component={PageThumb} width={1280} height={720} defaultProps={{slug}} />
+      </React.Fragment>
+    ))}
   </>
 );

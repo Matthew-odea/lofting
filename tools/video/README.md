@@ -151,3 +151,27 @@ all sit inside x 0 to 918 and y 0 to 1536: the window is a little left of centre
 The window uses the demo's 1:1 crops. Its sound is the how-to's, at the Short's length and -20 LUFS
 (`npx tsx scripts/audio.ts howto-short`). `src/__tests__/howto.test.ts` checks its wording, its 30 to 45 seconds, that
 nothing sits under the buttons, and, for both cuts, the timing, caption size and footage text size.
+
+## Search-page films
+
+Four 27-second films, one each for the site's pages `/lovable-to-figma/`, `/v0-to-figma/`, `/bolt-to-figma/` and
+`/html-to-design-alternative/`, made 19 Dec 2026. Each copies the app or page its site page shows: Lovable's Taskly
+(to-do-list-app-88b22efa.lovable.app), v0's SalesOps Dashboard (v0-sales-operations-dashboard.vercel.app), Bolt's
+Vantage (template-vantage-dashboard.bolt.host) and MUI's sign-in template. Same grammar as the how-to: a title card
+(2.5 s), four numbered steps (click the Lofting button, ⌘V in Figma, the layers with the text layer's row and box
+ringed, the text retyped), then the demo's end card (4 s), on the how-to's sound bed. `src/pages.ts` holds each film's
+words, footage and the boxes in it; `src/PageFilm.tsx` draws the film (`Page-<slug>`) and its YouTube thumbnail
+(`Page-<slug>-thumb`); `src/__tests__/pages.test.ts` checks the length, the beat grid, the words and the camera.
+
+```bash
+node scripts/footage.mjs page <slug> <url>   # the page before the click, and the copy, with the real extension
+npm run deliver -- page <slug>               # sound, out/video/page-<slug>-16x9.mp4, its thumbnail and a contact sheet
+```
+
+The Figma shots were taken in a new draft in the Lofting account's drafts ("Untitled", file M6PlG2pXVoy0Mewc9Zv5M3),
+through `cdp.py` at `--size 1600x1000`: `fig-draft-empty` once, then for each copy, `paste out/video/paste/<slug>.html`
+after clicking the canvas, `fig-<slug>-landed` with the pasted frame selected (Figma zooms it to 58%); a text layer
+selected through the page's `figma` object (Figma's plugin API in the browser console), which opens the layers panel
+down to it, at 150% (`fig-<slug>-text`); and its text set to "Edited in Figma" the same way (`fig-<slug>-edited`).
+`node scripts/figma-shots.mjs <folder>` turns them into footage. The typing is a wipe between the last two shots and
+the pointer is drawn, as in the demo.

@@ -21,6 +21,9 @@
  {"@type": "Question", "name": "Why does Figma say a font is missing?", "acceptedAnswer": {"@type": "Answer", "text": "In our copy of the SalesOps template, Figma marked the font as missing because it came through as DM Sans 9pt. The text still looked right. To edit it, pick DM Sans in Figma's font menu."}}
 ]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "v0 to Figma: copy your v0 app into Figma (free)", "description": "Lofting, a free Chrome and Firefox extension, copies v0's SalesOps Dashboard template into Figma as editable layers: click the button, paste with Cmd+V, and the text stays editable.", "thumbnailUrl": "https://lofting.dev/img/v0-to-figma-film.jpg", "uploadDate": "2026-12-19", "duration": "PT27S", "embedUrl": "https://www.youtube.com/embed/jVdcPKS62bA", "url": "https://youtu.be/jVdcPKS62bA"}
+</script>
 <style>
   figure.wide { margin-top: 24px; }
   .caption { margin: 18px 0 0; font-size: 15px; }
@@ -52,6 +55,22 @@
     <li>Paste into Figma with Cmd+V, or Ctrl+V on Windows.</li>
   </ol>
   <p>Right-click the button for more. "Copy part of the page" takes one card or chart. "Copy the whole site" lets you pick the app's pages from a grid of previews and pastes them side by side. In Chrome you can also copy at phone, tablet or desktop width, or in light or dark mode, without touching your window.</p>
+
+  <h2 id="film">See it work</h2>
+  <a class="film" href="https://youtu.be/jVdcPKS62bA"><img src="../img/v0-to-figma-film.jpg" width="1280" height="720" loading="lazy" alt="Play the video: the SalesOps dashboard made with v0 copied with Lofting, pasted into Figma, its layers and a heading retyped"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
+  <p class="film-note">It loads from YouTube only when you press play.</p>
+  <script>
+    // Load YouTube only on a click, so a visit to the page sends nothing to it.
+    document.querySelector('.film').addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/jVdcPKS62bA?autoplay=1';
+      f.title = 'v0 to Figma';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      e.currentTarget.replaceWith(f);
+    });
+  </script>
 
   <h2>What v0 does with Figma</h2>
   <p>v0's <a href="https://v0.app/docs/figma">Figma docs</a> say: "Paste a Figma link into v0 and turn the design into a working app." It's an import, and "available on paid v0 plans". We read v0's docs on Figma, templates, deployments, design mode and MCP, and none of them mention exporting to Figma. Someone asked about it on <a href="https://community.vercel.com/t/exporting-v0-generated-designs-back-to-figma/35325">Vercel's community forum</a> in March 2026, wanting to stop rebuilding v0's output by hand in Figma. The reply: "I don't believe that feature exists yet, but awesome idea!" A <a href="https://forum.figma.com/suggest-a-feature-11/can-we-get-a-direct-integration-with-v0-dev-48065">request on Figma's forum</a> for a direct v0 integration has no replies.</p>

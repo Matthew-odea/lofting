@@ -38,7 +38,7 @@ const Scene: React.FC<{beat: BeatId; L: Layout; shots: readonly Shot[]; world: W
 };
 
 /** The pointer: eases between two places in footage pixels, drawn at a steady size on screen. */
-const Pointer: React.FC<{L: Layout; shots: readonly Shot[]; world: World; path: readonly {f: number; x: number; y: number}[]; click: number; hide: number}> = ({L, shots, world, path, click, hide}) => {
+export const Pointer: React.FC<{L: Layout; shots: readonly Shot[]; world: World; path: readonly {f: number; x: number; y: number}[]; click: number; hide: number}> = ({L, shots, world, path, click, hide}) => {
   const f = useCurrentFrame();
   const [a, b] = path;
   if (f < a.f || f > hide + DUR.exit) return null;
@@ -51,7 +51,7 @@ const Pointer: React.FC<{L: Layout; shots: readonly Shot[]; world: World; path: 
 };
 
 /** A yellow ring over part of the footage, after the site's .ring, a steady 4px on screen. */
-const Ring: React.FC<{r: {x: number; y: number; w: number; h: number}; s: number; at: number; out?: number; f: number; fill?: number}> = ({r, s, at, out = Infinity, f, fill = 0.38}) => {
+export const Ring: React.FC<{r: {x: number; y: number; w: number; h: number}; s: number; at: number; out?: number; f: number; fill?: number}> = ({r, s, at, out = Infinity, f, fill = 0.38}) => {
   if (f < at) return null;
   const p = prog(f, at, at + DUR.emphasised, EASE.emphasised);
   const pad = 8 / s;
@@ -93,7 +93,7 @@ const CaptionLine: React.FC<{c: Caption; L: Layout}> = ({c, L}) => {
 };
 
 /** The window the footage plays in: the site's 3px ink border and hard shadow. Slides up after the intro; `fixed` (the how-to) shows it as is. */
-const Stage: React.FC<{L: Layout; fixed?: boolean; children: React.ReactNode}> = ({L, fixed, children}) => {
+export const Stage: React.FC<{L: Layout; fixed?: boolean; children: React.ReactNode}> = ({L, fixed, children}) => {
   const f = useCurrentFrame();
   if (!fixed && (f < B.copy || f >= B.end)) return null;
   const enter = fixed ? 1 : prog(f, B.copy, B.copy + DUR.emphasised, EASE.emphasised);

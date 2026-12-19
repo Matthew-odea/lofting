@@ -9,6 +9,8 @@
 // and the two copies to paste into Figma (big, kept out of git):
 //   ../../out/video/paste/mui.html, ../../out/video/paste/tailwind.html
 //   node scripts/footage.mjs [mui|site]   (both by default)
+// `page <name> <url>` does the same for one page of the search-page films (src/pages.ts): public/footage/<name>-page.jpg
+// before the click and ../../out/video/paste/<name>.html.
 // The Figma half is by hand through cdp.py: README.md, "Footage".
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -57,6 +59,24 @@ try {
     }
     throw new Error('the capture took too long');
   };
+
+  if (only === 'page') {
+    const [name, url] = process.argv.slice(3);
+    const p = await context.newPage();
+    await p.goto(url, { waitUntil: 'networkidle' });
+    // MUI's templates: no cookie banner, light mode (as screens/mui-dashboard.mjs).
+    if (url.includes('mui.com')) await muiSet[0].before(p);
+    await sleep(2500);
+    await jpg(await p.screenshot(), `${name}-page.jpg`);
+    const id = await tabId(`${new URL(p.url()).origin}/*`);
+    await p.bringToFront();
+    await worker.evaluate(async (t) => self.run(await chrome.tabs.get(t)), id);
+    await done(id, 120);
+    const html = await p.evaluate(() => window.__copied ?? '');
+    if (!html) throw new Error(`nothing copied from ${url}`);
+    writeFileSync(`${PASTE}/${name}.html`, html);
+    console.log(`${name}: copied ${(html.length / 1e6).toFixed(1)} MB`);
+  }
 
   if (!only || only === 'mui') {
     const p = await context.newPage();

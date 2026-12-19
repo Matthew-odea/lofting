@@ -21,7 +21,7 @@ const Safe: React.FC<{K: Cut; children: React.ReactNode}> = ({K, children}) => (
   <div style={{position: 'absolute', left: K.safe.x, top: K.safe.y, width: K.safe.w, height: K.safe.h}}>{children}</div>
 );
 
-const TitleCard: React.FC<{K: Cut}> = ({K}) => {
+export const TitleCard: React.FC<{K: Cut}> = ({K}) => {
   const f = useCurrentFrame();
   const s = K.step.title;
   if (f >= s.capOut + DUR.exit + 1) return null;
@@ -69,7 +69,7 @@ const StoreCard: React.FC<{K: Cut}> = ({K}) => {
  * A numbered caption: the step's number in a chunky disc, its lines beside it (above them in a tall frame), all one
  * size through the film.
  */
-const StepCaption: React.FC<{K: Cut; s: Step; size: number}> = ({K, s, size}) => {
+export const StepCaption: React.FC<{K: Cut; s: Step; size: number}> = ({K, s, size}) => {
   const f = useCurrentFrame();
   if (!s.n || f < s.from || f > s.capOut + DUR.exit) return null;
   const disc = Math.round(size * 1.45);
