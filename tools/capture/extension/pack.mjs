@@ -1,7 +1,8 @@
-// Packs the extension for the Chrome Web Store and Firefox Add-ons: builds capture.js, then zips what the browser loads
-// into out/lofting-capture-<version>-chrome.zip and -firefox.zip (the source, these notes and the build script stay
+// Packs the extension for the Chrome Web Store, Firefox Add-ons and Opera add-ons: builds capture.js, then zips what the browser loads
+// into out/lofting-capture-<version>-chrome.zip, -firefox.zip and -opera.zip (the source, these notes and the build script stay
 // out), and -source.zip, the source Mozilla's reviewers ask for. Firefox's copy runs its worker as a background script, and asks for neither the debugger nor memory, which
-// Firefox doesn't give extensions (worker.js manages without them).
+// Firefox doesn't give extensions (worker.js manages without them). Opera's is Chrome's without the Mac helper, as Opera
+// refuses a package holding helper/install.sh ("Invalid type on file").
 //   node extension/pack.mjs
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -17,9 +18,10 @@ const firefox = {
   permissions: manifest.permissions.filter((p) => !['debugger', 'system.memory', 'nativeMessaging'].includes(p)), // the helper is Chrome's only
   browser_specific_settings: { gecko: { id: 'capture@lofting.dev', strict_min_version: '140.0', data_collection_permissions: { required: ['none'], optional: ['technicalAndInteraction'] } } },
 };
+const opera = { ...manifest, permissions: manifest.permissions.filter((p) => p !== 'nativeMessaging') };
 const out = `${here}../out`;
 mkdirSync(out, { recursive: true });
-for (const [browser, m] of [['chrome', manifest], ['firefox', firefox]]) {
+for (const [browser, m] of [['chrome', manifest], ['firefox', firefox], ['opera', opera]]) {
   const dir = mkdtempSync(`${tmpdir()}/pack-`);
   for (const f of FILES) if (browser === 'chrome' || f !== 'helper') cpSync(`${here}${f}`, `${dir}/${f}`, { recursive: true });
   writeFileSync(`${dir}/manifest.json`, JSON.stringify(m, null, 2));
