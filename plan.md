@@ -30,6 +30,7 @@ All suggested, not decided.
    - **Command line usage count:** the same anonymous count the extension sends, with a way to turn it off; needs a new npm release and the privacy policy updated (Matt said go).
    - **Product Hunt kit:** Lofting already launched there on 8 Dec 2026, so the kit is for the Figma plugin's launch as a new product (my suggestion). Matt posts it.
    - Not chosen: Safari ($99 a year).
+   - Later the same day Matt chose more, all started 19 Dec 2026: a Storybook addon that copies stories into Figma; a "Copy to Figma" button for docs sites; Raycast and VS Code/Cursor extensions; a short video for each search page, on YouTube; a public accuracy benchmark of website-to-Figma tools, published even where Lofting loses; and the main pages in Japanese, Korean, Portuguese and Spanish. Also approved: two-factor sign-in on the Lofting Figma account, rtk for lofting-action's v1, the font name fix with 0.3.5 (translations included), the Opera submission, and a second batch of 10 gallery files.
 
 ## Product ideas
 
