@@ -116,7 +116,9 @@ const dir = mkdtempSync(`${tmpdir()}/native-`);
 const ring = 'border:1px solid transparent;outline:2px solid transparent;box-shadow:#fff 0 0 0 2px, #0a7 0 0 0 4px';
 writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.googleapis.com/css2?family=Inter&family=Fira+Code&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<style>html, body { height: 100% }</style>
 <body style="margin:0;font:16px Inter, sans-serif">
+<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"></aside>
 <header style="height:60px"><div style="position:relative"><div style="position:absolute;top:30px;left:20px;z-index:50;width:200px;height:80px;background:#fff">Raised menu</div></div></header>
 <main style="background:#eee;padding:20px">
   <div style="position:sticky;top:0;z-index:30;background:#fafafa">Top bar</div>
@@ -176,6 +178,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <input id="typed" placeholder="Name"><input id="hint" placeholder="Search"><input id="pass" type="password">
   <style>.tick{position:relative;display:inline-block;width:18px;height:18px;background:#1976d2}.tick::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}</style>
   <span id="tick" class="tick"></span><span id="spun" style="display:inline-block;transform:rotate(90deg)"><svg id="chevron" width="24" height="12"><rect width="24" height="12"/></svg></span>
+  <div style="position:relative"><div id="zero" style="position:absolute;inset:0;z-index:0;background:#fcc"></div><div style="position:relative">Over a z-index 0 background</div></div>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -458,5 +461,12 @@ function checkSnapshot(html) {
   if (!cell || !/2016; ?10 ?years ago/.test(plain(textOf(cell))) || cell.childNodes.some((c) => c.tag === 'SPAN' && !c.childNodes.length) || cell.childNodes.some((c) => c.tag === 'SPAN' && c.rect.height > 30)) fail(`a plain span over two lines is still one box, which Figma starts at the left: ${JSON.stringify(cell?.childNodes.map((c) => [c.tag, Math.round(c.rect.height), textOf(c)]))}`);
   if (plain(textOf(byId('alt') ?? {})) !== '[edit]') fail(`a ::before with alt text came out "${plain(textOf(byId('alt') ?? {}))}", not "[edit]"`);
   if (textOf(byId('trail') ?? {}) !== 'About') fail(`a link's collapsed edge spaces came out as spaces: "${textOf(byId('trail') ?? {})}"`);
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes');
+  // Fixes from copying 12 open-source sites (QA.md, 19 Dec 2026).
+  const body = doc.root.childNodes.find((c) => c.tag === 'BODY');
+  if (!(doc.documentRect.height > doc.viewportRect.height)) fail(`the page fits the window (${doc.documentRect.height}px), so the body and sidebar cases test nothing`);
+  if (Math.round(body.rect.y + body.rect.height) !== doc.documentRect.height) fail(`a body of height: 100% is ${body.rect.height}px, cut off at the window's height, so Figma hides the page below it (Ant Design Pro, Tabler)`);
+  if (Math.round(byId('side')?.rect.height) !== doc.documentRect.height) fail(`a sidebar of height: 100vh stops at ${byId('side')?.rect.height}px, not the page's foot (AdminLTE)`);
+  const zero = all.find(([n]) => n.attributes?.id === 'zero');
+  if (!zero || zero[0].styles.zIndex || zero[1].at(-1).tag === 'HTML' || zero[1].at(-1).tag === 'BODY') fail('a z-index 0 background was lifted, or kept its z-index, so Figma paints it over the content after it (Ant Design Pro)');
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, and a z-index 0 background');
 }

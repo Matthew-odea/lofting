@@ -556,6 +556,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
         node.childNodes.splice(node.childNodes.indexOf(c), 0, { nodeType: 1, id: id(), tag: 'BR', attributes: {}, styles: {}, rect: { ...c.rect, width: 0 }, childNodes: [] });
       }
     }
+    // A box pinned to the window from near its top to its foot (a sidebar of height or max-height 100vh, a fixed
+    // background) ends at the window's height, with the page going on below it: AdminLTE's dark sidebar stopped part
+    // way down. A screenshot of the whole page lays it out at the page's height, so stretch it to the page's foot.
+    if (/fixed|sticky/.test(cs.position) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && Math.abs(box.bottom - innerHeight) < 2) {
+      node.rect.height = page.height - box.top;
+      Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
+    }
     // A box that runs past the window's bottom (a page-length background, the body) stops at it, as Figma would grow
     // the frame to it: Wikipedia's article came out 43,080px tall.
     if (box.bottom > page.height) {
@@ -580,6 +587,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       n.childNodes = n.childNodes.flatMap((c) => {
         if (c.nodeType !== 1) return [c];
         const s = c.el && getComputedStyle(c.el);
+        // z-index 0 paints with the positioned boxes without one, in the page's order, so it stays where it is, without
+        // it: lifted past them, or left with it (which Figma paints over its siblings), Ant Design Pro's fixed background
+        // covered the whole page.
+        if (c.styles.zIndex === '0') delete c.styles.zIndex;
         if (n !== ctx && !clipped && c.styles.zIndex && c.styles.zIndex !== 'auto') {
           lifted.push(c);
           lift(c);
@@ -602,7 +613,14 @@ export async function snapshot(title = document.title, given = {}, library = nul
     lift(root);
     // The page ends at the window's edges; Figma's frame grew to fit what hangs past them (IKEA's drawers: 1816px wide).
     // Figma's import makes the frame clip only when the body clips too.
-    for (const n of [root, root.childNodes.find((c) => c.tag === 'BODY')]) if (n) Object.assign(n.styles, { overflow: 'hidden', overflowX: 'hidden', overflowY: 'hidden' });
+    const body = root.childNodes.find((c) => c.tag === 'BODY');
+    for (const n of [root, body]) if (n) Object.assign(n.styles, { overflow: 'hidden', overflowX: 'hidden', overflowY: 'hidden' });
+    // A body as tall as the window (height: 100%), with the page running on past it, clipped everything below the
+    // window's height (Ant Design Pro, Tabler), so it reaches the page's foot.
+    if (body && body.rect.y + body.rect.height < page.height) {
+      body.rect.height = page.height - body.rect.y;
+      Object.assign(body.styles, { height: `${body.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
+    }
     await Promise.all(pending);
     const view = { x: 0, y: 0, width: innerWidth, height: innerHeight };
     const whole = { x: 0, y: 0, ...page };
