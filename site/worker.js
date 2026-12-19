@@ -1,6 +1,6 @@
-// lofting.dev: the site's files, and /count, where the extension sends one anonymous count a capture (count() in
-// tools/capture/extension/worker.js). Only what count.mjs lets through is kept, with the day; not the
-// sender's address or anything else about the request. Read them with site/counts.sql.
+// lofting.dev: the site's files, and /count, where the extension and the lofting command line send one anonymous count a
+// capture (count() in tools/capture/extension/worker.js and tools/capture/cli/src/run.mjs). Only what count.mjs lets
+// through is kept, with the day; not the sender's address or anything else about the request. Read them with site/counts.sql.
 import { row } from './count.mjs';
 
 const CORS = { 'access-control-allow-origin': '*' };

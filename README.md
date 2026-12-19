@@ -41,7 +41,7 @@ More in the [command line's README](tools/capture/cli/README.md).
 
 ## Privacy
 
-The copy is made in your browser and goes only to your clipboard. The extension sends one anonymous count per copy, with nothing from the page, and you can turn it off. The command line sends nothing. Details: https://lofting.dev/privacy/
+The copy is made in your browser and goes only to your clipboard. The extension and the command line each send one anonymous count per copy, with nothing from the page, and you can turn it off (`--no-count` on the command line). Details: https://lofting.dev/privacy/
 
 ## Working on the code
 

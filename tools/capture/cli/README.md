@@ -36,6 +36,7 @@ its address.
 | `--width <px>` | The browser window's width (default 1440) |
 | `--out <file>` | Save the copy to an HTML file instead of the clipboard |
 | `--copy` | With `--out`, put it on the clipboard as well |
+| `--no-count` | Send no anonymous count (see Privacy) |
 | `--help`, `--version` | |
 
 ## Use it from Claude, Cursor or another AI tool
@@ -96,8 +97,16 @@ Where it can't write to the clipboard, it saves the copy to a file and says wher
 
 ## Privacy
 
-Lofting sends no counts or other data anywhere. Its browser loads the pages you name (with `--site`, that site's
-sitemap and pages too), as any browser would, and the copy stays on your computer.
+Its browser loads the pages you name (with `--site`, that site's sitemap and pages too), as any browser would, and the
+copy stays on your computer.
+
+After each copy, Lofting sends lofting.dev one anonymous count: whether it worked or what kind of error stopped it, how
+many layers and pages, how many kinds of component and which UI libraries it recognised, how long it took, Lofting's
+version, and whether it ran from the command line or as an MCP server. It never sends the page's address, its title or
+anything on it, and nothing that tells one person from another. The counts show whether people use Lofting this way.
+
+Turn them off with `--no-count` (`npx lofting mcp --no-count` for the MCP server), or set `LOFTING_NO_COUNT=1` or
+`DO_NOT_TRACK=1`. The full policy: [lofting.dev/privacy](https://lofting.dev/privacy/).
 
 ## Licence
 

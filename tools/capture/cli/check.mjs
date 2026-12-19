@@ -1,7 +1,8 @@
 // Self-check for the lofting package: the clipboard commands each system would run, the command line, and the MCP server
 // over stdio (list its tools, list a site's pages, copy a page and a site), all against a small site served here.
 //   node check.mjs [path to lofting]     the built dist/lofting.mjs by default, or an installed copy's bin
-// The clipboard is left alone (LOFTING_CLIPBOARD=off): each copy is read back from the file it saves.
+// The clipboard is left alone (LOFTING_CLIPBOARD=off): each copy is read back from the file it saves. The anonymous
+// counts go to the site served here (LOFTING_COUNT_URL), not lofting.dev, and are checked there, off switches included.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -16,6 +17,8 @@ import { cfHtml, clipboardCommands } from './src/clipboard.mjs';
 const here = new URL('.', import.meta.url).pathname;
 const bin = resolve(process.argv[2] ?? `${here}dist/lofting.mjs`);
 const env = { ...process.env, LOFTING_CLIPBOARD: 'off' };
+delete env.LOFTING_NO_COUNT;
+delete env.DO_NOT_TRACK;
 
 // Windows' HTML format: the offsets in its header point at the HTML and at the copy itself, in bytes.
 const html = '<meta charset="utf-8"><span>Café</span>';
@@ -41,13 +44,21 @@ console.log('clipboard commands: as expected');
 // A small site with no sitemap: a home page linking to the others, three pages of one kind, and a masked picture.
 const PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#c00"/></svg>';
 const page = (title, body) => `<!doctype html><title>${title}</title><nav><a href="/">Home</a> <a href="/about">About</a> <a href="/products/a">A</a> <a href="/products/b">B</a> <a href="/products/c">C</a></nav><main>${body}</main>`;
-const server = createServer((req, res) => {
+const counts = [];
+const server = createServer(async (req, res) => {
+  if (req.url === '/count') {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    counts.push(JSON.parse(body));
+    return res.writeHead(204).end();
+  }
   if (req.url === '/pic.svg') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end(PIC);
   const body = { '/': page('Lofting check', '<h1>Hello from Lofting</h1><button class="MuiButton-root">Go</button><img src="/pic.svg" style="mask-image: linear-gradient(black, transparent)"><div style="position:fixed;bottom:0">We use cookies. <button>Accept</button></div>'), '/about': page('About', '<h1>About us</h1>') }[req.url] ?? (req.url.startsWith('/products/') ? page('Product', `<h1>Product ${req.url.slice(10)}</h1>`) : null);
   res.writeHead(body ? 200 : 404, { 'content-type': 'text/html' }).end(body ?? 'Not found');
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const site = `http://127.0.0.1:${server.address().port}/`;
+env.LOFTING_COUNT_URL = `${site}count`;
 const dir = mkdtempSync(join(tmpdir(), 'lofting-check-'));
 
 // A saved copy, decoded: Figma's snapshot, with every text in it.
@@ -65,7 +76,8 @@ const snapshotOf = (file) => {
 
 try {
   // Not execFileSync: the site is served from this process, which has to stay free to answer.
-  const run = async (...args) => (await promisify(execFile)(process.execPath, [bin, ...args], { env, maxBuffer: 1e8 })).stdout;
+  const runWith = async (more, ...args) => (await promisify(execFile)(process.execPath, [bin, ...args], { env: { ...env, ...more }, maxBuffer: 1e8 })).stdout;
+  const run = (...args) => runWith({}, ...args);
   assert.equal((await run('--version')).trim(), JSON.parse(readFileSync(`${here}package.json`, 'utf8')).version);
   assert.match(await run('--help'), /lofting mcp/);
   const out = join(dir, 'home.html');
@@ -75,6 +87,18 @@ try {
   assert.doesNotMatch(home.text, /We use cookies/, 'a cookie banner is left out');
   assert.ok(Object.keys(home.doc.assets).some((k) => k.startsWith('data:image/png')), 'the masked picture comes out as a picture of itself');
   console.log('command line: copies a page to a file');
+
+  // One count a copy, with nothing from the page; none at all with any of the off switches.
+  assert.equal(counts.length, 1);
+  const { seconds, ...sent } = counts[0];
+  assert.ok(seconds > 0 && sent.layers > 0);
+  assert.deepEqual(sent, { v: JSON.parse(readFileSync(`${here}package.json`, 'utf8')).version, browser: 'cli', ok: true, layers: sent.layers, components: 1, kits: ['MUI'], notes: 0 });
+  assert.doesNotMatch(JSON.stringify(counts[0]), /127\.0\.0\.1|Lofting check|Hello/);
+  await run(site, '--out', out, '--no-count');
+  await runWith({ LOFTING_NO_COUNT: '1' }, site, '--out', out);
+  await runWith({ DO_NOT_TRACK: '1' }, site, '--out', out);
+  assert.equal(counts.length, 1, 'no count with --no-count, LOFTING_NO_COUNT=1 or DO_NOT_TRACK=1');
+  console.log('command line: sends one count a copy, and none when switched off');
 
   const client = new Client({ name: 'lofting-check', version: '0' });
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [bin, 'mcp'], env, stderr: 'inherit' }));
@@ -100,6 +124,7 @@ try {
     const merged = snapshotOf(two.match(/Saved to (.+)$/m)[1]);
     assert.equal(merged.doc.root.childNodes.length, 2);
     assert.match(merged.text, /Hello from Lofting.*About us/);
+    assert.deepEqual(counts.slice(1).map((c) => [c.browser, c.ok, c.pages]), [['mcp', true, undefined], ['mcp', true, 2]]);
     const bad = await client.callTool({ name: 'copy_page', arguments: { url: 'file:///etc/hosts' } });
     assert.ok(bad.isError && /http:\/\/ or https:\/\//.test(bad.content[0].text));
     console.log('MCP server: lists its tools and a site\'s pages, copies a page and a site');

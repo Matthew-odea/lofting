@@ -1,6 +1,6 @@
 # Lofting: privacy policy
 
-Last updated 6 December 2026.
+Last updated 19 December 2026.
 
 Lofting is a browser extension, for Chrome and Firefox, that copies the page you're on to your clipboard as Figma layers.
 
@@ -59,8 +59,12 @@ a free copy of Google Fonts, at cdn.jsdelivr.net. It asks for each font by its f
 and sends nothing else from the page.
 
 **The command line and MCP server.** Lofting also comes as `npx lofting`, a command line and MCP server for AI tools. It
-sends no counts or other data anywhere. It opens the page you name, or that site's pages with `--site`, in Chrome on your
-computer, and the copy stays there.
+opens the page you name, or that site's pages with `--site`, in Chrome on your computer, and the copy stays there. After
+each copy it sends lofting.dev one anonymous count, like the extension's: whether the copy worked or what kind of error
+stopped it, how many layers it made, for the whole site how many pages, how many kinds of component and which UI
+libraries it recognised, how long it took, Lofting's version, and whether it ran from the command line or as an MCP
+server. It never sends the page's address, its title or anything on it, and nothing that tells one person from
+another. Turn the counts off with `--no-count`, or by setting `LOFTING_NO_COUNT=1` or `DO_NOT_TRACK=1`.
 
 **This website.** lofting.dev counts its visits with Cloudflare Web Analytics, which sets no cookies and doesn't follow
 you to other sites. Its home page has a demo film from YouTube. The page loads nothing from YouTube until you press

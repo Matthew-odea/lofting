@@ -17,19 +17,25 @@ Options:
   --width <px>     the browser window's width (default 1440)
   --out <file>     save the copy to an HTML file instead of the clipboard
   --copy           with --out, put it on the clipboard as well
+  --no-count       send no anonymous count (also LOFTING_NO_COUNT=1 or DO_NOT_TRACK=1)
   --help           show this
   --version        show the version
 
 It opens the page in the Google Chrome on this computer, without your logins: for a page behind a login, use the
-Lofting browser extension (https://lofting.dev). Lofting sends no counts or other data anywhere.`;
+Lofting browser extension (https://lofting.dev).
+
+After each copy, Lofting sends lofting.dev one anonymous count: whether it worked, how many layers and pages, which UI
+libraries it recognised, how long it took, and Lofting's version. Never the page's address or anything on it. Turn it
+off with --no-count, LOFTING_NO_COUNT=1 or DO_NOT_TRACK=1. More at https://lofting.dev/privacy/`;
 
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { site: { type: 'boolean' }, pages: { type: 'string' }, width: { type: 'string' }, out: { type: 'string' }, copy: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' } },
+    options: { site: { type: 'boolean' }, pages: { type: 'string' }, width: { type: 'string' }, out: { type: 'string' }, copy: { type: 'boolean' }, 'no-count': { type: 'boolean' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' } },
   });
   if (values.version) return console.log(VERSION);
-  if (positionals[0] === 'mcp') return (await import('./mcp.mjs')).serve();
+  const count = !values['no-count'];
+  if (positionals[0] === 'mcp') return (await import('./mcp.mjs')).serve(count && 'mcp');
   if (values.help || positionals.length !== 1) {
     console.log(HELP);
     return void (process.exitCode = values.help ? 0 : 1);
@@ -39,7 +45,7 @@ async function main() {
     if (!/^\d+$/.test(v) || +v < 1) throw new Error(`--${name} takes a whole number, not "${v}".`);
     return +v;
   };
-  const options = { site: !!values.site, pages: number(values.pages, 'pages', 10), width: number(values.width, 'width', 1440), progress: (t) => console.error(t) };
+  const options = { site: !!values.site, pages: number(values.pages, 'pages', 10), width: number(values.width, 'width', 1440), progress: (t) => console.error(t), count: count && 'cli' };
   const url = checkUrl(positionals[0]);
   const started = performance.now();
   console.error(options.site ? `Finding the pages of ${new URL(url).host}…` : `Copying ${url}…`);

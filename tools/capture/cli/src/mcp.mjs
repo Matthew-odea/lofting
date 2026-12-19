@@ -32,18 +32,19 @@ async function answer(url, options) {
 
 const failed = (err) => ({ isError: true, content: [{ type: 'text', text: String(err?.message ?? err) }] });
 
-export async function serve() {
+// count: 'mcp', or false when started with --no-count (run.mjs's count()).
+export async function serve(count) {
   const server = new McpServer({ name: 'lofting', version: VERSION });
   server.registerTool('copy_page', {
     title: 'Copy a page into Figma',
     description: `Opens a web page in a headless Chrome and copies it as Figma layers, named after its UI components (MUI, shadcn/ui and others). ${PASTE} Pages behind a login can't be reached: the browser isn't signed in.`,
     inputSchema: { url: z.string().describe('The page, starting with http:// or https://'), width: z.number().int().min(320).max(3840).optional().describe('The browser window width in pixels (default 1440)') },
-  }, ({ url, width }) => answer(url, { width }).catch(failed));
+  }, ({ url, width }) => answer(url, { width, count }).catch(failed));
   server.registerTool('copy_site', {
     title: 'Copy a whole site into Figma',
     description: `Finds a site's pages (its sitemap, else its links), keeps one page of each kind with the home page first, and copies them as one paste: a frame per page, side by side, named by its address. ${PASTE} Use list_site_pages first to see which pages it would copy.`,
     inputSchema: { url: z.string().describe("The site's address, starting with http:// or https://"), pages: z.number().int().min(1).max(50).optional().describe('How many pages to copy (default 10)') },
-  }, ({ url, pages }) => answer(url, { site: true, pages }).catch(failed));
+  }, ({ url, pages }) => answer(url, { site: true, pages, count }).catch(failed));
   server.registerTool('list_site_pages', {
     title: "List a site's pages",
     description: 'Lists the pages copy_site would pick from, in its order: one of each kind, home first, each with a label saying how many pages share its template. Copies nothing.',
