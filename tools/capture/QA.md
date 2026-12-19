@@ -46,6 +46,10 @@ Fixed, each with a case in `check-native.mjs`'s page that its snapshot checks:
   - The charts on MUI's dashboard, drawn as pictures because of their clips inside clips, had serif labels: the picture's copy kept paint but not fonts. It keeps them now, falling back to the font's generic family, since a picture can't load web fonts.
   - The marketing template's background photo, pinned top left, came out centred: Figma ignores `object-position`. Off centre, the photo is now sized and placed in a box that clips it. Marketing page 13.3 to 1.6.
   - Still different: the blog template loads random photos on each visit (mean 9.3), and clamped text has no "…" (below).
+- **Two faults found testing the Copy to Figma button** (19 Dec), both in `snapshot.mjs`, checked against Figma's own `capture.js` and in pastes into Figma in Chrome:
+  - Text in an `<input>` with no `type` attribute pasted empty, its value and its placeholder both: Figma's import draws them only when told the input's type, which Figma's capture always gives. The snapshot now gives it. A password field's value no longer goes in at all (Figma's capture leaves it out too): MUI's text field page pasted a typed password as plain text. Textareas were already drawn.
+  - A rotated, scaled or skewed box went in at its bounding box, and Figma then ignored its transform: a checkbox tick drawn as a rotated `::after` with two borders pasted as an L, and MUI's open sidebar section's chevron pointed right. Each such box now goes in as Figma's capture gives it: its own size and place, the corners it's drawn at (`quad`), and what's inside it in its untransformed space. A translation alone stays at its bounding box, where Figma already drew it right; 3D transforms are unchanged.
+  - Mean difference: a test page of text fields and ticks 2.6 to 1.5; MUI's checkbox page 2.8 to 2.8 (its chevron now right); MUI's text field page, with text typed into its fields, 3.5 to 3.4.
 - **"Copy part of the page"** (0.3.3): Wikipedia's infobox alone pasted as a 310 x 793 frame, mean 4.5 against a screenshot of the element.
 
 ## The Chrome extension (11 Nov 2026)
