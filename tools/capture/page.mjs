@@ -926,6 +926,13 @@ export const prepare = async ([fontNames, locale]) => {
       // The symbol pass above only sees text nodes: a tick in a ::before drew as "v" (lofting.dev's table).
       const symbolFamily = [IN_SYMBOLS, IN_SYMBOLS_2].findIndex((set) => copy.textContent && [...copy.textContent].every((c) => set.test(c)));
       if (symbolFamily >= 0) copy.style.fontFamily = `"Noto Sans Symbols${symbolFamily ? ' 2' : ''}", ${style.fontFamily}`;
+      // Figma ignores clip-path, so a tick cut from a square by a polygon (daisyUI's checkbox) drew as the whole
+      // square. Draw the polygon instead, in the square's colour.
+      const corners = /^polygon\(([\d.%\s,]+)\)$/.exec(style.clipPath)?.[1];
+      if (corners && !copy.textContent && style.backgroundImage === 'none') {
+        Object.assign(copy.style, { clipPath: 'none', backgroundColor: 'transparent', boxShadow: 'none' });
+        copy.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="display:block;width:100%;height:100%"><polygon points="${corners.replace(/%/g, '')}" fill="${style.backgroundColor}"/></svg>`;
+      }
       copy.dataset.pseudo = `::${which}`;
       if (ring(style)) copy.dataset.ring = ring(style);
       if (fade(style)) copy.dataset.mask = fade(style);
@@ -945,16 +952,27 @@ export const prepare = async ([fontNames, locale]) => {
   const reverted = [];
   for (const [el, pair] of copies) {
     const was = boxes(el);
+    // What's inside an <input> isn't drawn, so a ::before copied there went nowhere: daisyUI's ticks and its toggles'
+    // knobs, so its checkboxes came out unticked and its toggles off. A box with the input's styles stands in for it.
+    let host = el;
+    if (el instanceof HTMLInputElement && /^(checkbox|radio)$/.test(el.type)) {
+      host = document.createElement('figma-input');
+      const style = getComputedStyle(el);
+      for (const prop of style) host.style.setProperty(prop, style.getPropertyValue(prop));
+      el.before(host); // not after: the page's styles may show what follows a checked input (daisyUI's tabs)
+      el.style.setProperty('display', 'none', 'important');
+    }
     for (const { which, copy } of pair) {
       el.setAttribute(`data-no-${which}`, '');
-      if (which === 'before') el.prepend(copy);
-      else el.append(copy);
+      if (which === 'before') host.prepend(copy);
+      else host.append(copy);
     }
-    const now = boxes(el);
+    const now = boxes(host);
     if (now.length === was.length && now.every((v, i) => Math.abs(v - was[i]) < 0.5)) {
       for (const { copy } of pair) if (copy.style.maskImage !== 'none') await maskIcon(copy);
       continue;
     }
+    if (host !== el) (host.remove(), el.style.removeProperty('display'));
     for (const { which, copy } of pair) {
       copy.remove();
       el.removeAttribute(`data-no-${which}`);
