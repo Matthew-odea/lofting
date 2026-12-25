@@ -104,7 +104,7 @@ h2.next { margin-top: 128px; }
 
 /* Home, lower half: the comparison in a card with our column marked, then blocks of colour, so it isn't a run of headings and paragraphs. */
 .block { border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); color: #14161a; }
-.block a { color: #1f5eff; }
+.block a { color: #14161a; } /* blue was 3.1 to 3.5:1 on these colours; the text colour is 10.8:1 or more, and the underline marks the link */
 /* The comparison: our column is a raised yellow card, and each answer is a mark with a few words. */
 .scroll { padding: 28px 0 10px; }
 .scroll .compare { margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 860px; font-size: 15px; }
