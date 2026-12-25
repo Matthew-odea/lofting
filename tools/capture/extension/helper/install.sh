@@ -8,8 +8,9 @@ set -e
 NAME=dev.lofting.capture_clipboard
 HOME_DIR="$HOME/Library/Application Support/Lofting Capture"
 here=${0:A:h}
-# Chrome, Chrome Beta and Chromium, and the debug profile cdp.py drives.
-hosts=("$HOME/Library/Application Support/Google/Chrome" "$HOME/Library/Application Support/Google/Chrome Beta" "$HOME/Library/Application Support/Chromium" "$HOME/.chrome-debug-profile")
+# Each browser's own folder, where it looks for NativeMessagingHosts/: Chrome, Chrome Beta, Chromium, Arc, Edge, Brave and Vivaldi.
+S="$HOME/Library/Application Support"
+hosts=("$S/Google/Chrome" "$S/Google/Chrome Beta" "$S/Chromium" "$S/Arc/User Data" "$S/Microsoft Edge" "$S/BraveSoftware/Brave-Browser" "$S/Vivaldi")
 
 if [[ $1 == --remove ]]; then
   for h in $hosts; do rm -f "$h/NativeMessagingHosts/$NAME.json"; done
@@ -67,8 +68,10 @@ fi
 HELPER
 chmod +x "$HOME_DIR/capture-clipboard"
 origins=$(printf '"chrome-extension://%s/",' $ids)
+written=0
 for h in $hosts; do
   [[ -d $h ]] || continue
+  written=$((written + 1))
   mkdir -p "$h/NativeMessagingHosts"
   cat > "$h/NativeMessagingHosts/$NAME.json" <<EOF
 {
@@ -80,4 +83,9 @@ for h in $hosts; do
 }
 EOF
 done
+if (( ! written )); then
+  rm -rf "$HOME_DIR"
+  echo "Found none of the browsers the helper works with (Chrome, Chromium, Arc, Edge, Brave, Vivaldi), so nothing was installed." >&2
+  exit 1
+fi
 echo "Installed the helper for extension ${ids[*]}. Captures now paste as your Figma library's components in the desktop app too."
