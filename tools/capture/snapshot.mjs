@@ -235,7 +235,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const range = document.createRange();
     range.setStart(nodes[0], 0);
     range.setEnd(nodes.at(-1), nodes.at(-1).length);
-    if (!shows(range.getBoundingClientRect())) return null;
+    if (!shows(range.getBoundingClientRect())) {
+      // A space alone between two inline boxes, which the line broke at, draws nothing; left out, Figma joined the boxes'
+      // words ("of typetextarea" beside Naive UI's inline code, a link's on Shoelace). A plain space, which Figma can break at.
+      const [a, b] = [nodes[0].previousSibling, nodes.at(-1).nextSibling].map((n) => [...(n?.getClientRects?.() ?? [])].filter((r) => r.width > 0));
+      if (nodes.some((n) => n.data.trim()) || !a.length || !b.length || !(b[0].top > a.at(-1).top + 2)) return null;
+      const end = a.at(-1);
+      font(cs);
+      return lined({ nodeType: 3, id: id(), text: ' ', rect: rectOf(new DOMRect(end.right, end.top, 0, end.height)), lineCount: 1 }, [end]);
+    }
     const boxes = [...range.getClientRects()].filter((r) => r.width > 0);
     const lines = new Set(boxes.map((r) => Math.round(r.top + r.height / 2)));
     font(cs);
@@ -422,7 +430,11 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // What shows inside a web component is in its shadow root, and a slot there shows what the page put in it, as
     // Figma's own capture reads them: MDN's menus, search and examples are web components, and came out empty.
     const shown = el instanceof HTMLSlotElement && el.getRootNode() instanceof ShadowRoot && el.assignedNodes().length ? el.assignedNodes() : (el.shadowRoot ?? el).childNodes;
+    // A closed <details> still lays out what it hides, so Chrome measures it, and it drew over the text below (Element
+    // Plus, Material Web): only its summary shows.
+    const summary = el instanceof HTMLDetailsElement && !el.open && el.querySelector(':scope > summary');
     for (const child of shown) {
+      if (summary !== false && child !== summary) continue;
       if (child.nodeType === Node.TEXT_NODE) {
         run.push(child);
         continue;

@@ -8,6 +8,8 @@ import { create as fontkitCreate } from 'fontkit';
 
 // Every element in the body, and inside web components (open shadow roots) too, which document.querySelectorAll
 // doesn't reach: MDN's menus, search and examples are web components, and missed every fix below.
+export const OWN_TAGS = ['figma-pseudo', 'figma-symbol', 'figma-input'];
+
 const everyElement = (root = document.body) => {
   const out = [];
   for (const el of root.querySelectorAll('*')) out.push(el, ...(el.shadowRoot ? everyElement(el.shadowRoot) : []));
@@ -20,7 +22,7 @@ const everyElement = (root = document.body) => {
 export const scrollToTop = (within) => {
   const root = within ? document.querySelector(within) : document.documentElement;
   if (!within) scrollTo(0, 0);
-  for (const el of root ? [root, ...root.querySelectorAll('*')] : []) if (el.scrollTop || el.scrollLeft) el.scrollTo({ top: 0, left: 0, behavior: 'instant' }); // not glided there by scroll-behavior: smooth
+  for (const el of root ? [root, ...everyElement(root)] : []) if (el.scrollTop || el.scrollLeft) el.scrollTo({ top: 0, left: 0, behavior: 'instant' }); // not glided there by scroll-behavior: smooth
 };
 
 // How much more the page, or the box `within` names, would need to show without scrolling: the most any panel scrolls.
@@ -33,7 +35,7 @@ export const overflow = (within) => {
 // The most any panel inside `root` scrolls, leaving out the page's own scroll.
 export const panelOverflow = (root = document.documentElement) => {
   let most = 0;
-  for (const el of [root, ...root.querySelectorAll('*')]) {
+  for (const el of [root, ...everyElement(root)]) { // panels inside web components too
     if (el === document.documentElement || el === document.scrollingElement) continue;
     const style = getComputedStyle(el);
     // A closed menu can be a 0px, hidden box that still reports its contents' scrollHeight.
@@ -49,7 +51,7 @@ export const findIcons = (pattern) => {
   for (const el of everyElement()) {
     const style = getComputedStyle(el);
     const name = el.textContent.trim();
-    if (el.children.length || !name || !new RegExp(pattern).test(style.fontFamily)) continue;
+    if (el.children.length || !name || style.display === 'none' || !new RegExp(pattern).test(style.fontFamily)) continue; // not a web component's <style>
     const family = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
     el.dataset.icon = name;
     el.dataset.iconKey = [family, /"FILL" 1/.test(style.fontVariationSettings) ? 1 : 0, name].join('|');
@@ -92,7 +94,7 @@ export const findIcons = (pattern) => {
 // Swap each icon findIcons marked for its glyph. Returns the icons it couldn't draw.
 export const placeIcons = (glyphs) => {
   const missing = new Set();
-  for (const el of document.querySelectorAll('[data-icon-key]')) {
+  for (const el of everyElement().filter((e) => e.dataset?.iconKey)) { // in shadow roots too (Material Web's top bar)
     const glyph = glyphs[el.dataset.iconKey];
     if (!glyph) {
       missing.add(el.dataset.icon);
@@ -140,6 +142,9 @@ export const placeIcons = (glyphs) => {
 // - Fonts, SVG, list markers, canvases and more, each explained where it's done.
 // Returns the pseudo-elements left out because copying them moved something.
 export const prepare = async ([fontNames, locale]) => {
+  // Our own tags are custom-element names, which a page's ":not(:defined) { opacity: 0 }" hid, with what's in them:
+  // Shoelace's list bullets and emoji. Defined, they show. The extension's world has no registry: its worker does this.
+  for (const tag of OWN_TAGS) if (globalThis.customElements && !customElements.get(tag)) customElements.define(tag, class extends HTMLElement {});
   // React puts an empty comment between a bold run and the text after it ("<b>X.</b> <!-- -->See all…"). The
   // converter splits text that starts mid-line only when the node before it shares the line, and a comment shares
   // none, so the rest of the sentence was drawn from the line's start, over the bold run.
@@ -692,13 +697,17 @@ export const prepare = async ([fontNames, locale]) => {
     o.dataset.pseudo = `::${el.tagName.toLowerCase()}`;
     o.style.cssText = `position:absolute;left:0;top:0;margin:0;width:${box.width}px;height:${box.height}px;box-sizing:border-box;pointer-events:none;${css}`;
     o.innerHTML = html;
-    el.after(o);
+    el.before(o); // not after: the page's "input:checked + label" rules style what follows it (Shopify Dawn's pills)
     const at = o.getBoundingClientRect();
     o.style.left = `${box.left - at.left}px`;
     o.style.top = `${box.top - at.top}px`;
   };
   const textCss = (s) => `display:flex;align-items:center;font-style:${s.fontStyle};font-weight:${s.fontWeight};font-size:${s.fontSize};font-family:${s.fontFamily};letter-spacing:${s.letterSpacing};color:${s.color};padding:0 ${parseFloat(s.paddingRight) + parseFloat(s.borderRightWidth)}px 0 ${parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth)}px`;
-  const shown = (el) => el.getBoundingClientRect().width && el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  // Not one hidden for screen readers only, 1px or clipped to nothing (Dawn's and Bootstrap's buttons drawn from labels).
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1 && getComputedStyle(el).clip !== 'rect(0px, 0px, 0px, 0px)' && el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  };
   // A ring with an offset (Tailwind's ring-offset) is two plain rings, the offset colour under the ring colour. The
   // converter made the wider one a stroke as wide as both, covering the gap (oral-student 9-camera-revoked, the
   // written answer on 3-timeout-sent). Draw the ring as a box of its own round the element, gap and all, and drop

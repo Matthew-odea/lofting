@@ -186,6 +186,11 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
   <style>.dcheck{appearance:none;display:inline-grid;place-content:center;width:16px;height:16px;border:1px solid #000}.dcheck:checked::before{content:"";width:8px;height:8px;background:#000;clip-path:polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%)}#shown{display:none}.dcheck:checked + #shown{display:block}</style>
   <input type="checkbox" class="dcheck" checked><div id="shown">Shown after a checked box</div>
+  <p id="lone" style="width:130px"><code>alpha</code> <code>betabeta</code> <a href="#">gamma</a></p>
+  <style>.undef :not(:defined), .undef :not(:defined) * { opacity: 0 }</style><ul class="undef"><li id="dot">Dotted ✓</li></ul>
+  <style>.pill input:checked + label { background: rgb(17, 34, 51); border-radius: 40px }</style>
+  <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
+  <icon-host></icon-host><scroll-host></scroll-host>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -199,6 +204,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <dialog id="upper" style="width:200px;height:100px;border:0">Upper modal <button>Close</button></dialog>
 <script>
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
+customElements.define('icon-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span style="font:24px \\'Material Symbols Outlined\\'">menu</span>'; } });
+customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><p>Panel foot</p></div>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
 document.getElementById('typed').value = 'Typed after load'; document.getElementById('pass').value = 'secret';
 document.getElementById('modal').showModal(); document.getElementById('upper').showModal(); document.querySelector('#upper button').focus({ focusVisible: true })</script>`);
@@ -500,5 +507,16 @@ function checkSnapshot(html) {
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];
   if (!ticked?.childNodes.some((c) => c.childNodes?.some((d) => /<polygon/.test(d.content ?? '')))) fail(`a checkbox's ::before tick (cut by a clip-path polygon) isn't drawn, so daisyUI's checkboxes come out unticked: ${JSON.stringify(ticked)?.slice(0, 300)}`);
   if (!/Shown after a checked box/.test(words)) fail('what the page shows after a checked input went missing, so daisyUI\'s tab content was lost');
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, pictures from another site (one gone from the cache), WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before a scaled sprite symbol and a ticked ::before checkbox');
+  // Fixes from the gallery's second batch (QA.md, 25 Dec 2026).
+  if (plain(textOf(byId('lone') ?? {})) !== 'alpha betabeta gamma') fail(`a space alone between two inline boxes, where the line broke, was lost, so Figma joins their words (Naive UI, Shoelace): "${plain(textOf(byId('lone') ?? {}))}"`);
+  if (/Hidden/.test(textOf(byId('det') ?? {}))) fail('a closed <details> copied what it hides, which Figma draws over the text below (Element Plus, Material Web)');
+  const dot = byId('dot');
+  if (!dot?.childNodes.some((c) => c.tag === 'FIGMA-PSEUDO' && c.styles.opacity !== '0') || all.some(([n, up]) => up.includes(dot) && n.tag === 'FIGMA-SYMBOL' && n.styles.opacity === '0')) fail("a page's :not(:defined) rule hid our own list bullet or symbol (Shoelace)");
+  const pill = byId('pill');
+  if (pill?.styles.backgroundColor !== 'rgb(17, 34, 51)' || all.find(([n]) => n === pill)?.[1].at(-1).childNodes.some((c) => c.tag === 'FIGMA-PSEUDO')) fail(`a label styled by "input:checked + label" lost its pill, or its hidden radio was drawn (Shopify Dawn): ${pill?.styles.backgroundColor}`);
+  if (!all.some(([n]) => n.owningReactComponent === 'Icon / menu' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Material Symbols icon inside a web component isn't drawn (Material Web's top bar)");
+  const spanel = byId('spanel');
+  const foot = all.find(([n]) => n.nodeType === 3 && n.text === 'Panel foot')?.[0];
+  if (!spanel || !foot || foot.rect.y + foot.rect.height > spanel.rect.y + spanel.rect.height + 1) fail(`a scroll panel inside a web component wasn't grown, so what's below its fold is cut off (Material Web): ${JSON.stringify([spanel?.rect, foot?.rect])}`);
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, pictures from another site (one gone from the cache), WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before a scaled sprite symbol and a ticked ::before checkbox, a lone wrapped space, a closed details, bullets under :not(:defined), a pill label after a hidden radio, and an icon and a scroll panel in shadow DOM');
 }
