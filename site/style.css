@@ -8,18 +8,18 @@
 body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.55 "IBM Plex Sans", sans-serif; }
 main, header, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 .home main, .home header, .home footer { max-width: 1000px; }
-header { display: flex; align-items: center; gap: 10px; padding-top: 24px; padding-bottom: 24px; }
+header { display: flex; align-items: center; gap: 10px; padding-top: 18px; padding-bottom: 18px; }
 header img { width: 28px; height: 28px; }
 header a { color: inherit; text-decoration: none; font-weight: 600; }
 header nav { margin-left: auto; display: flex; gap: 24px; font-size: 16px; }
 header nav a { font-weight: 400; color: var(--soft); }
-h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-h1 { font-size: clamp(34px, 6vw, 48px); margin: 24px 0 16px; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 56px); margin: 32px 0 20px; letter-spacing: -0.03em; line-height: 1.04; }
 h2 { font-size: clamp(28px, 5vw, 38px); margin: 96px 0 12px; }
 h3 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
-p, li { color: var(--soft); }
+p, li { color: var(--soft); text-wrap: pretty; }
 strong { color: var(--fg); font-weight: 600; }
-a { color: var(--accent); }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--faint); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
 @media (max-width: 560px) { code { white-space: normal; overflow-wrap: anywhere; } } /* a long command would widen the page on a phone */
 footer { border-top: 1px solid var(--faint); margin-top: 96px; padding-top: 20px; padding-bottom: 48px; font-size: 14px; color: var(--soft); }
@@ -180,3 +180,67 @@ footer .langs [aria-current] { color: var(--fg); font-weight: 600; text-decorati
 :lang(ja) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
 :lang(ko) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
 @media (max-width: 480px) { header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; } } /* the nav is wider than a 360px phone in English too */
+
+/* Design pass (25 Dec 2026), on top of the look above: a faint dot grid like Figma's canvas behind the top of every page, a header that stays while you scroll, prose at reading width, the home page's proof row and closing band, and quiet motion that is off for anyone who asks for less. */
+html { scroll-padding-top: 88px; }
+body { position: relative; }
+body::before { content: ""; position: absolute; inset: 0 0 auto; height: 720px; z-index: -1; pointer-events: none; background: radial-gradient(circle, rgba(20, 22, 26, .14) 1px, transparent 1.5px) 0 0 / 22px 22px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* The header sticks on wider screens, and gets its white bar (the full width of the window) only once the page has scrolled. */
+@media (min-width: 561px) {
+  header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .97); box-shadow: 0 0 0 100vmax rgb(255 255 255 / .97), 0 1px 0 100vmax var(--faint); clip-path: inset(0 -100vmax -1px); }
+  @supports (animation-timeline: scroll()) { header { animation: bar linear both; animation-timeline: scroll(); animation-range: 0 96px; } }
+}
+@keyframes bar { from { background: transparent; box-shadow: 0 0 0 100vmax transparent, 0 1px 0 100vmax transparent; } }
+
+/* Paragraphs and lists stop at about 75 characters; pictures and tables keep the full width. */
+.home main > :is(p, ul, ol):not(.more, .film-note), .home main > section:not(.block, .hero, .cta) > :is(p, ul, ol) { max-width: 720px; }
+@media (min-width: 561px) { .home main > h1 + p { font-size: 20px; } }
+@media (max-width: 560px) { .three.four { grid-template-columns: 1fr; } } /* two columns of small panes were 160px wide on a phone */
+footer { line-height: 2; }
+footer a { color: var(--soft); text-decoration-color: rgba(85, 91, 102, .4); }
+footer a:hover { color: var(--fg); text-decoration-color: currentColor; }
+
+/* Home: a bigger opening, and real numbers under the buttons. */
+.hero { padding-top: 56px; }
+.hero h1 { font-size: clamp(48px, 10vw, 84px); letter-spacing: -0.025em; }
+.hero p { text-wrap: balance; }
+.proof { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 640px; margin: 32px auto 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; }
+.proof li { padding: 0 16px; }
+.proof li + li { border-left: 2px solid var(--faint); }
+.proof b { display: block; margin-bottom: 4px; font: 700 26px/1.1 "Bricolage Grotesque", sans-serif; color: var(--fg); }
+.proof b span { color: #e0a800; } /* the star; decorative, the words beside it say the rating */
+.proof a { color: inherit; text-decoration-color: rgba(85, 91, 102, .35); }
+.proof a:hover { text-decoration-color: currentColor; }
+@media (max-width: 480px) { .proof li { padding: 0 8px; } .proof b { font-size: 22px; } }
+
+/* The shots on a coloured canvas: the home stage, the pair at the top of comparison pages, and the closing band. */
+.stage, .windows.pair-shots, .cta { background-image: radial-gradient(circle, rgba(20, 22, 26, .2) 1px, transparent 1.5px); background-size: 22px 22px; }
+.windows.pair-shots { margin-top: 40px; padding: 40px 36px 48px; background-color: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); }
+.pair-shots figure { box-shadow: 6px 6px 0 var(--edge); }
+.cta { margin-top: 96px; padding: 56px 24px 60px; text-align: center; background-color: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); color: #14161a; }
+.cta img { width: 72px; height: 72px; }
+.cta h2 { max-width: 640px; margin: 16px auto 0; }
+.cta .button { margin: 28px 6px 0; }
+.cta small { display: block; margin-top: 16px; font-size: 15px; }
+@media (max-width: 760px) { .windows.pair-shots { padding: 24px 16px 32px; } .cta { padding: 40px 16px 44px; } }
+
+/* Gallery cards lift a little under the pointer. */
+.posts figure { transition: translate .15s, box-shadow .15s; }
+.posts a:hover figure { translate: 0 -3px; box-shadow: 0 9px 0 var(--edge); }
+
+/* Motion. Sections rise a little as they scroll in (where the browser can tie animation to scrolling), and on the home page the two windows settle, the arrow draws itself and the toast pops in. None of it runs for anyone who has asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :is(.three > div, .windows figure, .block, .film, .cta, .posts article, .feature, .scroll) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+  .stage figure { animation: settle .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .stage figure + figure { animation-delay: .12s; }
+  .arrow path { stroke-dasharray: 220; animation: draw .7s .45s ease-out both; }
+  .toast { animation: pop .45s .85s cubic-bezier(.3, 1.5, .5, 1) both; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes settle { from { opacity: 0; translate: 0 36px; } }
+@keyframes draw { from { stroke-dashoffset: 220; } }
+@keyframes pop { from { opacity: 0; scale: .6; } }
