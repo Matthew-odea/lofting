@@ -6,6 +6,10 @@ import { composeClipboardHtml, encodeFigmaData } from '@figit/fig-kiwi';
 import { recognise, linked } from './components.mjs';
 import { create as fontkitCreate } from 'fontkit';
 
+// A file the page uses, refused if it isn't there (a 404 sent an HTML error page as a picture) or doesn't finish in 15
+// seconds (a live MJPEG stream never does, and held the copy until it timed out with the page rewritten).
+export const fetchFile = (url) => fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r : Promise.reject(new Error(`${r.status} ${url}`))));
+
 // Every element in the body, and inside web components (open shadow roots) too, which document.querySelectorAll
 // doesn't reach: MDN's menus, search and examples are web components, and missed every fix below.
 const everyElement = (root = document.body) => {
@@ -349,7 +353,7 @@ export const prepare = async ([fontNames, locale]) => {
         const [head, body] = [src.slice(0, src.indexOf(',')), src.slice(src.indexOf(',') + 1)];
         return /;base64$/.test(head) ? atob(body) : decodeURIComponent(body);
       };
-      svgFiles.set(src, src.startsWith('data:') ? data() : fetch(src).then((r) => (r.ok ? r.text() : '')));
+      svgFiles.set(src, src.startsWith('data:') ? data() : fetchFile(src).then((r) => r.text(), () => ''));
     }
     return svgFiles.get(src);
   };
@@ -400,7 +404,7 @@ export const prepare = async ([fontNames, locale]) => {
     const [file, id] = (use.getAttribute('href') ?? use.getAttribute('xlink:href') ?? '').split('#');
     let ref = null;
     try {
-      const doc = file ? await (sprites[file] ??= fetch(new URL(file, location.href)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : document;
+      const doc = file ? await (sprites[file] ??= fetchFile(new URL(file, location.href)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : document;
       ref = id && doc.getElementById(id);
     } catch {} // a sprite sheet on another site that won't let the page fetch it
     if (!ref) continue;
@@ -1067,7 +1071,7 @@ export const bakeImageFilters = async () => {
     const { filter } = getComputedStyle(img);
     if (filter === 'none' || !img.currentSrc) continue;
     try {
-      const bitmap = await createImageBitmap(await (await fetch(img.currentSrc)).blob());
+      const bitmap = await createImageBitmap(await (await fetchFile(img.currentSrc)).blob());
       const canvas = Object.assign(document.createElement('canvas'), { width: bitmap.width, height: bitmap.height });
       const context = canvas.getContext('2d');
       context.filter = filter;
@@ -1250,7 +1254,7 @@ export const convert = async ([frameName, windowOnly]) => {
     // page came to 6.6MB and never landed in Figma. Keep each picture at the size it's shown (the render is
     // compared 1:1), as a JPEG unless it has transparency.
     imageLoader: async ({ src }) => {
-      const blob = await (await fetch(src)).blob();
+      const blob = await (await fetchFile(src)).blob();
       try {
         const bitmap = await createImageBitmap(blob);
         const shown = [...document.images].filter((i) => i.currentSrc === src || i.src === src).map((i) => i.getBoundingClientRect());

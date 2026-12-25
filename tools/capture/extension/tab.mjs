@@ -3,6 +3,7 @@
 // screenshots, then after().
 import { create } from 'fontkit';
 import * as steps from '../page.mjs';
+import { fetchFile } from '../page.mjs';
 import { crop, snapshot, snapshotHtml } from '../snapshot.mjs';
 import { recognise } from '../components.mjs';
 import { fontFamily, ICON_FONT, iconGlyphs } from '../fonts.mjs';
@@ -21,7 +22,7 @@ async function pageFonts(families) {
     } catch {
       try {
         const copy = new CSSStyleSheet();
-        copy.replaceSync(await (await fetch(sheet.href)).text());
+        copy.replaceSync(await (await fetchFile(sheet.href)).text());
         list = copy.cssRules;
       } catch {
         return; // another site's stylesheet that it won't share
@@ -42,7 +43,7 @@ async function pageFonts(families) {
   const iconFonts = [];
   await Promise.all([...urls].map(async ([url, family]) => {
     try {
-      const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+      const bytes = new Uint8Array(await (await fetchFile(url)).arrayBuffer());
       const font = create(bytes);
       fontNames[new URL(url).pathname.split('/').pop()] = fontFamily(font);
       if (ICON_FONT.test(font.familyName) || families.has(family)) iconFonts.push({ familyName: font.familyName, family, bytes, url });
@@ -183,7 +184,8 @@ export function pick() {
     const swallow = (e) => (e.preventDefault(), e.stopImmediatePropagation());
     const on = {
       mousemove: (e) => {
-        const el = document.elementFromPoint(e.clientX, e.clientY);
+        let el = document.elementFromPoint(e.clientX, e.clientY);
+        if (el === document.documentElement) el = document.body; // below a short body
         if (el && el !== at && !el.closest('[data-capture-cover]')) (trail.length = 0), show(el);
       },
       click: (e) => (swallow(e), at && end(at)),
@@ -192,7 +194,7 @@ export function pick() {
         swallow(e);
         if (e.key === 'Escape') end(null);
         if (e.key === 'Enter' && at) end(at);
-        if (e.key === 'ArrowUp' && at?.parentElement) trail.push(at), show(at.parentElement);
+        if (e.key === 'ArrowUp' && at?.parentElement && at !== document.body) trail.push(at), show(at.parentElement); // <html> isn't drawn as a box crop() can find
         if (e.key === 'ArrowDown' && trail.length) show(trail.pop());
       },
       scroll: () => at && show(at),
@@ -226,11 +228,14 @@ export async function after([frameName, layers, library, tag = true]) {
   return { html: ours?.html ?? null, instances: ours?.instances ?? [], snapshot: snapshotHtml(doc), unfetched: doc.unfetched, components: doc.components, layers: doc.count, missing, reverted: [...new Set(reverted)] };
 }
 
+// The page's elements, or the picked part's.
+const inScope = () => (picked ? [picked, ...picked.querySelectorAll('*')] : [...document.querySelectorAll('*')]);
+
 // The UI-library components on the page ("Button", "Chip"), for the worker to find a Figma library that has them.
-export const componentNames = () => [...new Set([...document.querySelectorAll('*')].map((el) => recognise(el)?.name).filter(Boolean))];
+export const componentNames = () => [...new Set(inScope().map((el) => recognise(el)?.name).filter(Boolean))];
 
 // The UI libraries the page is built with ("MUI"), for the worker's anonymous count.
-export const kits = () => [...new Set([...document.querySelectorAll('*')].map((el) => recognise(el)?.library).filter(Boolean))];
+export const kits = () => [...new Set(inScope().map((el) => recognise(el)?.library).filter(Boolean))];
 
 // Pictures from other sites, for the worker to read from the browser's cache and give back for the snapshot: some won't
 // let the page read them (no CORS header). Not tried first: a refused fetch drops the picture from the cache.
