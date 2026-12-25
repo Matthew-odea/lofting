@@ -21,9 +21,13 @@ const BROWSERS: Record<string, string> = {
 const isUrl = (text?: string) =>
   !!text && /^(https?:\/\/|localhost[:/]|[\w-]+(\.[\w-]+)+(:\d+)?(\/|$))\S*$/i.test(text.trim());
 
-// lofting takes only full addresses, so "example.com" becomes https://example.com and "localhost:3000" http://.
+// lofting takes only full addresses, so "example.com" becomes https://example.com. Addresses on this computer or the
+// local network rarely have a certificate, so they get http://: localhost, 127.x, 0.0.0.0, the private IPv4 ranges
+// (10.x, 172.16-31.x, 192.168.x) and .local names.
+const LOCAL =
+  /^(localhost|0\.0\.0\.0|127(\.\d+){3}|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+(\.[\w-]+)*\.local)(:\d+)?(\/|$)/i;
 const withScheme = (url: string) =>
-  /^https?:\/\//i.test(url) ? url : `${/^(localhost|127\.0\.0\.1)\b/i.test(url) ? "http" : "https"}://${url}`;
+  /^https?:\/\//i.test(url) ? url : `${LOCAL.test(url) ? "http" : "https"}://${url}`;
 
 // The address typed, else the front browser tab's, else the clipboard's.
 export async function pickUrl(typed?: string): Promise<string | undefined> {
