@@ -7,3 +7,4 @@ count.mjs
 count.test.mjs
 schema.sql
 counts.sql
+.wrangler
