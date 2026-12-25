@@ -105,7 +105,7 @@ export async function capturePage(context, url) {
     const title = (await page.title()) || host(url);
     const result = await step('after', [title, false, null, true]);
     if (result.missing.length) notes.push(`Some icons came out as their names, not pictures: ${result.missing.join(', ')}.`);
-    if (result.unfetched.length) notes.push(`${result.unfetched.length} picture${result.unfetched.length > 1 ? 's' : ''} from other sites couldn't be read, so ${result.unfetched.length > 1 ? 'they were' : 'it was'} left out.`);
+    if (result.unfetched.length) notes.push(`${result.unfetched.length} picture${result.unfetched.length > 1 ? 's' : ''} couldn't be read, so ${result.unfetched.length > 1 ? 'they were' : 'it was'} left out.`);
     if (result.reverted.length) notes.push(`A few decorations were left out, as copying them moved the layout: ${result.reverted.join(', ')}.`);
     return { html: result.snapshot, title, url: page.url(), layers: result.layers, components, kits, notes };
   } finally {
