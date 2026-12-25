@@ -51,6 +51,6 @@
     "package": "npx @vscode/vsce@4 package"
   },
   "dependencies": {
-    "lofting": "0.1.6"
+    "lofting": "0.1.7"
   }
 }
