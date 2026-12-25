@@ -231,6 +231,13 @@ Firefox's third and last paragraphs:
 
 ## Submitted versions
 
+- 0.3.6, 25 Dec 2026: the converter fixes from the gallery (web components' icons and scroll panels, closed details,
+  spaces at line breaks, list bullets, swatch buttons) and the audit's (pictures that never finish or are broken left out
+  after 15 seconds, Firefox's second click, Ctrl+V on Windows and Linux, "copy part" numbers, a lone % in a sitemap,
+  figma.com asked only when the page uses a UI library). Chrome: pending review, publishing automatically; permissions
+  and privacy answers unchanged. Firefox: awaiting review, with the source zip, release notes and notes to reviewers
+  (they cover the insertAdjacentHTML warning). Opera: awaiting moderation, source link tree/0.3.6, with 0.3.4 and 0.3.5
+  still waiting there.
 - 0.3.5, 19 Dec 2026: the font fix (DM Sans and other Google fonts named after an optical size, such as "DM Sans 9pt",
   now paste as the family) and the translated name and description. Chrome: pending review, publishing automatically
   once it passes, with the four translated descriptions. Firefox: awaiting review, with the source zip, release notes
