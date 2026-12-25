@@ -24,11 +24,11 @@ writeFileSync(new URL('privacy/index.html', here), `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
-<header><img src="../icon.png" alt=""><a href="/">Lofting</a></header>
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>${esc(title)}</h1>
 ${body}
 </main>
-<footer><a href="/">Lofting</a></footer>
+<footer><a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </html>
 `);
