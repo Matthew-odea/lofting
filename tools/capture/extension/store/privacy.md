@@ -1,6 +1,6 @@
 # Lofting: privacy policy
 
-Last updated 19 December 2026.
+Last updated 25 December 2026.
 
 Lofting is a browser extension, for Chrome and Firefox, that copies the page you're on to your clipboard as Figma layers.
 
@@ -11,25 +11,31 @@ until you click.
 
 **The whole site, if you choose it.** "Copy the whole site", in the button's right-click menu or offered after you copy
 a second page from one site, first asks your permission to open that site's pages. Once you allow it, it reads the
-site's list of pages (its sitemap) or the links on the page you're on, and downloads each of those pages' HTML, as your
-browser would, to show you a small preview of each, drawn without running the page's scripts. Then it opens the pages
-you pick, one after another in the same tab, reads each as above, and takes the tab back to the page you were on. It
-opens no other site. You can remove that permission in the extension's settings.
+site's list of pages (its sitemap, which the site's robots.txt can say is kept on another address) or the links on the
+page you're on, and downloads each of those pages' HTML, as your browser would, to show you a small preview of each,
+drawn without running the page's scripts or the frames it embeds. A preview loads the styles, fonts and pictures that
+page uses, as your browser would when showing it, and those can come from other sites. Then it opens the pages you
+pick, one after another in the same tab, reads each as above, and takes the tab back to the page you were on. You can
+remove that permission in the extension's settings.
 
 **Where it goes.** Only to your clipboard. Nothing from the page is sent to its developer. The only things from it
 sent anywhere else are the component names and font names described below.
 
 **Anonymous counts.** After each capture, the extension sends lofting.dev one count: whether the capture worked or what
-kind of error stopped it, how many layers it made, for the whole site how many pages, how many components it recognised and how many pasted as your
-library's, which UI libraries it recognised (such as MUI), whether the Mac helper is installed, how long it took, and
-the extension's version and browser. It never sends the page's address, its title or anything on it, and nothing that
-tells one person from another. lofting.dev keeps each count with the day it arrived, not the address it came from.
+kind of error stopped it, how long it took, the extension's version and browser (Chrome or Firefox), and for the whole
+site how many pages it copied. When it worked, the count also has how many layers it made and which UI libraries it
+recognised (such as MUI); for one page, also how many components it recognised, how many pasted as your library's,
+whether a Figma library was found or linked, whether the Mac helper is installed, and how many notes about the copy's
+limits it showed you. It never sends the page's address, its title, anything on it or the library's name, nor anything
+that tells one person from another. lofting.dev keeps each count with the day it arrived, not the address it came from. It uses that address
+only to refuse more than 60 counts a minute from one place, and doesn't store it.
 Turn the counts off in the extension's options. In Firefox they are Firefox's own "technical and interaction data"
 choice, which you can turn off when you install the extension or later in its permissions.
 
-**Your Figma libraries.** When the page has components from a UI library it recognises (MUI, Ant Design, Bootstrap,
-Mantine, shadcn/ui, Chakra), it asks figma.com, as you, signed in in this browser, which of your Figma libraries has
-components of those names ("Button", "Chip"), and reads those components' variants. It sends Figma those names and
+**Your Figma libraries.** Only when the page has components from a UI library it recognises (MUI, Ant Design, Bootstrap,
+Mantine, shadcn/ui, Chakra), it asks figma.com, as you, signed in in this browser, whether Figma's setting for pasting
+components as library instances is on for you, which of your Figma libraries has components of those names ("Button",
+"Chip"), and reads those components' variants. It sends Figma those names and
 nothing else from the page, and keeps what it read of each component in the browser's local storage, so it reads it
 once.
 
@@ -40,8 +46,8 @@ choose "Stop using it".
 
 **What it keeps.** Besides a chosen library's component list, and your choice if you turn the counts off: while a capture is running, it notes the tab's number in the browser's session storage, so it can tell
 you if the capture stopped part way. That note is deleted when the capture ends, and the browser clears it when it
-closes. It also counts, in the same session storage, how many pages you've copied from each site, by the site's name
-alone (example.com), so that after a second page from one site it can offer to copy the whole site; the browser clears
+closes. It also counts, in the same session storage, how many copies you've made from each site, by the site's name
+alone (example.com), so that after a second copy from one site it can offer to copy the whole site; the browser clears
 that when it closes too. In local storage it counts the pages you've copied, up to three, so that once, after the
 third, it can ask you to rate it in the store. That pop-up links to Lofting's reviews on chromewebstore.google.com or
 addons.mozilla.org, which open only if you click the link. Nothing else is stored.
@@ -61,10 +67,11 @@ and sends nothing else from the page.
 **The command line and MCP server.** Lofting also comes as `npx lofting`, a command line and MCP server for AI tools. It
 opens the page you name, or that site's pages with `--site`, in Chrome on your computer, and the copy stays there. After
 each copy it sends lofting.dev one anonymous count, like the extension's: whether the copy worked or what kind of error
-stopped it, how many layers it made, for the whole site how many pages, how many kinds of component and which UI
-libraries it recognised, how long it took, Lofting's version, and whether it ran from the command line or as an MCP
-server. It never sends the page's address, its title or anything on it, and nothing that tells one person from
-another. Turn the counts off with `--no-count`, or by setting `LOFTING_NO_COUNT=1` or `DO_NOT_TRACK=1`.
+stopped it, how long it took, Lofting's version, whether it ran from the command line or as an MCP server, and for the
+whole site how many pages it copied; when it worked, also how many layers it made, how many kinds of component and
+which UI libraries it recognised, and how many notes about the copy's limits it gave. It never sends the page's address, its title or
+anything on it, and nothing that tells one person from another. lofting.dev keeps and limits these counts as it does
+the extension's, and doesn't store the address they came from. Turn the counts off with `--no-count`, or by setting `LOFTING_NO_COUNT=1` or `DO_NOT_TRACK=1`.
 
 **The Copy to Figma button.** Some websites, lofting.dev among them, put a "Copy to Figma" button beside an example. It
 does nothing until you click it. Then, in your browser, it loads Lofting's converter (from that website, or from

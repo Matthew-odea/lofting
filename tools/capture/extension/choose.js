@@ -40,7 +40,8 @@ function card(page, i) {
 const WIDTH = 1440;
 function drawn(html, at) {
   const clean = html
-    .replace(/<(script|noscript)\b[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(script|noscript|iframe|object)\b[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(iframe|object|embed)\b[^>]*>/gi, '') // other sites' pages and players, never shown in the card
     .replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi, '');
   const words = clean.replace(/<style\b[\s\S]*?<\/style\s*>/gi, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   if (words.length < 200) return null;
