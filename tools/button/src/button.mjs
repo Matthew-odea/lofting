@@ -142,12 +142,17 @@ async function convert(el, name) {
     }
 
     // The element's ancestors, each with its attributes, and their other children as empty boxes of the same tag, id
-    // and class, so selectors that count siblings still match. The element itself whole, at the size it's drawn.
+    // and class (inputs whole), so selectors that count siblings still match. The element itself whole, at the size it's drawn.
     let parent = d.documentElement;
     let copy;
     for (const at of [...ancestors(el), el]) {
       for (const sibling of at.parentElement === document.documentElement ? [at] : at.parentElement.children) {
         if (sibling !== at) {
+          // Inputs as themselves, so CSS-only tabs (daisyUI's input:checked + .tab-content) still show the open tab.
+          if (sibling.localName === 'input') {
+            parent.append(inert(d.importNode(sibling, false)));
+            continue;
+          }
           const shell = d.createElementNS(sibling.namespaceURI, sibling.localName);
           if (sibling.id) shell.id = sibling.id;
           if (sibling.getAttribute('class')) shell.setAttribute('class', sibling.getAttribute('class'));
