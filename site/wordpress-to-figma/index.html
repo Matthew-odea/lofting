@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress to Figma: copy a WordPress site or theme into Figma, free</title>
+<link rel="canonical" href="https://lofting.dev/wordpress-to-figma/">
+<meta name="description" content="WordPress has no export to Figma. Copy a WordPress site or theme into Figma as editable layers with Lofting, a free Chrome and Firefox extension, instead of a converter plugin.">
+<meta property="og:title" content="WordPress to Figma, free">
+<meta property="og:description" content="Copy a WordPress site or theme into Figma as editable layers, from the page in your browser.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/wordpress-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can WordPress export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "No. Neither WordPress nor its default themes export a site to Figma. WordPress publishes Figma files for some default themes, and the Figma plugins in WordPress.com's directory go from Figma to WordPress. Lofting copies the finished page into Figma instead."}},
+ {"@type": "Question", "name": "Can I convert a WordPress theme to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open a page that uses the theme, such as its demo or your own site, and copy it with Lofting. You get the page as it looks with your content, not the theme's template files."}},
+ {"@type": "Question", "name": "Is there a WordPress to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "You don't need one. Lofting is a browser extension, not a WordPress or Figma plugin: it puts the copy on your clipboard and you paste it into Figma with Cmd+V. Nothing gets installed on your site."}},
+ {"@type": "Question", "name": "Does it work on a site that isn't public yet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the browser extension, if you can open the site in that browser: a staging site, a local site or a page you're logged in to see. The command line uses a browser without your logins, so give it a public address."}}
+]}
+</script>
+<style>
+  .stage.green { background: #9be3b5; }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  main code { white-space: normal; overflow-wrap: anywhere; } /* the long command would widen the page on a phone */
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>WordPress to Figma</h1>
+  <p>WordPress can't export a site to Figma, and neither can its default themes. Lofting can copy the page instead. It's a free extension for Chrome and Firefox: open the page, click its button and paste into Figma, where it lands as layers you can edit. It reads the page your browser has drawn, so the theme or page builder behind it doesn't matter.</p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+
+  <div class="stage green">
+    <div class="windows">
+      <figure><figcaption>WordPress site in Chrome</figcaption><img src="../img/wordpress-to-figma-twenty-twenty-four-page.jpg" width="1000" height="625" alt="Twenty Twenty-Four, a default WordPress theme, open in the browser: a serif heading about innovation and sustainability, an About us button and a photo of a building's roof against the sky."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/wordpress-to-figma-twenty-twenty-four-figma.jpg" width="1000" height="625" alt="The same Twenty Twenty-Four page after Lofting pasted it into Figma, rendered at the same size."></figure>
+    </div>
+  </div>
+  <p class="caption">This is <a href="https://wordpress.org/themes/twentytwentyfour/">Twenty Twenty-Four</a>, one of WordPress's default themes (GPL), from its <a href="https://wp-themes.com/twentytwentyfour/">official preview</a>. We copied it on 25 December 2026 and rendered the pasted frame at the page's size. All 6,000 pixels of the page came out close to the original. Headings stayed in Cardo and the rest in Inter. The only font swap we found was the ticks beside two short lists, which came out in Tinos.</p>
+
+  <h2>Copy a WordPress site to Figma</h2>
+  <ol>
+    <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</li>
+    <li>Open the page: your live site, a staging copy or a theme's demo.</li>
+    <li>Click the Lofting button and wait for the tick.</li>
+    <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
+  </ol>
+  <p>You get the whole page, header to footer. Right-click the button for more. "Copy part of the page" takes one section. "Copy the whole site" finds the site's pages, keeps one of each kind (one blog post, not fifty) and pastes each as its own frame. In Chrome the same menu copies the page at phone, tablet or desktop width.</p>
+
+  <h2>What WordPress offers for Figma</h2>
+  <p>Nothing that goes from your site to Figma. WordPress's design team publishes Figma files on its <a href="https://www.figma.com/@wordpress">Figma Community profile</a>, including <a href="https://www.figma.com/community/file/1448650033384624695/twenty-twenty-five">Twenty Twenty-Five</a>, Twenty Twenty-Three and the <a href="https://make.wordpress.org/design/2024/11/07/announcing-the-new-wordpress-design-system-figma-library/">WordPress Design System</a>. If you use one of those themes unchanged, start there. Once you've changed the colours, fonts or layout, or added your own content, those files won't match your site.</p>
+  <p>The Figma plugins in the <a href="https://wordpress.com/plugins/browse/figma">WordPress.com plugin directory</a> all go the other way, from Figma into WordPress, or embed a Figma file in a post. We found none that sends a site to Figma.</p>
+
+  <h2>What comes across</h2>
+  <p>Text comes in as text you can retype, in the site's own fonts. Boxes become frames with auto layout, and pictures and icons come in as images and vectors. WordPress's own structure doesn't come across: blocks, patterns and theme.json styles don't become Figma components or variables, because Figma gets what the page draws. Changes you make in Figma stay in Figma.</p>
+  <p>The <a href="/features/">features page</a> lists the rest, and <a href="/copy-website-to-figma/">copy a website to Figma</a> walks through it with pictures. To compare Lofting with html.to.design, Export to Figma and Figma's own capture, see the <a href="/#compare">comparison</a>.</p>
+
+  <h2>From a terminal</h2>
+  <p><code>npx lofting https://your-site.com --site</code> copies the site from a Chrome window you don't see and puts it on your clipboard. Add <code>--out copy.html</code> to save it to a file instead. It isn't logged in to anything, so use it on a public address.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Can WordPress export to Figma?</h3>
+    <p>No. Neither WordPress nor its default themes export a site to Figma. WordPress publishes Figma files for some default themes, and the Figma plugins in WordPress.com's directory go from Figma to WordPress.</p>
+    <h3>Can I convert a WordPress theme to Figma?</h3>
+    <p>Yes. Open a page that uses the theme, such as its demo or your own site, and copy it. You get the page as it looks with your content, not the theme's template files.</p>
+    <h3>Is there a WordPress to Figma plugin?</h3>
+    <p>You don't need one. Lofting is a browser extension, not a WordPress or Figma plugin. It puts the copy on your clipboard and you paste it with Cmd+V, so nothing gets installed on your site.</p>
+    <h3>Does it work on a site that isn't public yet?</h3>
+    <p>Yes, with the browser extension, as long as that browser can open it: a staging site, a local site or a page you're logged in to see. The command line uses a browser without your logins, so give it a public address.</p>
+    <h3>Is it free?</h3>
+    <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Built with something else? See <a href="/webflow-to-figma/">Webflow</a>, <a href="/framer-to-figma/">Framer</a>, <a href="/wix-to-figma/">Wix</a>, <a href="/shopify-to-figma/">Shopify</a> and <a href="/nextjs-to-figma/">Next.js</a>. Lofting isn't affiliated with WordPress, Automattic or Figma.</p>
+</main>
+<footer>The site pictured is WordPress's Twenty Twenty-Four theme. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>
