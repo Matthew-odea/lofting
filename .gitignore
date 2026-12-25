@@ -13,3 +13,5 @@ tools/button/dist/
 site/button.js
 site/button-converter.js
 site/button-licenses.txt
+.env*
+.dev.vars
