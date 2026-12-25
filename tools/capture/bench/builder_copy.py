@@ -1,14 +1,16 @@
 # Builder.io's Chrome extension: press its button, choose Copy Layout, then pick the whole page (hover, ArrowUp to the
 # outermost element, click), and save what it puts on the clipboard, in the benchmark's headless Chrome.
-#   CHROME_DEBUG_PORT=9333 python3 bench/builder_copy.py <page tab id> <out.json>
+#   CHROME_DEBUG_PORT=9333 [EXT=<id>] [AT=x,y] python3 bench/builder_copy.py <page tab id> <out.json>
+# AT: where to hover and click to pick the page (default 720,450); keep it off links and pictures that open something.
 # Uses extcopy.py's clipboard stand-in, so nothing reaches the system clipboard.
-import json, sys, time
+import json, os, sys, time
 import cdp
 here = __file__.rsplit('/', 1)[0]
 PATCH = open(here + '/extcopy.py').read().split('PATCH = r"""', 1)[1].split('"""', 1)[0]
 
 tab_id, out = sys.argv[1], sys.argv[2]
-EXT = 'cfldfgibklhmjhnkfighkbafbkbfcmij'
+x, y = os.environ.get('AT', '720,450').split(',')
+EXT = os.environ.get('EXT', 'cfldfgibklhmjhnkfighkbafbkbfcmij')  # an unpacked copy has its own id
 ws = cdp._browser_ws()
 def call(i, m, p):
     ws.send(json.dumps({'id': i, 'method': m, 'params': p}))
@@ -31,11 +33,11 @@ with cdp.Tab('id:' + tab_id) as tab:
     with cdp.Tab('popup.html') as pop:
         pop.js("[...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Copy Layout').click(), 1")
     time.sleep(2); patch()
-    tab.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': 720, 'y': 450})
+    tab.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': int(x), 'y': int(y)})
     time.sleep(0.5)
     for _ in range(25):
         cdp.op_press(tab, ['ArrowUp'])
-    cdp.op_clickxy(tab, ['720', '450'])
+    cdp.op_clickxy(tab, [x, y])
     for _ in range(120):
         time.sleep(1); patch()
         n = tab.js("(document.getElementById('__bench_clip') || {dataset: {}}).dataset.n || ''")

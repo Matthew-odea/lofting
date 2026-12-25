@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shopify to Figma: copy a Shopify store or theme into Figma, free</title>
 <link rel="canonical" href="https://lofting.dev/shopify-to-figma/">
-<meta name="description" content="Shopify has no export to Figma. Copy a Shopify store or theme page into Figma as editable layers with Lofting, a free Chrome and Firefox extension. No Figma plugin needed.">
+<meta name="description" content="Shopify has no export to Figma. Copy a Shopify store or theme page into Figma as editable layers with Lofting, a free Chrome and Firefox extension. You don't need a Figma plugin.">
 <meta property="og:title" content="Shopify to Figma, free">
 <meta property="og:description" content="Copy a Shopify store or theme page into Figma as editable layers, from the page in your browser.">
 <meta property="og:image" content="https://lofting.dev/og.png">
@@ -15,9 +15,9 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
  {"@type": "Question", "name": "Can Shopify export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "No. Shopify's help centre describes no export to Figma. Shopify publishes Figma kits of its own admin and checkout screens, but nothing that turns your store into a Figma file. Lofting copies the store page from your browser instead."}},
- {"@type": "Question", "name": "Is there a Shopify to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Shopify. Lofting needs no Figma plugin and nothing installed on your store: it puts the copy on your clipboard and you paste it into Figma with Cmd+V."}},
+ {"@type": "Question", "name": "Is there a Shopify to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Shopify. With Lofting you don't install a Figma plugin, or anything on your store. It puts the copy on your clipboard and you paste it into Figma with Cmd+V."}},
  {"@type": "Question", "name": "Can I copy a store that still has its password page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the browser extension. Enter the storefront password in that browser first, then copy the page. The command line opens a fresh browser that only sees the password page."}},
- {"@type": "Question", "name": "Can I convert a Shopify theme to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "You can copy the pages a theme draws, such as its demo store or your own store, one page at a time or a whole site at once. You get each page as it looks, not the theme's Liquid templates or sections."}}
+ {"@type": "Question", "name": "Can I convert a Shopify theme to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "You can copy the pages a theme draws, such as its demo store or your own store, one page at a time or a whole site at once. You get each page as it looks; the theme's Liquid templates and sections don't come with it."}}
 ]}
 </script>
 <style>
@@ -29,16 +29,16 @@
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>Shopify to Figma</h1>
-  <p>Shopify has no way to send a store or a theme to Figma. Lofting, a free extension for Chrome and Firefox, copies the store page you have open into Figma as layers you can edit. It reads the page your browser has drawn, so it works on any theme, and on a store that's still behind its password page once you've entered the password.</p>
+  <p>Shopify has no way to send a store or a theme to Figma. Lofting, a free extension for Chrome and Firefox, copies the store page you have open into Figma as layers you can edit. It reads the page as your browser draws it, so it doesn't need to know your theme, and it can copy a store that's still behind its password page once you've entered the password.</p>
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
 
   <div class="stage orange">
     <div class="windows">
-      <figure><figcaption>Shopify store in Chrome</figcaption><img src="../img/shopify-to-figma-dawn-page.jpg" width="1000" height="625" alt="A product page in Shopify's Dawn theme: a blue shoulder bag on the left, and on the right its name, price, Sold out badge, colour buttons, quantity and Buy it now."></figure>
-      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/shopify-to-figma-dawn-figma.jpg" width="1000" height="625" alt="The same Dawn product page after Lofting pasted it into Figma, rendered at the same size. The two colour buttons show as plain text."></figure>
+      <figure><figcaption>Shopify store in Chrome</figcaption><img src="../img/shopify-to-figma-canvas-tote-page.jpg" width="1000" height="625" alt="A product page in Shopify's Dawn theme: a sand-coloured canvas tote on the left, and on the right its name, price, three colour buttons (Sand, Ink and Sage), a quantity box, Add to cart and Buy it now."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/shopify-to-figma-canvas-tote-figma.jpg" width="1000" height="625" alt="The same product page after Lofting pasted it into Figma, rendered at the same size. The colour buttons are there; the quantity box has no border."></figure>
     </div>
   </div>
-  <p class="caption">This is <a href="https://github.com/Shopify/dawn">Dawn</a>, Shopify's free reference theme, on Shopify's <a href="https://theme-dawn-demo.myshopify.com/products/studio-denim">demo store</a>. We copied the Studio Bag's page on 25 December 2026 and rendered the pasted frame at the page's size. Most of it matched. Three things didn't: the two colour buttons came out as plain words with no outline, the quantity box lost its border, and the italic note under Buy it now came out upright.</p>
+  <p class="caption">This is our own demo store, a Shopify development store running <a href="https://github.com/Shopify/dawn">Dawn</a>, Shopify's free theme, with two products we made up and product pictures we rendered with code. Development stores always keep their password page, so the store isn't open to visit. We copied the Canvas Tote's page on 25 December 2026, pasted it into Figma and rendered the frame at the page's size. The colour buttons came across as buttons, and the photo and text lined up with the page. The quantity box lost its border, the Share button's label came out in another font, and the email sign-up in the footer came out faded: it fades in as you scroll, and the copy caught it partway.</p>
 
   <h2>Copy a Shopify store to Figma</h2>
   <ol>
@@ -50,12 +50,12 @@
   <p>It copies the whole page, down to the footer. Right-click the button to copy one section with "Copy part of the page", or every kind of page with "Copy the whole site". That keeps one of each kind, so one product page rather than a thousand, and pastes each as its own frame. In Chrome the same menu copies the page at phone, tablet or desktop width.</p>
 
   <h2>What Shopify offers for Figma</h2>
-  <p>Shopify's <a href="https://www.figma.com/@shopify">Figma Community profile</a> has the Polaris UI kit and kits for checkout, customer accounts and admin extensions. They're for designing apps and checkout screens with Shopify's own components, not for getting your storefront into Figma. We found no Figma export in Shopify's help centre or developer docs.</p>
-  <p>A new store starts private. Shopify's help says that "when you first register for a Shopify plan, your store access is restricted to private mode by default", and a store on a trial plan has to finish setting up before you can <a href="https://help.shopify.com/en/manual/online-store/themes/password-page">remove the password</a>. Anything that fetches your store's address on its own, such as a Figma plugin you give a URL to, gets the password page. The extension copies what your browser shows after you've entered the password.</p>
+  <p>Shopify's <a href="https://www.figma.com/@shopify">Figma Community profile</a> has the Polaris UI kit and kits for checkout, customer accounts and admin extensions. They help you design apps and checkout screens with Shopify's own components. None of them brings your storefront into Figma. We found no Figma export in Shopify's help centre or developer docs.</p>
+  <p>Shopify's help says that "when you first register for a Shopify plan, your store access is restricted to private mode by default", and a store on a trial plan has to finish setting up before you can <a href="https://help.shopify.com/en/manual/online-store/themes/password-page">remove the password</a>. Anything that fetches your store's address on its own, such as a Figma plugin you give a URL to, gets the password page. The extension copies what your browser shows after you've entered the password.</p>
 
-  <h2>What comes across, and what doesn't</h2>
+  <h2>What you get in Figma</h2>
   <p>Text comes in as text you can retype, in the theme's fonts (Assistant, for Dawn). Boxes become frames with auto layout, and product photos and icons come in as images and vectors. The theme's sections, blocks and Liquid templates don't become Figma components.</p>
-  <p>Some themes move as you scroll, and those parts come out worse. We copied Dawn's home page and collection page too. On the home page, sections that fade in as you scroll came out half faded or blank, including the footer, and the banner's two photos, which stay still while the page scrolls past them, came out zoomed in, one of them missing. On the collection page, the closed filter menus were drawn open over the products. Copy product pages and other still pages for now, and check what you paste.</p>
+  <p>The parts of a theme that move as you scroll are where copies go wrong. We copied our store's home page and its page of all products too. On the home page, the featured products fade in as you scroll: the tote came out faint, the mug didn't come out at all, and neither did the email sign-up. On the page of all products, the mug moved one column to the right of where it sits on the page. Check what you paste, most of all on pages that animate.</p>
   <p>The <a href="/features/">features page</a> lists the rest. To compare Lofting with html.to.design, Export to Figma and Figma's own capture, see the <a href="/#compare">comparison</a>.</p>
 
   <h2>From a terminal</h2>
@@ -66,18 +66,18 @@
     <h3>Can Shopify export to Figma?</h3>
     <p>No. Shopify's help centre describes no export to Figma. Shopify publishes Figma kits of its own admin and checkout screens, but nothing that turns your store into a Figma file.</p>
     <h3>Is there a Shopify to Figma plugin?</h3>
-    <p>Not from Shopify. Lofting needs no Figma plugin and nothing installed on your store. It puts the copy on your clipboard and you paste it with Cmd+V.</p>
+    <p>Not from Shopify. With Lofting you don't install a Figma plugin, or anything on your store. It puts the copy on your clipboard and you paste it with Cmd+V.</p>
     <h3>Can I copy a store that still has its password page?</h3>
     <p>Yes, with the browser extension. Enter the storefront password in that browser first, then copy the page. The command line opens a fresh browser that only sees the password page.</p>
     <h3>Can I convert a Shopify theme to Figma?</h3>
-    <p>You can copy the pages a theme draws, such as its demo store or your own store, one page at a time or a whole site at once. You get each page as it looks, not the theme's Liquid templates or sections.</p>
+    <p>You can copy the pages a theme draws, such as its demo store or your own store, one page at a time or a whole site at once. You get each page as it looks; the theme's Liquid templates and sections don't come with it.</p>
     <h3>Is it free?</h3>
-    <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+    <p>Yes. There's no limit, and you don't need an account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
   <p class="note">Built with something else? See <a href="/wordpress-to-figma/">WordPress</a>, <a href="/webflow-to-figma/">Webflow</a>, <a href="/framer-to-figma/">Framer</a>, <a href="/wix-to-figma/">Wix</a> and <a href="/nextjs-to-figma/">Next.js</a>. Lofting isn't affiliated with Shopify or Figma.</p>
 </main>
-<footer>The store pictured is Shopify's Dawn theme demo. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+<footer>The store pictured is Lofting's own demo store, in Shopify's Dawn theme. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
 </html>
