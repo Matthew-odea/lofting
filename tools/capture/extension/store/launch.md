@@ -366,3 +366,17 @@ Matt approved on 19 Dec 2026: two small extensions on `npx lofting`, in the Rayc
 - **Raycast Store:** draft pull request from Matthew-odea, https://github.com/raycast/extensions/pull/35519 (its checks pass; Raycast says first review takes up to 15 business days). The author is a new Raycast account, `lofting` (Google sign-in as hello@; GitHub username Matthew-odea on its profile). It runs `npx lofting@0.1.6 --no-count`, since Raycast allows no analytics in extensions. Draft until someone runs it in Raycast (not installed here) and adds the screenshots and screencast Raycast asks for.
 - **Open VSX:** not published. Signing in to open-vsx.org needs GitHub, and the debug Chrome isn't signed in to GitHub; GitHub offered to add Google sign-in to Matthew-odea, which was left alone. `tools/vscode/lofting-0.1.0.vsix` is ready.
 - **VS Code Marketplace:** not published. It needs a Microsoft account for a publisher (`lofting` was free on 19 Dec); hello@'s is still stuck at Microsoft's press-and-hold check. The same `.vsix` uploads at https://marketplace.visualstudio.com/manage.
+
+## Site builders (25 Dec 2026)
+
+- **Demand** (Google's suggestions, 25 Dec, for "<name> to figma", "... plugin", "convert ...", "export ..."; only suggestions going site to Figma counted):
+  - Webflow: webflow to figma, ... plugin, ... converter, export webflow to figma, webflow template to figma, convert webflow to figma, can you export from webflow to figma.
+  - Framer: framer to figma, ... plugin, ... sites, ... copy, ... copy paste, ... import, convert framer to figma, export framer site to figma, can you export framer to figma, is there a framer to figma plugin.
+  - WordPress: wordpress to figma, ... converter, ... plugin, wordpress theme to figma, convert wordpress to figma.
+  - Wix: wix to figma, ... converter, ... plugin, wix studio to figma, export wix to figma.
+  - Shopify: shopify to figma, ... plugin, shopify theme to figma (convert and export only suggested Figma to Shopify).
+  - Next.js: next js to figma, convert next js to figma, nextjs to figma.
+  - Squarespace: only "squarespace to figma" itself and "squarespace figma plugin" (direction unclear), so no page.
+- **Search pages** (in the repo, not deployed): /webflow-to-figma/, /framer-to-figma/, /wix-to-figma/, /wordpress-to-figma/, /shopify-to-figma/, /nextjs-to-figma/. None of the six builders exports to Figma; Wix's help says so outright. Each page shows a real paste, copied with the command line and pasted with cdp.py into Lofting's drafts file "Untitled" (OwbAF7w1vVVeScvYKPvUTR), where the frames are kept.
+- **Accounts made for the pictures** (hello@, Google sign-in, free plans): Framer (Sift template, https://pretty-screen-500210.framer.app/), Webflow (Business Starter, https://business-starter-demo-b5780e.webflow.io/), Wix (Product Landing Page (Brown), https://hello453407.wixsite.com/my-site-1). The pages link these sites, so keep them published.
+- **Converter faults found** while checking the pastes (diff.py means: WordPress 1.3, Next.js 1.1, Webflow 1.4, Framer 4.6, Dawn product page 4.3, Wix 10.7): animations caught partway (Wix and Dawn sections that fade in on scroll, the SaaS Starter's terminal lines), Webflow's navbar logo and button pushed past the frame's right edge, Framer's SVG logos as white squares and its Inter Variable (opsz, weight 550) set as Inter Semi Bold so lines wrap sooner, Dawn's fixed banner photos zoomed with one missing, closed filter menus drawn open, and colour buttons, a quantity box border and italics lost.
