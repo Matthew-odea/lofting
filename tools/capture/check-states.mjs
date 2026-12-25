@@ -85,7 +85,7 @@ try {
 
   p = await open('https://states.test/twice');
   await Promise.all([click('https://states.test/twice'), new Promise((r) => setTimeout(r, 300)).then(() => click('https://states.test/twice'))]);
-  await expect('a second click while capturing', 'https://states.test/twice', p, { badge: '✓', notice: 'Copied.', popup: "You've copied 2 pages from states.test. Copy the whole site?" });
+  await expect('a second click while capturing', 'https://states.test/twice', p, { badge: '✓', notice: 'Copied.', popup: "That's your second copy from states.test. Copy the whole site?" });
   const offered = await worker.evaluate(async () => { const [popup] = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] }); return popup && new URL(popup.documentUrl).searchParams.get('site'); });
   if (offered !== 'https://states.test/twice') fails.push(`the second page from a site: the pop-up offers the whole site of ${offered}`);
   await counted('a second click while capturing', [{ ok: true }]);
