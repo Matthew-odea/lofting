@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A free story.to.design alternative for copying Storybook to Figma</title>
+<link rel="canonical" href="https://lofting.dev/story-to-design-alternative/">
+<meta name="description" content="story.to.design builds Figma components from Storybook for $149 a month or more. Lofting's Storybook addon is free and copies stories into Figma as editable layers.">
+<meta property="og:title" content="A free story.to.design alternative for copying Storybook to Figma">
+<meta property="og:description" content="How Lofting's Storybook addon and story.to.design differ, from each product's own pages.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/story-to-design-alternative/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Is story.to.design free?", "acceptedAnswer": {"@type": "Answer", "text": "No. It has a free trial that needs no credit card. Its Team plan is $149 a month billed yearly, or $199 billed monthly, for one Storybook and any number of users."}},
+ {"@type": "Question", "name": "Does Lofting make Figma components from my stories?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each story pastes as a frame of editable layers, a snapshot of how it looks. For Figma components with variants that follow your code, use story.to.design."}},
+ {"@type": "Question", "name": "Can story.to.design use a Storybook on localhost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through its agent, but only on localhost:6006 and only on a paid plan. Lofting's addon runs inside your Storybook, so a local one on any port works."}},
+ {"@type": "Question", "name": "Is there a free alternative to story.to.design?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting's Storybook addon is free and MIT licensed, and you don't need an account. It copies the story on screen, or every story of a component, into Figma as editable layers rather than components."}}
+]}
+</script>
+<style>
+  .pair-shots figure + figure { transform: rotate(1deg); }
+  .pair-shots figure:first-child { transform: rotate(-1deg); }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  .scroll.fits::before { display: none; } /* this table fits a phone, so no swipe hint */
+  @media (max-width: 760px) { .fits .compare tr:first-child th { font-size: 16px; } .fits .compare th[scope] { width: 25%; } .fits .compare th, .fits .compare td { padding: 14px 6px; } .fits .compare th[scope] { padding-left: 0; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>A free alternative to story.to.design</h1>
+  <p>story.to.design, by ‹div›RIOTS, is a Figma plugin that builds a Figma component library from your Storybook stories and keeps it up to date. Its Team plan costs $149 a month billed yearly, or $199 billed monthly, for one Storybook. Lofting's Storybook addon is free. It copies stories into Figma as editable layers, not as components. We took story.to.design's side of the table from its own pages on 25 December 2026, and where it does more than Lofting, the table says so.</p>
+
+  <div class="windows pair-shots">
+    <figure><figcaption>A story in Storybook</figcaption><img src="../img/story-to-design-alternative-page.jpg" width="960" height="360" loading="lazy" alt="The data table story from Primer React&#x27;s public Storybook: ten repositories with their type and last update, and page numbers below."></figure>
+    <figure><figcaption>Lofting's paste in Figma</figcaption><img src="../img/story-to-design-alternative-figma.jpg" width="960" height="360" loading="lazy" alt="The same story after Lofting copied it and it was pasted into Figma, exported from the Figma file: the table, its labels and the page numbers as layers."></figure>
+  </div>
+  <p class="caption">The <a href="https://primer.style/react/storybook/?path=/story/experimental-components-datatable-features--with-pagination">data table story</a> from GitHub's Primer React Storybook, copied on 25 December 2026. The paste differs from the story by 0.3% per pixel. It's in our <a href="/figma-files/primer-react/">free Primer React Figma file</a>.</p>
+
+  <h2>story.to.design compared with Lofting</h2>
+  <div class="scroll fits"><table class="compare" style="min-width:0">
+    <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>story.to.<wbr>design</th></tr>
+    <tr><th scope="row">Price</th><td class=us><span class="b yes"></span>Free, with no limit</td><td><span class="b half"></span>A free trial with no card. Team is $149 a month billed yearly, or $199 billed monthly, for one Storybook and any number of users. Agency, for two or more Storybooks, is priced on request</td></tr>
+    <tr><th scope="row">What lands in Figma</th><td class=us><span class="b half"></span>Frames of editable layers, a snapshot of each story</td><td><span class="b yes"></span>Figma components with variants, made from your stories' args, with auto layout "whenever possible"</td></tr>
+    <tr><th scope="row">Keeps Figma in step with your code</th><td class=us><span class="b no"></span>No. Copy the story again when it changes</td><td><span class="b yes"></span>Tells you when your stories change, then updates the components after you review them</td></tr>
+    <tr><th scope="row">Nested components</th><td class=us><span class="b no"></span>No</td><td><span class="b yes"></span>Finds them and links them</td></tr>
+    <tr><th scope="row">Hover, focus and other states</th><td class=us><span class="b half"></span>The state on screen when you copy</td><td><span class="b yes"></span>Simulates hover, tap, active and focus</td></tr>
+    <tr><th scope="row">Design tokens and styles</th><td class=us><span class="b no"></span>No</td><td><span class="b yes"></span>Turns CSS custom properties into Figma variables, and uses colour and text styles already in the file</td></tr>
+    <tr><th scope="row">Themes</th><td class=us><span class="b half"></span>The theme on screen when you copy</td><td><span class="b yes"></span>Takes themes and brands from Storybook globals</td></tr>
+    <tr><th scope="row">A Storybook on localhost</th><td class=us><span class="b yes"></span>Yes, on any port. The addon runs inside your Storybook</td><td><span class="b half"></span>Through its agent, on localhost:6006 only, and not in the free trial</td></tr>
+    <tr><th scope="row">Where the work is done</th><td class=us><span class="b yes"></span>In your browser. The addon sends nothing over the network</td><td><span class="b half"></span>story.to.design makes updates on its own servers. Its agent keeps a private Storybook's data on your computer</td></tr>
+    <tr><th scope="row">What your Storybook needs</th><td class=us><span class="b half"></span>Storybook 10.1 or later, with the addon installed</td><td><span class="b yes"></span>Storybook 6 or later, or Histoire, with stories that use args</td></tr>
+    <tr><th scope="row">Pages outside Storybook</th><td class="us last"><span class="b yes"></span>Any web page, with the Lofting extension or command line</td><td><span class="b no"></span>Storybook, Histoire and Backlight libraries only</td></tr>
+  </table></div>
+  <p class="note">Sources, all read on 25 December 2026: story.to.design's <a href="https://divriots.com/story.to.design/">home page and pricing</a>, <a href="https://divriots.com/story.to.design/docs/paid-plans/">paid plans</a>, <a href="https://divriots.com/story.to.design/docs/compatibility/">compatibility</a>, <a href="https://divriots.com/story.to.design/docs/connect-your-storybook/">connecting a Storybook</a>, <a href="https://divriots.com/story.to.design/docs/local-mode/">local mode</a>, <a href="https://divriots.com/story.to.design/docs/updates/">updates</a>, <a href="https://divriots.com/story.to.design/docs/variables/">design tokens as variables</a> and <a href="https://divriots.com/story.to.design/docs/matching-styles/">matching styles</a>. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <h2>When to use which</h2>
+  <p>Use story.to.design if your team wants a Figma library that changes when the code does. Lofting makes no components and doesn't update a paste. Use Lofting for a free copy of how a story looks today, say to check it against the design or to start a new screen from it. It also works when your Storybook runs locally on a port other than 6006, and the same converter copies any other web page.</p>
+  <p>The addon is listed in <a href="https://storybook.js.org/addons/lofting-storybook">Storybook's integrations catalogue</a>.</p>
+  <p><a href="/storybook-to-figma/">Storybook to Figma</a> shows how to install the addon and copy a story. For copying whole pages, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Is story.to.design free?</h3>
+    <p>No. It has a free trial that needs no credit card. Its Team plan is $149 a month billed yearly, or $199 billed monthly, for one Storybook and any number of users.</p>
+    <h3>Does Lofting make Figma components from my stories?</h3>
+    <p>No. Each story pastes as a frame of editable layers, a snapshot of how it looks. For Figma components with variants that follow your code, use story.to.design.</p>
+    <h3>Can story.to.design use a Storybook on localhost?</h3>
+    <p>Yes, through its agent, but only on localhost:6006 and only on a paid plan. Lofting's addon runs inside your Storybook, so a local one on any port works.</p>
+    <h3>Is there a free alternative to story.to.design?</h3>
+    <p>Lofting's Storybook addon is free and MIT licensed, and you don't need an account. The code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>. It copies the story on screen, or every story of a component, into Figma as editable layers rather than components.</p>
+  </section>
+
+  <p><a class="button" href="https://www.npmjs.com/package/lofting-storybook">Get the addon on npm</a></p>
+  <p class="note">Lofting isn't affiliated with story.to.design, ‹div›RIOTS, Storybook or Figma.</p>
+</main>
+<footer>The story pictured is from GitHub's Primer React Storybook. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>
