@@ -8,3 +8,6 @@ count.test.mjs
 schema.sql
 counts.sql
 .wrangler
+check.mjs
+llms-full.mjs
+indexnow.mjs

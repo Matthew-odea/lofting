@@ -1,0 +1,69 @@
+# Lofting
+
+> Lofting is a free, open-source (MIT) browser extension for Chrome and Firefox that copies the web page you have open into Figma as editable layers: frames, text you can edit, images and icons. You click its button, then paste into Figma with Cmd+V. There's no Figma plugin and no account. It also runs as a command line tool and MCP server (`npx lofting`), a Storybook addon and a Copy to Figma button for docs sites.
+
+Facts, as of December 2026:
+
+- Price: free, with no limit on pages and no account.
+- Licence: MIT. Code: https://github.com/Matthew-odea/lofting
+- Browsers: Chrome (https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli) and Firefox (https://addons.mozilla.org/en-US/firefox/addon/lofting/). Safari isn't supported.
+- Who it's for: designers who want a live site or app in Figma, and developers handing a built page back to design.
+- What it copies: the whole page down to the footer, including panels that scroll inside the page; one part of a page; a whole site, one frame per page; phone, tablet or desktop widths and light or dark mode (in Chrome).
+- It reads the page as the browser has drawn it, so pages behind a login, localhost and apps built with React, Vue or any framework work.
+- Layers are named after their components when the page uses MUI, Ant Design, Bootstrap, Mantine, shadcn/ui or Chakra, such as "Button / contained". If your Figma library has components with the same names, they paste as instances of yours. In Figma's desktop app that needs a small helper, Mac only for now.
+- Pastes into Figma's desktop app and Figma in the browser, through the clipboard.
+- Command line: `npx lofting <url>` copies a page to the clipboard; `--site` copies a whole site; `npx lofting mcp` runs an MCP server for Claude, Cursor and other AI tools. Needs Node.js and Google Chrome, and can't copy pages behind a login.
+- Limits: it can't copy pages Chrome keeps extensions out of, such as the Chrome Web Store. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen. It makes plain layers, not Figma components with variants. It can't turn a screenshot or image into layers, and it doesn't turn Figma designs into code.
+- Privacy: the copy goes to your clipboard and nowhere else. One anonymous count is sent per capture (how many layers, never the page's address or content), and you can turn it off.
+- Contact: hello@lofting.dev
+
+## Main pages
+
+- [Home](https://lofting.dev/): what Lofting does, a comparison with Figma's own extension, html.to.design and Builder.io, and common questions
+- [Features](https://lofting.dev/features/): what a copy holds, close up, plus the command line, MCP server and docs button
+- [Copy a website to Figma](https://lofting.dev/copy-website-to-figma/): step-by-step guide, including part of a page, a whole site and phone widths
+- [HTML to Figma](https://lofting.dev/html-to-figma/): the three ways to run it (extension, terminal, AI assistant)
+- [HTML to Figma in Firefox](https://lofting.dev/html-to-figma-firefox/): the Firefox add-on and what differs from Chrome
+- [Localhost to Figma](https://lofting.dev/localhost-to-figma/): copying a page from a dev server or behind a login
+- [Storybook to Figma](https://lofting.dev/storybook-to-figma/): the lofting-storybook addon
+- [Copy to Figma button](https://lofting.dev/copy-to-figma-button/): the lofting-button web component for component library docs
+- [Privacy policy](https://lofting.dev/privacy/)
+
+## Copying sites built with other tools
+
+- [Lovable to Figma](https://lofting.dev/lovable-to-figma/)
+- [v0 to Figma](https://lofting.dev/v0-to-figma/)
+- [Bolt to Figma](https://lofting.dev/bolt-to-figma/): also Replit apps and Claude artifacts
+- [Next.js to Figma](https://lofting.dev/nextjs-to-figma/)
+- [Webflow to Figma](https://lofting.dev/webflow-to-figma/)
+- [Framer to Figma](https://lofting.dev/framer-to-figma/)
+- [Wix to Figma](https://lofting.dev/wix-to-figma/)
+- [WordPress to Figma](https://lofting.dev/wordpress-to-figma/)
+
+## Comparisons
+
+Each compares Lofting with one tool, from that tool's own pages, with the date they were read.
+
+- [html.to.design alternative](https://lofting.dev/html-to-design-alternative/)
+- [Figma's own Chrome extension compared](https://lofting.dev/figma-chrome-extension-alternative/)
+- [Builder.io HTML to Figma alternative](https://lofting.dev/builder-io-html-to-figma-alternative/)
+- [Anima website to Figma alternative](https://lofting.dev/anima-website-to-figma-alternative/)
+- [Codia Web2Figma alternative](https://lofting.dev/codia-web2figma-alternative/)
+- [story.to.design alternative](https://lofting.dev/story-to-design-alternative/)
+
+## Blog
+
+- [Best HTML to Figma plugins and extensions (2026)](https://lofting.dev/blog/best-html-to-figma-tools/): nine tools, their prices, free limits and browsers
+- [Website to Figma accuracy test 2026](https://lofting.dev/blog/website-to-figma-accuracy-2026/): eight pages copied with five tools and scored
+- [HTML to Figma extensions 2026](https://lofting.dev/blog/html-to-figma-extensions-2026/): a count of 82 Chrome and 6 Firefox extensions, with the data as CSV
+- [Can you import a website into Figma?](https://lofting.dev/blog/import-a-website-into-figma/): four ways, and what comes through
+
+## Free Figma files
+
+- [Free Figma files of open-source websites](https://lofting.dev/figma-files/): 25 open-source UI kits and templates (shadcn/ui, MUI, Bootstrap, Ant Design Pro, Mantine and more) copied into Figma, each a free Figma Community file
+
+## Optional
+
+- [Full text of the main pages](https://lofting.dev/llms-full.txt)
+- [日本語](https://lofting.dev/ja/), [한국어](https://lofting.dev/ko/), [Português (Brasil)](https://lofting.dev/pt-br/), [Español](https://lofting.dev/es/)
+- [npm package](https://www.npmjs.com/package/lofting)
