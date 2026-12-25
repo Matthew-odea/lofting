@@ -15,18 +15,19 @@ const pathOf = (u) => u.pathname.replace(/\/+$/, '') || '/';
 const SCRIPT = /\.(php|aspx?|cgi|jsp)$/i;
 export function pick(urls, start, limit) {
   const site = new URL(start);
-  const paths = [];
+  const paths = new Set(); // in the order found
   for (const raw of urls) {
     let u;
+    let decoded;
     try {
       u = new URL(raw, site);
+      decoded = decodeURIComponent(u.pathname); // throws on a lone % (/sale-50%-off): not an address to open
     } catch {
       continue;
     }
     if (!/^https?:$/.test(u.protocol) || host(u) !== host(site) || NOT_PAGES.test(u.pathname)) continue;
-    if (decodeURIComponent(u.pathname).split('/').some((s) => s.includes(':')) || (u.search && SCRIPT.test(u.pathname))) continue;
-    const path = pathOf(u);
-    if (!paths.includes(path)) paths.push(path);
+    if (decoded.split('/').some((s) => s.includes(':')) || (u.search && SCRIPT.test(u.pathname))) continue;
+    paths.add(pathOf(u));
   }
   // A page's kind: its address with numbers made wild, cut after the first section holding 3 or more pages, or after the
   // first part followed by a number.
