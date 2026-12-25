@@ -3,8 +3,8 @@ import { captureSite, capturePage, newContext, openBrowser, sitePages } from './
 
 const plural = (n, word) => `${n.toLocaleString('en')} ${word}${n === 1 ? '' : 's'}`;
 
-// What a copy found, in a few plain lines.
-export function summary(copy, seconds) {
+// What a copy found, in a few plain lines. more: how to ask for more pages, in the caller's terms.
+export function summary(copy, seconds, more = '--pages') {
   const lines = [];
   const what = copy.copied ? `${plural(copy.copied.length, 'page')} of ${copy.title}` : `"${copy.title}"`;
   lines.push(`Copied ${what} in ${seconds.toFixed(1)} s: ${plural(copy.layers, 'layer')}.`);
@@ -16,7 +16,7 @@ export function summary(copy, seconds) {
     lines.push(...copy.copied.map((label) => `  ${label}`));
     if (copy.copied.some((label) => label.includes(' like it)'))) lines.push('Pages made from the same template were copied once.');
     if (copy.skipped.length) lines.push(`Couldn't copy ${copy.skipped.join(', ')}.`);
-    if (copy.more > 0) lines.push(`The site has ${plural(copy.more, 'more kind')} of page; copy more with --pages.`);
+    if (copy.more > 0) lines.push(`The site has ${plural(copy.more, 'more kind')} of page; copy more with ${more}.`);
   }
   lines.push(...(copy.notes ?? []));
   return lines.join('\n');
@@ -63,10 +63,10 @@ export const checkUrl = (url) => {
 };
 
 // The pages a whole-site copy picks from, one of each kind, home first.
-export async function listPages(url) {
+export async function listPages(url, limit) {
   const browser = await openBrowser();
   try {
-    return await sitePages(await newContext(browser), url);
+    return await sitePages(await newContext(browser), url, limit);
   } finally {
     await browser.close().catch(() => {});
   }

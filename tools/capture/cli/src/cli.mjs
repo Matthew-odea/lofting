@@ -1,6 +1,7 @@
 // lofting: copy a web page, or a whole site, into Figma as editable layers, from the command line or as an MCP server.
 import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pasteKeys, writeClipboard } from './clipboard.mjs';
 import { checkUrl, copy, summary } from './run.mjs';
@@ -24,9 +25,11 @@ Options:
 It opens the page in the Google Chrome on this computer, without your logins: for a page behind a login, use the
 Lofting browser extension (https://lofting.dev).
 
-After each copy, Lofting sends lofting.dev one anonymous count: whether it worked, how many layers and pages, which UI
-libraries it recognised, how long it took, and Lofting's version. Never the page's address or anything on it. Turn it
-off with --no-count, LOFTING_NO_COUNT=1 or DO_NOT_TRACK=1. More at https://lofting.dev/privacy/`;
+After each copy, Lofting sends lofting.dev one anonymous count: whether it worked or what kind of error stopped it
+(a timeout or another), how many layers and pages, how many kinds of component, which UI libraries it recognised, how
+many notes the copy came with (such as pictures left out), how long it took, Lofting's version, and whether it ran from
+the command line or as an MCP server. Never the page's address or anything on it. Turn it off with --no-count,
+LOFTING_NO_COUNT=1 or DO_NOT_TRACK=1. More at https://lofting.dev/privacy/`;
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -58,8 +61,15 @@ async function main() {
       writeClipboard(result.html);
       console.log(`${text}\nPaste into Figma with ${pasteKeys}.`);
     } catch (err) {
-      saved ??= resolve(`lofting-${new URL(result.url ?? url).hostname}.html`);
-      writeFileSync(saved, result.html);
+      // The system's temporary folder, not the current one: the VS Code and Raycast extensions don't choose where that is.
+      if (!saved) {
+        saved = join(tmpdir(), `lofting-${new URL(result.url ?? url).hostname}.html`);
+        try {
+          writeFileSync(saved, result.html);
+        } catch (e) {
+          throw new Error(`${err.message} Couldn't save the copy to ${saved} either (${e.code ?? e.message}): save it with --out <file>.`);
+        }
+      }
       console.log(`${text}\n${err.message} Saved the copy to ${saved} instead.`);
       process.exitCode = 3;
     }

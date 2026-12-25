@@ -88,6 +88,14 @@ try {
   assert.ok(Object.keys(home.doc.assets).some((k) => k.startsWith('data:image/png')), 'the masked picture comes out as a picture of itself');
   console.log('command line: copies a page to a file');
 
+  // With no clipboard, the copy goes to the system's temporary folder, not the folder it was run in.
+  const fallback = await promisify(execFile)(process.execPath, [bin, site, '--no-count'], { env, cwd: dir }).catch((e) => e);
+  assert.equal(fallback.code, 3);
+  const kept = fallback.stdout.match(/Saved the copy to (.+) instead\./)[1];
+  assert.ok(kept.startsWith(tmpdir()), kept);
+  rmSync(kept);
+  console.log('command line: with no clipboard, saves the copy to the temporary folder');
+
   // One count a copy, with nothing from the page; none at all with any of the off switches.
   assert.equal(counts.length, 1);
   const { seconds, ...sent } = counts[0];
@@ -119,8 +127,13 @@ try {
     const page1 = snapshotOf(one.match(/Saved to (.+)$/m)[1]);
     assert.equal(page1.doc.documentRect.width, 1024);
     assert.match(page1.text, /Hello from Lofting/);
-    const two = await text('copy_site', { url: site, pages: 2 });
+    const heard = [];
+    const sited = await client.callTool({ name: 'copy_site', arguments: { url: site, pages: 2 } }, undefined, { onprogress: (p) => heard.push(p.message) });
+    assert.ok(!sited.isError, sited.content[0].text);
+    const two = sited.content[0].text;
     assert.match(two, /Copied 2 pages of 127\.0\.0\.1/);
+    assert.match(two, /copy more with the pages argument\./, "an MCP client is told the tool's argument, not the command line's");
+    assert.deepEqual(heard, ['Copying page 1 of 2: /', 'Copying page 2 of 2: /about'], 'a progress notification for each page');
     const merged = snapshotOf(two.match(/Saved to (.+)$/m)[1]);
     assert.equal(merged.doc.root.childNodes.length, 2);
     assert.match(merged.text, /Hello from Lofting.*About us/);
@@ -130,6 +143,20 @@ try {
     console.log('MCP server: lists its tools and a site\'s pages, copies a page and a site');
   } finally {
     await client.close();
+  }
+
+  // Started with --no-count, the MCP server sends none.
+  const quiet = new Client({ name: 'lofting-check', version: '0' });
+  await quiet.connect(new StdioClientTransport({ command: process.execPath, args: [bin, 'mcp', '--no-count'], env, stderr: 'inherit' }));
+  try {
+    const before = counts.length;
+    const r = await quiet.callTool({ name: 'copy_page', arguments: { url: site } });
+    assert.ok(!r.isError, r.content[0].text);
+    snapshotOf(r.content[0].text.match(/Saved to (.+)$/m)[1]);
+    assert.equal(counts.length, before, 'no count from `lofting mcp --no-count`');
+    console.log('MCP server: sends no count when started with --no-count');
+  } finally {
+    await quiet.close();
   }
 } finally {
   server.close();

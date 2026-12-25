@@ -114,8 +114,9 @@ export async function capturePage(context, url) {
 }
 
 // The site's pages worth copying, one of each kind, home first (pages.mjs, as the extension finds them): from its sitemap,
-// else from the links on the start page, the menu's first. All of them; the caller takes as many as it wants.
-export async function sitePages(context, url) {
+// else from the links on the start page, the menu's first. Only the first `limit` kinds are checked for redirects (settle),
+// with room for a few that collapse into one, so a big site doesn't cost hundreds of requests; kinds is how many there are.
+export async function sitePages(context, url, limit = 50) {
   let urls = await fromSitemaps(new URL(url).origin);
   const from = urls.length > 1 ? 'sitemap' : 'links';
   if (from === 'links') {
@@ -126,14 +127,15 @@ export async function sitePages(context, url) {
       await page.close().catch(() => {});
     }
   }
-  const pages = await settle(pick([new URL('/', url).href, url, ...urls], url, 500), url); // home, linked or not
-  return { from, found: urls.length, pages };
+  const kinds = pick([new URL('/', url).href, url, ...urls], url, 500); // home, linked or not
+  const pages = await settle(kinds.slice(0, limit * 2), url);
+  return { from, found: urls.length, pages, kinds: kinds.length - Math.min(kinds.length, limit * 2) + pages.length };
 }
 
 // The first `limit` of the site's pages, copied one after another and merged into one paste: a frame per page, side by
 // side, named by its address. progress(text) hears about each page.
 export async function captureSite(context, url, limit = 10, progress = () => {}) {
-  const { pages: all } = await sitePages(context, url);
+  const { pages: all, kinds } = await sitePages(context, url, limit);
   const pages = all.slice(0, limit);
   const origin = new URL(url).origin;
   const [htmls, names, copied, skipped, kits, components] = [[], [], [], [], new Set(), new Set()];
@@ -153,5 +155,5 @@ export async function captureSite(context, url, limit = 10, progress = () => {})
     }
   }
   if (!htmls.length) throw new Error(`None of ${host(url)}'s pages could be copied: ${skipped.join('; ')}`);
-  return { html: merge(htmls, names, host(url)), title: host(url), layers, components: [...components], kits: [...kits], copied, skipped, more: all.length - pages.length };
+  return { html: merge(htmls, names, host(url)), title: host(url), layers, components: [...components], kits: [...kits], copied, skipped, more: kinds - pages.length };
 }

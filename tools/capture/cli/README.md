@@ -44,7 +44,7 @@ its address.
 `npx lofting mcp` runs an MCP server over stdio, with three tools:
 
 - `copy_page`: copies a page to the clipboard (and to a file), and says what it found.
-- `copy_site`: copies a whole site, one page of each kind, as one paste.
+- `copy_site`: copies a whole site, one page of each kind (the first 5 unless told otherwise), as one paste.
 - `list_site_pages`: lists the pages `copy_site` would copy.
 
 You paste the copy into Figma yourself, with Cmd+V. Add it to your tool's MCP settings (Claude Desktop's
@@ -81,7 +81,7 @@ uses Playwright's Chromium if you have it, and tells you how to get it if not.
 - Windows: through PowerShell, built in.
 - Linux: needs `wl-copy` (wl-clipboard, on Wayland) or `xclip` (on X11).
 
-Where it can't write to the clipboard, it saves the copy to a file and says where.
+Where it can't write to the clipboard, it saves the copy to a file in the system's temporary folder and says where.
 
 ## What it can't do
 
@@ -100,10 +100,11 @@ Where it can't write to the clipboard, it saves the copy to a file and says wher
 Its browser loads the pages you name (with `--site`, that site's sitemap and pages too), as any browser would, and the
 copy stays on your computer.
 
-After each copy, Lofting sends lofting.dev one anonymous count: whether it worked or what kind of error stopped it, how
-many layers and pages, how many kinds of component and which UI libraries it recognised, how long it took, Lofting's
-version, and whether it ran from the command line or as an MCP server. It never sends the page's address, its title or
-anything on it, and nothing that tells one person from another. The counts show whether people use Lofting this way.
+After each copy, Lofting sends lofting.dev one anonymous count: whether it worked or what kind of error stopped it (a
+timeout or another), how many layers and pages, how many kinds of component, which UI libraries it recognised, how many
+notes the copy came with (such as pictures left out), how long it took, Lofting's version, and whether it ran from the
+command line or as an MCP server. It never sends the page's address, its title or anything on it, and nothing that
+tells one person from another. The counts show whether people use Lofting this way.
 
 Turn them off with `--no-count` (`npx lofting mcp --no-count` for the MCP server), or set `LOFTING_NO_COUNT=1` or
 `DO_NOT_TRACK=1`. The full policy: [lofting.dev/privacy](https://lofting.dev/privacy/).
