@@ -2,6 +2,17 @@
 
 How close `capture.mjs` comes to each page it was tested on, and what it can't get right. Each frame was pasted into Figma, rendered 1:1 with `get_screenshot`, and compared with the page's `.png`. These are the public test sites (`screens/mui-dashboard.mjs`, `google-icons.mjs`, `tailwind.mjs`, `wikipedia.mjs`); re-run them after changing `capture.mjs`, and add the app's own sets once they've been compared the same way.
 
+## Audit fixes (25 Dec 2026)
+
+Faults an audit of the extension and converter found, each fixed, with the check that covers it:
+
+- **Firefox, a second click on a copied tab** said Firefox doesn't let extensions capture the page. The click reloads the tab and retries, and Firefox's activeTab lasts one page load, so the retry was refused. It now says the tab was captured already and to reload it. `check-firefox.mjs` now also runs the package as shipped (no `<all_urls>`) and clicks its toolbar button twice through the button's own handler (`triggerAction`, from Firefox's window, with `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS`); `check-states.mjs` does the same in Chrome through DevTools' `Extensions.triggerAction`, where the second click copies afresh. The Firefox case failed before the fix.
+- **A picture that's missing or never finishes** went in as its 404 page, or (a live MJPEG stream) held the copy until it timed out with the page rewritten. Every fetch of a page's file now gives up after 15 s or on a non-ok answer, and the picture is left out and counted in the copy's note (`check-native.mjs`'s missing picture, which failed before).
+- **"Copy part of the page"** reported the whole page's layers and components, and ↑ up to `<html>` failed with "isn't drawn on the page". The part is counted alone, and ↑ stops at the body, which copies the whole page (`check-states.mjs`).
+- **A sitemap address with a lone %** (`/sale-50%-off`) failed the whole site; 100,000 addresses took 58 s to dedupe. The address is skipped, and a Set dedupes (`check-site.mjs`).
+- figma.com was asked on every capture; it's now asked only when the page has a UI library's components. The chooser's previews drop frames, embeds and objects. The policy lists every count field, says previews load other sites' files, and the rate limit on counts.
+- Smaller: Ctrl+V off a Mac; the whole-site offer no longer says "2 pages" after one page copied twice; the Mac helper registers with Arc, Edge, Brave and Vivaldi and fails when it finds no browser; `refresh.mjs` takes a set by path; `site.mjs` needs more than one sitemap address, as the extension does; `diff.py` flags heights more than 2% apart, since it compares only the overlap.
+
 ## Twelve open-source sites (19 Dec 2026)
 
 Faults found copying 12 open-source admin templates and UI kits for the Figma Community files on lofting.dev/figma-files. Each fix has a case in `check-native.mjs`'s page, and each was pasted into a Figma draft in Chrome through the command line's snapshot, rendered 1:1 (the plugin API's `exportAsync`) and compared by `diff.py` with a full-page screenshot. A page whose sidebar runs the window's height was compared with a screenshot taken in a window as tall as the page, which is what the copy now gives. Mean difference before and after:
