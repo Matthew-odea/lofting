@@ -140,7 +140,20 @@ try {
   const [first] = doc ? doc.root.childNodes[0].childNodes : [];
   const words = JSON.stringify(doc ? doc.root : '');
   if (!doc || doc.documentRect.height !== 80 || first?.rect.x !== 0 || first?.rect.y !== 0 || !words.includes('Para 0') || words.includes('Para 1')) fails.push(`a part of the page: copied ${doc ? JSON.stringify({ size: doc.documentRect, at: first?.rect, tag: first?.tag, words: words.match(/Para \d+/g) }) : 'nothing'}`);
-  await counted('a part of the page', [{ ok: true }]);
+  await counted('a part of the page', [{ ok: true, layers: (n) => n < 10 }]); // the part's layers, not the page's
+  // ↑ up past everything stops at the body, the whole page, rather than <html>, which isn't drawn as a box.
+  p = await open('https://states.test/up');
+  picked = worker.evaluate(async () => self.run((await chrome.tabs.query({ url: 'https://states.test/up' }))[0], { part: true }));
+  await picking();
+  await p.mouse.move(40, 50);
+  for (let i = 0; i < 4; i++) await p.keyboard.press('ArrowUp');
+  await p.keyboard.press('Enter');
+  await picked;
+  await expect('a part of the page, up to the body', 'https://states.test/up', p, { badge: '✓', notice: 'Copied.' });
+  const up = await p.evaluate(() => window.__copied ?? '');
+  const upDoc = up && Buffer.from(up.match(/\(figh2d\)(.*?)\(\/figh2d\)/)[1], 'base64').toString('utf8');
+  if (!upDoc?.includes('Para 0') || !upDoc.includes('Para 79')) fails.push("a part of the page, up to the body: the whole page wasn't copied");
+  await counted('a part of the page, up to the body', [{ ok: true }]);
   p = await open('https://states.test/unpicked');
   picked = worker.evaluate(async () => self.run((await chrome.tabs.query({ url: 'https://states.test/unpicked' }))[0], { part: true }));
   await picking();
@@ -212,8 +225,50 @@ try {
   await context.close();
   rmSync(dir, { recursive: true, force: true });
 }
+
+// The extension's own permissions (activeTab, no <all_urls>), and two clicks on the toolbar button on one tab, through
+// DevTools' Extensions.triggerAction, which runs the button as a click does and so gives activeTab. The second click
+// reloads the copied tab and copies it afresh.
+const real = mkdtempSync(`${tmpdir()}/check-states-real-`);
+cpSync(`${here}extension`, `${real}/extension`, { recursive: true });
+const shipped = await chromium.launchPersistentContext(`${real}/profile`, {
+  channel: 'chromium',
+  viewport: { width: 1000, height: 700 },
+  args: [`--disable-extensions-except=${real}/extension`, `--load-extension=${real}/extension`, '--enable-unsafe-extension-debugging'],
+});
+try {
+  await shipped.route('https://states.test/**', (r) => r.fulfill({ contentType: 'text/html', body }));
+  const worker = shipped.serviceWorkers()[0] ?? (await shipped.waitForEvent('serviceworker'));
+  const p = await shipped.newPage();
+  await p.goto('https://states.test/real');
+  const devtools = await shipped.browser().newBrowserCDPSession();
+  const { targetInfos } = await devtools.send('Target.getTargets', { filter: [{ type: 'tab' }] });
+  const targetId = targetInfos.find((t) => t.url === 'https://states.test/real').targetId;
+  // Without the tabs permission, tabs.query can't match by address: the newest tab is this one.
+  const tabId = await worker.evaluate(async () => (await chrome.tabs.query({})).sort((a, b) => b.id - a.id)[0].id);
+  const title = () => worker.evaluate((tabId) => chrome.action.getTitle({ tabId }), tabId);
+  const clicked = async () => {
+    const was = 'clicked';
+    await worker.evaluate((tabId) => chrome.action.setTitle({ tabId, title: 'clicked' }), tabId); // two copies say the same
+    await devtools.send('Extensions.triggerAction', { id: new URL(worker.url()).host, targetId });
+    for (let i = 0; i < 120; i++) {
+      await new Promise((r) => setTimeout(r, 500));
+      const now = await title();
+      if (now !== was && !now.endsWith('…') && now !== manifest.action.default_title) return now; // reloading resets the title
+    }
+    return 'no answer after 60 seconds';
+  };
+  const first = await clicked();
+  if (!first.startsWith('Copied')) fails.push(`the toolbar button, with the extension's own permissions: ${first}`);
+  const second = await clicked();
+  if (!second.startsWith('Copied')) fails.push(`the toolbar button, clicked again on the copied tab: ${second}`);
+  if ((await p.evaluate(() => performance.getEntriesByType('navigation')[0]?.type)) !== 'reload') fails.push("the toolbar button, clicked again on the copied tab: the tab wasn't reloaded");
+} finally {
+  await shipped.close();
+  rmSync(real, { recursive: true, force: true });
+}
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the third copy's rating link, a phone width in dark mode, three widths side by side, a part of the page picked and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, and a Chrome page");
+console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the third copy's rating link, a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");
