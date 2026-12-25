@@ -227,8 +227,10 @@ async function throughExtension() {
     other = createServer((req, res) => {
       // The second, a PNG, comes back from the debugger as base64 (an SVG as text).
       if (req.url === '/evicted.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGM4w3AGghjgLABftAmRA1RMbgAAAABJRU5ErkJggg==', 'base64'));
+      // A picture on the page's own site that isn't there: its 404 page mustn't go in as the picture.
+      if (req.url === '/missing.png') return res.writeHead(404, { 'content-type': 'text/html' }).end('<h1>Not found</h1>');
       if (req.url !== '/') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2"><rect width="3" height="2" fill="#c0c"/></svg>');
-      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('');
+      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('') + '<img id="missing" src="/missing.png" style="width:30px;height:20px">';
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `connect-src 'self' http://localhost:${other.address().port}` }).end(readFileSync(`${dir}/page.html`, 'utf8') + foreign);
     });
     await new Promise((r) => other.listen(0, '127.0.0.1', r));
@@ -458,6 +460,7 @@ function checkSnapshot(html) {
   const foreign = byId('foreign');
   if (!foreign || !doc.assets[foreign.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site, which won't let the page read it, isn't in the assets");
   if (!doc.assets[byId('evicted')?.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site that was gone from the cache isn't in the assets");
+  if (!byId('missing') || doc.assets[byId('missing').attributes.currentSrc]) fail('a missing picture (a 404) went in as its error page, not left out');
   // Figma's paste drops the whole page over one picture that isn't strict base64 (vite.dev's guide, 19 Dec 2026).
   for (const { url, blob } of Object.values(doc.assets)) {
     const b64 = blob?.base64Blob?.split(',')[1] ?? '';
@@ -500,5 +503,5 @@ function checkSnapshot(html) {
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];
   if (!ticked?.childNodes.some((c) => c.childNodes?.some((d) => /<polygon/.test(d.content ?? '')))) fail(`a checkbox's ::before tick (cut by a clip-path polygon) isn't drawn, so daisyUI's checkboxes come out unticked: ${JSON.stringify(ticked)?.slice(0, 300)}`);
   if (!/Shown after a checked box/.test(words)) fail('what the page shows after a checked input went missing, so daisyUI\'s tab content was lost');
-  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, pictures from another site (one gone from the cache), WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before a scaled sprite symbol and a ticked ::before checkbox');
+  console.log('ok (the extension\'s snapshot): whole page, text, inline spaces, text beside a float, a centred box\'s margins, a raised bar\'s room, a pinned background photo, SVG brightness, SVG text fonts, icon, masked picture, MUI names and fonts, pictures from another site (one gone from the cache), a missing picture left out, WebGL canvas, stray z-index, gradient text, list markers, SVG gradients, shadow DOM, details, masked ::before icon, a ::before with alt text, a plain span over two lines, edge spaces, text fields and rotated boxes, a window-high body and sidebar, a z-index 0 background, and a chart line\'s zero dashes and color(srgb) style, spaces where split lines wrap, an icon font\'s ::before a scaled sprite symbol and a ticked ::before checkbox');
 }
