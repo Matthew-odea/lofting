@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A free Export to Figma alternative, with no sign-in</title>
+<link rel="canonical" href="https://lofting.dev/export-to-figma-alternative/">
+<meta name="description" content="The Export to Figma extension needs an account and gives 10 exports a month free. Lofting copies pages into Figma from Chrome or Firefox with no limit and no account.">
+<meta property="og:title" content="A free Export to Figma alternative, with no sign-in">
+<meta property="og:description" content="Lofting and the Export to Figma extension copying the same pages, and how their price, accounts and features differ.">
+<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:url" content="https://lofting.dev/export-to-figma-alternative/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Is Export to Figma free?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 10 exports a month. Its FAQ says copying a single element doesn't count towards them. Pro has no limit and costs $12 a year. On 25 December 2026 a lifetime licence was $29, which its pricing page called a deal ending on 31 December, against a usual $39."}},
+ {"@type": "Question", "name": "Do I need an account to use Export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The extension's button says Sign In to Export until you sign in at exporttofigma.com. Lofting has no account."}},
+ {"@type": "Question", "name": "Does Export to Figma work in Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It has a Firefox add-on, which had 173 users on 25 December 2026. That add-on was version 1.3.1, from August 2026, while Chrome had 1.3.3. Lofting is on both too."}},
+ {"@type": "Question", "name": "Does Export to Figma upload the page to a server?", "acceptedAnswer": {"@type": "Answer", "text": "Its own pages say the capture happens in your browser, and the code of version 1.3.3 copies the page straight to the clipboard. The extension talks to exporttofigma.com to sign you in and count your exports. Its privacy policy says it does not collect or store browsing data from the pages you capture."}},
+ {"@type": "Question", "name": "Is there a free alternative to Export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting is free with no limit and no account, in Chrome and Firefox, and it is open source under the MIT licence. In our accuracy test on 19 December 2026, Lofting came out closer to the live page on four of seven pages and Export to Figma on two. Lofting's paste of the seventh failed."}}
+]}
+</script>
+<style>
+  .scroll.fits::before { display: none; } /* this table fits a phone, so no swipe hint */
+  @media (max-width: 760px) { .fits .compare tr:first-child th { font-size: 16px; } .fits .compare th[scope] { width: 25%; } .fits .compare th, .fits .compare td { padding: 14px 6px; } .fits .compare th[scope] { padding-left: 0; } }
+  .windows + .note { margin-top: 10px; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  td.best { font-weight: 700; }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>A free Export to Figma alternative with no sign-in</h1>
+  <p>Export to Figma is a browser extension from exporttofigma.com. Like Lofting, it copies the page you have open, and you paste it into Figma as editable layers. In our accuracy test the two scored close together, so the bigger differences are price and accounts: Export to Figma asks you to sign in and gives you 10 exports a month before you pay, while Lofting has no account and no limit. We read Export to Figma's side from its website, its store listings and its extension's code on 25 December 2026. Where it does more than Lofting, the table says so.</p>
+
+  <h2>The same page, copied with each</h2>
+  <p>Bootstrap's Product example is the page where Export to Figma beat us. It drew the two tilted phones as they are on the page, and Lofting stood them upright, so the left one covers part of the heading. It did leave the logo and the cart icon out of the menu bar.</p>
+  <div class="windows three">
+    <figure><figcaption>The page in Chrome</figcaption><img src="../img/accuracy-marketing-page.jpg" width="720" height="450" loading="lazy" alt="Bootstrap's Product example: a dark menu bar with a logo and a cart icon, the heading Designed for engineers, and two phone pictures tilted at an angle."></figure>
+    <figure><figcaption>Lofting</figcaption><img src="../img/accuracy-marketing-lofting.jpg" width="720" height="450" loading="lazy" alt="Lofting's paste in Figma: the same menu and heading, but both phones stand upright, and the left one covers part of the heading."></figure>
+    <figure><figcaption>Export to Figma</figcaption><img src="../img/accuracy-marketing-export-to-figma.jpg" width="720" height="450" loading="lazy" alt="Export to Figma's paste in Figma: close to the page with both phones tilted, but the logo and the cart icon are missing from the menu bar."></figure>
+  </div>
+  <p>On Bootstrap's Checkout example, Lofting was a little closer. Neither tool drew Bootstrap's logo at the top. Export to Figma left the "Choose..." text out of the Country and State menus, and Lofting kept it but drew the menus' arrows on top of it.</p>
+  <div class="windows three">
+    <figure><figcaption>The page in Chrome</figcaption><img src="../img/export-to-figma-alternative-form-page.jpg" width="720" height="840" loading="lazy" alt="Bootstrap's Checkout example: the Bootstrap logo, the heading Checkout form and the billing address form, with Choose... in the Country and State menus."></figure>
+    <figure><figcaption>Lofting</figcaption><img src="../img/export-to-figma-alternative-form-lofting.jpg" width="720" height="840" loading="lazy" alt="Lofting's paste in Figma: the form matches the page, the logo is a purple sliver, and the Country and State menus show Choose... with an arrow drawn over its first letter."></figure>
+    <figure><figcaption>Export to Figma</figcaption><img src="../img/export-to-figma-alternative-form-export-to-figma.jpg" width="720" height="840" loading="lazy" alt="Export to Figma's paste in Figma: the form matches the page, the logo is a purple sliver, and the Country and State menus are empty apart from an arrow."></figure>
+  </div>
+  <p class="note">Each tool's frame was rendered from Figma. The Product pictures are the top 1440 by 900 pixels at half size, and the Checkout pictures a 720 by 840 pixel piece at full size. Both tools copied the pages at 1440 pixels wide on 19 December 2026, with Lofting 0.3.4 and Export to Figma 1.3.0, as part of our <a href="/blog/website-to-figma-accuracy-2026/">website to Figma accuracy test</a>. Lofting's command line copied both pages, and the shadcn/ui dashboard, again on 25 December, each in under 9 seconds.</p>
+
+  <h2>Export to Figma compared with Lofting</h2>
+  <div class="scroll fits"><table class="compare" style="min-width:0">
+    <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>Export to Figma</th></tr>
+    <tr><th scope="row">Price</th><td class=us><span class="b yes"></span>Free, with no limit</td><td><span class="b half"></span>10 exports a month free, and copying one element doesn't count. Pro is $12 a year. Lifetime was $29 on a deal ending 31 December, usually $39</td></tr>
+    <tr><th scope="row">Account</th><td class=us><span class="b yes"></span>None</td><td><span class="b no"></span>You sign in on its website before you can export</td></tr>
+    <tr><th scope="row">Browsers</th><td class=us><span class="b yes"></span>Chrome and Firefox</td><td><span class="b yes"></span>Chrome, with 10K users, and Firefox, with 173. The Firefox add-on was a version behind</td></tr>
+    <tr><th scope="row">Where the copy is made</th><td class=us><span class="b yes"></span>In your browser. It goes to your clipboard</td><td><span class="b yes"></span>In your browser. It goes to your clipboard</td></tr>
+    <tr><th scope="row">Paste without a Figma plugin</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td></tr>
+    <tr><th scope="row">Part of a page</th><td class=us><span class="b yes"></span>Yes, picked with the mouse</td><td><span class="b yes"></span>Yes, picked with the mouse</td></tr>
+    <tr><th scope="row">Screen widths</th><td class=us><span class="b half"></span>In Chrome: phone, tablet, laptop or desktop, or three side by side. Firefox copies the window's width</td><td><span class="b yes"></span>Desktop, tablet, mobile or a width you type, one at a time</td></tr>
+    <tr><th scope="row">Pages behind a login, and localhost</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes, and HTML files saved on your computer</td></tr>
+    <tr><th scope="row">Several pages of a site</th><td class=us><span class="b yes"></span>Picks one page of each kind from the sitemap, in one paste</td><td><span class="b no"></span>One page or element at a time, as its pages describe</td></tr>
+    <tr><th scope="row">Uses your library's components</th><td class=us><span class="b yes"></span>When the names match</td><td><span class="b ask"></span>Its pages don't say</td></tr>
+    <tr><th scope="row">Colours, fonts and pictures from the page</th><td class=us><span class="b no"></span>No</td><td><span class="b yes"></span>A colour picker, a font list, a contrast checker, and downloads of images, SVGs and videos</td></tr>
+    <tr><th scope="row">Notes for AI coding tools</th><td class=us><span class="b no"></span>No</td><td><span class="b yes"></span>Writes the page's colours, type and spacing as a DESIGN.md, or as a file for Claude Code, Cursor or Codex</td></tr>
+    <tr><th scope="row">Command line and MCP server</th><td class=us><span class="b yes"></span><code>npx lofting &lt;url&gt;</code>, and an MCP server for AI assistants</td><td><span class="b no"></span>None on its site or store listings</td></tr>
+    <tr><th scope="row">Keyboard shortcut</th><td class=us><span class="b yes"></span>Alt+Shift+L</td><td><span class="b yes"></span>Alt+Shift+E</td></tr>
+    <tr><th scope="row">Source code</th><td class="us last"><span class="b yes"></span>Open source, MIT licence</td><td><span class="b no"></span>Not open source. Its Firefox listing says All Rights Reserved</td></tr>
+  </table></div>
+  <p class="note">Sources, all read on 25 December 2026: Export to Figma's <a href="https://www.exporttofigma.com/">home page and FAQ</a>, <a href="https://www.exporttofigma.com/pricing">pricing</a>, <a href="https://www.exporttofigma.com/privacy">privacy policy</a>, <a href="https://www.exporttofigma.com/vs/html-to-design">comparison with html.to.design</a>, <a href="https://chromewebstore.google.com/detail/cmcmimoddnfpdjnbcafnaknhionhknfa">Chrome Web Store listing</a> (version 1.3.3, updated 19 December 2026), <a href="https://addons.mozilla.org/en-US/firefox/addon/export-to-figma/">Firefox listing</a> (version 1.3.1), and the code of the Chrome version. If we got something wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+
+  <h2>Which one copies more accurately</h2>
+  <p>We copied the same pages with both, rendered each paste from Figma and compared it pixel by pixel with the live page. Lower numbers are closer. On three of the pages the two are within a point of each other.</p>
+  <div class="scroll fits">
+  <table>
+    <tr><th>Page</th><th class="n">Lofting</th><th class="n">Export to Figma</th></tr>
+    <tr><td>Bootstrap's Product example</td><td class="n">8.0</td><td class="n best">3.3</td></tr>
+    <tr><td>Vite's docs</td><td class="n">failed</td><td class="n best">7.5</td></tr>
+    <tr><td>shadcn/ui's dashboard</td><td class="n best">1.8</td><td class="n">2.1</td></tr>
+    <tr><td>Bootstrap's Checkout example</td><td class="n best">2.0</td><td class="n">2.8</td></tr>
+    <tr><td>Svelte's blog</td><td class="n best">3.8</td><td class="n">9.5</td></tr>
+    <tr><td>Tailwind CSS's home page</td><td class="n best">6.8</td><td class="n">9.5</td></tr>
+    <tr><td>Inter on Google Fonts</td><td class="n">12.5</td><td class="n best">12.1</td></tr>
+  </table>
+  </div>
+  <p class="note">The average difference per pixel, from 0 to 255, on 19 December 2026. Lofting's paste of Vite's docs made no frame in Figma, with no error. The test had an eighth page, a Shopify shop, which we're redoing and have left out here. The <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> has the method and the data.</p>
+  <p>A copy took Lofting 4 seconds and Export to Figma 8 (the median across each tool's pages). The scores are close partly because both extensions record the page in Figma's own web capture format, and Figma builds the layers when you paste. Export to Figma's code builds on Figma's capture script. Lofting writes the format itself, after redrawing icons, masks and dashed borders, and names each layer after the page's UI components.</p>
+
+  <h2>Privacy</h2>
+  <p>Neither extension sends the page to a server. Export to Figma's <a href="https://www.exporttofigma.com/vs/html-to-design">comparison page</a> says "There's no server hop", and its code matches: the page goes from your browser to your clipboard. The extension contacts exporttofigma.com to sign you in and to count your exports, and its <a href="https://www.exporttofigma.com/privacy">privacy policy</a> says it "does not collect or store personal browsing data from the webpages you capture". Lofting has no account, and sends us one anonymous count for each copy, which you can turn off, and nothing from the page. The <a href="/privacy/">privacy policy</a> lists what's in that count.</p>
+
+  <h2>When to use which</h2>
+  <p>Export to Figma is the better pick if you also want to pull a page's colours and fonts, download its pictures, or write a DESIGN.md for an AI coding tool. Its free plan is enough for a few pages a month, or for parts of pages, and $12 a year is cheap if you copy more. Try Lofting if you'd rather not make an account or you copy whole sites. It also runs from a terminal and from AI assistants, and it can paste the page's components as your own Figma library's when their names match.</p>
+  <p>The <a href="/copy-website-to-figma/">step-by-step guide to copying a website into Figma</a> shows Lofting's extension, and <a href="/html-to-figma/">HTML to Figma from the command line</a> covers the terminal and the MCP server. For more tools compared, see <a href="/blog/best-html-to-figma-tools/">the best HTML to Figma tools</a>.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Is Export to Figma free?</h3>
+    <p>Up to 10 exports a month, and its FAQ says copying a single element doesn't count. Pro has no limit and costs $12 a year. On 25 December 2026 a lifetime licence was $29, which its pricing page called a deal ending on 31 December, against a usual $39.</p>
+    <h3>Do I need an account to use Export to Figma?</h3>
+    <p>Yes. The extension's button says "Sign In to Export" until you sign in at exporttofigma.com. Lofting has no account.</p>
+    <h3>Does Export to Figma work in Firefox?</h3>
+    <p>Yes. Its Firefox add-on had 173 users on 25 December 2026. It was version 1.3.1, from August 2026, while Chrome had 1.3.3. Lofting is on both, and <a href="/html-to-figma-firefox/">HTML to Figma in Firefox</a> lists the other Firefox add-ons.</p>
+    <h3>Does Export to Figma upload the page to a server?</h3>
+    <p>No. Its own pages say the capture happens in your browser, and the code of version 1.3.3 copies the page straight to the clipboard. The extension talks to exporttofigma.com only to sign you in and count your exports.</p>
+    <h3>Is there a free alternative to Export to Figma?</h3>
+    <p>Lofting is free with no limit and no account, and it's MIT licensed, so the code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>. In our accuracy test Lofting came out closer to the live page on four of seven pages and Export to Figma on two. Lofting's paste of the seventh failed.</p>
+  </section>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Lofting isn't affiliated with Export to Figma or Figma. See also the <a href="/html-to-design-alternative/">html.to.design alternative</a> and <a href="/figma-chrome-extension-alternative/">Figma's own extension compared</a>.</p>
+</main>
+<footer>The pages pictured are Bootstrap's Product and Checkout examples. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>
