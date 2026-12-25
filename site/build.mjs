@@ -3,8 +3,8 @@
 // shortcut: handles only what privacy.md uses (a heading, paragraphs, **bold**, `code`, <address>); use a Markdown package if it grows.
 import { readFileSync, writeFileSync } from 'node:fs';
 await import('../tools/button/build.mjs');
-await import('./llms-full.mjs'); // writes llms-full.txt
 const here = new URL('.', import.meta.url);
+writeFileSync(new URL('llms-full.txt', here), (await import('./llms-full.mjs')).llmsFull());
 const md = readFileSync(new URL('../tools/capture/extension/store/privacy.md', here), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');

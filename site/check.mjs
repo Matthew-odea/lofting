@@ -9,7 +9,7 @@ import { llmsFull } from './llms-full.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const site = 'https://lofting.dev';
 // Pages kept out of the sitemap on purpose, until they ship.
-const heldBack = new Set(['/shopify-to-figma/']);
+const heldBack = new Set();
 // Files site/build.mjs writes before each deploy, kept out of git.
 const built = new Set(['/button.js', '/button-converter.js', '/button-licenses.txt', '/llms-full.txt']);
 const skipDirs = new Set(['node_modules', '.wrangler', 'fonts', 'img']);
