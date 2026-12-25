@@ -2,8 +2,8 @@
 --   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --file site/schema.sql
 create table if not exists captures (
   at text not null,         -- the day, as 2026-11-16: no finer, so a count can't be matched to a visit in other logs
-  v text,                   -- the extension's version
-  browser text,             -- chrome or firefox
+  v text,                   -- the extension's or the lofting package's version
+  browser text,             -- chrome, firefox, cli or mcp
   ok integer not null,      -- 1 copied, 0 failed
   error text,               -- what kind of failure: blocked, inspected, cancelled, gone, timeout, again, refused, other
   layers integer,           -- elements copied

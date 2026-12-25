@@ -9,6 +9,9 @@ assert.deepEqual(row({ ok: true, pages: 7, layers: 900, kits: [] }).slice(-1), [
 assert.equal(row({ ok: false, error: 'refused', pages: 0 })[4], 'refused');
 assert.deepEqual(row({ ok: false, error: 'timeout', v: 'x; drop table', browser: 'safari', layers: -5, kits: 'MUI' }).slice(1), [null, null, 0, 'timeout', 0, null, null, null, null, null, null, null, null]);
 assert.deepEqual(['cli', 'mcp'].map((browser) => row({ v: '0.1.7', browser, ok: true, layers: 40, components: 1, kits: ['MUI'], notes: 0, seconds: 2.4 }).slice(1, 3)), [['0.1.7', 'cli'], ['0.1.7', 'mcp']]); // the command line and its MCP server
+// Values of the wrong type are dropped, even ones that would pass once coerced to a string or number.
+assert.deepEqual(row({ ok: true, v: ['1'], browser: ['chrome'], error: ['blocked'], layers: '5', components: [3], kits: [['MUI']], helper: 1, library: 'true', seconds: '9', pages: true }).slice(1), [null, null, 1, null, null, null, null, null, null, null, null, null, null]);
+assert.equal(row({ ok: 'true' }), null);
 assert.equal(row({ layers: 3 }), null);
 assert.equal(row(null), null);
 console.log('ok (count.mjs)');
