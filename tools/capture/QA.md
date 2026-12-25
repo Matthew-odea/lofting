@@ -1,6 +1,6 @@
 # Capture tool QA
 
-How close `capture.mjs` comes to each page it was tested on, and what it can't get right. Each frame was pasted into Figma, rendered 1:1 with `get_screenshot`, and compared with the page's `.png`. These are the public test sites (`screens/mui-dashboard.mjs`, `google-icons.mjs`, `tailwind.mjs`, `wikipedia.mjs`); re-run them after changing `capture.mjs`, and add the app's own sets once they've been compared the same way.
+How close `capture.mjs` comes to each page it was tested on, and what it can't get right. Each frame was pasted into Figma, rendered 1:1 with `get_screenshot`, and compared with the page's `.png`. These are the public test sites (`screens/mui-dashboard.mjs`, `google-icons.mjs`, `tailwind.mjs`, `wikipedia.mjs`); re-run them after changing `capture.mjs`, and add the app's own sets once they've been compared the same way. The oral assessment app's screens and results live in the app repo (`project` in `tools/workspace.json`), in `research/2026-12-25-capture-qa.md`.
 
 ## Twelve open-source sites (19 Dec 2026)
 
@@ -110,8 +110,8 @@ Fixed, each with a case in `check-native.mjs`'s page that its snapshot checks:
 - **Figma switched component linking off (14 Nov 2026).** Pasted on 14 Nov, those 98 tags and the hand-tagged `<Button>` that swapped on 13 Nov all came in as plain layers: this account's `h2d_link_components` flag, true on 13 Nov, was false (it's in the flags Figma's web app pages carry, e.g. `/files/recent`). So the extension reads that flag first, and finds no library while it's off: no tags, no lookups, and no promise of instances. Components still paste as layers named after them. If Figma turns it back on, linking comes back by itself.
 - **Instances without the switch, in Figma's own copy format (14 Nov 2026).** A copy in Figma's own format (fig-kiwi, as when copying between Figma files) with an INSTANCE pointing at a variant of the library's `<Button>`, plus that set's canvas data from `/api/file_proxy/state_group/<key>/canvas` (the component, its styles, variables and icons, all marked with the library's key), pasted into RA-Work in the browser as a real library instance (remote, Outlined / Medium / Primary) while the switch was off. The label took as a text override on the label layer (`symbolOverrides` with that layer's guid and `textData`); a `componentPropAssignments` entry was ignored. Figma's desktop app drops this format from a Chrome copy, so it's for Figma in the browser only. A Chrome copy carrying both formats (Figma's, then our snapshot, or the other way round) pasted as instances in the browser either way, and as nothing at all in the desktop app (14 Nov, through `copy.mjs --paste --clipboard`): the desktop app drops the whole paste rather than falling back to the snapshot. So one copy can't serve both apps. Tried by hand, not built.
 - **Our own layers with real instances, built (14 Nov 2026).** `figma.mjs`'s `withInstances` swaps each layer `snapshot.mjs` matched to a library component (noted in `components.mjs`'s `linked`) for an instance of the right variant, with its text and icons as overrides on the layers the set's properties drive, and adds each set's canvas (blobs renumbered after ours). `convert()` covers the whole page for it. Through the extension on MUI's button page: 98 real instances of a company's own design system (72 buttons, 18 icon buttons, 6 headings, 2 badges) on the whole 10,331px page, pasted into Figma in the browser. A helper for the Mac (`extension/helper/install.sh`, Chrome native messaging) takes Chrome's label off the copy; it works (the clipboard kept only Figma's HTML).
-- **Figma's desktop app no longer takes our own layers at all (14 Nov 2026).** Not the 98-instance page, not one instance, not a single plain frame, and not a saved capture through `copy.mjs --paste` (oral-student invite-checking), all written to the clipboard without Chrome's label; the snapshot from a labelled Chrome copy still pasted. The app updated itself on 12 Nov (126.11.9), after the 11 Nov test that pasted these bytes. So the helper was switched off (`USE_HELPER` in `worker.js`, `OFFER_HELPER` in `options.js`). It took them again later the same day (next entry).
-- **Figma's desktop app takes our own layers again, cause not found (14 Nov 2026, from about midday).** The same files that pasted nothing that morning pasted unchanged: one plain frame, one library `<Button>` (a remote instance), the 98-instance MUI button page (98 of 98 remote: 72 `<Button>`, 18 `<IconButton>`, 6 `<Typography>`, 2 `<Badge>`), and `copy.mjs --paste out/oral-student/invite-checking.html`. Then through the extension with the helper on: MUI's button page, 98 remote instances in the desktop app. Nothing of ours changed in between. The app was the same version (126.11.9) and the same running process (started 11:19, before the failed tests). The morning's pastes did not land somewhere unseen: a search of every page at any depth found none. The one known event in between is that Matt copied a frame inside the desktop app; whether that matters is untested. So the helper is on again (`USE_HELPER`, `OFFER_HELPER`, `nativeMessaging` in `manifest.json`, `helper` in `pack.mjs`). Learnt on the way, all by pasting into RA-Work:
+- **Figma's desktop app no longer takes our own layers at all (14 Nov 2026).** Not the 98-instance page, not one instance, not a single plain frame, and not a saved capture through `copy.mjs --paste` (a loading screen), all written to the clipboard without Chrome's label; the snapshot from a labelled Chrome copy still pasted. The app updated itself on 12 Nov (126.11.9), after the 11 Nov test that pasted these bytes. So the helper was switched off (`USE_HELPER` in `worker.js`, `OFFER_HELPER` in `options.js`). It took them again later the same day (next entry).
+- **Figma's desktop app takes our own layers again, cause not found (14 Nov 2026, from about midday).** The same files that pasted nothing that morning pasted unchanged: one plain frame, one library `<Button>` (a remote instance), the 98-instance MUI button page (98 of 98 remote: 72 `<Button>`, 18 `<IconButton>`, 6 `<Typography>`, 2 `<Badge>`), and that loading screen's saved capture through `copy.mjs --paste`. Then through the extension with the helper on: MUI's button page, 98 remote instances in the desktop app. Nothing of ours changed in between. The app was the same version (126.11.9) and the same running process (started 11:19, before the failed tests). The morning's pastes did not land somewhere unseen: a search of every page at any depth found none. The one known event in between is that Matt copied a frame inside the desktop app; whether that matters is untested. So the helper is on again (`USE_HELPER`, `OFFER_HELPER`, `nativeMessaging` in `manifest.json`, `helper` in `pack.mjs`). Learnt on the way, all by pasting into RA-Work:
   - A copy made by the desktop app itself has format version 106, like ours, and its metadata has four fields ours lacks (`editorType`, `environment`, `selectedNodeData`, `imageHashes`). None is needed: our three (`dataType`, `fileKey` "TEST", `pasteID` 123) paste, as does each variant with one of Figma's fields added or removed.
   - The desktop app's own copy carries Chrome's label (`org.chromium.source-url`, a figma.com address) and pastes with it. So the rule isn't "any label". A label from another site is still dropped (14 Nov, afternoon): the 98-instance page with `org.chromium.source-url` set to mui.com's address pasted nothing, and the same bytes without the label pasted straight after. So the helper is needed.
   - When a copy's metadata has the `pasteID` of the app's own last copy, the app pastes that copy from memory and ignores the layers on the clipboard. Give a test copy its own `pasteID`.
@@ -132,17 +132,13 @@ Fixed, each with a case in `check-native.mjs`'s page that its snapshot checks:
 
 ## What changed (13 Nov 2026)
 
-Fixes for the small differences left after the 11 Nov paste (`plan.md` step 1), in `page.mjs`, so `capture.mjs` and the extension both get them. Each has a case in `check-native.mjs` that fails without the fix. The two oral screens were captured again from the fixture-backed set, pasted into Figma in the browser, rendered 1:1 and diffed, and the test frames deleted.
+Fixes for the small differences left after the 11 Nov paste (`plan.md` step 1), in `page.mjs`, so `capture.mjs` and the extension both get them. Each has a case in `check-native.mjs` that fails without the fix.
 
-- **"10" read "1 0".** The Add students table's row numbers are `tabular-nums`, and Chrome draws a tabular "1" with its own wider glyph. Our glyphs went where Chrome drew each character, but with the proportional "1", so it sat at the left of its slot. Text is now shaped with the page's own font features (`font-variant-numeric` and `font-feature-settings`), and a glyph that shaping swaps is drawn. The same fix stops a code block with `'calt' 0` getting Fira Code's ligatures, which our ligature fix had drawn anyway.
+- **"10" read "1 0".** A table's row numbers are `tabular-nums`, and Chrome draws a tabular "1" with its own wider glyph. Our glyphs went where Chrome drew each character, but with the proportional "1", so it sat at the left of its slot. Text is now shaped with the page's own font features (`font-variant-numeric` and `font-feature-settings`), and a glyph that shaping swaps is drawn. The same fix stops a code block with `'calt' 0` getting Fira Code's ligatures, which our ligature fix had drawn anyway.
 - **Bullets against the text.** Chrome draws an outside disc, circle or square as a shape, not the "•" character, starting two thirds of the font's ascent plus 8px before the line (Chromium's `ListMarker::InlineMarginsForOutside` and `RelativeSymbolMarkerRect`). The copy ended at the item's edge, against the text. It's now that shape, at that size and place: within a pixel of Chrome's on six fonts and sizes. Numbered markers still end at the edge, as in Chrome. This changes the page before the extension's snapshot too.
 - **The focused close button's ring.** Moving a modal dialog to the end of the body takes the focus out of it, and with it `:focus-visible`'s outline. So does hiding all but a masked picture to screenshot it. The focused element's outline and box-shadow are now copied inline after the screenshot, so they outlast the focus. Only the ring: a focus look in other properties (a background) still goes. This changes the page before the extension's snapshot too.
 - **A code block's fade as vertical bands.** The scroll cue is four background gradients, each sized (32px or 12px wide) and placed at one end, two of them `background-attachment: local`. The converter stretched them over the whole box and mixed them into one. A background of gradients that are sized or placed is now a layer per gradient, the size of its tile, cut to where backgrounds paint, under the box's children; a `local` one sits on the scrolled content, so the right-hand fade, past the box's edge, is left out. Not done (the converter's fill is kept): a picture layer, a tile that repeats into the box, lengths other than px and %, and round corners on a box that doesn't clip.
 - **Icons lifted over positioned boxes** (a regression from the 11 Nov change). Going by a box's lowest z-index made a box with nothing positioned inside (every icon's SVG counts as one) lowest at infinity, so it was moved above all its siblings. On mui.com's dashboard that moved about 500 boxes across its three screens; `check-native.mjs` now has an icon under a positioned box for it. Such a box stays where it is again, as before 11 Nov.
-
-The oral screens, mean difference from the page (11 Nov paste, now):
-- `Add students / CSV problems`: 1.7, 1.6. "10", both bullets and the close button's ring now match the page.
-- `Student questions / long code block`: 1.6, 0.9. The fade is one 12px shadow at the right edge, as on the page.
 
 The public regression sites, captured again with these fixes (and the 11 Nov ones), pasted and diffed (18 Oct, now):
 
@@ -165,84 +161,48 @@ The public regression sites, captured again with these fixes (and the 11 Nov one
 
 None got worse. Live pages change between captures, so read these as a rough guide. Tailwind's home has 200px bands over 12 at 4,200-4,400px and 6,800-7,000px. One is the gutter hatching and the untilted card (known limits). The other is the dark-mode demo: the light screenshot is cut to its left half with the old CSS `clip: rect()`, which the converter ignores, and it sits in a grid cell, where Figma's layout keeps the dark one on top. So the card is all dark where the page splits it. Wikipedia 1-article's bands over 12 are near its foot (navigation boxes and footer), as before.
 
-The older faults from 18-19 Oct, checked again: the rebuilt apps show none of the screens they were found on. Border spinners, the webcam under a dialog, a focused textarea's ring with its gap and 180° arcs each have a case in `check-native.mjs`, which passes. The only symbols left in the rebuilt apps are ⌘ (the search box's ⌘K, on 176 instructor screens) and ↵ (the command menu). Both sit where Chrome draws them, with the spacing right. ⌘ comes out a little smaller and higher (Noto Sans Symbols 2's shape, see Known limits), and ↵ smaller (Figma's own fallback).
-
 ## What changed (11 Nov 2026)
 
-Fixes for the faults the 10 Nov paste of the rebuilt apps showed (66 of 279 frames flagged). `check-native.mjs` gained a case for each.
+Fixes for the faults a 10 Nov paste of a web app's screens showed. `check-native.mjs` gained a case for each.
 
-- **Modal dialogs and sheets.** Both apps open them with `showModal()`, so they paint in the browser's top layer over a `::backdrop`, and the converter sees neither: every dialog, sheet and the command menu lost its dim, and the top bar drew over a sheet's title and close button. After the screenshot, each modal `<dialog>` moves to the end of the body, fixed where it showed and above everything, with a box for its backdrop under it. Leaving the top layer restarts CSS animations, so each is put back where it was paused, and one that had finished (the fade-in) is cancelled.
-- **Offline screens.** A screen whose steps take the browser offline gave the converter no fonts, so every text layer was dropped (`overview-offline`, `students-offline`, `problem-offline-banner`). The capture goes back online after the screenshot, with the page's `online` event stopped and `navigator.onLine` held false, so the page doesn't redraw.
+- **Modal dialogs and sheets.** A dialog opened with `showModal()` paints in the browser's top layer over a `::backdrop`, and the converter sees neither: every dialog, sheet and command menu lost its dim, and a top bar drew over a sheet's title and close button. After the screenshot, each modal `<dialog>` moves to the end of the body, fixed where it showed and above everything, with a box for its backdrop under it. Leaving the top layer restarts CSS animations, so each is put back where it was paused, and one that had finished (the fade-in) is cancelled.
+- **Offline screens.** A screen whose steps take the browser offline gave the converter no fonts, so every text layer was dropped. The capture goes back online after the screenshot, with the page's `online` event stopped and `navigator.onLine` held false, so the page doesn't redraw.
 - **Symbols.** Figma spells the family "Noto Sans Symbols2", so runs named "Noto Sans Symbols 2" drew nothing ("⌘K" showed "K"). And "↵" is in neither Noto symbols font, so a run of it drew nothing in Figma either. Runs now go to Symbols 2 only for the characters in its file (`NOTO_SYMBOLS_2`, read as `NOTO_SYMBOLS` was), a character in neither keeps the page's font, which Figma falls back from, and the family is written as Figma spells it.
-- **Fira Code.** Google Fonts' file for Fira Code 400 is named "Fira Code Light" inside (the variable font's default instance), and that name was put first, so Figma drew a stand-in at Fira Code's spacing: gaps in the export dialog's file name. A file name that is the page's family plus a weight word is ignored, so the layer is Fira Code Regular. The glyphs are Regular's (weight class 400, stem widths checked against Fontsource's 300 and 400).
-- **Two modals at once.** The extension dialog opens over the student sheet; both were given the same height, so the sheet painted over the dialog's backdrop. They now keep the browser's order, read by hit-testing each dialog's centre (a dialog under another is inert, so only the ones above it are met).
+- **Fira Code.** Google Fonts' file for Fira Code 400 is named "Fira Code Light" inside (the variable font's default instance), and that name was put first, so Figma drew a stand-in at Fira Code's spacing: gaps in a dialog's file name. A file name that is the page's family plus a weight word is ignored, so the layer is Fira Code Regular. The glyphs are Regular's (weight class 400, stem widths checked against Fontsource's 300 and 400).
+- **Two modals at once.** A dialog opened over a side sheet: both were given the same height, so the sheet painted over the dialog's backdrop. They now keep the browser's order, read by hit-testing each dialog's centre (a dialog under another is inert, so only the ones above it are met).
 - **Offline, again.** Listening for `online` after the page did was too late: the app still drew "Back online". The listener now goes in capture.mjs's init script, ahead of the page's own.
 - **Line breaks in text** (found on the re-diff; it was there on 10 Nov too, under the flag threshold). In text that keeps its breaks (`whitespace-pre-line` feedback, code blocks) the converter has fewer glyphs than characters but numbers them one per character, so the glyph re-placement put every glyph after the first break at another letter's place: scattered feedback paragraphs, a code block without its indents. Each glyph is now numbered by its outline, matched against the font's, and the stand-in for a break is dropped. Blank lines in such text also hold a no-break space, as in a textarea.
-- **A sheet's footer under its body** (found on the re-diff). A plain box that holds only positioned boxes is moved above the siblings that paint below it, at the highest z-index inside it. The Add students sheet's body holds a sticky table header at z-index 10, so the whole body went over the sheet's footer, which comes later at z 0, and Cancel and Add 38 students were hidden. It now goes by the lowest z-index inside it. Checked on that screen's payload; `check-native.mjs` has no case for it, as a small page didn't reach this rule. The public regression sites were re-run on 13 Nov 2026 (above), which found one regression from it, now fixed.
-
-Both sets were then captured and pasted again (279 frames) and every frame rendered and diffed: all under 2, median 0.7 (it was 1.1 on 10 Nov, with 66 frames flagged), none with a 200px band over 12. What's still visibly different is in `plan.md`, step 4.
-
-## Recapture of the rebuilt apps (2 Nov 2026, later)
-
-Both apps on `main` (AI-Tutor-Agent `f917827`) were rebuilt on the redesign, so the old sets' routes, selectors and fixtures no longer applied. The sets now come from the app repo's own screenshot tests: one screen per desktop state in `e2e/visual/states.json`, with its invented data (`fixtures/facts.json`). `oral-instructor` runs each state's steps from `instructor.spec.ts` and `instructor-workspace.spec.ts`, bundled with `oral-test-shim.mjs` in place of Playwright Test, so the instructor fixtures live in one place, the app repo. `oral-student` renders the student app's `/__states` gallery. Both run on the tests' frozen clock, Sydney time zone and `en-AU` locale (`capture.mjs` gained a set `locale`). The old `screens/fixtures/oral/` is gone.
-
-All 270 screens captured, one set at a time: 176 instructor (the two phone-only states are left out, since a set has one window size) and 94 student. None failed and `oral-shared.mjs check` found nothing blocked or leaked. Every screenshot was looked at; each shows its named state. Every capture is the same height as its Linux desktop-light baseline to within 40px (font metrics differ between macOS and Linux). Nothing was pasted into Figma, so every screen is "not in Figma yet" in `screen-map.md`, and the Figma-side faults in `plan.md` weren't re-diffed.
-
-Screen-set fixes on the way:
-- **1,000-row lists grew to 44,000px.** `capture.mjs` grows the window until no panel scrolls, which opened the Students table and the Questions list out to every row. The instructor screens now use the page's own height in a 900px window, as the tests' full-page screenshot does (`grow: false`).
-- **Each instructor screen starts from nothing,** as a test does: the last screen's routes, init scripts (the sign-in token), console listeners, storage and offline switch are cleared first. Without that, a signed-in token leaked into the sign-in screens.
-- **Fonts get through.** The tests abort every request outside the apps; the set lets the converter's font hosts fall through to the guard, which allows them.
-
-Still visible in the screenshots, as the app and its tests render them:
-- `help-default` and `help-contact` cut the help panel at the window's bottom; it scrolls inside itself, and the tests' picture is cut the same way.
-- `problem-something-went-wrong` logs the crash it shows (`(data ?? []).map is not a function`), which its test sets up on purpose.
-
-## Recapture of the old apps (2 Nov 2026)
-
-All 171 oral screens (97 `oral-instructor`, 74 `oral-student`) captured again from the fixture-backed sets, with the converter changes from gtm-tooling, one set at a time; `oral-shared.mjs check` found no request outside the guard. Every screenshot was looked at; none is blank or half-loaded. Nothing was pasted into Figma this round, so the Figma-side faults in `plan.md` weren't re-diffed. The screenshots are also in `out/judging/round-0/`, listed in `research/judging/round-0/manifest.json`.
-
-Screen-set fixes:
-- **3-created** failed every run: it typed a fixed due date (27 Oct 2026), which had gone by, and the form refuses a past date. It now types a date ten days ahead.
-- **2-device-check, 2-device-check-camera, 2-device-check-no-camera** showed "I'm ready, start" greyed out, as if disabled. The button enables about a second after the check appears, and the capture froze its colour transition at the start. They now wait for the enabled button, with the pointer moved off it.
-- **3-timeout-offline** never showed its toast: it waited only for the offline banner, and the timer was frozen before it ran out. It now waits for "your answer is saved and will submit when you reconnect".
-- **7-pdf-failed** now shows its error toast (the 19 Oct timer fix).
-
-Still visible in the screenshots. These are how the app renders, not capture faults:
-- Toasts paint under a dialog's dim backdrop (`oral-instructor / 6-invites-failed`, `9-role-granted`, `9-role-failed`) and over the account menu or page header (most toast screens; on `oral-student / 6-pdf-failed`, the header's Download PDF button paints over the toast).
-- The student offline banner covers the assessment title (`oral-student / 9-offline`, `3-timeout-offline`).
-- Frozen animations: the flashing timer on `oral-student / 3-timer-critical` is caught part-faded, and the pulsing dot on `5-evaluating` is one dot.
+- **A sheet's footer under its body** (found on the re-diff). A plain box that holds only positioned boxes is moved above the siblings that paint below it, at the highest z-index inside it. A side sheet's body held a sticky table header at z-index 10, so the whole body went over the sheet's footer, which comes later at z 0, and hid its buttons. It now goes by the lowest z-index inside it. Checked on that screen's payload; `check-native.mjs` has no case for it, as a small page didn't reach this rule. The public regression sites were re-run on 13 Nov 2026 (above), which found one regression from it, now fixed.
 
 ## What changed (19 Oct 2026)
 
-The second round of fixes, for what the 18 Oct re-diff of all 171 frames still showed. These were checked structurally, in the payloads, and by `check-native.mjs`. The batched test paste never reached RA-Work (twice), so this round has no Figma render diff yet; the next full recapture's diff is the one to read.
+The second round of fixes, for what the 18 Oct re-diff still showed. These were checked structurally, in the payloads, and by `check-native.mjs`. The batched test paste never reached RA-Work (twice), so this round has no Figma render diff yet; the next full recapture's diff is the one to read.
 
-- **Glyphs where Chrome drew them.** Figma draws the converter's glyphs, spaced by its own font's widths and broken onto lines by its own slack. Each glyph now goes where Chrome drew its character, across the run of text nodes React writes ("{done} / {total} answered"), and a symbol wider than Chrome's is scaled to fit. This fixes tabular digits ("27.3 /30 (91 %)" on 7-results, 8-release-*, 7-report-generated), the "⏱180 m" and "Instructor✓" spacing, text Chrome wrapped and the converter didn't ("4 / 4 answered100%" and the "Not Started" pills on the 6-* monitor screens; a wrapped layer now keeps its width), and runs that start mid-line (Wikipedia's "formed about 4.6"). It runs after the older per-layer nudges, so they don't move these glyphs twice.
-- **Pending timers stopped.** "Invite sent ✓" on 6-invite-resent turns back into a wider button after 3s, so the row was read half before and half after, and Copy Link wrapped. Once the page settles, the page's timers of a second or more and its intervals are cancelled. This also keeps 7-pdf-failed's error toast.
-- **Arcs split where they cross an axis.** The converter sizes a path by its points; a half circle that starts and ends on a diagonal has no point at its edge, so the camera-off icon on 9-camera-revoked and 9-camera-regrant was stretched 1.4 times and clipped square. Paths with arcs are rewritten in absolute commands, with every arc split at each axis it crosses. This replaces the 18 Oct arc-flag fix, which it includes.
-- **Border spinners.** A round box with one border side coloured, turning, now draws each coloured side as its quarter of the ring at the angle the spin stopped at (1-invite-checking, 2-loading, 9-settings-loading, 5-generating).
-- **Raised layers lifted together.** A box that paints above a lifted one, in the same stacking context, is lifted too, so the dialog on 4-submit-confirm-locked and 4-submit-unanswered stays above the webcam.
-- **Rings with a gap drawn as a box.** Replaces the 18 Oct outline: the ring is its own box round the element, which works on boxes that clip too. The written answer on 3-timeout-sent and 3-timeout-offline gets its 2px ring, not 4px.
-- **The select's text and arrow where Chrome draws them:** 4px inside the padding, and an 8px arrow 5px inside the right border, positioned absolutely. "All Status" on the 6-* screens sat 12px right.
-- **Ligatures.** The converter turns shaping off. Where shaping swaps glyphs but keeps one per character, the swapped glyph is drawn: Fira Code's `<=` on 4-add-students.
-- **Screen set:** 9-camera-revoked now holds the revoked state, as holdToasts holds toasts: starting proctoring cleared it under load.
+- **Glyphs where Chrome drew them.** Figma draws the converter's glyphs, spaced by its own font's widths and broken onto lines by its own slack. Each glyph now goes where Chrome drew its character, across the run of text nodes React writes ("{done} / {total} answered"), and a symbol wider than Chrome's is scaled to fit. This fixes tabular digits in a results table ("27.3 /30 (91 %)"), the spacing next to symbols ("⏱180 m" for "⏱ 180m"), text Chrome wrapped and the converter didn't (a progress label, "4 / 4 answered100%", and status pills in a table; a wrapped layer now keeps its width), and runs that start mid-line (Wikipedia's "formed about 4.6"). It runs after the older per-layer nudges, so they don't move these glyphs twice.
+- **Pending timers stopped.** A "Sent ✓" button that turns back into a wider one after 3s was read half before and half after, so the button beside it wrapped. Once the page settles, the page's timers of a second or more and its intervals are cancelled. This also keeps an error toast that would time out.
+- **Arcs split where they cross an axis.** The converter sizes a path by its points; a half circle that starts and ends on a diagonal has no point at its edge, so a camera-off icon was stretched 1.4 times and clipped square. Paths with arcs are rewritten in absolute commands, with every arc split at each axis it crosses. This replaces the 18 Oct arc-flag fix, which it includes.
+- **Border spinners.** A round box with one border side coloured, turning, now draws each coloured side as its quarter of the ring at the angle the spin stopped at.
+- **Raised layers lifted together.** A box that paints above a lifted one, in the same stacking context, is lifted too, so a dialog stays above a webcam preview it covers.
+- **Rings with a gap drawn as a box.** Replaces the 18 Oct outline: the ring is its own box round the element, which works on boxes that clip too. A focused textarea gets its 2px ring, not 4px.
+- **The select's text and arrow where Chrome draws them:** 4px inside the padding, and an 8px arrow 5px inside the right border, positioned absolutely. A filter dropdown's text sat 12px right.
+- **Ligatures.** The converter turns shaping off. Where shaping swaps glyphs but keeps one per character, the swapped glyph is drawn: Fira Code's `<=` in a CSV example.
 
 ## What changed (18 Oct 2026)
 
-Fixes in `capture.mjs` for the faults that repeated across the 171 oral frames, each checked by pasting its example screens and running `diff.py` on them (mean before → after). `node check-native.mjs` checks them all on a made-up page.
+Fixes in `capture.mjs` for the faults that repeated across a web app's 171 screens, each checked by pasting its example screens and running `diff.py` on them (mean before → after). `node check-native.mjs` checks them all on a made-up page.
 
-- **Circles in stroked icons.** SVG lets an arc's one-digit flags run into the next number (`a9 9 0 11-18 0`), which the converter's path parser read as ordinary numbers, so every Heroicons circle, alert, info and clock icon, and spinner, came out a stray arc. Each arc's numbers are now written out one by one. oral-student 9-not-found 0.1 → 0.0, and the icons on every other example.
-- **Arrows, ticks and clocks.** The converter fetches only each font's Latin subset from Fontsource, so → ← ✓ ▸ ▾ ⏱ ⌘ drew as glyph 0 ("R" for ←) or nothing. Runs of symbols now name Noto Sans Symbols or Noto Sans Symbols 2, whichever has each character (read from its file), and a font loader fetches their symbols subset. oral-instructor 4-add-students, 1-forgot-password, 5-question-add, 5-generation-done, 3-create-custom; Tailwind's ⌘K.
-- **Dropdowns, radios, checkboxes, date fields and audio players.** What the browser draws inside a form control isn't in the page, so the converter drew empty boxes, and an audio player's fallback text. Each is now drawn as a layer laid over the control: the selected option and arrow, Chrome's 13px radio or checkbox, the field's format or value in the computer's locale with the calendar icon, and a player bar. oral-student 2-device-check, oral-instructor 6-monitor; 3-create's radios and date (0.4 → 0.4, with the radios and "dd/mm/yyyy, --:-- --" now drawn); oral-student 3-recorded 1.4 → 0.3, 3-uploading 1.3 → 0.3.
-- **Webcam preview.** A `<video>` came out black; it's now the frame it was showing, as a picture. oral-student 3-recording 1.1 → 0.6.
-- **Rings with a gap.** Tailwind's ring-offset is two plain rings, and the converter turned the wider one into a stroke as wide as both, covering the gap. On a box that doesn't clip it's now an outline with an offset, which the converter draws with the gap. A clipping box (an input) keeps its shadows, reordered, since Figma paints the last one on top where CSS paints the first. oral-student 9-camera-revoked 1.1 → 0.6; the Subject field on oral-instructor 6-invite-modal.
-- **Dashed borders.** The converter cuts a dashed border into pieces, but not on an auto-layout frame, where it kept one solid stroke. That stroke is now dashed as Chrome dashes it, three widths on and two off. oral-instructor 4-csv-drag 0.9 → 0.8.
-- **Inside list markers.** Only outside markers were drawn; `list-inside` bullets and numbers are now drawn at the start of the first line. oral-instructor 4-csv-error 0.9 → 0.7, and the help list on 3-help.
-- **The score ring's arc.** `bakeDashes` took the rotation off the box holding an SVG, not off a rotated SVG itself, so the converter dropped the turn. oral-student 4-results 0.7 → 0.5.
-- **Popups painting under later content.** A positioned box with a z-index stayed in its parent's frame, under whatever followed that parent. One that something later paints over is now lifted into the frame of the box it stacks in, above that frame's layers by z-index, and pinned top-left so Figma resizing its new parent doesn't move it. oral-student 3-help 18.4 → 0.6, oral-instructor 2-account-menu 1.1 → 0.5; MUI DataGrid's column separators on mui-dashboard now paint over the next header cell, as in CSS.
-- **Blank lines in a textarea.** The converter lays text out by line boxes and an empty line has none; empty lines now hold a no-break space. oral-instructor 6-invite-modal 1.6 → 1.0.
-- **Screen set:** oral-student 2-device-check and 2-device-check-camera now wait for the microphone to be granted, since under load the screen was captured on "Requesting microphone access".
+- **Circles in stroked icons.** SVG lets an arc's one-digit flags run into the next number (`a9 9 0 11-18 0`), which the converter's path parser read as ordinary numbers, so every Heroicons circle, alert, info and clock icon, and spinner, came out a stray arc. Each arc's numbers are now written out one by one. A not-found screen 0.1 → 0.0, and the icons on every other example.
+- **Arrows, ticks and clocks.** The converter fetches only each font's Latin subset from Fontsource, so → ← ✓ ▸ ▾ ⏱ ⌘ drew as glyph 0 ("R" for ←) or nothing. Runs of symbols now name Noto Sans Symbols or Noto Sans Symbols 2, whichever has each character (read from its file), and a font loader fetches their symbols subset. Seen on a file upload's → arrows, a "← Back to Sign In" link and status ticks; Tailwind's ⌘K.
+- **Dropdowns, radios, checkboxes, date fields and audio players.** What the browser draws inside a form control isn't in the page, so the converter drew empty boxes, and an audio player's fallback text. Each is now drawn as a layer laid over the control: the selected option and arrow, Chrome's 13px radio or checkbox, the field's format or value in the computer's locale with the calendar icon, and a player bar. A device check's input dropdown, a table's filter dropdown, and a form's radios and date field (0.4 → 0.4, with the radios and "dd/mm/yyyy, --:-- --" now drawn); a screen with a recorded answer's audio player 1.4 → 0.3.
+- **Webcam preview.** A `<video>` came out black; it's now the frame it was showing, as a picture. A recording screen with a webcam preview 1.1 → 0.6.
+- **Rings with a gap.** Tailwind's ring-offset is two plain rings, and the converter turned the wider one into a stroke as wide as both, covering the gap. On a box that doesn't clip it's now an outline with an offset, which the converter draws with the gap. A clipping box (an input) keeps its shadows, reordered, since Figma paints the last one on top where CSS paints the first. A camera-permission screen 1.1 → 0.6, and an email dialog's Subject field.
+- **Dashed borders.** The converter cuts a dashed border into pieces, but not on an auto-layout frame, where it kept one solid stroke. That stroke is now dashed as Chrome dashes it, three widths on and two off. A dashed file drop zone 0.9 → 0.8.
+- **Inside list markers.** Only outside markers were drawn; `list-inside` bullets and numbers are now drawn at the start of the first line. An upload's error list 0.9 → 0.7, and a help dialog's list.
+- **The score ring's arc.** `bakeDashes` took the rotation off the box holding an SVG, not off a rotated SVG itself, so the converter dropped the turn. A results page's score ring 0.7 → 0.5.
+- **Popups painting under later content.** A positioned box with a z-index stayed in its parent's frame, under whatever followed that parent. One that something later paints over is now lifted into the frame of the box it stacks in, above that frame's layers by z-index, and pinned top-left so Figma resizing its new parent doesn't move it. A help dialog 18.4 → 0.6, an account menu 1.1 → 0.5; MUI DataGrid's column separators on mui-dashboard now paint over the next header cell, as in CSS.
+- **Blank lines in a textarea.** The converter lays text out by line boxes and an empty line has none; empty lines now hold a no-break space. An email dialog with blank lines in its body 1.6 → 1.0.
 
-The oral table below was re-checked after these fixes, on the full recapture and paste.
+The table below was re-checked after these fixes, on the full recapture and paste.
 
 How to read the table:
 - **Verdict** is how the frame looks at 1:1, at a glance, next to the screenshot.
@@ -268,189 +228,13 @@ Every pasted frame is editable. Text is TEXT layers, icons are vectors, and phot
 | wikipedia | 2-languages | minor | 3.26 / 3.48 | The language panel now shows. 中文 and the ★ marks are missing. The ToC chevrons and the "247 languages" chevron are missing. One text run that starts mid-line overlaps "larger star system" (converter limit). |
 | wikipedia | 3-page-preview | minor | 3.76 / 3.93 | As 2-languages. The card's pointer notch is missing: it's clipped to a rectangle. |
 
-The oral sets were captured and pasted again after the converter fixes, and re-checked with `diff.py` on 18 Oct 2026. Diff is the mean from that run. The 62 screens read by eye on 18 Oct (strips and zoomed crops) have that verdict; the rest are "close" where the mean is 3 or under with no 200px band over 12, and no frame has a band over 12. "Close" is by the numbers only: faults like a misdrawn icon or a missing toast barely move the mean, so read the last column. The faults that repeat most are listed in `plan.md`. Their frames are on RA-Work's Instructor and Student pages, named by their labels in each set's `flow`.
-
-| Site | Screen | Verdict | Diff | Main remaining differences |
-|---|---|---|---|---|
-| oral-student | 0-no-link | indistinguishable | 0.6 | No visible differences. |
-| oral-student | 1-invite | indistinguishable | 0.4 | No visible differences. |
-| oral-student | 1-invite-checking | close | 0.1 | The spinner is a full circle instead of a partial arc: it is a CSS border with only the top side coloured, and the converter colours the whole border. |
-| oral-student | 1-invite-closed | close | 0.1 | None visible. |
-| oral-student | 1-invite-expired | close | 0.1 | None visible. |
-| oral-student | 1-invite-failed | close | 0.2 | None visible. |
-| oral-student | 1-invite-feedback | close | 0.2 | None visible. |
-| oral-student | 1-invite-invalid | close | 0.2 | None visible. |
-| oral-student | 1-invite-no-token | close | 0.1 | None visible. |
-| oral-student | 2-consent | indistinguishable | 0.4 | No visible differences; the two check-circles now draw. |
-| oral-student | 2-consent-not-saved | close | 1.0 | None visible. |
-| oral-student | 2-device-check | close | 0.6 | The Input device dropdown is now drawn with its text and arrow; the card's shadow is slightly darker. |
-| oral-student | 2-device-check-camera | close | 0.6 | As 2-device-check. The ✓ after "Sound detected" now draws. |
-| oral-student | 2-device-check-no-camera | close | 0.6 | As 2-device-check. |
-| oral-student | 2-loading | close | 0.1 | As 1-invite-checking: the spinner is a full circle instead of a partial arc: it is a CSS border with only the top side coloured, and the converter colours the whole border. |
-| oral-student | 2-mic-denied | indistinguishable | 0.4 | No visible differences. |
-| oral-student | 2-mic-missing | close | 0.4 | None visible. |
-| oral-student | 2-mic-requesting | close | 0.3 | None visible. |
-| oral-student | 2-overview | close | 0.7 | None visible. |
-| oral-student | 2-overview-proctored | close | 0.9 | None visible. |
-| oral-student | 2-overview-written | close | 0.9 | The second bullet wraps a word later. |
-| oral-student | 3-answer-saved | close | 0.3 | None visible. |
-| oral-student | 3-camera-minimised | close | 0.4 | The countdown digits sit a pixel or two off. |
-| oral-student | 3-draft-recovered | close | 0.4 | None visible. |
-| oral-student | 3-help | indistinguishable | 0.6 | No visible differences; the modal now paints over the page, the help list has its bullets and the webcam preview shows its frame. |
-| oral-student | 3-last-question | close | 0.3 | None visible. |
-| oral-student | 3-mic-starting | close | 0.3 | The timer digits sit a pixel or two off. |
-| oral-student | 3-paused | close | 0.3 | None visible. |
-| oral-student | 3-question-oral | indistinguishable | 0.5 | No visible differences; the webcam preview shows its frame. |
-| oral-student | 3-question-written | close | 0.3 | The timer reads 9:53 against the page's 9:54 (captured a moment later), and the textarea's resize grip is missing. |
-| oral-student | 3-ready-to-record | close | 0.3 | None visible. |
-| oral-student | 3-recorded | close | 0.3 | The audio player is a drawn, simplified version of Chrome's player. |
-| oral-student | 3-recording | indistinguishable | 0.3 | No visible differences. |
-| oral-student | 3-saving | close | 0.3 | As 3-recorded. |
-| oral-student | 3-timeout-offline | minor | 1.1 | The focused textarea's ring is drawn 4px thick where the page's is 2px. |
-| oral-student | 3-timeout-recording | close | 0.4 | None visible. |
-| oral-student | 3-timeout-sent | minor | 0.9 | As 3-timeout-offline: the focused textarea's ring is 4px thick against the page's 2px. New since the converter fixes (0.3 before). |
-| oral-student | 3-timeout-skipped | close | 0.3 | None visible. |
-| oral-student | 3-timer-critical | close | 0.2 | As 3-timer-warning. |
-| oral-student | 3-timer-danger | close | 0.2 | As 3-timer-warning (0:18 against 0:19). |
-| oral-student | 3-timer-expired | close | 0.2 | None visible. |
-| oral-student | 3-timer-warning | close | 0.3 | The timer can read a second behind the page (captured a moment later). |
-| oral-student | 3-upload-failed | close | 0.3 | As 3-recorded. |
-| oral-student | 3-uploading | close | 0.3 | As 3-recorded. |
-| oral-student | 3-written-locked | close | 0.3 | None visible. |
-| oral-student | 4-ready-to-submit | close | 0.0 | None visible. |
-| oral-student | 4-results | indistinguishable | 0.5 | No visible differences; the score ring's arc, the info icon and the chevrons match. |
-| oral-student | 4-submit-confirm | indistinguishable | 0.3 | No visible differences. |
-| oral-student | 4-submit-confirm-locked | minor | 0.6 | The webcam preview paints above the dialog's dim backdrop, so it shows bright where the page dims it. |
-| oral-student | 4-submit-failed | close | 0.3 | None visible. |
-| oral-student | 4-submit-unanswered | minor | 0.6 | As 4-submit-confirm-locked. |
-| oral-student | 4-submitted | close | 0.1 | None visible. |
-| oral-student | 5-evaluating | close | 0.2 | None visible. |
-| oral-student | 5-not-released | indistinguishable | 0.2 | No visible differences; the padlock now draws whole. |
-| oral-student | 5-not-submitted | close | 0.2 | None visible. |
-| oral-student | 5-taking-longer | close | 0.2 | None visible. |
-| oral-student | 6-no-results | close | 0.1 | None visible. |
-| oral-student | 6-pdf-failed | close | 0.6 | None visible. |
-| oral-student | 6-results-error | close | 0.0 | None visible. |
-| oral-student | 6-results-unmarked | indistinguishable | 0.5 | No visible differences; the score ring's arc starts at the top. |
-| oral-student | 9-access-denied | close | 0.0 | None visible. |
-| oral-student | 9-browser-unsupported | close | 0.3 | As 3-question-written. |
-| oral-student | 9-camera-regrant | close | 0.6 | As 9-camera-revoked. |
-| oral-student | 9-camera-revoked | minor | 0.6 | The no-entry icon's circle is drawn as a rounded square, a little larger: its two 180° arcs are each turned into one curve. |
-| oral-student | 9-closed | close | 0.1 | None visible. |
-| oral-student | 9-crash | close | 0.2 | None visible. |
-| oral-student | 9-crash-unsaved | close | 0.5 | None visible. |
-| oral-student | 9-deadline-passed | close | 0.1 | None visible. |
-| oral-student | 9-no-questions | close | 0.0 | None visible. |
-| oral-student | 9-not-found | close | 0.0 | None visible. |
-| oral-student | 9-not-open | indistinguishable | 0.0 | No visible differences; the alert icon and close X match. |
-| oral-student | 9-offline | close | 0.3 | As 3-question-written. |
-| oral-student | 9-proctoring-degraded | close | 0.5 | None visible. |
-| oral-student | 9-proctoring-warning | indistinguishable | 0.6 | No visible differences; the webcam preview shows its frame. |
-| oral-instructor | 0-not-found | indistinguishable | 0.3 | No visible differences; only sub-pixel text antialiasing differs. |
-| oral-instructor | 1-forgot-password | close | 0.1 | The ← before "Back to Sign In" now draws, from Noto Sans Symbols, a little longer than Chrome's. |
-| oral-instructor | 1-reset-link-sent | close | 0.3 | As 1-forgot-password. |
-| oral-instructor | 1-sign-in | indistinguishable | 0.1 | No visible differences; only sub-pixel text antialiasing differs. |
-| oral-instructor | 1-sign-in-unavailable | close | 0.1 | None visible. |
-| oral-instructor | 1-sign-in-wrong | indistinguishable | 0.1 | No visible differences; the alert icon and close X match. |
-| oral-instructor | 2-account-menu | indistinguishable | 0.5 | No visible differences; the menu now paints over the buttons. |
-| oral-instructor | 2-assessments | indistinguishable | 0.4 | No visible differences; only sub-pixel text antialiasing differs. |
-| oral-instructor | 2-assessments-delete | close | 0.4 | None visible; only sub-pixel text antialiasing differs. |
-| oral-instructor | 2-assessments-empty | close | 0.2 | None visible. |
-| oral-instructor | 2-delete-failed | indistinguishable | 0.4 | No visible differences. |
-| oral-instructor | 3-create | close | 0.4 | The radios, the "dd/mm/yyyy, --:-- --" placeholder with its calendar icon and the ▸ before "Advanced settings" now draw; the date text is a pixel or two narrower. |
-| oral-instructor | 3-create-custom | close | 0.5 | As 3-create, and the two heads-up warnings wrap a word later. |
-| oral-instructor | 3-create-errors | close | 0.4 | As 3-create. The focused Create Assessment button's ring has its gap. |
-| oral-instructor | 3-create-scheduled | close | 0.5 | As 3-create, on all four date fields. |
-| oral-instructor | 3-create-written | close | 0.4 | As 3-create. |
-| oral-instructor | 3-created | close | 0.8 | As 4-add-students. |
-| oral-instructor | 4-add-students | close | 0.7 | The CSV example shows "<=" where the page shows a Fira Code ligature (a known limit). The → arrows, the dashed drop zone and the upload icon match. |
-| oral-instructor | 4-csv-drag | close | 0.8 | As 4-add-students. |
-| oral-instructor | 4-csv-drag-wrong | close | 0.8 | As 4-add-students. |
-| oral-instructor | 4-csv-error | close | 0.7 | As 4-add-students. The error list has its bullets. |
-| oral-instructor | 4-csv-preview | close | 0.7 | As 4-add-students. |
-| oral-instructor | 4-csv-uploaded | indistinguishable | 0.9 | No visible differences. |
-| oral-instructor | 4-ed-failed | close | 0.7 | As 4-add-students. |
-| oral-instructor | 4-ed-imported | close | 0.7 | As 4-add-students. |
-| oral-instructor | 5-brief-failed | close | 0.9 | None visible. |
-| oral-instructor | 5-brief-saved | close | 1.0 | None visible. |
-| oral-instructor | 5-brief-short | indistinguishable | 0.8 | No visible differences; the focused textarea's ring has its gap. |
-| oral-instructor | 5-generate-questions | close | 1.2 | The brief wraps a word later, and the textarea's resize grip is missing. |
-| oral-instructor | 5-generating | minor | 1.0 | As 5-generate-questions, and the spinner is a full circle instead of a partial arc: it is a CSS border with only the top side coloured, and the converter colours the whole border. |
-| oral-instructor | 5-generation-done | close | 0.9 | The brief wraps a word later. The success icon, the ✓ and the → arrows draw. |
-| oral-instructor | 5-generation-failed | close | 1.0 | The brief wraps a word later. |
-| oral-instructor | 5-generation-partial | close | 0.9 | As 5-generation-done. |
-| oral-instructor | 5-generation-queued | close | 1.0 | The brief wraps a word later. |
-| oral-instructor | 5-no-brief | close | 0.8 | None visible. |
-| oral-instructor | 5-question-add | minor | 0.9 | As 5-question-editor, and "Minimum 10 characters" has a wider space after the 10. The type and difficulty dropdowns now draw. |
-| oral-instructor | 5-question-added | close | 1.2 | As 5-question-editor. |
-| oral-instructor | 5-question-delete | close | 1.1 | As 5-question-editor. |
-| oral-instructor | 5-question-deleted | close | 0.9 | As 5-question-editor. |
-| oral-instructor | 5-question-edit-error | close | 0.7 | As 5-question-editor. |
-| oral-instructor | 5-question-editing | close | 0.8 | As 5-question-editor. |
-| oral-instructor | 5-question-editor | minor | 0.8 | The ⏱ before each time limit is monochrome and larger (a known limit), and the space after it lands inside the time: "⏱180 m" for "⏱ 180m". |
-| oral-instructor | 5-question-save-failed | close | 0.7 | As 5-question-editor. |
-| oral-instructor | 5-question-saved | close | 1.0 | As 5-question-editor. |
-| oral-instructor | 5-questions-editable | close | 1.1 | As 5-question-editor. |
-| oral-instructor | 5-questions-empty | close | 0.2 | None visible. |
-| oral-instructor | 6-all-evaluated | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-all-submitted | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-evaluate-failed | close | 1.5 | As 6-monitor. |
-| oral-instructor | 6-evaluating | close | 1.3 | As 6-monitor. |
-| oral-instructor | 6-invite-modal | close | 1.0 | As 6-monitor behind the dialog. The email body keeps its blank lines and the Subject field's ring has its gap; the textarea's resize grip is missing. |
-| oral-instructor | 6-invite-not-emailed | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-invite-resent | noticeable | 4.5 | New since the converter fixes (1.4 before). In Jordan Okafor's row, Copy Link drops to a second line, so the row is taller, every row below moves down, and the "In Progress" text sits below its pill. The wrap is already in the captured payload: there is a 31px gap after "Invite sent ✓" where the page has 8px, and the space before the ✓ is gone. That points at the new symbol-run span. Otherwise as 6-monitor. |
-| oral-instructor | 6-invites-failed | close | 1.0 | As 6-invite-modal. |
-| oral-instructor | 6-invites-partial | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-invites-sent | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-link-copied | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-monitor | minor | 1.4 | The progress labels don't wrap ("4 / 4 answered100%"), the "Not Started" pills are one rounded blob where the page wraps them in two pieces (both known limits), and "All Status" sits about 12px right of the page's. The dropdown, search icon and stepper ticks match. |
-| oral-instructor | 6-monitor-empty | close | 0.8 | "All Status" sits about 12px right of the page's. |
-| oral-instructor | 6-monitor-no-match | close | 0.9 | As 6-monitor-empty. The focused search field's ring has its gap. |
-| oral-instructor | 6-reminder-failed | close | 1.3 | As 6-monitor. |
-| oral-instructor | 6-reminder-sent | close | 1.4 | As 6-monitor. |
-| oral-instructor | 6-resend-failed | close | 1.4 | As 6-monitor. |
-| oral-instructor | 7-answer-open | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-distribution | close | 1.3 | As 7-results, and the agreement note wraps a word later. |
-| oral-instructor | 7-flagged | close | 1.3 | As 7-results. |
-| oral-instructor | 7-footage-gaps | close | 0.5 | As 7-student-result. |
-| oral-instructor | 7-human-score | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-human-score-error | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-human-score-saved | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-no-footage | close | 0.5 | As 7-student-result. |
-| oral-instructor | 7-no-report | close | 1.1 | As 7-results. |
-| oral-instructor | 7-no-results | close | 1.2 | None visible beyond sub-pixel text offsets in the stat cards. |
-| oral-instructor | 7-override | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-override-error | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-override-failed | close | 1.1 | As 7-student-result. |
-| oral-instructor | 7-override-saved | close | 1.0 | As 7-student-result. |
-| oral-instructor | 7-pdf-failed | noticeable | 1.6 | The "Request failed with status code 500" toast is missing. It isn't in the captured payload either, so the capture missed it (screen-set timing), not the converter. Otherwise as 7-results. |
-| oral-instructor | 7-report-failed | close | 1.2 | As 7-results. |
-| oral-instructor | 7-report-generated | close | 1.4 | As 7-results. |
-| oral-instructor | 7-results | minor | 1.3 | The scores have odd spacing ("27.3 /30 (91 %)"). The arrows after each View now draw. |
-| oral-instructor | 7-student-result | close | 0.5 | Truncated question text can end a few characters earlier. The chevrons match. |
-| oral-instructor | 7-student-result-error | close | 0.0 | None visible. |
-| oral-instructor | 8-release-confirm | close | 1.5 | As 7-results. |
-| oral-instructor | 8-release-failed | close | 1.4 | As 7-results. |
-| oral-instructor | 8-released | close | 1.4 | As 7-results. |
-| oral-instructor | 8-released-warning | close | 1.4 | As 7-results. |
-| oral-instructor | 9-assessment-error | close | 0.0 | None visible. |
-| oral-instructor | 9-crash | close | 0.1 | None visible. |
-| oral-instructor | 9-list-error | close | 0.2 | None visible. |
-| oral-instructor | 9-offline | close | 0.4 | None visible. |
-| oral-instructor | 9-role-failed | close | 1.0 | As 9-role-granted. |
-| oral-instructor | 9-role-granted | close | 1.0 | "Instructor ✓" loses its space ("Instructor✓"); otherwise only sub-pixel text offsets in the user rows. |
-| oral-instructor | 9-settings | close | 0.8 | As 9-role-granted. |
-| oral-instructor | 9-settings-empty | close | 0.5 | None visible. |
-| oral-instructor | 9-settings-error | close | 0.5 | None visible. |
-| oral-instructor | 9-settings-loading | close | 0.5 | As 1-invite-checking on oral-student: the spinner is a full circle instead of a partial arc: it is a CSS border with only the top side coloured, and the converter colours the whole border. |
-
 ## Known limits
 
 These can't be fixed in `capture.mjs`, or weren't this round.
 
 - **Text is drawn in Figma's layout until edited.** Each glyph now sits where Chrome drew it, so line breaks, tabular digits and runs that start mid-line match the page. Editing a text layer in Figma lays it out again with Figma's own metrics, which can break a line in a different place.
 - **Waiting timers are stopped.** Once the page has settled, the page's pending timers of a second or more, and all its intervals, are cancelled, so a state that times out (a toast, "Invite sent ✓") stays for the layers. A screen whose state only arrives on such a timer after that point is captured without it.
-- **Symbols are drawn from Noto.** ⏱ ✓ → and the like come from Noto Sans Symbols or Noto Sans Symbols 2, scaled to the width Chrome gave them, so their shape differs a little from the fallback font Chrome used. None of the oral screens shows a colour emoji; a page that does would get Noto's one-colour glyph.
+- **Symbols are drawn from Noto.** ⏱ ✓ → and the like come from Noto Sans Symbols or Noto Sans Symbols 2, scaled to the width Chrome gave them, so their shape differs a little from the fallback font Chrome used. A colour emoji gets Noto's one-colour glyph.
 - **Ligatures that change the glyph count.** Shaping is redrawn where it keeps one glyph per character (Fira Code's `<=`, `!=`, `->`). A ligature that merges characters into one glyph (an `fi` ligature) still draws as its separate characters.
 - **Native controls are drawn, not captured.** The select, radio, checkbox, date and audio layers are drawings of Chrome's controls, not the controls themselves: a styled `appearance: none` select keeps only its text, and the audio bar is a simplified player.
 - **Dates use the computer's locale.** Chrome writes a date field's format in the computer's locale, and the overlay takes it from Node's, so it's right on the machine that captures, not on one whose Node and Chrome locales differ.
@@ -498,7 +282,7 @@ Left as they are: dashed borders paste solid (the converter's own choice, see `p
 
 ### A confirm opened from a side sheet drew at the sheet's foot (15 Nov 2026, fixed)
 
-The oral instructor app's "Start their attempt over?" dialog, opened from the student panel (state `student-panel-reset-confirm`), pasted at 1000, 648, the panel's lower corner, with no dim behind it; the page has it centred (diff.py mean 20.4). Both are modal `<dialog>`s, the confirm inside the panel. `liftDialogs` moved the panel to the body first, which took the confirm out of the browser's top layer, and only then measured the confirm. It now measures every dialog, and reads its `::backdrop`, before moving any. Recaptured, the frame's mean is 0.6. The extension picks the fix up at its next build.
+A confirm dialog opened from a side panel pasted at 1000, 648, the panel's lower corner, with no dim behind it; the page has it centred (diff.py mean 20.4). Both are modal `<dialog>`s, the confirm inside the panel. `liftDialogs` moved the panel to the body first, which took the confirm out of the browser's top layer, and only then measured the confirm. It now measures every dialog, and reads its `::backdrop`, before moving any. Recaptured, the frame's mean is 0.6. The extension picks the fix up at its next build.
 
 ### An Expo web app pasted in stand-in fonts with blank icons (15 Nov 2026, fixed)
 

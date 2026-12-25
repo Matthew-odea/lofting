@@ -104,7 +104,7 @@ h2.next { margin-top: 128px; }
 
 /* Home, lower half: the comparison in a card with our column marked, then blocks of colour, so it isn't a run of headings and paragraphs. */
 .block { border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); color: #14161a; }
-.block a { color: #1f5eff; }
+.block a { color: #14161a; } /* blue was 3.1 to 3.5:1 on these colours; the text colour is 10.8:1 or more, and the underline marks the link */
 /* The comparison: our column is a raised yellow card, and each answer is a mark with a few words. */
 .scroll { padding: 28px 0 10px; }
 .scroll .compare { margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 860px; font-size: 15px; }
@@ -179,4 +179,4 @@ footer .langs [aria-current] { color: var(--fg); font-weight: 600; text-decorati
 :lang(ko) body { font-family: "IBM Plex Sans", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; }
 :lang(ja) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
 :lang(ko) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
-@media (max-width: 480px) { html:not([lang="en"]) header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; } } /* longer nav words in Spanish and Portuguese */
+@media (max-width: 480px) { header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; } } /* the nav is wider than a 360px phone in English too */

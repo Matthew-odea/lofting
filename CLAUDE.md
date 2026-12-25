@@ -9,7 +9,7 @@ This repo is the capture tool: `tools/capture` turns live web pages into editabl
 ## Where things live
 
 - **The project:** `project` in `tools/workspace.json`, now AI-Tutor-Agent's `design/`. It holds the project's screen sets (`screens/`), its Figma and screen maps (`figma-map.js`, `figma-map.md`, `screen-map.md`) and the weekly run's notes (`research/`). The scripts here find a set by name there first, then in `tools/capture/screens/`, and write the maps and notes there.
-- **The app:** `weekly.repo` in `tools/workspace.json` (`~/development/AI-Tutor-Agent`, GitHub `Matthew-odea/AI-Tutor-Agent`). Changes to it go through PRs there, under its own `CLAUDE.md`.
+- **The app:** the app repo in `tools/workspace.json` (`weekly.repo`). Changes to it go through PRs there, under its own `CLAUDE.md`.
 - **Figma:** the file in `tools/workspace.json` (RA-Work). Captures paste onto its `pastePage` first, named `<set> / <screen>`, and refresh.mjs's swap or `layout.mjs` moves them into place, replacing the old ones. The key and name are again at the top of the project's `figma-map.js`, since that runs inside Figma.
 
 ## Repo layout
@@ -40,5 +40,5 @@ This repo is the capture tool: `tools/capture` turns live web pages into editabl
 - After changing a project's screen set (a screen, its `flow` label or stage, `shows`, `source` or `route`), run `node tools/capture/screen-map.mjs` in the same turn and commit the map with the set, in the project's repo. Every screen needs `shows` (what it shows and when a user sees it) and `source` (the `file:line` that renders it).
 - After a paste, render every pasted frame and run `diff.py` on it, as `tools/figma-playbook.md` says. Check every frame, not a sample.
 - Paste in the background when you can: open the Figma file in the debug Chrome and use `cdp.py`'s `paste <file>` op (click the canvas first). It needs no pop-up, takes no focus and leaves the clipboard alone, and the frames show up in Matt's desktop app because it is the same file (tried 14 Nov 2026 with one capture). Use `copy.mjs --paste` when the paste has to go through the desktop app itself, such as testing what that app accepts; it asks Matt in a pop-up first and gives him back his app and clipboard. Never drive Figma's desktop app with keystrokes.
-- No student data in this repo or in Figma. Capture the oral apps from their fixture-backed screen sets only, never from production: the apps' local `.env` files point at the production API.
+- No student data in this repo or in Figma. Capture the oral apps from their fixture-backed screen sets only, never from production.
 - Cite evidence so anyone can check it: a file path, a PR or issue number, or a link.
