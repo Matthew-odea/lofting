@@ -37,7 +37,7 @@ export const TitleCard: React.FC<{K: Cut}> = ({K}) => {
             <div key={line}>{line}</div>
           ))}
         </div>
-        <div style={{fontFamily: BODY, fontWeight: 600, fontSize: tall ? 50 : 46, lineHeight: tall ? 1.25 : undefined, color: C.ink, marginTop: tall ? 36 : 22, ...rise(f, 2 * FOLLOW, s.capOut, 30)}}>Free, with the Lofting extension for Chrome and Firefox</div>
+        <div style={{fontFamily: BODY, fontWeight: 600, fontSize: tall ? 50 : 46, lineHeight: tall ? 1.25 : undefined, color: C.ink, marginTop: tall ? 36 : 22, ...rise(f, 2 * FOLLOW, s.capOut, 30)}}>{K.sub ?? 'Free, with the Lofting extension for Chrome and Firefox'}</div>
       </AbsoluteFill>
     </Safe>
   );
