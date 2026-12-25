@@ -168,8 +168,12 @@ async function capture(tab, { layers = false, library, copying = true, width, th
     if (DEBUGGER) notes.push(await grow(tab.id, debuggee, view));
     else if ((await step(tab.id, 'overflow')) > 0) notes.push("Firefox can't enlarge the page, so a panel that scrolls inside it is cut off where it ends on screen.");
     // The page's own animation loop runs in the page's world; tab.mjs runs in the extension's, so stop it here, after
-    // the page has laid itself out at the new size.
-    await chrome.scripting.executeScript({ target, world: 'MAIN', func: () => void (window.requestAnimationFrame = () => 0) });
+    // the page has laid itself out at the new size. And define page.mjs's own tags there (OWN_TAGS), which the
+    // extension's world can't, so a page's :not(:defined) rule doesn't hide them.
+    await chrome.scripting.executeScript({ target, world: 'MAIN', func: () => {
+      window.requestAnimationFrame = () => 0;
+      for (const tag of ['figma-pseudo', 'figma-symbol', 'figma-input']) if (!customElements.get(tag)) customElements.define(tag, class extends HTMLElement {});
+    } });
     const { masks } = await step(tab.id, 'before');
     if (!DEBUGGER && masks) notes.push(`${masks} picture${masks > 1 ? 's' : ''} drawn through a mask, or drawn by the page itself (a canvas or video), may come out unmasked or blank: Firefox can't screenshot ${masks > 1 ? 'them' : 'it'} for an extension.`);
     for (let i = 0; i < (DEBUGGER ? masks : 0); i++) {
