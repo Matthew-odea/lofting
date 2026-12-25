@@ -1,7 +1,8 @@
 // Self-check for the Firefox package: packs it, loads it in a headless Firefox through WebDriver BiDi, captures a test
 // page with a link and a panel that scrolls, and checks the copy, the note about the panel and that the page is left
-// as it was; then copies just its heading through "Copy part of the page". Needs Firefox in /Applications.
-//   node check-firefox.mjs
+// as it was; then copies just its heading through "Copy part of the page"; then, with the package's own permissions,
+// clicks the toolbar button twice on one tab. Needs Firefox in /Applications.
+//   node check-firefox.mjs        FIREFOX_PORT=9334 node check-firefox.mjs when another browser holds port 9333
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,6 +13,8 @@ const { version } = JSON.parse(readFileSync(`${here}extension/manifest.json`, 'u
 const zip = `${here}out/lofting-capture-${version}-firefox.zip`;
 const ext = mkdtempSync(`${tmpdir()}/ffext-`);
 execFileSync('unzip', ['-q', zip, '-d', ext]);
+const real = mkdtempSync(`${tmpdir()}/ffreal-`); // the package as shipped, for the toolbar button's own permissions
+execFileSync('unzip', ['-q', zip, '-d', real]);
 const m = JSON.parse(readFileSync(`${ext}/manifest.json`, 'utf8'));
 writeFileSync(`${ext}/manifest.json`, JSON.stringify({ ...m, host_permissions: ['<all_urls>'] }));
 writeFileSync(`${ext}/worker.js`, readFileSync(`${ext}/worker.js`, 'utf8') + `
@@ -28,13 +31,15 @@ ${Array.from({ length: 30 }, (_, i) => `<p>Line ${i}</p>`).join('')}</body>`;
 const server = createServer((_, res) => res.writeHead(200, { 'content-type': 'text/html' }).end(body));
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(`${tmpdir()}/ffprof-`);
-const ff = spawn('/Applications/Firefox.app/Contents/MacOS/firefox', ['--headless', '--remote-debugging-port', '9333', '--profile', profile, '--no-remote'], { stdio: 'ignore' });
+const PORT = process.env.FIREFOX_PORT || '9333';
+// System access lets the check click the toolbar button from Firefox's own window, as a reader's click does.
+const ff = spawn('/Applications/Firefox.app/Contents/MacOS/firefox', ['--headless', '--remote-debugging-port', PORT, '--profile', profile, '--no-remote'], { stdio: 'ignore', env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' } });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 40 && !ws; i++) {
   await sleep(500);
   try {
-    ws = await new Promise((ok, no) => { const s = new WebSocket('ws://127.0.0.1:9333/session'); s.onopen = () => ok(s); s.onerror = no; });
+    ws = await new Promise((ok, no) => { const s = new WebSocket(`ws://127.0.0.1:${PORT}/session`); s.onopen = () => ok(s); s.onerror = no; });
   } catch {}
 }
 let n = 0;
@@ -91,14 +96,42 @@ try {
     const words = JSON.stringify(doc?.root ?? '');
     if (got.error || !words.includes('Firefox capture') || words.includes('Line 0') || doc.documentRect.height > 60) fails.push(`copying part of the page: ${got.error ?? JSON.stringify({ size: doc.documentRect, words: words.match(/Firefox capture|Line \d+/g) })}`);
   }
+  // The package's own permissions (activeTab, no <all_urls>), and two clicks on the toolbar button on one tab, through
+  // the button's own handler (triggerAction, which a click or the shortcut calls). activeTab lasts one page load, so the
+  // second click's reload-and-retry can't reach the page: it must say to reload it, not that Firefox won't allow the page.
+  await send('webExtension.uninstall', { extension: inst.result.extension });
+  const shipped = await send('webExtension.install', { extensionData: { type: 'path', path: real } });
+  if (shipped.type !== 'success') throw new Error(`Firefox wouldn't load the package as shipped: ${shipped.message}`);
+  await send('browsingContext.navigate', { context, url: `http://127.0.0.1:${server.address().port}/twice`, wait: 'complete' });
+  const window = (await send('browsingContext.getTree', { 'moz:scope': 'chrome' })).result.contexts[0].context;
+  const inWindow = async (code) => (await send('script.evaluate', { expression: `(async () => {
+    const { ExtensionParent } = ChromeUtils.importESModule('resource://gre/modules/ExtensionParent.sys.mjs');
+    const button = ExtensionParent.apiManager.global.browserActionFor(ExtensionParent.GlobalManager.getExtension(${JSON.stringify(shipped.result.extension)}));
+    ${code}
+  })()`, target: { context: window }, awaitPromise: true })).result?.result?.value;
+  const title = () => inWindow("return button.action.getProperty(gBrowser.selectedTab, 'title')");
+  const clicked = async () => {
+    const was = await title();
+    await inWindow('await button.triggerAction(window)');
+    for (let i = 0; i < 60; i++) {
+      await sleep(1000);
+      const now = await title();
+      if (now !== was && !now.endsWith('…') && now !== m.action.default_title) return now; // Firefox resets the title as the tab reloads
+    }
+    return 'no answer after 60 seconds';
+  };
+  const first = await clicked();
+  if (!first.startsWith('Copied')) fails.push(`the toolbar button, with the package's own permissions: ${first}`);
+  const second = await clicked();
+  if (!second.includes('captured already. Reload it')) fails.push(`the toolbar button, clicked again on the copied tab: ${second}`);
   if (fails.length) {
     console.error(fails.join('\n'));
     process.exitCode = 1;
-  } else console.log("ok (the Firefox package): a capture, the picture over the window, the copy's text, the note about the panel, and a part of the page");
+  } else console.log("ok (the Firefox package): a capture, the picture over the window, the copy's text, the note about the panel, and a part of the page, and two clicks on the toolbar button with the package's own permissions");
 } finally {
   ws?.close();
   ff.kill();
   server.close();
   await sleep(500); // Firefox lets go of its profile
-  for (const dir of [ext, profile]) rmSync(dir, { recursive: true, force: true });
+  for (const dir of [ext, real, profile]) rmSync(dir, { recursive: true, force: true });
 }
