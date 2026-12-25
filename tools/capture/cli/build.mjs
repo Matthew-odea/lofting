@@ -23,7 +23,7 @@ const cli = await build({
 const bundled = new Set();
 for (const input of Object.keys({ ...page.metafile.inputs, ...cli.metafile.inputs })) {
   const m = input.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
-  if (m) bundled.add(join(here, m[1]));
+  if (m) bundled.add(join(process.cwd(), m[1])); // esbuild gives inputs relative to where it ran
 }
 const notices = [...bundled].sort().map((dir) => {
   const pkg = JSON.parse(readFileSync(`${dir}/package.json`, 'utf8'));

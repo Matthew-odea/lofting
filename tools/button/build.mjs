@@ -2,7 +2,8 @@
 // https://lofting.dev/button.js. site/build.mjs runs it, so a deploy carries the current converter.
 //   index.js              the button as a module, for bundlers (import 'lofting-button')
 //   button.js             the button as a plain script, for a <script> tag
-//   button-converter.js   the converter, the extension's own (../capture/extension/tab.mjs), loaded on the first click
+//   button-converter.js   the converter, the extension's own (../capture/extension/tab.mjs), loaded on the first click;
+//                         site/ also gets it as button-converter@<version>.js, the fallback each version of the button loads
 //   node tools/button/build.mjs
 import { createRequire } from 'node:module';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,10 +13,11 @@ const here = new URL('.', import.meta.url).pathname;
 const { build } = createRequire(`${here}../capture/package.json`)('esbuild'); // the converter's own packages and esbuild
 const dist = `${here}dist`;
 const site = `${here}../../site`;
+const { version } = JSON.parse(readFileSync(`${here}package.json`, 'utf8'));
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 
-const button = { entryPoints: [`${here}src/button.mjs`], bundle: true, minify: true, target: 'es2022', logLevel: 'error' };
+const button = { entryPoints: [`${here}src/button.mjs`], bundle: true, minify: true, target: 'es2022', logLevel: 'error', define: { VERSION: JSON.stringify(version) } };
 await build({ ...button, format: 'esm', outfile: `${dist}/index.js` });
 await build({ ...button, format: 'iife', outfile: `${dist}/button.js` });
 
@@ -46,3 +48,6 @@ const notices = [...bundled].sort().map((dir) => {
 writeFileSync(`${dist}/button-licenses.txt`, `Lofting's converter bundles this open-source code.\n\n${notices.join(`\n\n${'-'.repeat(72)}\n\n`)}\n`);
 
 for (const f of ['button.js', 'button-converter.js', 'button-licenses.txt']) copyFileSync(`${dist}/${f}`, `${site}/${f}`);
+// The unversioned file stays for 0.1.0, which loads it. Each released version's file is committed, so a deploy keeps them all.
+copyFileSync(`${dist}/button-converter.js`, `${site}/button-converter@${version}.js`);
+if (!readFileSync(`${dist}/button.js`, 'utf8').includes(`button-converter@${version}.js`)) throw new Error("the button doesn't load its own version's converter");

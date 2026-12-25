@@ -8,12 +8,13 @@
 // It fetches only what the page itself uses (its stylesheets, fonts and pictures, mostly from the browser's cache).
 
 const FILE = 'button-converter.js';
-// The converter beside this file, then lofting.dev's, for a bundler that didn't copy it (Vite's dev server).
+// The converter beside this file, then lofting.dev's copy of this version's (site/build.mjs keeps each one), for a bundler
+// that didn't copy it (Vite's dev server). VERSION: this package's, set by build.mjs.
 const converters = [];
 try {
   converters.push(typeof document !== 'undefined' && document.currentScript?.src ? new URL(FILE, document.currentScript.src).href : new URL('./button-converter.js', import.meta.url).href);
 } catch {}
-converters.push(`https://lofting.dev/${FILE}`);
+converters.push(`https://lofting.dev/button-converter@${VERSION}.js`);
 
 const CSS = `
 :host { display: inline-flex; width: fit-content; align-items: center; gap: 8px; font-size: var(--lofting-font-size, 13px); }

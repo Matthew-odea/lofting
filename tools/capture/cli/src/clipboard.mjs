@@ -52,6 +52,9 @@ export function writeClipboard(html) {
       const r = spawnSync(cmd, args, { input: stdin ? html : undefined, stdio: [stdin ? 'pipe' : 'ignore', 'ignore', 'ignore'], env: { ...process.env, ...env }, timeout: 60000, maxBuffer: 1 });
       if (!r.error && r.status === 0) return;
     }
+    if (process.platform === 'linux' && !process.env.WAYLAND_DISPLAY && !process.env.DISPLAY) {
+      throw new Error("There's no screen here (neither DISPLAY nor WAYLAND_DISPLAY is set), so no clipboard: save the copy with --out <file>.");
+    }
     throw new Error(process.platform === 'linux' || !commands.length
       ? "Couldn't write HTML to the clipboard. Install wl-clipboard (Wayland) or xclip (X11)."
       : "Couldn't write HTML to the clipboard.");

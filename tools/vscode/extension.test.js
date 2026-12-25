@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const Module = require('node:module');
 const http = require('node:http');
-const { mkdtempSync, writeFileSync, readdirSync } = require('node:fs');
+const { mkdtempSync, writeFileSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 
@@ -70,7 +70,7 @@ test('copies a page with the editor binary', { skip: !require('node:fs').existsS
 
 test('the command asks, runs and reports', async () => {
   const cwd = mkdtempSync(join(tmpdir(), 'lofting-vscode-'));
-  process.chdir(cwd); // with the clipboard off, lofting saves the copy in the folder it runs in
+  process.chdir(cwd); // with the clipboard off, lofting before 0.1.7 saved the copy here, later ones in the temporary folder
   process.env.LOFTING_CLIPBOARD = process.env.REAL_CLIPBOARD ? '' : 'off';
   const state = new Map();
   ext.activate({ subscriptions: [], globalState: { get: (k) => state.get(k), update: async (k, v) => state.set(k, v) } });
@@ -80,7 +80,9 @@ test('the command asks, runs and reports', async () => {
   if (process.env.REAL_CLIPBOARD) assert.match(message, /^Copied\. Paste into Figma\. Copied 2 pages/);
   else {
     assert.strictEqual(kind, 'warning');
-    assert.deepStrictEqual(readdirSync(cwd), ['lofting-lofting.dev.html']);
+    const saved = message.match(/Saved the copy to (.+) instead\./)?.[1];
+    assert.ok(saved && require('node:fs').existsSync(saved), message);
+    require('node:fs').rmSync(saved);
   }
   assert.strictEqual(state.get('lastUrl'), 'https://lofting.dev/');
   fake.inputs = [undefined]; // Escape at the address

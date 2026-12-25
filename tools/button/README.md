@@ -39,7 +39,7 @@ The button is an outlined button in the page's font and text colour. Set any of 
 
 ## How it works
 
-The button script is about 6 KB. The first click loads the converter (`button-converter.js`, about 620 KB, 200 KB compressed) from beside the button's own file. Bundlers that support `new URL('./file', import.meta.url)` (webpack 5 and Vite's production build document it) should copy it into your build. Where one doesn't, such as Vite's dev server, the button loads it from lofting.dev instead.
+The button script is about 6 KB. The first click loads the converter (`button-converter.js`, about 620 KB, 200 KB compressed) from beside the button's own file. Bundlers that support `new URL('./file', import.meta.url)` (webpack 5 and Vite's production build document it) should copy it into your build. Where one doesn't, such as Vite's dev server, the button loads the same version's converter from lofting.dev instead.
 
 The converter changes the page it reads, so it reads a hidden copy instead: the page's styles, the example's parent elements and the example itself at the size it's drawn. It writes Figma's own page-capture format to the clipboard within the click. If the browser won't wait for it, the button says "Ready. Click again to copy." and the next click writes it.
 
