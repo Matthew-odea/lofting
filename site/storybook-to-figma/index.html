@@ -2,12 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storybook to Figma: copy stories into Figma as editable layers, free</title>
+<title>Storybook to Figma addon: copy stories into Figma, free</title>
 <link rel="canonical" href="https://lofting.dev/storybook-to-figma/">
-<meta name="description" content="A free Storybook addon that copies the story on screen, or every story of a component, into Figma as editable layers. Click Copy to Figma, then paste. It works on a local Storybook too.">
-<meta property="og:title" content="Storybook to Figma, free">
+<meta name="description" content="A free Storybook to Figma addon. Click Copy to Figma in Storybook's toolbar and paste: the story, or every story of a component, lands as editable layers. No Figma plugin.">
+<meta property="og:title" content="Storybook to Figma addon, free">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lofting">
 <meta property="og:description" content="A Storybook addon that copies stories into Figma as editable layers: click, then paste.">
-<meta property="og:image" content="https://lofting.dev/og.png">
+<meta property="og:image" content="https://lofting.dev/img/storybook-to-figma-figma.jpg">
 <meta property="og:url" content="https://lofting.dev/storybook-to-figma/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
@@ -15,6 +17,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
  {"@type": "Question", "name": "Can I export Storybook to Figma for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The lofting-storybook addon is free and open source, and needs no account. It puts stories on your clipboard, and you paste them into Figma."}},
+ {"@type": "Question", "name": "Is there a Storybook Figma plugin, or do I need one?", "acceptedAnswer": {"@type": "Answer", "text": "You don't need a Figma plugin for this. The addon runs in Storybook and the copy goes through your clipboard, so you paste it into Figma like anything else. If you'd rather have a Figma plugin that builds components from your stories, story.to.design is one, on a paid plan. Storybook Connect links stories to Figma components you already have."}},
  {"@type": "Question", "name": "Does it work on a Storybook running on localhost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The addon runs inside your Storybook, so a local one on any port works, and so does a deployed one. The addon uploads nothing."}},
  {"@type": "Question", "name": "Do the stories become Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each story pastes as a frame of plain layers, with layers named after the UI components it recognises, such as Button or Card. To generate Figma components with variants from your stories, story.to.design does that, on a paid plan."}},
  {"@type": "Question", "name": "Which Storybook versions and frameworks does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Storybook 10.1 and later. It copies what the browser draws rather than reading your components' code, so it shouldn't depend on the framework. We have tested it with React stories on Storybook 10.6 and 11.0."}},
@@ -32,8 +35,8 @@
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
-  <h1>Storybook to Figma</h1>
-  <p>Lofting's Storybook addon adds a Copy to Figma button to Storybook's toolbar. Click it and the story on screen goes on your clipboard as Figma layers, with text you can still edit. Paste it into Figma with Cmd+V. A second button, Copy all stories, copies every story of the component in one go, a frame for each. The addon is free and runs inside your own Storybook, including one on localhost.</p>
+  <h1>Storybook to Figma addon</h1>
+  <p>lofting-storybook is a free Storybook addon that copies your stories into Figma as layers you can edit. It's for designers and front-end developers who want a component in Figma the way it really looks in code. The addon puts a Copy to Figma button in Storybook's toolbar. Click it, then paste into Figma with Cmd+V. A second button, Copy all stories, copies every story of the component in one go, a frame for each. It runs inside your own Storybook, a local one included, and you don't need a Figma plugin.</p>
   <p><a class="button" href="https://www.npmjs.com/package/lofting-storybook">Get it on npm</a></p>
 
   <div class="stage">
@@ -60,7 +63,7 @@
   <p>Copy all stories works the same way and pastes one frame per story, side by side, each named <code>Component / Story</code>, such as <code>Button / Outlined</code>. The frame is the size of the story itself, without the empty preview around it.</p>
   <p>To leave the story you're looking at untouched, the addon opens each story a second time out of sight, at your preview's size, and copies that one. The result goes straight to your clipboard; the addon sends nothing over the network.</p>
 
-  <h2>Other ways to get Storybook into Figma</h2>
+  <h2>Other Storybook and Figma integrations</h2>
   <div class="scroll"><table class="others" style="margin:0">
     <tr><th>Tool</th><th>What you get in Figma</th><th>Price</th></tr>
     <tr><td>Lofting</td><td>Each story as a frame of editable layers, named after its UI components. A snapshot: paste again when the story changes</td><td>Free and open source. You don't need an account</td></tr>
@@ -75,6 +78,8 @@
     <h2>Questions</h2>
     <h3>Can I export Storybook to Figma for free?</h3>
     <p>Yes. The addon is free and open source, and needs no account.</p>
+    <h3>Is there a Storybook Figma plugin, or do I need one?</h3>
+    <p>You don't need a Figma plugin for this. The addon runs in Storybook and the copy goes through your clipboard, so you paste it into Figma like anything else. If you'd rather have a Figma plugin that builds components from your stories, story.to.design is one, on a paid plan. Storybook Connect links stories to Figma components you already have.</p>
     <h3>Does it work on a Storybook running on localhost?</h3>
     <p>Yes. The addon runs inside your Storybook, so a local one on any port works, and so does a deployed one. The addon uploads nothing.</p>
     <h3>Do the stories become Figma components?</h3>
@@ -87,6 +92,7 @@
 
   <p><a class="button" href="https://www.npmjs.com/package/lofting-storybook">Get it on npm</a></p>
   <p class="note">To copy a whole app rather than one story, use the <a href="/">Lofting extension</a> for Chrome and Firefox, or <code>npx lofting</code> in a terminal. Lofting isn't affiliated with Storybook, Chromatic, ‹div›RIOTS or Figma.</p>
+  <p class="note">Related: <a href="/story-to-design-alternative/">story.to.design alternative</a> · <a href="/copy-to-figma-button/">Copy to Figma button for docs</a> · <a href="/localhost-to-figma/">Localhost to Figma</a> · <a href="/figma-files/">Free Figma files</a></p>
 </main>
 <footer>The components pictured are MUI's Button and Card. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

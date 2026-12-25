@@ -12,6 +12,7 @@ tools/capture/cli/dist/
 tools/button/dist/
 site/button.js
 site/button-converter.js
+site/llms-full.txt
 site/button-licenses.txt
 .env*
 .dev.vars
