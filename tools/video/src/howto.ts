@@ -62,9 +62,9 @@ export type Step = {id: string; n?: number; lines: string[]; from: number; dur: 
 
 /**
  * A cut of the how-to: its layout, `safe` (the box the title, captions and end card are centred in, clear of a Short's
- * buttons), its title's lines, sound, steps and the frames its contact sheet shows.
+ * buttons), its title's lines (and the line under them, if not the extension's), sound, steps and the frames its contact sheet shows.
  */
-export type Cut = {layout: Layout; safe: Rect; title: string[]; audio: string; steps: readonly Step[]; step: Record<string, Step>; total: number; bg: (f: number) => string; sheet: number[]};
+export type Cut = {layout: Layout; safe: Rect; title: string[]; sub?: string; audio: string; steps: readonly Step[]; step: Record<string, Step>; total: number; bg: (f: number) => string; sheet: number[]};
 
 /** The background: the site's colours, one a step, easing on each cut as in the demo. */
 const PALETTE = [C.yellow, C.blue, C.green, C.pink];

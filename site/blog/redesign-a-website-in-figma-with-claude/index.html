@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redesign a website in Figma with Claude and Figma's MCP server</title>
+<link rel="canonical" href="https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/">
+<meta name="description" content="Copy a live web page into Figma with Lofting, then ask Claude to restyle it to your brand through Figma's MCP server. The five prompts we used, before and after pictures, and what went wrong.">
+<meta property="og:title" content="Redesign a website in Figma with Claude">
+<meta property="og:description" content="A live page copied into Figma with Lofting, then restyled to a made-up brand by Claude: the prompts, the pictures and the mistakes.">
+<meta property="og:image" content="https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg">
+<meta property="og:url" content="https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article",
+ "headline": "Redesign a website in Figma with Claude",
+ "description": "A live page copied into Figma with Lofting, then restyled to a made-up brand by Claude: the prompts, the pictures and the mistakes.",
+ "image": ["https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg", "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-before.jpg"],
+ "datePublished": "2026-12-25", "dateModified": "2026-12-25",
+ "author": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/"},
+ "publisher": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/", "logo": {"@type": "ImageObject", "url": "https://lofting.dev/icon.png"}},
+ "mainEntityOfPage": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to redesign a website in Figma with Claude",
+ "description": "Copy a live web page into Figma as editable layers with Lofting, then ask Claude to restyle it to your brand through Figma's MCP server.",
+ "image": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg", "totalTime": "PT15M",
+ "tool": [{"@type": "HowToTool", "name": "Lofting, the browser extension or npx lofting"}, {"@type": "HowToTool", "name": "Figma, on a Professional plan or above"}, {"@type": "HowToTool", "name": "Claude Code or Claude desktop, with Figma's MCP server"}],
+ "step": [
+  {"@type": "HowToStep", "position": 1, "name": "Copy the page", "text": "Open the page and click the Lofting button, or ask Claude to copy the address with Lofting's MCP server.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps"},
+  {"@type": "HowToStep", "position": 2, "name": "Paste it into Figma", "text": "Open a Figma file you can edit and press Cmd+V, or Ctrl+V on Windows.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps", "image": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-before.jpg"},
+  {"@type": "HowToStep", "position": 3, "name": "Connect Figma's MCP server to Claude", "text": "In Claude Code, run claude mcp add --transport http figma https://mcp.figma.com/mcp and sign in to Figma when asked.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps"},
+  {"@type": "HowToStep", "position": 4, "name": "Give Claude your brand", "text": "Copy a link to the pasted frame and ask Claude to restyle a copy of it: your colours, typefaces, corner radius and spacing, and what to leave alone.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps", "image": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg"},
+  {"@type": "HowToStep", "position": 5, "name": "Check it and follow up", "text": "Look over the result and send short follow-up prompts for anything that came out wrong.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps"}
+ ]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "Redesign a website in Figma with Claude", "description": "MUI's marketing page template copied into Figma with Lofting, then restyled by Claude to a made-up brand: colours, type, corners, copy and a component.", "thumbnailUrl": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-film.jpg", "uploadDate": "2026-12-25", "duration": "PT39S", "contentUrl": "https://lofting.dev/video/redesign-a-website-in-figma-with-claude.mp4"}
+</script>
+<style>
+  .byline { margin: 0 0 8px; font-size: 15px; }
+  .byline a { color: var(--soft); }
+  .film video { display: block; width: 100%; height: auto; }
+  .caption { margin: 14px 0 0; font-size: 15px; }
+  .prompt { margin: 28px 0 0; }
+  .prompt h3 { margin: 0 0 6px; }
+  .prompt blockquote { margin: 0; padding: 14px 18px; background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; }
+  .prompt p { margin: 10px 0 0; }
+  .pair-small { margin-top: 24px; }
+  .pair-small .windows { margin-top: 12px; grid-template-columns: 1fr; gap: 16px; }
+  .lost { padding-left: 1.2em; }
+  .lost li + li { margin-top: 10px; }
+  .block.blue { background: #8fb0ff; }
+  .block ol { margin: 12px 0 0; padding-left: 1.2em; } .block ol li { color: #14161a; } .block ol li + li { margin-top: 8px; }
+  .block code { background: #fff; }
+</style>
+<body class="home">
+<header><img src="../../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <p class="byline"><a href="/blog/">Blog</a> · 25 December 2026 · by Lofting</p>
+  <h1>Redesign a website in Figma with Claude</h1>
+  <p>You can copy a live website into Figma as layers and then ask Claude to restyle it to your own brand. Claude edits the file through Figma's MCP server. We make Lofting, the tool that does the copying, so we tried it on a free landing page template with a brand we made up. This post has our five prompts word for word, what each one changed, and the mistakes.</p>
+
+  <div class="film">
+    <video controls preload="none" playsinline poster="../../img/redesign-a-website-in-figma-with-claude-film.jpg" width="1920" height="1080" aria-label="MUI's marketing page copied with Lofting, pasted into Figma, a prompt to Claude, then the restyled page wiped in over the original">
+      <source src="../../video/redesign-a-website-in-figma-with-claude.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="film-note">39 seconds, with music. It plays from lofting.dev, not YouTube.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="/">Lofting</a>, to copy the page. It's free: the extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>, or <code>npx lofting</code> in a terminal, which also runs as an MCP server.</li>
+    <li>A Figma file you can edit, on a paid plan. Figma's <a href="https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/">write to canvas</a> page (read 25 December 2026) says writing to a file works on "Professional, Education, Organization, and Enterprise plans" and needs edit access to the file.</li>
+    <li>Claude Code or Claude desktop with Figma's MCP server connected. Its <code>use_figma</code> tool is what lets Claude change a file.</li>
+  </ul>
+
+  <h2 id="steps">The steps</h2>
+  <div class="block blue" style="padding:28px">
+    <ol>
+      <li>Open the page you want to copy and click the Lofting button, then wait for the tick. Or, if you've added Lofting's MCP server (<code>claude mcp add lofting -- npx -y lofting mcp</code>), ask Claude to "copy https://… with Lofting". Either way the page ends up on your clipboard.</li>
+      <li>Press Cmd+V (Ctrl+V on Windows) in a Figma file you can edit. The page lands as one frame.</li>
+      <li>Connect Figma's MCP server to Claude. In Claude Code, run <code>claude mcp add --transport http figma https://mcp.figma.com/mcp</code>, then sign in to Figma when it asks (these are the commands on <a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/">Figma's install page</a>). Figma also suggests installing its skills, such as <code>figma-use</code>, which teach Claude to use the tool reliably.</li>
+      <li>Right-click the frame, choose Copy link to selection, and paste that link into your prompt along with your colours, typefaces, corner radius and anything to leave alone. Ask for a duplicate, so the original stays as it was.</li>
+      <li>Look over the whole frame, not just the top. Short follow-ups such as "only buttons should be round" fixed most of our mistakes, and the limits below list the ones they didn't.</li>
+    </ol>
+  </div>
+
+  <h2>What we tried it on</h2>
+  <p>MUI's <a href="https://mui.com/material-ui/getting-started/templates/marketing-page/">marketing page template</a> (MIT licence), copied with the Lofting extension on 25 December 2026. Our brand was Larkspur, bookkeeping software for small studios, which doesn't exist: a warm paper background, a deep purple, a marigold accent, Fraunces for headings and DM Sans for everything else. The left picture is the paste, the right one is the end result, both exported from Figma.</p>
+  <div class="windows">
+    <figure><figcaption>Pasted from the web</figcaption><img src="../../img/redesign-a-website-in-figma-with-claude-before.jpg" width="960" height="1000" loading="lazy" alt="The top of MUI's marketing template in Figma: a blue and grey Sitemark page with the heading Our latest products, an email field, a Start now button and a dashboard screenshot."></figure>
+    <figure><figcaption>Restyled for Larkspur</figcaption><img src="../../img/redesign-a-website-in-figma-with-claude-after.jpg" width="960" height="1000" loading="lazy" alt="The same page restyled: a cream background, a purple Larkspur name in a serif face, the heading Books that balance, a purple Start free button, and the same dashboard screenshot below."></figure>
+  </div>
+  <p class="caption">The dashboard is a screenshot inside the page, so its blues stayed. The rest is the pasted layers, recoloured and retyped.</p>
+
+  <h2>The prompts, and what came back</h2>
+  
+  <div class="prompt">
+    <h3>1. The brand</h3>
+    <blockquote>Duplicate the frame "MUI: A popular React UI framework" and restyle the copy for my brand, Larkspur. Colours: page #FAF6EF, cards #FFFDF8, primary #4B2A7B, accent #F0A830, text #1F1A26, secondary text #6A6273, borders #E5DDD0. Map every colour to the nearest of these, keeping light things light and dark things dark. Headings in Fraunces SemiBold, everything else in DM Sans. Fully rounded buttons and inputs, 20px corners on cards and a bit more padding in them. Delete MUI's template bar at the top. Leave the photos alone.</blockquote>
+    <p>Claude made the copy, removed the 53 pixel template bar and moved everything up, then changed 345 fills and borders, the fonts in 118 text layers, 22 sets of corners and 10 cards. It got two things wrong. The three rows under "Product features" are buttons in MUI's code, so they became huge pills. And the black buttons stayed nearly black, because black was mapped to the text colour.</p>
+  </div>
+  <div class="pair-small">
+    <div class="windows">
+      <figure><figcaption>A feature row turned into a pill</figcaption><img src="../../img/redesign-a-website-in-figma-with-claude-mistake-pill.jpg" width="640" height="220" loading="lazy" alt="The Dashboard feature row, its background now a wide pill with fully rounded ends."></figure>
+    </div>
+  </div>
+
+  <div class="prompt">
+    <h3>2. A fix</h3>
+    <blockquote>The three feature rows under Product features came out as huge pills. Only buttons should be round. And make the black buttons purple.</blockquote>
+    <p>It gave anything taller than 64 pixels 16 pixel corners instead, and turned the three dark buttons purple.</p>
+  </div>
+
+  <div class="prompt">
+    <h3>3. The words</h3>
+    <blockquote>Now the copy. Larkspur does bookkeeping for design studios, photographers and small agencies. Rewrite the headline, intro, section headings, feature rows and plan names and prices, and put the name Larkspur where the Sitemark logo is.</blockquote>
+    <p>32 text layers changed, and the Sitemark logo, which is a drawing rather than text, was swapped for the word Larkspur in Fraunces. This one caused three problems. The menu and the footer use the same words as the section headings, so "Testimonials" became "What studios say" up there too and the menu items ran into each other. The headline read "Books thatbalance": its two halves are separate text layers, and a space at the end of a layer that sizes itself to its text is dropped. And the pricing intro wasn't changed, because it had a line break in it that the match didn't expect.</p>
+  </div>
+  <div class="pair-small">
+    <div class="windows">
+      <figure><figcaption>Menu items renamed and overlapping</figcaption><img src="../../img/redesign-a-website-in-figma-with-claude-mistake-menu.jpg" width="930" height="105" loading="lazy" alt="The menu: Larkspur, Features, then What studios say and Why studios switch running into each other, then Plans, FAQ and Blog."></figure>
+    </div>
+  </div>
+
+  <div class="prompt">
+    <h3>4. Another fix</h3>
+    <blockquote>The menu items now overlap, and the headline reads "Books thatbalance". Keep the menu and footer links as they were and fix the space.</blockquote>
+    <p>It put the six links back, used a non-breaking space in the headline and, unasked, changed "Start now" to "Start free" in the line under the email box to match the button. We sent the pricing intro as a separate one-line request after this.</p>
+  </div>
+
+  <div class="prompt">
+    <h3>5. A component</h3>
+    <blockquote>The plan cards repeat the same row 14 times. Make it a component with a Label property and swap the rows for instances. Then make the ticks marigold.</blockquote>
+    <p>Claude made a "Plan feature" component and swapped in 13 instances, each with its own label. Changing the tick in the component turned the ticks marigold in the two light cards. In the dark middle card they stayed lavender, because Claude had given those instances their own tick colour so they'd show up on purple. Figma keeps an instance's own changes when the component changes.</p>
+  </div>
+  <div class="pair-small">
+    <div class="windows">
+      <figure><figcaption>Pasted from the web</figcaption><img src="../../img/redesign-a-website-in-figma-with-claude-pricing-before.jpg" width="960" height="460" loading="lazy" alt="MUI's pricing section: Free, Professional and Enterprise plans at $0, $15 and $30, with blue ticks and a blue Start now button on the dark middle card."></figure>
+      <figure><figcaption>Restyled, with the rows as one component</figcaption><img src="../../img/redesign-a-website-in-figma-with-claude-pricing-after.jpg" width="960" height="460" loading="lazy" alt="The pricing section restyled: Solo, Studio and Agency plans at $0, $19 and $49 on cream cards, marigold ticks on the outer cards, lavender ticks and a purple Start free button on the dark purple middle card."></figure>
+    </div>
+  </div>
+
+  <h2>Limits</h2>
+  <ul class="lost">
+    <li>Pictures stay as they are. The dashboard in the hero is a screenshot, so it's still MUI's blue. Figma's page says <code>use_figma</code> "can't add new images on its own", so a new screenshot has to come from you.</li>
+    <li>We didn't ask for a new layout, and Claude didn't change it: the sections sit where MUI put them.</li>
+    <li>The testimonial quotes, the highlight cards and the answers to the questions kept MUI's template wording, because we didn't ask for them. Ask for every section by name if you want it all rewritten.</li>
+    <li>Text that sits on one line in the browser can be several layers in Figma. The line "By clicking "Start free" you agree to our Terms &amp; Conditions." is three layers placed where Inter put them. DM Sans is narrower, so gaps opened between them.</li>
+    <li>Wording matched by text alone hits every layer with those words. Name the section in your prompt, or say what to leave alone.</li>
+    <li>You need a paid Figma plan for Claude to edit the file, and Figma limits how often the MCP server can be used. Its <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/">rate limits page</a> (read 25 December 2026) gives up to 20 tool calls a month on a View or Collab seat.</li>
+    <li>Fonts installed only on your computer aren't available to it, Figma's page says, so pick typefaces Figma has.</li>
+  </ul>
+
+  <h2>How we ran this</h2>
+  <p>Lofting's own Figma account is on the free Starter plan, and Figma's MCP server can't write to files on it. So for this post, Claude took each prompt above and wrote a plugin API script for it, and we ran the scripts in the same file through Figma's plugin API in the browser. <code>use_figma</code> runs plugin API code in your file too, but this exact session didn't go through it. The before and after pictures are Figma's own exports of the frames.</p>
+
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). For more on the terminal and the MCP server, see <a href="/html-to-figma/">HTML to Figma</a>. For copying a page without the redesign, see <a href="/copy-website-to-figma/">how to copy a website into Figma</a>. If something here is wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+</main>
+<footer>The page pictured is MUI's marketing page template, MIT licence. Larkspur is made up. · <a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

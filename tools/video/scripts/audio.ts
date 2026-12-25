@@ -7,19 +7,21 @@
  * With `howto`, a calmer bed for the how-to (src/howto.ts) at its length: kick, clap and bass only, no selling-point
  * stabs, fill, hats or clicks, the end hit on its end card, at -20 LUFS. Writes public/audio/lofting-howto.wav;
  * `howto-short` does the same at the Short's length and writes public/audio/lofting-howto-short.wav; `page-<slug>` at a
- * search page's film length (src/pages.ts), to public/audio/page-<slug>.wav.
- *   npx tsx scripts/audio.ts [howto|howto-short|page-<slug>]
+ * search page's film length (src/pages.ts), to public/audio/page-<slug>.wav; `restyle` at the restyle post's film length
+ * (src/restyle.ts), to public/audio/restyle.wav.
+ *   npx tsx scripts/audio.ts [howto|howto-short|page-<slug>|restyle]
  */
 import {mkdirSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {HOWTO_CUTS} from '../src/howto';
 import {pageCut} from '../src/pages';
+import {restyleCut} from '../src/restyle';
 import {B, BEAT, CLICKS, FPS, INTRO, TOTAL} from '../src/timeline';
 import {loudness, peakDb, SR, wav} from './sound';
 
 // `page-<slug>`: the how-to's bed at a search page's film length (src/pages.ts), to public/audio/page-<slug>.wav.
-const PAGE = process.argv[2]?.startsWith('page-') ? pageCut(process.argv[2].slice(5)) : undefined;
+const PAGE = process.argv[2]?.startsWith('page-') ? pageCut(process.argv[2].slice(5)) : process.argv[2] === 'restyle' ? restyleCut : undefined;
 const HOWTO = !!PAGE || process.argv[2]?.startsWith('howto');
 const CUT = PAGE ?? HOWTO_CUTS[process.argv[2] === 'howto-short' ? '9x16' : '16x9'];
 const LEN = Math.ceil(((HOWTO ? CUT.total : TOTAL) / FPS) * SR);
