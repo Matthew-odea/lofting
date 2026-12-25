@@ -41,9 +41,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.error('Usage: node site.mjs <url> [--limit 20] [--page <figma page id>]');
     process.exit(1);
   }
+  // A sitemap of one address is no list of pages, so the links too, keeping it, as the extension does (worker.js's find()).
   let urls = await fromSitemaps(start);
-  const source = urls.length ? 'its sitemap' : 'its links';
-  if (!urls.length) urls = await fromLinks(start, limit * 2);
+  const source = urls.length > 1 ? 'its sitemap' : 'its links';
+  if (urls.length < 2) urls = [...urls, ...(await fromLinks(start, limit * 2))];
   const pages = await settle(pick([new URL('/', start).href, start, ...urls], start, limit), start); // home, linked or not
   console.log(`${pages.length} pages from ${source} (${urls.length} addresses found):\n${pages.map((p) => `  ${p.label}`).join('\n')}`);
 

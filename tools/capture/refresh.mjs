@@ -15,6 +15,7 @@
 import { execFile, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { basename } from 'node:path';
 import { promisify } from 'node:util';
 import { setFile, workspace } from './workspace.mjs';
 
@@ -26,6 +27,8 @@ const BROWSERS = serial ? 1 : 3; // per set, so three sets run 9 headless browse
 const only = Object.fromEntries(process.argv.slice(2).filter((a) => a !== '--serial').map((a) => [a.split(':')[0], a.split(':')[1]?.split(',')]));
 const sets = Object.keys(only);
 if (!sets.length) throw new Error('Name the sets to refresh, e.g. node refresh.mjs oral-instructor oral-student');
+// The name capture.mjs gives a set's folder and frames: its file's, also for a set given by path (out/sites/<host>.mjs).
+const nameOf = (set) => basename(setFile(set), '.mjs');
 const logins = (set) => [`.profile-${set}`, `.profile-${set.split('-')[0]}`].find((p) => existsSync(here + p)) ?? '.profile';
 
 const started = Date.now();
@@ -35,13 +38,13 @@ const names = {};
 try {
   const refresh = async (set) => {
     const { default: all, flow } = await import(setFile(set));
-    if (flow) flows[set] = flow;
+    if (flow) flows[nameOf(set)] = flow;
     const screens = all.filter((s) => !only[set] || only[set].includes(s.name));
     names[set] = screens.map((s) => s.name);
     const shards = Array.from({ length: Math.min(BROWSERS, screens.length) }, (_, i) => screens.filter((_, j) => j % BROWSERS === i));
     await Promise.all(
       shards.map(async (shard, i) => {
-        const profile = serial ? here + logins(set) : `${tmp}/${set}-${i}`;
+        const profile = serial ? here + logins(set) : `${tmp}/${nameOf(set)}-${i}`;
         if (!serial) cpSync(here + logins(set), profile, { recursive: true, filter: (src) => !/Singleton(Lock|Socket|Cookie)$/.test(src) });
         const args = ['capture.mjs', '--profile', profile, '--only', shard.map((s) => s.name).join(','), setFile(set)];
         const out = await promisify(execFile)(process.execPath, args, { cwd: here, maxBuffer: 1 << 26 }).catch((err) => err);
@@ -62,7 +65,7 @@ const fresh = {};
 const failed = {};
 const leaked = [];
 for (const set of sets) {
-  const dir = `out/${set}`;
+  const dir = `out/${nameOf(set)}`;
   const files = readdirSync(here + dir).filter((f) => f.endsWith('.html') && statSync(`${here}${dir}/${f}`).mtimeMs >= started);
   failed[set] = names[set].filter((n) => !files.includes(`${n}.html`));
   if (failed[set].length) console.error(`${set}: ${failed[set].length} screens failed, so their old frames stay.`);

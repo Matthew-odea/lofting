@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const show = ({ library }) => {
   $('clear').hidden = !library;
   const names = Object.keys(library?.components ?? {});
-  $('status').textContent = library ? `Using ${library.name}: ${names.length} components with names a UI library uses (${names.slice(0, 12).join(', ')}${names.length > 12 ? '…' : ''}).` : 'Not using a library: components paste as plain layers.';
+  $('status').textContent = library ? `Using ${library.name}: ${names.length} components with names a UI library uses (${names.slice(0, 12).join(', ')}${names.length > 12 ? '…' : ''}).` : "No library linked. Lofting looks for one in the Figma you're signed in to.";
 };
 show(await chrome.storage.local.get('library'));
 

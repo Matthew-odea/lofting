@@ -3,7 +3,7 @@
 // has tagged the clipboard with the page they came from, which every Chrome copy is (QA.md, "The Chrome extension").
 // Run it after page.mjs's fixes (icons drawn as SVG, dashes, masks, lifted dialogs), so Figma's import gets them too.
 // Each element names its layer through owningReactComponent, which Figma's import uses before anything else.
-import { muiName } from './page.mjs';
+import { fetchFile, muiName } from './page.mjs';
 import { alike, linked as linkedTo, recognise } from './components.mjs';
 
 // The styles Figma's own capture records, by their CSS names: the list in its capture script (mcp.figma.com's
@@ -185,7 +185,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (!url || assets[url]) return;
     if (given[url]) return void (assets[url] = { url, blob: given[url] });
     assets[url] = { url, blob: null };
-    pending.push(fetch(url).then((r) => r.blob()).then(async (blob) => {
+    pending.push(fetchFile(url).then((r) => r.blob()).then(async (blob) => {
       const data = await new Promise((done) => {
         const reader = new FileReader();
         reader.onload = () => done(reader.result);
@@ -193,7 +193,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
       });
       assets[url].blob = { type: blob.type, base64Blob: data.replace(/^data:[^;]*/, 'data:application/octet-stream') };
     }).catch(() => {
-      // Another site's picture that won't share itself: the extension reads it from the browser's cache and gives it.
+      // Another site's picture that won't share itself (the extension reads those from the browser's cache and gives
+      // them), or one missing or never finishing: left out, and counted in the copy's note.
       delete assets[url];
       unfetched.push(url);
     }));
@@ -660,9 +661,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
     Object.assign(root.styles, { height: `${page.height}px`, overflow: 'hidden' }); // the page, clipped
     root.rect = { ...whole };
     const doc = { documentTitle: title, root, documentRect: whole, viewportRect: view, devicePixelRatio, version: 2, assets, fonts };
-    Object.defineProperty(doc, 'count', { value: next }); // elements and text runs, for the extension's message
+    Object.defineProperty(doc, 'count', { value: next, writable: true }); // elements and text runs, for the extension's message
     Object.defineProperty(doc, 'unfetched', { value: unfetched });
-    Object.defineProperty(doc, 'components', { value: components });
+    Object.defineProperty(doc, 'components', { value: components, writable: true }); // both recounted by crop()
     return doc;
   } finally {
     blank.remove();
@@ -692,12 +693,20 @@ export function crop(doc, el) {
     n.childNodes?.forEach(shift);
   };
   shift(part);
+  // The message and the count are about the part, not the whole page.
+  [doc.count, doc.components] = [0, 0];
+  (function tally(n) {
+    doc.count++;
+    if (n.figmaComponentMetadata) doc.components++;
+    n.childNodes?.forEach(tally);
+  })(part);
   const box = { x: 0, y: 0, width, height };
   const body = doc.root.childNodes.find((c) => c.tag === 'BODY');
-  if (body) Object.assign(body, { rect: { ...box }, childNodes: [part] });
+  const around = body && body !== part; // the body itself picked (↑ up to it) stays as it is
+  if (around) Object.assign(body, { rect: { ...box }, childNodes: [part] });
   // Figma lays the frame out from these styles, not the boxes: the page's size, padding and the part's margins would put
   // it where it was on the page (a body that centres it with flex and auto margins, Storybook's, came out off the frame).
-  if (body) Object.assign(body.styles, { width: `${width}px`, height: `${height}px`, minHeight: '0px', paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px' });
+  if (around) Object.assign(body.styles, { width: `${width}px`, height: `${height}px`, minHeight: '0px', paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px' });
   for (const side of ['Top', 'Right', 'Bottom', 'Left']) delete part.styles?.[`margin${side}`];
   Object.assign(doc.root, { rect: { ...box }, childNodes: [body ?? part] });
   Object.assign(doc.root.styles, { width: `${width}px`, height: `${height}px` });

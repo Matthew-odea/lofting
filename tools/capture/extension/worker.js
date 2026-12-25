@@ -145,7 +145,8 @@ async function capture(tab, { layers = false, library, copying = true, width, th
   // Meanwhile: whether components can paste as instances at all, through the helper (our own layers, without Chrome's
   // label) or Figma's own switch (the snapshot's tags), and if so, the library.
   const stripping = USE_HELPER ? helper({ ping: true }).then((r) => r?.ok === true) : Promise.resolve(false);
-  const switched = library ? Promise.resolve(true) : limit(__figma.linksComponents(), 30).catch(() => false);
+  // figma.com is asked only when the page has a UI library's components (kits), as the privacy policy says.
+  const switched = library ? Promise.resolve(true) : kits.length ? limit(__figma.linksComponents(), 30).catch(() => false) : Promise.resolve(false);
   const linking = library ? Promise.resolve(library) : Promise.all([stripping, switched]).then(([s, w]) => (s || w ? findLibrary(tab.id) : null));
   // Chrome shows "started debugging this browser" while it's attached, so only for the capture.
   if (DEBUGGER) await chrome.debugger.attach(debuggee, '1.3');
@@ -271,6 +272,7 @@ async function popUp(tabId, title, text, site, rate) {
 
 // Chrome's own errors: what kind each is, for count(), and in words that say what happened and what to do.
 const RELOAD = 'Reload the tab, then try again.';
+const PASTE = `Paste into Figma with ${/Mac/i.test(navigator.platform) ? 'Cmd' : 'Ctrl'}+V.`;
 function cause(message) {
   if (/cannot be scripted|Cannot access (a |contents of )|must request permission|Missing host permission/i.test(message)) return 'blocked'; // the last is Firefox's
   if (/Another debugger is already attached/i.test(message)) return 'inspected';
@@ -355,7 +357,10 @@ async function run(tab, options = {}) {
     const result = await capture(tab, options).catch(async (err) => {
       if (!String(err?.message).includes('captured already')) throw err;
       await show(tab.id, '…', '#777', 'Reloading, then capturing…');
-      return capture(await go(tab.id), options);
+      // Firefox's activeTab lasts one page load, so after the reload the page is off limits: say to reload and click again.
+      return capture(await go(tab.id), options).catch((again) => {
+        throw !DEBUGGER && cause(String(again?.message)) === 'blocked' ? err : again;
+      });
     });
     const { layers, missing, reverted, notes: limits, unfetched, components, made, library, kits, helper } = result;
     count({ ok: true, layers, components, instances: made, kits, helper, library: !!library, notes: limits.length, seconds: seconds() });
@@ -365,13 +370,13 @@ async function run(tab, options = {}) {
         ? `${made} component${made > 1 ? 's' : ''} will paste as instances of ${library ?? 'your library'}'s components.`
         : components && `${components} component${components > 1 ? 's' : ''} will paste as ${library ?? 'library'} instances, if your Figma file has that library.`,
       missing.length && `Some icons came out as their names, not pictures: ${missing.join(', ')}.`,
-      unfetched.length && `${unfetched.length} picture${unfetched.length > 1 ? 's' : ''} from other sites couldn't be read, so ${unfetched.length > 1 ? 'they were' : 'it was'} left out.`,
+      unfetched.length && `${unfetched.length} picture${unfetched.length > 1 ? 's' : ''} couldn't be read, so ${unfetched.length > 1 ? 'they were' : 'it was'} left out.`,
       reverted.length && `A few decorations were left out, as copying them moved the layout: ${reverted.join(', ')}.`,
     ].filter(Boolean);
-    const text = ['Paste into Figma with Cmd+V.', ...notes, 'The capture changed this tab: reload it before using it again.'].join('\n');
+    const text = [PASTE, ...notes, 'The capture changed this tab: reload it before using it again.'].join('\n');
     await show(tab.id, '✓', '#0a7d4f', `Copied ${layers} elements. ${text}`);
     const fromSite = await copiedFrom(tab.url);
-    const offer = fromSite === 2 && `You've copied 2 pages from ${__pages.host(tab.url)}. Copy the whole site? You'll see its pages and pick which to copy, into one paste.`;
+    const offer = fromSite === 2 && `That's your second copy from ${__pages.host(tab.url)}. Copy the whole site? You'll see its pages and pick which to copy, into one paste.`;
     const noticed = await step(tab.id, 'notice', `Copied. ${text}`, 10).then(() => true, () => false);
     if (offer) await popUp(tab.id, 'Copied', `${text}\n\n${offer}`, tab.url);
     else if (await rateNow()) await popUp(tab.id, 'Copied', `${text}\n\n${RATE_TEXT}`, null, DEBUGGER ? CHROME_REVIEWS : FIREFOX_REVIEWS);
@@ -451,7 +456,7 @@ async function widths(tab) {
     await go(tab.id);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, sizes.map(([name, px]) => `${name} (${px}px)`), __pages.host(tab.url))], func: copy });
     count({ ok: true, layers, kits: [...kits], seconds: seconds() });
-    const text = `Copied this page at ${sizes.map(([, px]) => `${px}px`).join(', ')}, side by side. Paste into Figma with Cmd+V.`;
+    const text = `Copied this page at ${sizes.map(([, px]) => `${px}px`).join(', ')}, side by side. ${PASTE}`;
     await show(tab.id, '✓', '#0a7d4f', text);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js'] }).catch(() => {});
     await step(tab.id, 'notice', text, 10).catch(() => popUp(tab.id, 'Copied', text));
@@ -501,7 +506,7 @@ async function go(tabId, url) {
   return chrome.tabs.get(tabId);
 }
 
-// How many pages this browser session has copied from url's site, counting this one: on the second, the whole site is
+// How many times this browser session has copied from url's site, counting this one: on the second, the whole site is
 // offered (once a site). Only the site's name is kept, in session storage, which the browser clears when it closes.
 async function copiedFrom(url) {
   if (!/^https?:/.test(url ?? '')) return 0;
@@ -567,7 +572,7 @@ async function site(tab, allowed, picked) {
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, names, __pages.host(back))], func: copy });
     count({ ok: true, pages: htmls.length, layers, kits: [...kits], seconds: seconds() });
     const text = [
-      `Copied ${htmls.length} page${htmls.length > 1 ? 's' : ''} of ${__pages.host(back)}, side by side. Paste into Figma with Cmd+V.`,
+      `Copied ${htmls.length} page${htmls.length > 1 ? 's' : ''} of ${__pages.host(back)}, side by side. ${PASTE}`,
       names.some((n) => n.includes(' like it)')) && 'Pages made from the same template were copied once; their frames say how many there are.',
       skipped.length && `Couldn't copy ${skipped.join(', ')}.`,
     ].filter(Boolean).join('\n');
@@ -585,4 +590,4 @@ async function site(tab, allowed, picked) {
     await remember();
   }
 }
-self.site = site; // for check-site-extension.mjs
+self.site = site; // for check-states.mjs

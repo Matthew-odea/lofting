@@ -37,6 +37,12 @@ assert.deepEqual(
   pick([wiki, 'https://wiki.test/wiki/Moon', 'https://wiki.test/wiki/Herbig_Ae/Be_star', 'https://wiki.test/wiki/Special:Search', 'https://wiki.test/wiki/Talk%3ASun', 'https://wiki.test/w/index.php?title=Sun&action=edit', 'https://wiki.test/'], wiki, 10).map((p) => p.label),
   ['/', '/wiki/Sun (and 2 like it)'],
 );
+// A lone % in a sitemap's address (/sale-50%-off) is skipped, not the end of the run; 100,000 addresses take moments
+// (keeping them in a list took 58 s).
+assert.deepEqual(pick(['https://shop.test/sale-50%-off', 'https://shop.test/sale'], start, 10).map((p) => p.path), ['/sale']);
+const t0 = performance.now();
+pick(Array.from({ length: 100000 }, (_, i) => `https://shop.test/p${i}/x`), start, 10);
+assert.ok(performance.now() - t0 < 2000, `100,000 addresses took ${Math.round(performance.now() - t0)} ms`);
 console.log('pages.mjs picks pages as expected');
 
 // settle(): two addresses the server sends to one page (tailwindcss.com's /docs and /docs/installation) show once, at
