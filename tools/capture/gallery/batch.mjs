@@ -69,6 +69,7 @@ for (const slug of slugs) {
     // Pictures of figures the page no longer shows.
     const img = `${here}../../site/img/`;
     const linked = ['figma-files/index.html', `figma-files/${slug}/index.html`].map((f) => readFileSync(`${here}../../site/${f}`, 'utf8')).join('');
-    for (const f of readdirSync(img)) if (f.startsWith(`figma-files-${slug}-`) && !linked.includes(f)) rmSync(img + f);
+    const longer = sites().map((s) => s.slug).filter((s) => s.startsWith(`${slug}-`)); // start-bootstrap-sb-admin-2's aren't sb-admin's
+    for (const f of readdirSync(img)) if (f.startsWith(`figma-files-${slug}-`) && !longer.some((s) => f.startsWith(`figma-files-${s}-`)) && !linked.includes(f)) rmSync(img + f);
   } else process.exit(console.error('usage: node gallery/batch.mjs copy|publish <slug> ...') ?? 1);
 }
