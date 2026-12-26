@@ -1,9 +1,10 @@
 // node site/build.mjs: writes site/privacy/index.html from the extension's privacy policy, so there is one copy to edit,
-// and the Copy to Figma button's files (button.js, button-converter.js and button-converter@<version>.js) from tools/button.
+// llms-full.txt (llms-full.mjs), and the Copy to Figma button's files (button.js, button-converter.js and button-converter@<version>.js) from tools/button.
 // shortcut: handles only what privacy.md uses (a heading, paragraphs, **bold**, `code`, <address>); use a Markdown package if it grows.
 import { readFileSync, writeFileSync } from 'node:fs';
 await import('../tools/button/build.mjs');
 const here = new URL('.', import.meta.url);
+writeFileSync(new URL('llms-full.txt', here), (await import('./llms-full.mjs')).llmsFull());
 const md = readFileSync(new URL('../tools/capture/extension/store/privacy.md', here), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
@@ -19,6 +20,9 @@ writeFileSync(new URL('privacy/index.html', here), `<!doctype html>
 <meta name="description" content="What the Lofting browser extension does with the pages you copy into Figma: they go to your clipboard and nowhere else.">
 <link rel="canonical" href="https://lofting.dev/privacy/">
 <meta property="og:title" content="${esc(title)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lofting">
+<meta property="og:description" content="What the Lofting browser extension does with the pages you copy into Figma: they go to your clipboard and nowhere else.">
 <meta property="og:image" content="https://lofting.dev/og.png">
 <meta property="og:url" content="https://lofting.dev/privacy/">
 <meta name="twitter:card" content="summary_large_image">

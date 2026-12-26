@@ -1,8 +1,8 @@
 {
   "name": {
-    "message": "Lofting for Figma: copy any website"
+    "message": "Lofting for Figma: copy any website or HTML page"
   },
   "description": {
-    "message": "Copy a web page, or a whole site, into Figma as editable layers. Click the button, then paste into Figma."
+    "message": "Copy any website or HTML page into Figma as editable layers. Works on whole sites, logged-in pages and localhost. Free, no account."
   }
 }

@@ -175,3 +175,26 @@ selected through the page's `figma` object (Figma's plugin API in the browser co
 down to it, at 150% (`fig-<slug>-text`); and its text set to "Edited in Figma" the same way (`fig-<slug>-edited`).
 `node scripts/figma-shots.mjs <folder>` turns them into footage. The typing is a wipe between the last two shots and
 the pointer is drawn, as in the demo.
+
+## The restyle film
+
+A 39-second film for the blog post `/blog/redesign-a-website-in-figma-with-claude/`, made 25 Dec 2026: MUI's
+marketing page template copied with the Lofting button, pasted into Figma, the first prompt typed, the restyled copy
+(a made-up brand, Larkspur) wiped in over the original, the component Claude made, both frames side by side, then the
+demo's end card. `src/restyle.ts` holds its words, footage and boxes; `src/RestyleFilm.tsx` draws the film (`Restyle`)
+and the post's poster (`Restyle-thumb`); `src/__tests__/restyle.test.ts` checks the length, the beat grid, the words
+and the camera. The video plays from lofting.dev (`site/video/`), not YouTube.
+
+```bash
+node scripts/footage.mjs page restyle https://mui.com/material-ui/getting-started/templates/marketing-page/
+npm run deliver -- restyle   # sound, out/video/restyle-16x9.mp4, its poster and a contact sheet
+```
+
+The Figma shots were taken in the Lofting account's file "Larkspur restyle with Claude" (9GVISCV0uFvjEDAOAK1yUN),
+through `cdp.py` at `--size 1600x1000` with Figma in dark mode, so the toolbar is grey (`figma-shots.mjs` samples
+its colour for the avatar cover). The restyle was run as plugin API scripts through the page's `figma` object,
+because Figma's MCP server can't write to a file on the free Starter plan. `fig-restyle-empty` and `-landed` are the
+paste; `-before` and `-after` the top of each frame at the same zoom (the wipe); `-component` the "Plan feature"
+component selected with its rows open in the layers panel; `-side` both frames at 15%. Copy the film and poster into
+the site with `cp out/video/restyle-16x9.mp4 site/video/redesign-a-website-in-figma-with-claude.mp4` and the poster
+as `site/img/redesign-a-website-in-figma-with-claude-film.jpg`.

@@ -16,9 +16,18 @@ TOOLS = {  # folder: (name, how it was run, account needed, paid plan needed, fr
     'builder-io': ('Builder.io', 'Chrome extension 2.1.2, pasted into the Figma plugin', 'yes', 'no', 'none hit in 8 imports'),
     'anima': ('Anima', 'Figma plugin (Buddy 1.19.9)', 'yes', 'no', '5 chats'),
 }
+ROUTES = {  # pages re-run later, with the version used then
+    ('lofting', 'shop'): 'Command line, code of 25 Dec 2026 (same converter as the extension)',
+    ('export-to-figma', 'shop'): 'Chrome extension 1.3.3',
+}
 NOTES = {
     ('lofting', 'docs'): 'Copied twice; Figma made no frame from either paste',
-    ('export-to-figma', 'shop'): "The extension's toolbar never showed in 300 s: the page's CSS hides its empty host element",
+    ('lofting', 'shop'): "Re-run on 25 Dec 2026 on Lofting's own demo store; seconds are the copy alone, opening the page included",
+    ('export-to-figma', 'shop'): "Re-run on 25 Dec 2026 on Lofting's own demo store, signed in; its toolbar showed this time",
+    ('html-to-design-plugin', 'shop'): ("Not re-run on Lofting's own demo store: the 10 imports without an account were used up, "
+                                        "and its sign-in for 10 more a month opened nothing in Figma in the browser"),
+    ('builder-io', 'shop'): ("Re-run on 25 Dec 2026 on Lofting's own demo store. Our first click to pick the page landed on the "
+                             "photo, which opens the theme's zoom view, and Builder.io copied that; the second click was beside the page"),
     ('export-to-figma', 'blog'): 'Re-run: the first render drew a layer hanging outside the frame',
     ('builder-io', 'fonts-icons'): 'Re-run: our script missed the plugin window the first time',
     ('anima', 'blog'): 'The frame was 900 tall and clipped the article below it; made 3862 tall by hand it scores 9.7',
@@ -47,7 +56,8 @@ for folder, (name, route, account, paid, limit) in TOOLS.items():
         t = times.get(page)
         if not s and not t:
             continue
-        out.writerow([name, route, page, url, t[1] if t else '', 1440, 'scored' if s else 'failed',
+        out.writerow([name, ROUTES.get((folder, page), route), page, url, t[1] if t else '', 1440,
+                      'scored' if s else ('not run' if t and t[3] == 'not run' else 'failed'),
                       *([s['mean'], s['mean_overlap'], s['bad_bands'], s['bands'], s['page_h'], s['frame_w'],
                          s['frame_h'], s['text_layers'], s['text_recall'], s['image_layers'], s['image_cover'],
                          s['layers']] if s else [''] * 12),

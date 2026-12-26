@@ -5,7 +5,7 @@ to be hosted at a public URL first; the dashboard asks for the link.
 
 ## Name
 
-Lofting for Figma: copy any website
+Lofting for Figma: copy any website or HTML page
 
 Lofting is the product's name (Matt, 14 Nov 2026), chosen so it can grow past capture; the site will be lofting.dev.
 Figma's trademark guidelines say not to put "Figma" in a product name or domain, and allow saying a product is "for
@@ -13,43 +13,51 @@ Figma" (https://www.figma.com/using-the-figma-brand/), so the name leaves it out
 works with. The extension is called plain "Lofting" for now (Matt, 15 Nov 2026); that may change if more products
 are added. From 0.3.2 (9 Dec 2026, Matt asked for search words in the store name) it is "Lofting for Figma: copy
 any website", the "for Figma" form Figma's guidelines allow; the toolbar button still says plain "Lofting". The description's last line says it isn't Figma's.
+From 25 Dec 2026 it is "Lofting for Figma: copy any website or HTML page" (48 characters): "HTML to Figma" is the
+commonest opening of other Figma capture extensions' names on the Web Store, and Firefox Add-ons takes at most 50
+characters. Chrome takes the name and short description from the package (`_locales/en/messages.json`), so they change
+there with the next release; Firefox Add-ons took them on 25 Dec. The other languages keep their translated names.
 
 ## Short description (132 characters at most)
 
-Copy a web page, or a whole site, into Figma as editable layers. Click the button, then paste into Figma.
+Copy any website or HTML page into Figma as editable layers. Works on whole sites, logged-in pages and localhost. Free, no account.
 
 ## Description
 
-Lofting copies the page you're on as editable layers: frames, text you can edit, pictures and icons, named
-after the page's own components where it can tell (MUI's buttons come out as "Button / contained").
+Pasted into the dashboard on 25 Dec 2026 (the earlier text is in git history).
 
-1. Open the page you want and click the Lofting button.
+```
+Lofting copies the web page you're on into Figma as editable layers. It works on any website, on pages you're logged in to, and on HTML running on your own computer (localhost). It's free, and you don't need an account or a Figma plugin.
+
+What you get in Figma
+• Frames, text you can edit, pictures and icons, laid out as they are on the page.
+• Layers named after the page's own components where Lofting can tell. MUI's buttons come out as "Button / contained".
+• The whole page, including the parts you'd have to scroll to and panels that scroll inside the page.
+
+How to use it
+1. Open the page and click the Lofting button.
 2. Wait for the tick on the button, or "Copied" on the page.
 3. Switch to Figma, in the browser or the desktop app, and press Cmd+V (Ctrl+V on Windows).
 
-It takes the whole page, not just the part on screen, including panels that scroll inside the page. Before it copies,
-it scrolls down the page once so pictures that load late are there, and it stops animations where they are. Password
-fields come out as dots. It works on pages you're logged in to and on sites running on your own computer (localhost).
-Your view of the page stays where it was while it works.
+Right-click the Lofting button for more
+• "Copy part of the page", then click the part you want.
+• "Copy the whole site" shows the site's pages, one of each kind, with a preview and how long they'll take. The pages you pick paste together, a frame per page, side by side and named by address. Lofting also offers this when you copy a second page from the same site.
+• Copy the page at a phone, tablet, laptop or desktop width, or at phone, tablet and desktop widths side by side in one paste. Your window doesn't change.
+• Copy it in light or dark mode.
+Alt+Shift+L (Option+Shift+L on a Mac) copies the page without the mouse, so menus you have open stay open.
 
-To copy one part of the page, right-click the Lofting button, choose "Copy part of the page" and click the part you
-want. In Chrome, the same menu copies the page at a phone, tablet, laptop or desktop width, at phone, tablet and
-desktop widths side by side in one paste, or in light or dark mode, without changing your window. Alt+Shift+L (Option+Shift+L on a Mac) copies the page without the mouse, so menus you
-have open stay open.
+While it copies
+It scrolls down the page once so pictures that load late are there, and stops animations where they are. Password fields come out as dots. Your view of the page stays where it was.
 
-To copy a whole site, right-click the Lofting button and choose "Copy the whole site", or say yes when it offers, after
-you copy a second page from one site. It asks to open that site's pages, then shows them, one of each kind, with a
-preview and how long they'll take, for you to pick from. The pages you pick paste as one: a frame per page, side by
-side, named by its address.
+Chrome shows "Lofting started debugging this browser" during a copy. The extension uses Chrome's debugger to take the screenshots and sizes it needs, and only while it copies.
 
-While it captures, Chrome shows "Lofting started debugging this browser". The extension uses Chrome's
-debugger to take the screenshots and sizes it needs, and only while it captures.
+The copy changes the page, so reload the tab before you use it again. Clicking Lofting again on the same tab reloads it and copies it afresh.
 
-The capture changes the page, so reload the tab before you use it again. Clicking Lofting again on the same tab reloads
-it for you and copies it afresh.
+Privacy
+The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each copy (whether it worked, how many layers, which UI library), never the page's address or anything on it. You can turn the count off in its options.
 
-The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each capture (whether it
-worked, how many layers, which UI library), never the page's address or anything on it; turn it off in its options.
+Lofting isn't made by Figma.
+```
 
 ## Category
 
@@ -97,19 +105,36 @@ Copy the current page to the clipboard as editable Figma layers.
 - Sold, transferred or used for anything else: no.
 - Remote code: none. Every script ships in the package.
 
-## Screenshots (1280x800)
+## Pictures
 
-Drafts taken 14 Nov 2026, both of MUI's public dashboard template, for Matt to accept or retake:
+In `screenshots/`, built from `screenshots/index.html` in lofting.dev's look (white, Bricolage Grotesque and IBM Plex
+Sans, the coloured stages and inked windows of the home page) by `node screenshots/render.mjs`. Every picture inside is
+real: MUI's dashboard template copied and pasted (tools/video's footage), and shadcn/ui's site (MIT) copied whole and
+at three widths by `screenshots/footage.mjs` with the extension itself, pasted into a scratch Figma file in hello@'s
+drafts and shot there. On the Chrome listing since 25 Dec 2026:
 
-- `screenshot-1-copied.png`: the page with "Copied. Paste into Figma with Cmd+V." showing. It is the page only, so the
-  extension's toolbar button isn't in it.
-- `screenshot-2-pasted.png`: the same page pasted in Figma in the browser, in a scratch file ("Lofting demo",
-  in Matt's Figma drafts), with the layers panel open on its named layers.
+1. `screenshot-1.png` "Copy any website into Figma": the page with "Copied", and the paste in Figma.
+2. `screenshot-2.png` "Layers named after their components": the layers panel, "Button / contained" and auto layout.
+3. `screenshot-3.png` "Text you can edit": a heading retyped in Figma.
+4. `screenshot-4.png` "Copy a whole site in one paste": the chooser and the ten pages pasted.
+5. `screenshot-5.png` "Phone, tablet and desktop in one go": the side-by-side widths (Chrome only).
 
-## Small promo tile (440x280)
+`promo-tile.png` (440x280) is the small promo tile and `marquee.png` (1400x560) the marquee promo tile, both on Chrome.
+Firefox takes 1-4 with these captions: "A dashboard page showing Lofting's "Copied" message, and the same page pasted
+into Figma.", "Figma's layers panel with layers named after MUI components, such as Button / contained.", "A heading in
+a pasted page, retyped in Figma to read "Edited in Figma".", "Lofting's page picker for ui.shadcn.com, and the ten pages
+pasted side by side in Figma."
 
-`promo-tile.png`, rendered from `promo-tile.html` (the command is at its top): the icon, the name and one line on the
-site's yellow. The store requires it.
+The first screenshots (14 Nov 2026), `screenshot-1-copied.png` and `screenshot-2-pasted.png`, are kept for the launch
+posts that used them.
+
+## Official URL
+
+lofting.dev, chosen 25 Dec 2026 from the dashboard's Official URL list, which offers the sites the publisher's Google
+account owns in Search Console (hello@ has lofting.dev as a Domain property). Chrome's docs say this shows the URL
+under the title as a verified publisher (https://developer.chrome.com/docs/webstore/cws-dashboard-listing). A Chrome
+Extensions forum answer says the checkmark also needs the account to have been around a while without problems
+(https://groups.google.com/a/chromium.org/g/chromium-extensions/c/nB6XJwyHagU), so it may not show at once.
 
 ## Firefox Add-ons
 
@@ -125,6 +150,48 @@ in light or dark mode, which need Chrome's debugger. Upload `out/lofting-capture
 nothing unless it's on. Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
 `../page.mjs`, `../snapshot.mjs` and `../fonts.mjs`, built with `node extension/build.mjs`. AMO keeps a licence per version, and "Manage Authors & License" sets only the listed version's: after a new version is approved, save MIT there again if the listing shows All Rights Reserved.
 
+
+Since 25 Dec 2026 the listing's name is "Lofting for Figma: copy any website or HTML page", its summary (250 at most):
+
+> Copy any website or HTML page into Figma as editable layers: frames, text, pictures and icons, named after the page's components. Copy part of a page or a whole site. It works on logged-in pages and localhost. Free, with no account.
+
+and its description, in the Markdown Firefox Add-ons takes now (it escapes HTML tags in new text):
+
+```
+Lofting copies the web page you're on into Figma as editable layers. It works on any website, on pages you're logged in to, and on HTML running on your own computer (localhost). It's free, and you don't need an account or a Figma plugin.
+
+**What you get in Figma**
+
+- Frames, text you can edit, pictures and icons, laid out as they are on the page.
+- Layers named after the page's own components where Lofting can tell. MUI's buttons come out as "Button / contained".
+- The whole page, including the parts you'd have to scroll to. A panel that scrolls inside the page is cut off where it ends on screen, as Firefox doesn't let extensions enlarge the page.
+
+**How to use it**
+
+1. Open the page and click the Lofting button.
+2. Wait for the tick on the button, or "Copied" on the page.
+3. Switch to Figma, in the browser or the desktop app, and press Cmd+V (Ctrl+V on Windows).
+
+**Right-click the Lofting button for more**
+
+- "Copy part of the page", then click the part you want.
+- "Copy the whole site" asks to open that site's pages, then shows them, one of each kind, with a preview and how long they'll take. The pages you pick paste together, a frame per page, side by side and named by address. Lofting also offers this when you copy a second page from the same site.
+
+Alt+Shift+L (Option+Shift+L on a Mac) copies the page without the mouse, so menus you have open stay open.
+
+**While it copies**
+
+It scrolls down the page once so pictures that load late are there, and stops animations where they are. Password fields come out as dots. Your view of the page stays where it was.
+
+The copy changes the page, so reload the tab before you use it again. Clicking Lofting again on the same tab reloads it and copies it afresh.
+
+**Privacy**
+
+The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each copy (whether it worked, how many layers, which UI library), never the page's address or anything on it, and only if you leave Firefox's "technical and interaction data" choice on. You can turn it off when installing, in the extension's permissions or in its options.
+
+Lofting isn't made by Figma.
+```
+
 ## Opera add-ons
 
 https://addons.opera.com/developer/package/310893/ (Google sign-in as hello@). Opera refuses a package holding
@@ -132,6 +199,12 @@ https://addons.opera.com/developer/package/310893/ (Google sign-in as hello@). O
 without `helper/` and without `nativeMessaging`. Each version needs a description for every language in the package,
 the source link for its tag and the build steps; "Copy metadata from version" on upload carries them over, so change
 the tag in both.
+
+Not yet given the 25 Dec 2026 text and pictures. Opera keeps the description and screenshots per version, and an
+edit to a version goes back to the moderators through "Submit changes"; 0.3.6 (and 0.3.4, 0.3.5) are awaiting
+moderation, and Opera's pages don't say whether an edit moves a version back in that queue. So give them to the next
+version instead: the Chrome description with "the browser" for "Chrome" (the side-by-side widths work there, since the
+Opera package keeps the debugger), and `screenshots/screenshot-1.png` to `screenshot-5.png`.
 
 ## Other languages
 
@@ -229,13 +302,29 @@ Firefox's third and last paragraphs:
 >
 > A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima a cada cópia, nunca o endereço da página nem nada do que há nela, e só se você deixar ativada a opção do Firefox de dados técnicos e de interação; dá para desativar ao instalar, nas permissões ou nas opções.
 
+## Competitors' listings (read 25 Dec 2026)
+
+From the Web Store, signed out, English. Export to Figma (exporttofigma.com): 10K users, 4.8 (59), verified domain,
+five designed slides of mock interface. html.to.design: 800K users, 4.5 (144), not verified, four Mondrian-style slides
+over real apple.com captures. Figma's own extension: titled just "Figma", 400K users, 4.3 (112), not verified.
+Builder.io: 50K, 4.2 (65), verified, one popup screenshot, never says Figma in its description. Anima: 10K, 3.7 (12),
+about code more than Figma. Codia Web2Figma: 3K, 4.2 (5), last updated Sep 2024. Of 28 Figma-related titles in the
+searches "website to figma", "html to figma" and "figma", 26 have "Figma" and 11 "HTML"; "HTML to Figma" opens 10 of
+them. Summaries mostly read "Copy/Convert any website into Figma as editable layers". Most file under Developer Tools.
+Lofting wasn't in the first ten results for any of the three searches; it was tenth for "copy website to figma".
+
 ## Submitted versions
 
+- Listing only, 25 Dec 2026 (no new version): Chrome got the new description, five screenshots, small promo tile,
+  marquee and lofting.dev as Official URL, and is pending review (0.3.6 was already published, so nothing waiting was
+  cancelled); its name and short description follow with the next release. Firefox got the new name, summary,
+  description and four screenshots (0.3.6 was already approved). Opera: prepared, not given (above). The other
+  languages' Chrome descriptions are unchanged.
 - 0.3.6, 25 Dec 2026: the converter fixes from the gallery (web components' icons and scroll panels, closed details,
   spaces at line breaks, list bullets, swatch buttons) and the audit's (pictures that never finish or are broken left out
   after 15 seconds, Firefox's second click, Ctrl+V on Windows and Linux, "copy part" numbers, a lone % in a sitemap,
-  figma.com asked only when the page uses a UI library). Chrome: pending review, publishing automatically; permissions
-  and privacy answers unchanged. Firefox: awaiting review, with the source zip, release notes and notes to reviewers
+  figma.com asked only when the page uses a UI library). Chrome: published 25 Dec 2026; permissions
+  and privacy answers unchanged. Firefox: approved 25 Dec 2026, with the source zip, release notes and notes to reviewers
   (they cover the insertAdjacentHTML warning). Opera: awaiting moderation, source link tree/0.3.6, with 0.3.4 and 0.3.5
   still waiting there.
 - 0.3.5, 19 Dec 2026: the font fix (DM Sans and other Google fonts named after an optical size, such as "DM Sans 9pt",
