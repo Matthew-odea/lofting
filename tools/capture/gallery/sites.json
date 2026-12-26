@@ -781,5 +781,715 @@
     "url": "https://preview.tabler.io/sign-in.html"
    }
   ]
+ },
+ {
+  "slug": "vitepress",
+  "title": "VitePress docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/vuejs/vitepress/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://vitepress.dev/"
+   },
+   {
+    "slug": "guide",
+    "name": "Getting started",
+    "url": "https://vitepress.dev/guide/getting-started"
+   },
+   {
+    "slug": "reference",
+    "name": "Site config",
+    "url": "https://vitepress.dev/reference/site-config"
+   },
+   {
+    "slug": "theme",
+    "name": "Default theme config",
+    "url": "https://vitepress.dev/reference/default-theme-config"
+   }
+  ],
+  "owner": "VitePress contributors",
+  "repo": "https://github.com/vuejs/vitepress",
+  "batch": 3
+ },
+ {
+  "slug": "furo",
+  "title": "Furo Sphinx theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/pradyunsg/furo/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pradyunsg.me/furo/"
+   },
+   {
+    "slug": "quickstart",
+    "name": "Quickstart",
+    "url": "https://pradyunsg.me/furo/quickstart/"
+   },
+   {
+    "slug": "admonitions",
+    "name": "Admonitions",
+    "url": "https://pradyunsg.me/furo/reference/admonitions/"
+   }
+  ],
+  "owner": "Pradyun Gedam",
+  "repo": "https://github.com/pradyunsg/furo",
+  "batch": 3
+ },
+ {
+  "slug": "pydata-sphinx-theme",
+  "title": "PyData Sphinx theme",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/pydata/pydata-sphinx-theme/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pydata-sphinx-theme.readthedocs.io/en/stable/"
+   },
+   {
+    "slug": "user-guide",
+    "name": "User guide",
+    "url": "https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/index.html"
+   },
+   {
+    "slug": "examples",
+    "name": "Kitchen sink",
+    "url": "https://pydata-sphinx-theme.readthedocs.io/en/stable/examples/kitchen-sink/index.html"
+   },
+   {
+    "slug": "community",
+    "name": "Community",
+    "url": "https://pydata-sphinx-theme.readthedocs.io/en/stable/community/index.html"
+   }
+  ],
+  "owner": "PyData",
+  "repo": "https://github.com/pydata/pydata-sphinx-theme",
+  "batch": 3
+ },
+ {
+  "slug": "sphinx-rtd-theme",
+  "title": "Read the Docs Sphinx theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/readthedocs/sphinx_rtd_theme/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://sphinx-rtd-theme.readthedocs.io/en/stable/"
+   },
+   {
+    "slug": "installing",
+    "name": "Installation",
+    "url": "https://sphinx-rtd-theme.readthedocs.io/en/stable/installing.html"
+   },
+   {
+    "slug": "demo-structure",
+    "name": "Demo: structural elements",
+    "url": "https://sphinx-rtd-theme.readthedocs.io/en/stable/demo/structure.html"
+   },
+   {
+    "slug": "demo-lists",
+    "name": "Demo: lists and tables",
+    "url": "https://sphinx-rtd-theme.readthedocs.io/en/stable/demo/lists_tables.html"
+   }
+  ],
+  "owner": "Read the Docs",
+  "repo": "https://github.com/readthedocs/sphinx_rtd_theme",
+  "batch": 3
+ },
+ {
+  "slug": "docsify",
+  "title": "Docsify docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/docsifyjs/docsify/blob/develop/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://docsify.js.org/"
+   },
+   {
+    "slug": "quickstart",
+    "name": "Quick start",
+    "url": "https://docsify.js.org/#/quickstart"
+   },
+   {
+    "slug": "configuration",
+    "name": "Configuration",
+    "url": "https://docsify.js.org/#/configuration"
+   },
+   {
+    "slug": "themes",
+    "name": "Themes",
+    "url": "https://docsify.js.org/#/themes"
+   }
+  ],
+  "owner": "Docsify contributors",
+  "repo": "https://github.com/docsifyjs/docsify",
+  "batch": 3
+ },
+ {
+  "slug": "rspress",
+  "title": "Rspress docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/web-infra-dev/rspress/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://rspress.rs/"
+   },
+   {
+    "slug": "guide",
+    "name": "Introduction",
+    "url": "https://rspress.rs/guide/start/introduction"
+   },
+   {
+    "slug": "api",
+    "name": "API overview",
+    "url": "https://rspress.rs/api/"
+   },
+   {
+    "slug": "plugins",
+    "name": "Plugins",
+    "url": "https://rspress.rs/plugin/system/introduction"
+   }
+  ],
+  "owner": "ByteDance Web Infra",
+  "repo": "https://github.com/web-infra-dev/rspress",
+  "batch": 3
+ },
+ {
+  "slug": "hextra",
+  "title": "Hextra Hugo theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/imfing/hextra/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://imfing.github.io/hextra/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://imfing.github.io/hextra/docs/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://imfing.github.io/hextra/blog/"
+   }
+  ],
+  "owner": "Xin",
+  "repo": "https://github.com/imfing/hextra",
+  "batch": 3
+ },
+ {
+  "slug": "papermod",
+  "title": "PaperMod Hugo theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/adityatelange/hugo-PaperMod/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://adityatelange.github.io/hugo-PaperMod/"
+   },
+   {
+    "slug": "posts",
+    "name": "Posts",
+    "url": "https://adityatelange.github.io/hugo-PaperMod/posts/"
+   },
+   {
+    "slug": "archive",
+    "name": "Archive",
+    "url": "https://adityatelange.github.io/hugo-PaperMod/archives/"
+   },
+   {
+    "slug": "tags",
+    "name": "Tags",
+    "url": "https://adityatelange.github.io/hugo-PaperMod/tags/"
+   }
+  ],
+  "owner": "Aditya Telange",
+  "repo": "https://github.com/adityatelange/hugo-PaperMod",
+  "batch": 3
+ },
+ {
+  "slug": "tailwind-nextjs-blog",
+  "title": "Tailwind Next.js starter blog",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://tailwind-nextjs-starter-blog.vercel.app/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://tailwind-nextjs-starter-blog.vercel.app/blog"
+   },
+   {
+    "slug": "projects",
+    "name": "Projects",
+    "url": "https://tailwind-nextjs-starter-blog.vercel.app/projects"
+   },
+   {
+    "slug": "tags",
+    "name": "Tags",
+    "url": "https://tailwind-nextjs-starter-blog.vercel.app/tags"
+   }
+  ],
+  "owner": "Timothy Lin",
+  "repo": "https://github.com/timlrx/tailwind-nextjs-starter-blog",
+  "batch": 3
+ },
+ {
+  "slug": "tailblocks",
+  "title": "Tailblocks",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mertJF/tailblocks/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Blocks",
+    "url": "https://tailblocks.cc/"
+   }
+  ],
+  "owner": "Mert Cukuren",
+  "repo": "https://github.com/mertJF/tailblocks",
+  "batch": 3
+ },
+ {
+  "slug": "vuetify",
+  "title": "Vuetify docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/vuetifyjs/vuetify/blob/master/LICENSE.md",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://vuetifyjs.com/en/"
+   },
+   {
+    "slug": "buttons",
+    "name": "Buttons",
+    "url": "https://vuetifyjs.com/en/components/buttons/"
+   },
+   {
+    "slug": "data-tables",
+    "name": "Data tables",
+    "url": "https://vuetifyjs.com/en/components/data-tables/basics/"
+   },
+   {
+    "slug": "cards",
+    "name": "Cards",
+    "url": "https://vuetifyjs.com/en/components/cards/"
+   }
+  ],
+  "owner": "Vuetify",
+  "repo": "https://github.com/vuetifyjs/vuetify",
+  "batch": 3
+ },
+ {
+  "slug": "blueprint",
+  "title": "Blueprint docs",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/palantir/blueprint/blob/develop/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Docs home",
+    "url": "https://blueprintjs.com/docs/"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://blueprintjs.com/docs/#core/components/buttons"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://blueprintjs.com/docs/#table"
+   },
+   {
+    "slug": "select",
+    "name": "Select",
+    "url": "https://blueprintjs.com/docs/#select/select-component"
+   }
+  ],
+  "owner": "Palantir",
+  "repo": "https://github.com/palantir/blueprint",
+  "batch": 3
+ },
+ {
+  "slug": "base-web",
+  "title": "Base Web",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/uber/baseweb/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://baseweb.design/"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://baseweb.design/components/button/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://baseweb.design/components/table-semantic/"
+   },
+   {
+    "slug": "input",
+    "name": "Input",
+    "url": "https://baseweb.design/components/input/"
+   }
+  ],
+  "owner": "Uber",
+  "repo": "https://github.com/uber/baseweb",
+  "batch": 3
+ },
+ {
+  "slug": "start-bootstrap-sb-admin",
+  "title": "SB Admin",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-sb-admin/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://startbootstrap.github.io/startbootstrap-sb-admin/"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://startbootstrap.github.io/startbootstrap-sb-admin/tables.html"
+   },
+   {
+    "slug": "charts",
+    "name": "Charts",
+    "url": "https://startbootstrap.github.io/startbootstrap-sb-admin/charts.html"
+   },
+   {
+    "slug": "login",
+    "name": "Login",
+    "url": "https://startbootstrap.github.io/startbootstrap-sb-admin/login.html"
+   }
+  ],
+  "owner": "Start Bootstrap",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-sb-admin",
+  "batch": 3
+ },
+ {
+  "slug": "start-bootstrap-freelancer",
+  "title": "Freelancer theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-freelancer/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-freelancer/"
+   }
+  ],
+  "owner": "Start Bootstrap",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-freelancer",
+  "batch": 3
+ },
+ {
+  "slug": "tailwind-toolbox-landing",
+  "title": "Tailwind Toolbox landing page",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/tailwindtoolbox/Landing-Page/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.tailwindtoolbox.com/templates/landing-page-demo.php"
+   }
+  ],
+  "owner": "Tailwind Toolbox",
+  "repo": "https://github.com/tailwindtoolbox/Landing-Page",
+  "batch": 3
+ },
+ {
+  "slug": "vant",
+  "title": "Vant mobile components",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/youzan/vant/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://vant-ui.github.io/vant/#/en-US"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://vant-ui.github.io/vant/#/en-US/button"
+   },
+   {
+    "slug": "cell",
+    "name": "Cell",
+    "url": "https://vant-ui.github.io/vant/#/en-US/cell"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://vant-ui.github.io/vant/#/en-US/form"
+   }
+  ],
+  "owner": "Youzan",
+  "repo": "https://github.com/youzan/vant",
+  "batch": 3
+ },
+ {
+  "slug": "tdesign",
+  "title": "TDesign Vue Next",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Tencent/tdesign-vue-next/blob/develop/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://tdesign.tencent.com/vue-next/overview"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://tdesign.tencent.com/vue-next/components/button"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://tdesign.tencent.com/vue-next/components/table"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://tdesign.tencent.com/vue-next/components/form"
+   }
+  ],
+  "owner": "Tencent",
+  "repo": "https://github.com/Tencent/tdesign-vue-next",
+  "batch": 3
+ },
+ {
+  "slug": "ant-design-vue",
+  "title": "Ant Design Vue",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/vueComponent/ant-design-vue/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://antdv.com/components/overview"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://antdv.com/components/button"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://antdv.com/components/table"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://antdv.com/components/form"
+   }
+  ],
+  "owner": "Ant Design Vue team",
+  "repo": "https://github.com/vueComponent/ant-design-vue",
+  "batch": 3
+ },
+ {
+  "slug": "vuepress",
+  "title": "VuePress docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/vuepress/docs/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://vuepress.vuejs.org/"
+   },
+   {
+    "slug": "guide",
+    "name": "Guide",
+    "url": "https://vuepress.vuejs.org/guide/introduction.html"
+   },
+   {
+    "slug": "config",
+    "name": "Config",
+    "url": "https://vuepress.vuejs.org/reference/config.html"
+   }
+  ],
+  "owner": "VuePress",
+  "repo": "https://github.com/vuepress/docs",
+  "batch": 3
+ },
+ {
+  "slug": "react-bootstrap",
+  "title": "React Bootstrap docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/react-bootstrap/react-bootstrap/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://react-bootstrap.netlify.app/"
+   },
+   {
+    "slug": "buttons",
+    "name": "Buttons",
+    "url": "https://react-bootstrap.netlify.app/docs/components/buttons"
+   },
+   {
+    "slug": "forms",
+    "name": "Forms",
+    "url": "https://react-bootstrap.netlify.app/docs/forms/overview"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://react-bootstrap.netlify.app/docs/components/table"
+   }
+  ],
+  "owner": "React Bootstrap",
+  "repo": "https://github.com/react-bootstrap/react-bootstrap",
+  "batch": 3
+ },
+ {
+  "slug": "buefy",
+  "title": "Buefy",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/buefy/buefy/blob/main/LICENSE.md",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://buefy.org/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://buefy.org/documentation/table"
+   },
+   {
+    "slug": "field",
+    "name": "Field",
+    "url": "https://buefy.org/documentation/field"
+   },
+   {
+    "slug": "datepicker",
+    "name": "Datepicker",
+    "url": "https://buefy.org/documentation/datepicker"
+   }
+  ],
+  "owner": "Buefy",
+  "repo": "https://github.com/buefy/buefy",
+  "batch": 3
+ },
+ {
+  "slug": "angular-material",
+  "title": "Angular Material",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/angular/components/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://material.angular.dev/"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://material.angular.dev/components/categories"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://material.angular.dev/components/table/overview"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://material.angular.dev/components/button/overview"
+   }
+  ],
+  "owner": "Google",
+  "repo": "https://github.com/angular/components",
+  "batch": 3
+ },
+ {
+  "slug": "astro-nano",
+  "title": "Astro Nano",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/markhorn-dev/astro-nano/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-nano-demo.vercel.app/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://astro-nano-demo.vercel.app/blog"
+   },
+   {
+    "slug": "work",
+    "name": "Work",
+    "url": "https://astro-nano-demo.vercel.app/work"
+   },
+   {
+    "slug": "projects",
+    "name": "Projects",
+    "url": "https://astro-nano-demo.vercel.app/projects"
+   }
+  ],
+  "owner": "Mark Horn",
+  "repo": "https://github.com/markhorn-dev/astro-nano",
+  "batch": 3
+ },
+ {
+  "slug": "eleventy-base-blog",
+  "title": "Eleventy base blog",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/11ty/eleventy-base-blog/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://eleventy-base-blog.netlify.app/"
+   },
+   {
+    "slug": "blog",
+    "name": "Archive",
+    "url": "https://eleventy-base-blog.netlify.app/blog/"
+   },
+   {
+    "slug": "about",
+    "name": "About",
+    "url": "https://eleventy-base-blog.netlify.app/about/"
+   }
+  ],
+  "owner": "11ty",
+  "repo": "https://github.com/11ty/eleventy-base-blog",
+  "batch": 3
  }
 ]

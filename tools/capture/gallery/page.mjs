@@ -1,9 +1,12 @@
 // Writes a gallery file's page on lofting.dev from its notes, in the same template as the others, and adds it to the
 // gallery's index and the sitemap.
 //   node gallery/page.mjs <slug> ...      (from tools/capture)
-// Reads gallery/sites.json (the file's pages, Community link and licence) and gallery/pages/<slug>.json (what to say:
-// see the README at the top of gallery/pages/example.json), and out/gallery/<slug>-<page>.figma.png for each frame's
-// height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
+// Reads gallery/sites.json (the file's pages, Community link and licence) and gallery/pages/<slug>.json, what to say
+// (gallery/pages/tabler.json is one): name, what (the title's "four Tabler dashboard pages"), host, owner (whose pages
+// they are), intro, date, figures [{page, y (where the cut starts), alt, figmaAlt}], faults (one paragraph each),
+// licence, and optionally how (after the method), faq [[question, answer]], components (that question's answer, when
+// Lofting named the layers after components) and related (other gallery slugs). And out/gallery/<slug>-<page>.figma.png
+// for each frame's height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const here = new URL('..', import.meta.url).pathname;
@@ -28,7 +31,7 @@ export function render(site, notes) {
     ['Is the file free?', 'Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.'],
     [`Can I copy other ${notes.name} pages into Figma myself?`, 'Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.'],
     ...(notes.faq ?? []),
-    ['Are the layers real Figma components?', `No. They're plain frames and groups, and Lofting didn't recognise ${notes.name}'s components, so the layers are named after the page's HTML elements.`],
+    ['Are the layers real Figma components?', notes.components ?? `No. They're plain frames and groups, and Lofting didn't recognise ${notes.name}'s components, so the layers are named after the page's HTML elements.`],
   ];
   const strip = (h) => h.replace(/<[^>]+>/g, '');
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
