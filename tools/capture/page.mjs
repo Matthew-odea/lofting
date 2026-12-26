@@ -285,12 +285,11 @@ export const prepare = async ([fontNames, locale]) => {
       if (!(rule instanceof CSSFontFaceRule)) continue;
       const alias = rule.style.fontFamily.replace(/["']/g, '');
       const file = /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1]?.split('/').pop();
-      const name = fontNames[file]?.replace(/ Variable$/, '');
       // Google Fonts names a weight it cuts from a variable font after the font's default instance: the apps' Fira
-      // Code 400 is "Fira Code Light", which Figma lacks, so it drew a stand-in with gaps between the letters. The
-      // page's own name is the family there.
-      const weights = '(Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold|ExtraBold|Black)';
-      if (name?.toLowerCase().startsWith(`${alias.toLowerCase()} `) && new RegExp(`^ ${weights}$`, 'i').test(name.slice(alias.length))) continue;
+      // Code 400 is "Fira Code Light", which Figma lacks, so it drew a stand-in with gaps between the letters. And
+      // Fontsource's variable Source Sans 3, which a page calls "Source Sans 3 Variable", is "Source Sans 3 ExtraLight"
+      // inside (AdminLTE's text all came out in a missing font). The family is the name without the weight.
+      const name = fontNames[file]?.replace(/ Variable$/, '').replace(/ (Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold|ExtraBold|Black)$/i, '');
       // A family split into a file per weight has names like "IBM Plex Mono Medm", so take the shortest.
       if (name && name !== alias && !(realNames[alias.toLowerCase()]?.length <= name.length)) realNames[alias.toLowerCase()] = name;
     }

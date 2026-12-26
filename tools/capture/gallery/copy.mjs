@@ -47,7 +47,10 @@ async function copyWith(storage, url, file) {
   try {
     const context = await newContext(own);
     await context.addInitScript(remember(storage), storage);
-    writeFileSync(file, (await capturePage(context, url)).html);
+    const got = await capturePage(context, url);
+    // Sometimes the demo still sends the page to its sign-in (Arco's, two pages in five): an error, so it's tried again.
+    if (new URL(got.url).pathname !== new URL(url).pathname) throw new Error(`${url} went to ${got.url}`);
+    writeFileSync(file, got.html);
   } finally {
     await own.close();
   }
@@ -66,11 +69,11 @@ try {
       // localStorage ("storage" in sites.json), set before the page loads, in the command line's own capture.
       const copy = site.storage ? () => copyWith(site.storage, p.url, `${base}.html`) : () => execFileSync('node', [`${here}cli/dist/lofting.mjs`, p.url, '--out', `${base}.html`], { env: { ...process.env, LOFTING_NO_COUNT: '1' }, stdio: ['ignore', 'ignore', 'inherit'], timeout: 180000 });
       try {
-        copy();
+        await copy();
       } catch {
         console.log(slug, p.slug, 'failed once, trying again');
         await wait(15000);
-        copy();
+        await copy();
       }
       console.log(slug, p.slug, 'copied');
     }
