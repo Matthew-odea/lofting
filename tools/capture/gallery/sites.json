@@ -1,0 +1,785 @@
+[
+ {
+  "slug": "adminlte",
+  "title": "AdminLTE templates",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE",
+  "file": "79qd7GM8MKD1woH1bkn2kg",
+  "community": "1716013407977632077",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://adminlte.io/themes/v4/index.html"
+   },
+   {
+    "slug": "dashboard-v2",
+    "name": "Dashboard v2",
+    "url": "https://adminlte.io/themes/v4/index2.html"
+   },
+   {
+    "slug": "profile",
+    "name": "Profile",
+    "url": "https://adminlte.io/themes/v4/pages/profile.html"
+   },
+   {
+    "slug": "pricing",
+    "name": "Pricing",
+    "url": "https://adminlte.io/themes/v4/pages/pricing.html"
+   },
+   {
+    "slug": "login",
+    "name": "Login",
+    "url": "https://adminlte.io/themes/v4/examples/login.html"
+   }
+  ]
+ },
+ {
+  "slug": "ant-design-pro",
+  "title": "Ant Design Pro templates",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/ant-design/ant-design-pro/blob/master/LICENSE",
+  "file": "sLEFiwbtHrJYjGRiyA1KtX",
+  "community": "1716005592114985278",
+  "pages": [
+   {
+    "slug": "analysis-dashboard",
+    "name": "Analysis dashboard",
+    "url": "https://preview.pro.ant.design/dashboard/analysis"
+   },
+   {
+    "slug": "workplace",
+    "name": "Workplace",
+    "url": "https://preview.pro.ant.design/dashboard/workplace"
+   },
+   {
+    "slug": "table-list",
+    "name": "Table list",
+    "url": "https://preview.pro.ant.design/list/table-list"
+   },
+   {
+    "slug": "advanced-form",
+    "name": "Advanced form",
+    "url": "https://preview.pro.ant.design/form/advanced-form"
+   },
+   {
+    "slug": "advanced-profile",
+    "name": "Advanced profile",
+    "url": "https://preview.pro.ant.design/profile/advanced"
+   }
+  ]
+ },
+ {
+  "slug": "arco-design-pro",
+  "title": "Arco Design Pro template",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/arco-design/arco-design-pro-vue/blob/main/LICENSE",
+  "file": "r8kKaDEM4ea5e0e9BYo7n2",
+  "community": "1716059479389100471",
+  "pages": [
+   {
+    "slug": "workplace",
+    "name": "Workplace",
+    "url": "https://vue-pro.arco.design/dashboard/workplace"
+   },
+   {
+    "slug": "search-table",
+    "name": "Search table",
+    "url": "https://vue-pro.arco.design/list/search-table"
+   },
+   {
+    "slug": "card-list",
+    "name": "Card list",
+    "url": "https://vue-pro.arco.design/list/card"
+   },
+   {
+    "slug": "step-form",
+    "name": "Step form",
+    "url": "https://vue-pro.arco.design/form/step"
+   },
+   {
+    "slug": "profile",
+    "name": "Profile",
+    "url": "https://vue-pro.arco.design/profile/basic"
+   }
+  ]
+ },
+ {
+  "slug": "bootstrap-examples",
+  "title": "Bootstrap examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/twbs/bootstrap/blob/main/LICENSE",
+  "file": "xOhLt4d0TGkU5AXt8wIcz1",
+  "community": "1716002893940504889",
+  "pages": [
+   {
+    "slug": "album",
+    "name": "Album",
+    "url": "https://getbootstrap.com/docs/5.3/examples/album/"
+   },
+   {
+    "slug": "pricing",
+    "name": "Pricing",
+    "url": "https://getbootstrap.com/docs/5.3/examples/pricing/"
+   },
+   {
+    "slug": "checkout",
+    "name": "Checkout",
+    "url": "https://getbootstrap.com/docs/5.3/examples/checkout/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://getbootstrap.com/docs/5.3/examples/blog/"
+   },
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://getbootstrap.com/docs/5.3/examples/dashboard/"
+   },
+   {
+    "slug": "sign-in",
+    "name": "Sign in",
+    "url": "https://getbootstrap.com/docs/5.3/examples/sign-in/"
+   }
+  ]
+ },
+ {
+  "slug": "carbon-react",
+  "title": "Carbon examples",
+  "licence": "Apache 2.0",
+  "licenceUrl": "https://github.com/carbon-design-system/carbon/blob/main/LICENSE",
+  "file": "WYjzpnbm6qrQxBYkyWK19g",
+  "community": "1716061992801213886",
+  "pages": [
+   {
+    "slug": "data-table",
+    "name": "Data table",
+    "url": "https://react.carbondesignsystem.com/?path=/docs/components-datatable-sorting--overview"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://react.carbondesignsystem.com/?path=/docs/components-button--overview"
+   },
+   {
+    "slug": "tile",
+    "name": "Tile",
+    "url": "https://react.carbondesignsystem.com/?path=/docs/components-tile--overview"
+   },
+   {
+    "slug": "inline-notification",
+    "name": "Inline notification",
+    "url": "https://react.carbondesignsystem.com/?path=/docs/components-notifications-inline--overview"
+   }
+  ]
+ },
+ {
+  "slug": "chakra-ui",
+  "title": "Chakra UI examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/chakra-ui/chakra-ui/blob/main/LICENSE",
+  "file": "j0ZDwri81k4yIhnNAZaZgR",
+  "community": "1716023472036080996",
+  "pages": [
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://chakra-ui.com/docs/components/concepts/overview"
+   }
+  ]
+ },
+ {
+  "slug": "coreui",
+  "title": "CoreUI templates",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/coreui/coreui-free-bootstrap-admin-template/blob/main/LICENSE",
+  "file": "H0CL2YfrLFQ8Gt6FdZrpG3",
+  "community": "1716026238169596263",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://coreui.io/demos/bootstrap/5.1/free/"
+   },
+   {
+    "slug": "cards",
+    "name": "Cards",
+    "url": "https://coreui.io/demos/bootstrap/5.1/free/base/cards.html"
+   },
+   {
+    "slug": "buttons",
+    "name": "Buttons",
+    "url": "https://coreui.io/demos/bootstrap/5.1/free/buttons/buttons.html"
+   },
+   {
+    "slug": "form-controls",
+    "name": "Form controls",
+    "url": "https://coreui.io/demos/bootstrap/5.1/free/forms/form-control.html"
+   },
+   {
+    "slug": "charts",
+    "name": "Charts",
+    "url": "https://coreui.io/demos/bootstrap/5.1/free/charts.html"
+   },
+   {
+    "slug": "login",
+    "name": "Login",
+    "url": "https://coreui.io/demos/bootstrap/5.1/free/login.html"
+   }
+  ]
+ },
+ {
+  "slug": "daisyui",
+  "title": "daisyUI examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/saadeghi/daisyui/blob/master/LICENSE",
+  "file": "cC39HZQP0Ro88WAls290UH",
+  "community": "1716020962292497757",
+  "pages": [
+   {
+    "slug": "all-components",
+    "name": "All components",
+    "url": "https://daisyui.com/components/"
+   },
+   {
+    "slug": "theme-generator",
+    "name": "Theme generator",
+    "url": "https://daisyui.com/theme-generator/"
+   }
+  ]
+ },
+ {
+  "slug": "element-plus",
+  "title": "Element Plus examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/element-plus/element-plus/blob/dev/LICENSE",
+  "file": "GtdbpcL8YaPHGJuHJwylR3",
+  "community": "1716056925153895857",
+  "pages": [
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://element-plus.org/en-US/component/button.html"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://element-plus.org/en-US/component/form.html"
+   },
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://element-plus.org/en-US/component/card.html"
+   }
+  ]
+ },
+ {
+  "slug": "flowbite-admin",
+  "title": "Flowbite template",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/themesberg/flowbite-admin-dashboard/blob/main/LICENSE",
+  "file": "nQQNHFFU4TDx4qVXcKUzJB",
+  "community": "1716064502796209603",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://flowbite-admin-dashboard.vercel.app/"
+   },
+   {
+    "slug": "products",
+    "name": "Products",
+    "url": "https://flowbite-admin-dashboard.vercel.app/crud/products/"
+   },
+   {
+    "slug": "users",
+    "name": "Users",
+    "url": "https://flowbite-admin-dashboard.vercel.app/crud/users/"
+   },
+   {
+    "slug": "settings",
+    "name": "Settings",
+    "url": "https://flowbite-admin-dashboard.vercel.app/settings/"
+   },
+   {
+    "slug": "sign-in",
+    "name": "Sign in",
+    "url": "https://flowbite-admin-dashboard.vercel.app/authentication/sign-in/"
+   }
+  ]
+ },
+ {
+  "slug": "grommet",
+  "title": "Grommet stories",
+  "licence": "Apache 2.0",
+  "licenceUrl": "https://github.com/grommet/grommet/blob/master/LICENSE",
+  "file": "f4DaqYhYBKBFSpXk9fqF0l",
+  "community": "1718271003719726027",
+  "pages": [
+   {
+    "slug": "all-components",
+    "name": "All components",
+    "url": "https://storybook.grommet.io/?path=/story/all--all"
+   },
+   {
+    "slug": "data-table-with-search-and-filters",
+    "name": "Data table with search and filters",
+    "url": "https://storybook.grommet.io/?path=/story/data-data-complex--complex"
+   },
+   {
+    "slug": "data-cards",
+    "name": "Data cards",
+    "url": "https://storybook.grommet.io/?path=/story/data-data-cards--example"
+   },
+   {
+    "slug": "data-chart",
+    "name": "Data chart",
+    "url": "https://storybook.grommet.io/?path=/story/visualizations-datachart-everything--everything"
+   },
+   {
+    "slug": "footer-with-a-sitemap",
+    "name": "Footer with a sitemap",
+    "url": "https://storybook.grommet.io/?path=/story/layout-footer-sitemap--sitemap"
+   }
+  ],
+  "storybook": true
+ },
+ {
+  "slug": "heroui",
+  "title": "HeroUI examples",
+  "licence": "Apache 2.0",
+  "licenceUrl": "https://github.com/heroui-inc/heroui/blob/v3/LICENSE",
+  "file": "xjtwHXftDGezvYSJmNQq8o",
+  "community": "1716018460000757082",
+  "pages": [
+   {
+    "slug": "all-components",
+    "name": "All components",
+    "url": "https://heroui.com/en/docs/react/components"
+   }
+  ]
+ },
+ {
+  "slug": "mantine-ui",
+  "title": "Mantine examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mantinedev/ui.mantine.dev/blob/master/LICENCE",
+  "file": "cNbFqaX4Ws3eldfvpZBJqj",
+  "community": "1716008193118648640",
+  "pages": [
+   {
+    "slug": "hero-headers",
+    "name": "Hero headers",
+    "url": "https://ui.mantine.dev/category/hero/"
+   },
+   {
+    "slug": "features",
+    "name": "Features",
+    "url": "https://ui.mantine.dev/category/features/"
+   },
+   {
+    "slug": "stats",
+    "name": "Stats",
+    "url": "https://ui.mantine.dev/category/stats/"
+   },
+   {
+    "slug": "authentication",
+    "name": "Authentication",
+    "url": "https://ui.mantine.dev/category/authentication/"
+   },
+   {
+    "slug": "application-cards",
+    "name": "Application cards",
+    "url": "https://ui.mantine.dev/category/app-cards/"
+   }
+  ]
+ },
+ {
+  "slug": "material-web",
+  "title": "Material Web examples",
+  "licence": "Apache 2.0",
+  "licenceUrl": "https://github.com/material-components/material-web/blob/main/LICENSE",
+  "file": "iO67ts3tB9D0bw3oq0ElIw",
+  "community": "1716069521208225232",
+  "pages": [
+   {
+    "slug": "buttons",
+    "name": "Buttons",
+    "url": "https://material-web.dev/components/button/"
+   },
+   {
+    "slug": "text-fields",
+    "name": "Text fields",
+    "url": "https://material-web.dev/components/text-field/"
+   },
+   {
+    "slug": "theming",
+    "name": "Theming",
+    "url": "https://material-web.dev/theming/material-theming/"
+   }
+  ]
+ },
+ {
+  "slug": "mui-templates",
+  "title": "MUI templates",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mui/material-ui/blob/master/LICENSE",
+  "file": "fuqtW0gEnUvNTfU2GA2cMh",
+  "community": "1715972518845734136",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://mui.com/material-ui/getting-started/templates/dashboard/"
+   },
+   {
+    "slug": "crud-dashboard",
+    "name": "CRUD dashboard",
+    "url": "https://mui.com/material-ui/getting-started/templates/crud-dashboard/"
+   },
+   {
+    "slug": "sign-in",
+    "name": "Sign in",
+    "url": "https://mui.com/material-ui/getting-started/templates/sign-in/"
+   },
+   {
+    "slug": "sign-up",
+    "name": "Sign up",
+    "url": "https://mui.com/material-ui/getting-started/templates/sign-up/"
+   },
+   {
+    "slug": "checkout",
+    "name": "Checkout",
+    "url": "https://mui.com/material-ui/getting-started/templates/checkout/"
+   },
+   {
+    "slug": "marketing-page",
+    "name": "Marketing page",
+    "url": "https://mui.com/material-ui/getting-started/templates/marketing-page/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://mui.com/material-ui/getting-started/templates/blog/"
+   }
+  ]
+ },
+ {
+  "slug": "naive-ui",
+  "title": "Naive UI examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/tusen-ai/naive-ui/blob/main/LICENSE",
+  "file": "BEJDIySzOXnM03gqdEFA5v",
+  "community": "1716067012811022793",
+  "pages": [
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://www.naiveui.com/en-US/os-theme/components/button"
+   },
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://www.naiveui.com/en-US/os-theme/components/card"
+   },
+   {
+    "slug": "input",
+    "name": "Input",
+    "url": "https://www.naiveui.com/en-US/os-theme/components/input"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://www.naiveui.com/en-US/os-theme/components/form"
+   }
+  ]
+ },
+ {
+  "slug": "nuxt-ui-templates",
+  "title": "Nuxt UI templates",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/nuxt-ui-templates/dashboard/blob/main/LICENSE",
+  "file": "HKZpfTGXuLRSITkc3NI6fQ",
+  "community": "1716054415623144876",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://dashboard-template.nuxt.dev/"
+   },
+   {
+    "slug": "inbox",
+    "name": "Inbox",
+    "url": "https://dashboard-template.nuxt.dev/inbox"
+   },
+   {
+    "slug": "customers",
+    "name": "Customers",
+    "url": "https://dashboard-template.nuxt.dev/customers"
+   },
+   {
+    "slug": "settings",
+    "name": "Settings",
+    "url": "https://dashboard-template.nuxt.dev/settings"
+   },
+   {
+    "slug": "pricing",
+    "name": "Pricing",
+    "url": "https://saas-template.nuxt.dev/pricing"
+   }
+  ]
+ },
+ {
+  "slug": "primer-react",
+  "title": "Primer React stories",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/primer/react/blob/main/LICENSE",
+  "file": "aQuwYeNiFsTGDMlNd8aMUp",
+  "community": "1718270347838608327",
+  "pages": [
+   {
+    "slug": "data-table-with-pagination",
+    "name": "Data table with pagination",
+    "url": "https://primer.style/react/storybook/?path=/story/experimental-components-datatable-features--with-pagination"
+   },
+   {
+    "slug": "underline-nav-on-a-profile-page",
+    "name": "Underline nav on a profile page",
+    "url": "https://primer.style/react/storybook/?path=/story/components-underlinenav-examples--profile-page"
+   },
+   {
+    "slug": "page-layout-with-a-sidebar-and-filters",
+    "name": "Page layout with a sidebar and filters",
+    "url": "https://primer.style/react/storybook/?path=/story/components-pagelayout-examples--parent-detail-plus-filters"
+   },
+   {
+    "slug": "action-list-all-combinations",
+    "name": "Action list, all combinations",
+    "url": "https://primer.style/react/storybook/?path=/story/components-actionlist-examples--all-combinations"
+   },
+   {
+    "slug": "tree-view",
+    "name": "Tree view",
+    "url": "https://primer.style/react/storybook/?path=/story/components-treeview--default"
+   }
+  ],
+  "storybook": true
+ },
+ {
+  "slug": "radix-themes",
+  "title": "Radix Themes examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/radix-ui/website/blob/main/LICENSE",
+  "file": "p3SF8NyqUrLN51JhJSoGX0",
+  "community": "1716010769823278405",
+  "pages": [
+   {
+    "slug": "playground",
+    "name": "Playground",
+    "url": "https://www.radix-ui.com/themes/playground"
+   }
+  ]
+ },
+ {
+  "slug": "sakai",
+  "title": "Sakai template",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/primefaces/sakai-vue/blob/master/LICENSE.md",
+  "file": "EjOV5JXVFw1PWOZJNP8a0g",
+  "community": "1716051908222112165",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://sakai.primevue.org/"
+   },
+   {
+    "slug": "crud",
+    "name": "CRUD",
+    "url": "https://sakai.primevue.org/pages/crud"
+   },
+   {
+    "slug": "form-layout",
+    "name": "Form layout",
+    "url": "https://sakai.primevue.org/uikit/formlayout"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://sakai.primevue.org/uikit/table"
+   },
+   {
+    "slug": "landing-page",
+    "name": "Landing page",
+    "url": "https://sakai.primevue.org/landing"
+   },
+   {
+    "slug": "login",
+    "name": "Login",
+    "url": "https://sakai.primevue.org/auth/login"
+   }
+  ]
+ },
+ {
+  "slug": "shadcn-admin",
+  "title": "Shadcn Admin template",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/satnaing/shadcn-admin/blob/main/LICENSE",
+  "file": "uvTdNAVlgGT9lqKRXJIX4m",
+  "community": "1716049314344460704",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://shadcn-admin.netlify.app/"
+   },
+   {
+    "slug": "tasks",
+    "name": "Tasks",
+    "url": "https://shadcn-admin.netlify.app/tasks"
+   },
+   {
+    "slug": "users",
+    "name": "Users",
+    "url": "https://shadcn-admin.netlify.app/users"
+   },
+   {
+    "slug": "apps",
+    "name": "Apps",
+    "url": "https://shadcn-admin.netlify.app/apps"
+   },
+   {
+    "slug": "settings",
+    "name": "Settings",
+    "url": "https://shadcn-admin.netlify.app/settings"
+   },
+   {
+    "slug": "sign-in",
+    "name": "Sign in",
+    "url": "https://shadcn-admin.netlify.app/sign-in"
+   }
+  ]
+ },
+ {
+  "slug": "shadcn-ui",
+  "title": "shadcn/ui examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md",
+  "file": "iCEVppWaLtQYmTIetTWgkG",
+  "community": "1715971727898994934",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://ui.shadcn.com/examples/dashboard"
+   },
+   {
+    "slug": "tasks",
+    "name": "Tasks",
+    "url": "https://ui.shadcn.com/examples/tasks"
+   },
+   {
+    "slug": "playground",
+    "name": "Playground",
+    "url": "https://ui.shadcn.com/examples/playground"
+   },
+   {
+    "slug": "authentication",
+    "name": "Authentication",
+    "url": "https://ui.shadcn.com/examples/authentication"
+   }
+  ]
+ },
+ {
+  "slug": "shoelace",
+  "title": "Shoelace examples",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/shoelace-style/shoelace/blob/next/LICENSE.md",
+  "file": "a8w5eZz20u56Bozz52px9v",
+  "community": "1716072031641278934",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://shoelace.style/"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://shoelace.style/components/button"
+   },
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://shoelace.style/components/card"
+   }
+  ]
+ },
+ {
+  "slug": "spectrum-web-components",
+  "title": "Spectrum Web Components docs",
+  "licence": "Apache 2.0",
+  "licenceUrl": "https://github.com/adobe/spectrum-web-components/blob/main/LICENSE",
+  "file": "roF48zkW3W3RcPvq8mdD7c",
+  "community": "1718269598915856324",
+  "pages": [
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/docs/card--docs"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/docs/table--docs"
+   },
+   {
+    "slug": "tabs",
+    "name": "Tabs",
+    "url": "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/docs/tabs--docs"
+   },
+   {
+    "slug": "menu",
+    "name": "Menu",
+    "url": "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/docs/menu--docs"
+   },
+   {
+    "slug": "accordion",
+    "name": "Accordion",
+    "url": "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/docs/accordion--docs"
+   }
+  ],
+  "storybook": true
+ },
+ {
+  "slug": "tabler",
+  "title": "Tabler templates",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/tabler/tabler/blob/dev/LICENSE",
+  "file": "A03btIrq42j48XKB5oxZfY",
+  "community": "1716015907847914837",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://preview.tabler.io/"
+   },
+   {
+    "slug": "crm-dashboard",
+    "name": "CRM dashboard",
+    "url": "https://preview.tabler.io/dashboard-crm.html"
+   },
+   {
+    "slug": "pricing",
+    "name": "Pricing",
+    "url": "https://preview.tabler.io/pricing.html"
+   },
+   {
+    "slug": "sign-in",
+    "name": "Sign in",
+    "url": "https://preview.tabler.io/sign-in.html"
+   }
+  ]
+ }
+]

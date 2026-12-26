@@ -1,0 +1,89 @@
+# Drives Figma in the browser (the debug Chrome on port 9222, through ~/.claude/scripts/cdp.py) for the gallery.
+# The tab is the one whose id is in $FIGMA_TAB; open one with `cdp.py newtab https://www.figma.com/design/new`.
+#   python3 gallery/figma.py new "<file name>"        make a new file in the tab, name it, print its key
+#   python3 gallery/figma.py open <file key>          open a file in the tab
+#   python3 gallery/figma.py paste <copy.html>        clear the page, paste the copy, wait for its frame (up to 4 min)
+#   python3 gallery/figma.py export <slug>            each page frame of a site's paste at 1:1 to out/gallery/<slug>-<page>.figma.png
+#   python3 gallery/figma.py frame <name> <out.png>   one top-level frame at 1:1
+#   python3 gallery/figma.py detach                   detach every variable the paste linked (Figma links colours to its UI kits)
+#   python3 gallery/figma.py font <from> <to>         swap a font family Figma lacks for one it has, style for style
+# Then `python3 diff.py out/gallery/<slug>` (diff.py pairs <x>.png with <x>.figma.png) compares them.
+import base64, json, os, sys, time
+sys.path.insert(0, os.path.expanduser('~/.claude/scripts')); import cdp
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'out', 'gallery')
+TAB = 'id:' + os.environ['FIGMA_TAB']
+
+def site(slug):
+    return next(s for s in json.load(open(os.environ.get('SITES') or os.path.join(HERE, 'sites.json'))) if s['slug'] == slug)
+
+def export(t, node_js, path):
+    b64 = t.js(f"""(async()=>{{const n={node_js};const u=await n.exportAsync({{format:'PNG',constraint:{{type:'SCALE',value:1}}}});
+      let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}})()""")
+    open(path, 'wb').write(base64.b64decode(b64))
+    print('wrote', path)
+
+cmd, args = sys.argv[1], sys.argv[2:]
+with cdp.Tab(TAB, timeout=300) as t:
+    if cmd in ('new', 'open'):
+        cdp.op_nav(t, ['https://www.figma.com/design/' + ('new' if cmd == 'new' else args[0] + '/')])
+        for _ in range(60):
+            time.sleep(1)
+            if t.js("typeof figma === 'object' && !!figma.currentPage"): break
+        if cmd == 'new':
+            t.js(f"(()=>{{figma.root.name={json.dumps(args[0])};return 1}})()")  # shortcut: if Figma ignores this, rename from the title bar
+            time.sleep(2)
+        print(t.js("location.href"))
+    elif cmd == 'paste':
+        before = t.js("figma.currentPage.children.length")
+        t.js("(()=>{figma.currentPage.children.forEach(n=>n.remove());return 1})()")
+        cdp.op_click(t, ['canvas']); time.sleep(0.5)
+        print(cdp.op_paste(t, [args[0]]))
+        for i in range(240):
+            time.sleep(1)
+            got = t.js("figma.currentPage.children.map(n=>n.name+' '+Math.round(n.width)+'x'+Math.round(n.height)).join(' | ')")
+            if got: break
+        time.sleep(3)
+        print('landed after', i + 1, 's:', got or 'NOTHING')
+    elif cmd == 'export':
+        s = site(args[0])
+        for p in s['pages']:
+            export(t, f"figma.currentPage.findOne(n=>n.name==={json.dumps(p['name'])}&&n.parent.name==={json.dumps(s['title'])})", os.path.join(OUT, f"{s['slug']}-{p['slug']}.figma.png"))
+    elif cmd == 'frame':
+        export(t, f"figma.currentPage.findOne(n=>n.name==={json.dumps(args[0])})", args[1])
+    elif cmd == 'detach':
+        # Figma's paste binds colours, sizes and text styles to variables from the UI kits it turns on in every file
+        # (Simple Design System, Material 3). Detach them all, keeping each value, then count what's left.
+        print(t.js("""(async()=>{await figma.loadAllPagesAsync();let n=0;
+          const unpaint=(ps)=>ps===figma.mixed?ps:ps.map(p=>p.boundVariables&&p.boundVariables.color?(n++,figma.variables.setBoundVariableForPaint(p,'color',null)):p);
+          const TEXT=['fontSize','fontFamily','fontStyle','fontWeight','lineHeight','letterSpacing','paragraphSpacing','paragraphIndent'];
+          for(const node of figma.root.findAll()){
+            const b=node.boundVariables||{};
+            if(node.type==='TEXT'){
+              // A font Figma doesn't have (Spectrum's adobe-clean) can't be loaded, so its text can't be changed.
+              try{await Promise.all(node.getRangeAllFontNames(0,node.characters.length).map(f=>figma.loadFontAsync(f)))}catch(e){continue}
+              for(const s of node.getStyledTextSegments(['boundVariables','fills'])){
+                for(const k of Object.keys(s.boundVariables||{}))if(TEXT.includes(k)){node.setRangeBoundVariable(s.start,s.end,k,null);n++}
+                if(s.fills.some(f=>f.boundVariables&&f.boundVariables.color))node.setRangeFills(s.start,s.end,unpaint(s.fills));
+              }
+            }
+            for(const k of Object.keys(b)){
+              if(k==='fills'||k==='strokes'){if(node[k]!==figma.mixed)node[k]=unpaint(node[k])}
+              else if(k==='effects')node.effects=node.effects.map(e=>{for(const f of Object.keys(e.boundVariables||{})){e=figma.variables.setBoundVariableForEffect(e,f,null);n++}return e});
+              else if(!TEXT.includes(k)&&k!=='componentProperties'){try{node.setBoundVariable(k,null);n++}catch(e){}}
+            }
+          }
+          const still=figma.root.findAll(x=>Object.keys(x.boundVariables||{}).length);
+          return 'detached '+n+', nodes still bound: '+still.length+' ('+still.filter(x=>x.type==='TEXT'&&x.hasMissingFont).length+' in a missing font)'})()"""))
+    elif cmd == 'font':
+        # Text in a font Figma lacks can't be edited at all, detach included: put the page's own fallback in its place.
+        print(t.js(f"""(async()=>{{await figma.loadAllPagesAsync();const [from,to]={json.dumps(args)};let n=0;
+          for(const node of figma.root.findAll(x=>x.type==='TEXT'&&x.hasMissingFont)){{
+            for(const s of node.getStyledTextSegments(['fontName'])){{
+              if(s.fontName.family!==from)continue;
+              const f={{family:to,style:s.fontName.style}};await figma.loadFontAsync(f);node.setRangeFontName(s.start,s.end,f);n++}}
+          }}
+          return 'swapped '+n+' runs'}})()"""))
+    else:
+        sys.exit(f'unknown command {cmd}')
