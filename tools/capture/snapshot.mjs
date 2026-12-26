@@ -791,21 +791,26 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // A positioned box paints over the boxes in the flow after it, and Figma paints in layer order: Spectrum's search
     // field drew over its magnifying glass (absolute, before the <input>). Move an absolute box up to the next positioned
     // sibling, past the ones in the flow, which it doesn't push about. z-indexed boxes are lift()'s.
+    // Says whether anything in n is positioned, which paints with them in the page's order: a box in the flow holding
+    // positioned boxes keeps the held ones before it too (Ant Design Pro's fixed background covered its whole page).
     const paintOrder = (n) => {
-      if (n.nodeType !== 1) return;
+      if (n.nodeType !== 1) return false;
       const out = [];
       let held = [];
+      let any = false;
       for (const c of n.childNodes) {
         const s = c.el && getComputedStyle(c.el);
         const positioned = s && s.position !== 'static' && /^(auto|0)$/.test(s.zIndex);
+        const inside = paintOrder(c);
+        any ||= inside || (s && s.position !== 'static');
         if (positioned && /absolute|fixed/.test(s.position)) held.push(c);
         else {
-          if (positioned) (out.push(...held), (held = []));
+          if (positioned || inside) (out.push(...held), (held = []));
           out.push(c);
         }
-        paintOrder(c);
       }
       n.childNodes = [...out, ...held];
+      return any;
     };
     paintOrder(root);
     lift(root);
