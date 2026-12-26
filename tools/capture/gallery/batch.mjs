@@ -7,7 +7,7 @@
 // Between the two, look at every frame against its page and write the notes (what came out differently).
 // Publishes at least 10.5 minutes apart (out/gallery/published.log), as Figma refuses them faster.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, symlinkSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, symlinkSync, rmSync, readdirSync } from 'node:fs';
 
 const here = new URL('..', import.meta.url).pathname;
 const listFile = `${here}gallery/sites.json`;
@@ -66,5 +66,9 @@ for (const slug of slugs) {
     appendFileSync(log, `${slug} ${Date.now()} ${id}\n`);
     save(slug, { community: id });
     console.log(run('node', ['gallery/page.mjs', slug]).trim());
+    // Pictures of figures the page no longer shows.
+    const img = `${here}../../site/img/`;
+    const linked = ['figma-files/index.html', `figma-files/${slug}/index.html`].map((f) => readFileSync(`${here}../../site/${f}`, 'utf8')).join('');
+    for (const f of readdirSync(img)) if (f.startsWith(`figma-files-${slug}-`) && !linked.includes(f)) rmSync(img + f);
   } else process.exit(console.error('usage: node gallery/batch.mjs copy|publish <slug> ...') ?? 1);
 }
