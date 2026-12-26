@@ -108,18 +108,24 @@ The site has 3 more kinds of page; copy more with --pages.</pre>
 
   <section class="faq">
     <h2>Questions</h2>
-    <h3>How do I turn a URL into a Figma design?</h3>
-    <p>Run <code>npx lofting</code> followed by the address in a terminal. It opens the page in Chrome on your computer, copies it as Figma layers and puts them on your clipboard. Then press Cmd+V in Figma. You need Node.js and Google Chrome.</p>
-    <h3>Is there a free URL to Figma converter?</h3>
-    <p>Lofting is free with no limit and no account, and it's <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence. html.to.design's Figma plugin gives 10 imports without an account and then 10 a month.</p>
-    <h3>Do I need a Figma plugin?</h3>
-    <p>No. Lofting puts the copy on your clipboard, and Figma turns it into layers when you paste, in the desktop app or the browser.</p>
-    <h3>Does it work with localhost?</h3>
-    <p>Yes. The Chrome it opens runs on your computer, so it can reach <code>localhost</code> and anything else your computer can, such as a preview build on your network. <a href="/localhost-to-figma/">Localhost to Figma</a> has more.</p>
-    <h3>Can I import a whole website from its URL?</h3>
-    <p>Yes. Add <code>--site</code> and Lofting finds the site's pages from its sitemap or its links, keeps one page of each kind, and copies them as one paste, a frame for each page. It copies 10 unless you set <code>--pages</code>.</p>
-    <h3>What about pages behind a login?</h3>
-    <p>The command line can't copy those, because its Chrome isn't signed in. Open the page in your own Chrome or Firefox and use the Lofting extension instead.</p>
+    <details open><summary><h3>How do I turn a URL into a Figma design?</h3></summary>
+      <p>Run <code>npx lofting</code> followed by the address in a terminal. It opens the page in Chrome on your computer, copies it as Figma layers and puts them on your clipboard. Then press Cmd+V in Figma. You need Node.js and Google Chrome.</p>
+    </details>
+    <details><summary><h3>Is there a free URL to Figma converter?</h3></summary>
+      <p>Lofting is free with no limit and no account, and it's <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence. html.to.design's Figma plugin gives 10 imports without an account and then 10 a month.</p>
+    </details>
+    <details><summary><h3>Do I need a Figma plugin?</h3></summary>
+      <p>No. Lofting puts the copy on your clipboard, and Figma turns it into layers when you paste, in the desktop app or the browser.</p>
+    </details>
+    <details><summary><h3>Does it work with localhost?</h3></summary>
+      <p>Yes. The Chrome it opens runs on your computer, so it can reach <code>localhost</code> and anything else your computer can, such as a preview build on your network. <a href="/localhost-to-figma/">Localhost to Figma</a> has more.</p>
+    </details>
+    <details><summary><h3>Can I import a whole website from its URL?</h3></summary>
+      <p>Yes. Add <code>--site</code> and Lofting finds the site's pages from its sitemap or its links, keeps one page of each kind, and copies them as one paste, a frame for each page. It copies 10 unless you set <code>--pages</code>.</p>
+    </details>
+    <details><summary><h3>What about pages behind a login?</h3></summary>
+      <p>The command line can't copy those, because its Chrome isn't signed in. Open the page in your own Chrome or Firefox and use the Lofting extension instead.</p>
+    </details>
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
