@@ -192,11 +192,12 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
   <icon-host></icon-host><scroll-host></scroll-host>
   <p style="font:medium serif"><code id="mono">bare monospace</code></p>
+  <h3 id="standin2" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:100px;margin:0">Build <b>fast</b></h3>
   <h3 id="standin" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:125px;margin:0">December 2026</h3>
   <style>@keyframes fadein { from { opacity: 0 } to { opacity: 1 } } #slide { appearance: none; width: 200px; height: 24px } #slide::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: rgb(120, 60, 220) }</style>
   <div id="fading" style="animation: fadein 30s">Fading in</div>
   <p id="w550" style="font-variation-settings:'wght' 550">Between weights</p>
-  <div id="logo" style="width:20px;height:20px;background:rgb(255, 255, 255);mask-image:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='8' fill='rgb(0,0,0)'/></svg>&quot;), none"></div>
+  <div id="logo" style="width:20px;height:20px;transition:background-color 2s;background:rgb(255, 255, 255);mask-image:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='8' fill='rgb(0,0,0)'/></svg>&quot;), none"></div>
   <input type="range" id="slide" value="50">
   <table style="border-collapse:collapse"><tr><td id="cell2" style="width:200px;border:1px solid #000;padding:4px">Short</td></tr></table>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
@@ -205,6 +206,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <span>line one</span>
 <span>line two</span>
 </code></pre>
+  <div id="cut" style="width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">A long title the page cuts short</div>
+  <style>#under { position: relative; isolation: isolate } #under::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(22, 23, 29) }</style><a id="under" href="#">Under the label</a>
   <div style="position:relative;z-index:2;display:flex"><div id="navrow" style="display:flex;flex-direction:column;width:300px"><span>Logo</span><div id="cta-col" style="display:flex;flex-direction:column;position:relative;z-index:5"><a id="cta" href="#">Contact</a><span>Us</span></div></div></div>
   <ul><li><a id="trail" href="#">
     About
@@ -483,6 +486,8 @@ function checkSnapshot(html) {
   if (!foreign || !doc.assets[foreign.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site, which won't let the page read it, isn't in the assets");
   if (!doc.assets[byId('evicted')?.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site that was gone from the cache isn't in the assets");
   if (!byId('missing') || doc.assets[byId('missing').attributes.currentSrc]) fail('a missing picture (a 404) went in as its error page, not left out');
+  const drawing = doc.assets[byId('parallax')?.attributes.currentSrc]?.blob?.type;
+  if (drawing !== 'image/png') fail(`an SVG picture went in as an SVG, which Figma draws only in part (Docusaurus's illustrations): ${drawing}`);
   // Figma's paste drops the whole page over one picture that isn't strict base64 (vite.dev's guide, 19 Dec 2026).
   for (const { url, blob } of Object.values(doc.assets)) {
     const b64 = blob?.base64Blob?.split(',')[1] ?? '';
@@ -538,13 +543,19 @@ function checkSnapshot(html) {
   if (cta?.styles.position !== 'absolute' || Math.abs(parseFloat(cta.styles.left) - (cta.rect.x - navrow.rect.x)) > 1 || byId('navrow').childNodes.includes(cta) || cta.styles.flexDirection !== 'column') fail(`a link lifted out of its row for its z-index stays in its new parent's flow, so Figma moves it (Webflow's navbar): ${JSON.stringify(cta?.styles)}`);
   if (byId('w550')?.styles.fontWeight !== '500' || !/"wght" 500/.test(byId('w550')?.styles.fontVariationSettings)) fail(`a weight of 550 between Figma's instances isn't rounded to the lighter, so Figma draws Semi Bold (Framer's Inter): ${JSON.stringify(byId('w550')?.styles)}`);
   const logo = byId('logo');
+  if (logo?.styles.backgroundColor && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(logo.styles.backgroundColor)) fail(`a masked icon whose background has a transition kept its colour, so it came out a square (Docusaurus's GitHub icon): ${logo.styles.backgroundColor}`);
   if (!logo?.childNodes.some((c) => /<rect[^>]*fill="rgb\(255, 255, 255\)"/.test(c.content ?? ''))) fail(`a white box masked by an SVG of black shapes, with a second mask layer of none, came out a white square (Framer's logos): ${JSON.stringify(logo?.childNodes.map((c) => c.content?.slice(0, 200)))}`);
   if (Math.round(byId('cell2')?.rect.width ?? 0) < 200) fail(`a table cell on a page with a float shrank to its text, and its borders with it (Spectrum Web Components' property tables): ${byId('cell2')?.rect.width}`);
   const find = byId('find')?.childNodes.filter((c) => c.nodeType === 1).map((c) => c.attributes?.id ?? c.tag);
   if (find?.at(-1) !== 'glass') fail(`an absolute icon before a field in the flow paints under the field in Figma's layer order (Spectrum's search field): ${JSON.stringify(find)}`);
   if (!byId('gridcode') || byId('gridcode').childNodes.some((c) => c.nodeType === 3 && !c.text.trim())) fail(`white space between a grid's items, which the page doesn't draw, went in as empty text layers that land outside the frame (shadcn/ui's code blocks): ${JSON.stringify(byId('gridcode')?.childNodes.map((c) => c.text ?? c.tag))}`);
+  if (!/^A long title.*…$/.test(textOf(byId('cut') ?? {})) || textOf(byId('cut')).length > 25) fail(`text the page cuts short with an ellipsis went in whole, so Figma clipped it mid-letter (shadcn-admin's task titles): ${JSON.stringify(textOf(byId('cut') ?? {}))}`);
+  const under = byId('under')?.childNodes.map((c) => (c.nodeType === 3 ? 'text' : c.tag));
+  if (under?.at(-1) !== 'text') fail(`a ::after at z-index -1 painted over its button's label, as Figma paints in layer order (Vite's "Get Started"): ${JSON.stringify(under)}`);
   const parallax = byId('parallax');
   if (!parallax || Math.abs(parallax.rect.height - doc.viewportRect.height) > 2) fail(`a picture fixed to the window (a parallax banner) was stretched to the page's height, so it came out zoomed in (Dawn): ${JSON.stringify(parallax?.rect)}`);
+  const build = textOf(byId('standin2')?.childNodes[0] ?? {});
+  if (build !== 'Build\n') fail(`a heading in a system font Figma lacks, broken before a bold word, lost the break, so Figma's narrower stand-in pulled the word up (Docusaurus's "quickly"): ${JSON.stringify(build)}`);
   const standin = byId('standin');
   // One text broken where the page broke it, or (on a page with a float) a text a line.
   const lines = (standin?.childNodes ?? []).map(textOf).filter(Boolean).join('\n');

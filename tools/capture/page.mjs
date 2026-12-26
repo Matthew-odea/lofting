@@ -391,6 +391,8 @@ export const prepare = async ([fontNames, locale]) => {
     // filled black, masking a white box, and came out as white squares.
     for (const shape of svg.querySelectorAll('[fill], [stroke]')) for (const p of ['fill', 'stroke']) if (shape.getAttribute(p) && !/^(none|url\()/.test(shape.getAttribute(p))) shape.setAttribute(p, style.backgroundColor);
     svg.style.cssText = `display:block;width:100%;height:100%;color:${style.backgroundColor}`;
+    // At once: Docusaurus's GitHub icon has a transition on its background, so it was still dark when copied, a square.
+    el.style.setProperty('transition', 'none', 'important');
     el.style.setProperty('mask-image', 'none');
     el.style.backgroundColor = 'transparent';
     const now = el.getBoundingClientRect();
