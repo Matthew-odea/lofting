@@ -15,6 +15,7 @@ writeFileSync(`${dir}/extension/manifest.json`, JSON.stringify({ ...manifest, ho
 const context = await chromium.launchPersistentContext(`${dir}/profile`, {
   channel: 'chromium', // the headless shell can't load extensions
   viewport: { width: 1000, height: 700 },
+  colorScheme: null, // the system's own mode, which the extension puts the page back to after a dark-mode copy
   args: [`--disable-extensions-except=${dir}/extension`, `--load-extension=${dir}/extension`],
 });
 // A long page, so the capture scrolls, with a masked picture, so it screenshots.
@@ -100,6 +101,8 @@ try {
 
   // From the button's menu: a phone's width and dark mode, for the capture only. The page notes what it saw.
   p = await open('https://states.test/narrow');
+  // The system's own mode, which the page goes back to: a Mac set to switch automatically is dark at night.
+  const was = await p.evaluate(() => `${innerWidth}${matchMedia('(prefers-color-scheme: dark)').matches ? ' dark' : ''}`);
   await p.evaluate(() => {
     window.__seen = [];
     const dark = matchMedia('(prefers-color-scheme: dark)');
@@ -111,7 +114,7 @@ try {
   await expect('a phone width in dark mode', 'https://states.test/narrow', p, { badge: '✓', notice: 'Copied.' });
   const seen = await p.evaluate(() => ({ seen: window.__seen, now: `${innerWidth}${matchMedia('(prefers-color-scheme: dark)').matches ? ' dark' : ''}` }));
   if (!seen.seen.includes('390 dark')) fails.push(`a phone width in dark mode: the page saw ${JSON.stringify(seen.seen)}`);
-  if (seen.now !== '1000') fails.push(`a phone width in dark mode: the page was left at ${seen.now}`);
+  if (seen.now !== was || !was.startsWith('1000')) fails.push(`a phone width in dark mode: the page was left at ${seen.now}, not ${was}`);
   await counted('a phone width in dark mode', [{ ok: true }]);
 
   // Phone, tablet and desktop side by side, from the button's menu: one paste, a frame a width, the page left as it was.

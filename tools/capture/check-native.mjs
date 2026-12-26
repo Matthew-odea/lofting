@@ -191,6 +191,21 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.pill input:checked + label { background: rgb(17, 34, 51); border-radius: 40px }</style>
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
   <icon-host></icon-host><scroll-host></scroll-host>
+  <p style="font:medium serif"><code id="mono">bare monospace</code></p>
+  <h3 id="standin" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:125px;margin:0">December 2026</h3>
+  <style>@keyframes fadein { from { opacity: 0 } to { opacity: 1 } } #slide { appearance: none; width: 200px; height: 24px } #slide::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: rgb(120, 60, 220) }</style>
+  <div id="fading" style="animation: fadein 30s">Fading in</div>
+  <p id="w550" style="font-variation-settings:'wght' 550">Between weights</p>
+  <div id="logo" style="width:20px;height:20px;background:rgb(255, 255, 255);mask-image:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='8' fill='rgb(0,0,0)'/></svg>&quot;), none"></div>
+  <input type="range" id="slide" value="50">
+  <table style="border-collapse:collapse"><tr><td id="cell2" style="width:200px;border:1px solid #000;padding:4px">Short</td></tr></table>
+  <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
+  <div style="position:relative;height:60px;overflow:hidden;clip-path:inset(0)"><img id="parallax" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='blue'/%3E%3C/svg%3E" style="position:fixed;left:0;top:0;width:50%;height:100vh;object-fit:cover"></div>
+  <pre><code id="gridcode" style="display:grid">
+<span>line one</span>
+<span>line two</span>
+</code></pre>
+  <div style="position:relative;z-index:2;display:flex"><div id="navrow" style="display:flex;flex-direction:column;width:300px"><span>Logo</span><div id="cta-col" style="display:flex;flex-direction:column;position:relative;z-index:5"><a id="cta" href="#">Contact</a><span>Us</span></div></div></div>
   <ul><li><a id="trail" href="#">
     About
   </a></li></ul>
@@ -314,7 +329,7 @@ try {
     let inset = 0;
     for (let n = option; n && n !== select; n = byGuid.get(key(n.parentIndex.guid))) inset += n.transform.m02;
     if (Math.abs(inset - 13) > 0.5) fail(`the select's text is ${inset}px in, not 13 (border, padding and Chrome's 4px)`);
-    if (nodes.filter((n) => n.name === '::input').length !== 3) fail('the radios weren\'t drawn'); // and the date field's
+    if (nodes.filter((n) => n.name === '::input').length !== 4) fail('the radios weren\'t drawn'); // and the date field's and the slider's
     if (!text(/^(dd|mm|yyyy)[/.-]/)) fail('the date field has no format');
     if (!text(/Line one\n\u00a0\nLine three/)) fail('the textarea lost its blank line');
     if (!nodes.some((n) => JSON.stringify(n.dashPattern) === '[6,4]')) fail('the dashed border came out solid');
@@ -518,6 +533,26 @@ function checkSnapshot(html) {
   const pill = byId('pill');
   if (pill?.styles.backgroundColor !== 'rgb(17, 34, 51)' || all.find(([n]) => n === pill)?.[1].at(-1).childNodes.some((c) => c.tag === 'FIGMA-PSEUDO')) fail(`a label styled by "input:checked + label" lost its pill, or its hidden radio was drawn (Shopify Dawn): ${pill?.styles.backgroundColor}`);
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / menu' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Material Symbols icon inside a web component isn't drawn (Material Web's top bar)");
+  if (byId('mono')?.styles.fontSize !== '13px') fail(`<code> in bare monospace, 13px on the page, came out ${byId('mono')?.styles.fontSize} once a font was put before its family (Primer)`);
+  const [navrow, cta] = [byId('navrow'), byId('cta-col')];
+  if (cta?.styles.position !== 'absolute' || Math.abs(parseFloat(cta.styles.left) - (cta.rect.x - navrow.rect.x)) > 1 || byId('navrow').childNodes.includes(cta) || cta.styles.flexDirection !== 'column') fail(`a link lifted out of its row for its z-index stays in its new parent's flow, so Figma moves it (Webflow's navbar): ${JSON.stringify(cta?.styles)}`);
+  if (byId('w550')?.styles.fontWeight !== '500' || !/"wght" 500/.test(byId('w550')?.styles.fontVariationSettings)) fail(`a weight of 550 between Figma's instances isn't rounded to the lighter, so Figma draws Semi Bold (Framer's Inter): ${JSON.stringify(byId('w550')?.styles)}`);
+  const logo = byId('logo');
+  if (!logo?.childNodes.some((c) => /<rect[^>]*fill="rgb\(255, 255, 255\)"/.test(c.content ?? ''))) fail(`a white box masked by an SVG of black shapes, with a second mask layer of none, came out a white square (Framer's logos): ${JSON.stringify(logo?.childNodes.map((c) => c.content?.slice(0, 200)))}`);
+  if (Math.round(byId('cell2')?.rect.width ?? 0) < 200) fail(`a table cell on a page with a float shrank to its text, and its borders with it (Spectrum Web Components' property tables): ${byId('cell2')?.rect.width}`);
+  const find = byId('find')?.childNodes.filter((c) => c.nodeType === 1).map((c) => c.attributes?.id ?? c.tag);
+  if (find?.at(-1) !== 'glass') fail(`an absolute icon before a field in the flow paints under the field in Figma's layer order (Spectrum's search field): ${JSON.stringify(find)}`);
+  if (!byId('gridcode') || byId('gridcode').childNodes.some((c) => c.nodeType === 3 && !c.text.trim())) fail(`white space between a grid's items, which the page doesn't draw, went in as empty text layers that land outside the frame (shadcn/ui's code blocks): ${JSON.stringify(byId('gridcode')?.childNodes.map((c) => c.text ?? c.tag))}`);
+  const parallax = byId('parallax');
+  if (!parallax || Math.abs(parallax.rect.height - doc.viewportRect.height) > 2) fail(`a picture fixed to the window (a parallax banner) was stretched to the page's height, so it came out zoomed in (Dawn): ${JSON.stringify(parallax?.rect)}`);
+  const standin = byId('standin');
+  // One text broken where the page broke it, or (on a page with a float) a text a line.
+  const lines = (standin?.childNodes ?? []).map(textOf).filter(Boolean).join('\n');
+  if (lines !== 'December\n2026' || (standin.childNodes.length === 1 && standin.styles.whiteSpace !== 'pre')) fail(`a heading in a system font Figma lacks wraps where Figma's stand-in does, not where the page did (Grommet's "Decem/ber"): ${JSON.stringify([standin?.childNodes.map(textOf), standin?.styles.whiteSpace])}`);
+  if ((byId('fading')?.styles.opacity ?? '1') !== '1') fail(`an animation that ends was copied half way, at opacity ${byId('fading')?.styles.opacity} (Dawn's and Wix's sections fading in)`);
+  const knob = all.find(([n, up]) => n.styles?.backgroundColor === 'rgb(120, 60, 220)' && up.some((u) => u.tag === 'FIGMA-PSEUDO'))?.[0];
+  const slide = byId('slide');
+  if (!knob || !slide || Math.abs(knob.rect.x - (slide.rect.x + 90)) > 1) fail(`a range input's thumb, styled by the page's ::-webkit-slider-thumb rule, isn't drawn half way along (Grommet): ${JSON.stringify([knob?.rect, slide?.rect])}`);
   const spanel = byId('spanel');
   const foot = all.find(([n]) => n.nodeType === 3 && n.text === 'Panel foot')?.[0];
   if (!spanel || !foot || foot.rect.y + foot.rect.height > spanel.rect.y + spanel.rect.height + 1) fail(`a scroll panel inside a web component wasn't grown, so what's below its fold is cut off (Material Web): ${JSON.stringify([spanel?.rect, foot?.rect])}`);
