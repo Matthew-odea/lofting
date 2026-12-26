@@ -4,7 +4,7 @@
 // Reads gallery/sites.json (the file's pages, Community link and licence) and gallery/pages/<slug>.json, what to say
 // (gallery/pages/tabler.json is one): name, what (the title's "four Tabler dashboard pages"), host, owner (whose pages
 // they are), intro, date, figures [{page, y (where the cut starts), alt, figmaAlt}], faults (one paragraph each),
-// licence, and optionally how (after the method), faq [[question, answer]], components (that question's answer, when
+// licence, and optionally title, description and h1 (to keep a page's own), how (after the method), faq [[question, answer]], components (that question's answer, when
 // Lofting named the layers after components) and related (other gallery slugs). And out/gallery/<slug>-<page>.figma.png
 // for each frame's height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -24,8 +24,9 @@ export function render(site, notes) {
   const url = `https://lofting.dev/figma-files/${site.slug}/`;
   const community = `https://www.figma.com/community/file/${site.community}`;
   const pages = site.pages.map((p) => ({ ...p, height: height(`${here}out/gallery/${site.slug}-${p.slug}.figma.png`) }));
-  const title = `${notes.name} Figma file: ${notes.what}, free`;
-  const description = `A free Figma file of ${notes.what} (${list(pages.map((p) => p.name))}), copied from ${notes.host} as editable layers.`;
+  // A page tuned by hand for search keeps its own title, description and heading.
+  const title = notes.title ?? `${notes.name} Figma file: ${notes.what}, free`;
+  const description = notes.description ?? `A free Figma file of ${notes.what} (${list(pages.map((p) => p.name))}), copied from ${notes.host} as editable layers.`;
   const faq = [
     [`Is this the official ${notes.name} Figma file?`, `No. We copied ${notes.name}'s public pages with Lofting, and ${notes.owner} had no part in it.`],
     ['Is the file free?', 'Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.'],
@@ -66,7 +67,7 @@ ${JSON.stringify(ld)}
 <body class="home">
 <header><img src="../../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
-  <h1>${esc(notes.name)} Figma file, free</h1>
+  <h1>${esc(notes.h1 ?? `${notes.name} Figma file, free`)}</h1>
   <p>${notes.intro}</p>
   <p><a class="button" href="${community}">Open the file in Figma</a></p>
 

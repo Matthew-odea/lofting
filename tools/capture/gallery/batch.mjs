@@ -41,7 +41,9 @@ for (const slug of slugs) {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir);
     for (const p of site.pages) for (const ext of ['png', 'figma.png']) symlinkSync(`../${slug}-${p.slug}.${ext}`, `${dir}/${slug}-${p.slug}.${ext}`);
-    console.log(py('diff.py', dir).trim());
+    const diff = py('diff.py', dir).trim();
+    writeFileSync(`${dir}/diff.txt`, diff + '\n'); // for writing the notes
+    console.log(diff);
   } else if (step === 'publish') {
     if (!existsSync(`${here}gallery/pages/${slug}.json`)) { console.log(slug, 'has no notes yet, skipped'); continue; }
     py('gallery/images.py', slug);
