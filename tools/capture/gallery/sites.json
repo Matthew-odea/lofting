@@ -67,7 +67,10 @@
     "name": "Advanced profile",
     "url": "https://preview.pro.ant.design/profile/advanced"
    }
-  ]
+  ],
+  "fonts": {
+   "Alibaba Sans": "Noto Sans SC"
+  }
  },
  {
   "slug": "arco-design-pro",

@@ -77,13 +77,19 @@ with cdp.Tab(TAB, timeout=300) as t:
           const still=figma.root.findAll(x=>Object.keys(x.boundVariables||{}).length);
           return 'detached '+n+', nodes still bound: '+still.length+' ('+still.filter(x=>x.type==='TEXT'&&x.hasMissingFont).length+' in a missing font)'})()"""))
     elif cmd == 'font':
-        # Text in a font Figma lacks can't be edited at all, detach included: put the page's own fallback in its place.
-        print(t.js(f"""(async()=>{{await figma.loadAllPagesAsync();const [from,to]={json.dumps(args)};let n=0;
+        # Text in a font Figma lacks can't be edited range by range, detach included, but the whole text's font can be
+        # set: so each run's style is noted, the text set to the new family, then each run's style put back.
+        #   font "Alibaba Sans=Noto Sans SC" "SFMono-Regular=Roboto Mono" ...
+        swaps = dict(a.split('=', 1) for a in args)
+        print(t.js(f"""(async()=>{{await figma.loadAllPagesAsync();const swaps={json.dumps(swaps)};let n=0,skipped=0;
+          const fonts=await figma.listAvailableFontsAsync();const key=(x)=>x.toLowerCase().replace(/[ _-]/g,'');
+          const styleIn=(family,style)=>{{const have=fonts.filter(f=>f.fontName.family===family).map(f=>f.fontName.style);
+            return have.find(h=>key(h)===key(style))??have.find(h=>key(h)==='regular')??have[0]}};
           for(const node of figma.root.findAll(x=>x.type==='TEXT'&&x.hasMissingFont)){{
-            for(const s of node.getStyledTextSegments(['fontName'])){{
-              if(s.fontName.family!==from)continue;
-              const f={{family:to,style:s.fontName.style}};await figma.loadFontAsync(f);node.setRangeFontName(s.start,s.end,f);n++}}
-          }}
-          return 'swapped '+n+' runs'}})()"""))
+            const segs=node.getStyledTextSegments(['fontName']).map(s=>{{const to=swaps[s.fontName.family];
+              return {{...s,font:to?{{family:to,style:styleIn(to,s.fontName.style)}}:s.fontName,missing:!to}}}});
+            try{{for(const s of segs)await figma.loadFontAsync(s.font)}}catch(e){{skipped++;continue}}
+            node.fontName=segs[0].font;for(const s of segs)node.setRangeFontName(s.start,s.end,s.font);n++}}
+          return 'swapped the fonts of '+n+' texts, '+skipped+' left (another missing font in them)'}})()"""))
     else:
         sys.exit(f'unknown command {cmd}')
