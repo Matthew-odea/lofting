@@ -68,7 +68,7 @@ ${JSON.stringify(ld)}
   <p><a class="button" href="${community}">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has ${pages.length === 1 ? 'one frame' : `${count(pages.length)} frames, side by side`} inside one frame named "${esc(site.title)}". ${pages.length === 1 ? 'It is' : 'Each is'} 1,440 pixels wide, the width the pages were copied at.</p>
+  <p>The file has ${pages.length === 1 ? 'one frame' : `${count(pages.length)} frames, side by side`} inside one frame named "${esc(site.title)}". ${pages.length === 1 ? 'It is' : 'Each is'} 1,440 pixels wide, the width we copied them at.</p>
   <ul class="pages">
 ${pages.map((p) => `    <li><a href="${esc(p.url)}">${esc(p.name)}</a>, ${n(p.height)} pixels tall</li>`).join('\n')}
   </ul>
@@ -78,7 +78,7 @@ ${figures}
   <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on ${notes.date}, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a new Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed.${notes.how ? ` ${notes.how}` : ''}</p>
+  <p>We copied each page on ${notes.date}, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed.${notes.how ? ` ${notes.how}` : ''}</p>
 
   <h2>What came out differently</h2>
 ${notes.faults.map((f) => `  <p>${f}</p>`).join('\n')}

@@ -2,6 +2,7 @@
 # browser's own dialogs, since Figma has no API for it. Publishing too often gets refused, so keep 10 minutes or more
 # between two (gallery/batch.mjs waits).
 #   python3 gallery/publish.py new <desc.txt> <cover.jpg> <carousel.jpg...>   first publish; prints the Community link
+#   python3 gallery/publish.py show                       print the Community description now live, and close the dialog
 #   python3 gallery/publish.py update [<desc.txt>] [<cover.jpg> <carousel.jpg...>]
 #                                                         publish the file's changes; a new description or new pictures
 #                                                         replace the old ones, otherwise they stay
@@ -63,6 +64,12 @@ with cdp.Tab(TAB, timeout=120) as t:
         cdp.op_click(t, [mark(t, "[...document.querySelectorAll('[role=option],[role=menuitem],[role=menuitemradio]')].find(e=>e.innerText.trim()==='Website templates')", 'optwt')]); time.sleep(1)
         dialog_button(t, 'Next', 'nx1'); time.sleep(3)
         pictures(t, args[1], args[2:])
+    elif cmd == 'show':
+        cdp.op_clicktext(t, ['Update Community file']); time.sleep(3)
+        cdp.op_clicktext(t, ['Publish update…']); time.sleep(5)
+        print(t.js("[...document.querySelectorAll('[contenteditable=true]')].find(e=>e.offsetParent&&e.closest('[role=dialog]')).innerText.replace(/\\n{2,}/g,'\\n\\n').trim()"))
+        for _ in range(3): cdp.op_press(t, ['Escape']); time.sleep(0.6)
+        sys.exit(0)
     elif cmd == 'update':
         cdp.op_clicktext(t, ['Update Community file']); time.sleep(3)
         cdp.op_clicktext(t, ['Publish update…']); time.sleep(5)
