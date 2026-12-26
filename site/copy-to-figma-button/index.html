@@ -94,14 +94,18 @@ export function Example({ id, children }) {
 
   <section class="faq">
     <h2>Questions</h2>
-    <h3>Do my readers need the Lofting extension?</h3>
-    <p>No. The button runs on your page, in the reader's browser. They click it and paste into Figma, in the browser or the desktop app.</p>
-    <h3>Does it work with React, Vue or Svelte?</h3>
-    <p>Yes. The button is a custom element, <code>&lt;lofting-copy&gt;</code>, so it works in any framework or in plain HTML. Import the <a href="https://www.npmjs.com/package/lofting-button">lofting-button</a> package once and use the element wherever an example is.</p>
-    <h3>Does the button send my examples anywhere?</h3>
-    <p>No. The copy is made in the reader's browser and goes to their clipboard. The button sends nothing to Lofting and counts nothing.</p>
-    <h3>What does it cost?</h3>
-    <p>Nothing. It's MIT licensed, the same as the Lofting extension, and the code is <a href="https://github.com/Matthew-odea/lofting/tree/main/tools/button">on GitHub</a>.</p>
+    <details open><summary><h3>Do my readers need the Lofting extension?</h3></summary>
+      <p>No. The button runs on your page, in the reader's browser. They click it and paste into Figma, in the browser or the desktop app.</p>
+    </details>
+    <details><summary><h3>Does it work with React, Vue or Svelte?</h3></summary>
+      <p>Yes. The button is a custom element, <code>&lt;lofting-copy&gt;</code>, so it works in any framework or in plain HTML. Import the <a href="https://www.npmjs.com/package/lofting-button">lofting-button</a> package once and use the element wherever an example is.</p>
+    </details>
+    <details><summary><h3>Does the button send my examples anywhere?</h3></summary>
+      <p>No. The copy is made in the reader's browser and goes to their clipboard. The button sends nothing to Lofting and counts nothing.</p>
+    </details>
+    <details><summary><h3>What does it cost?</h3></summary>
+      <p>Nothing. It's MIT licensed, the same as the Lofting extension, and the code is <a href="https://github.com/Matthew-odea/lofting/tree/main/tools/button">on GitHub</a>.</p>
+    </details>
   </section>
 
   <p class="note">To copy whole pages or sites from any website, use the <a href="/">Lofting extension</a> instead. Lofting isn't affiliated with Figma.</p>

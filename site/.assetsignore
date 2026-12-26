@@ -11,3 +11,4 @@ counts.sql
 check.mjs
 llms-full.mjs
 indexnow.mjs
+faq.mjs

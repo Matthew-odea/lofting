@@ -63,16 +63,21 @@
 
   <section class="faq">
     <h2>Questions</h2>
-    <h3>Can I convert a Next.js app to Figma?</h3>
-    <p>Not with Next.js itself, which has no Figma export. Lofting copies a page of the running app into Figma as editable layers, from the browser or the command line, on localhost or a deployed site.</p>
-    <h3>Does it work on localhost?</h3>
-    <p>Yes. Open <code>http://localhost:3000</code> and click the Lofting button, or run <code>npx lofting http://localhost:3000</code>.</p>
-    <h3>Can it copy a protected Vercel preview?</h3>
-    <p>With the browser extension, yes, if you can open the preview in that browser. The command line and the MCP server use a browser without your logins, so give them a public address or localhost.</p>
-    <h3>Will my React components become Figma components?</h3>
-    <p>No. You get frames, text, images and vectors. Layers are named after the shadcn/ui and MUI components Lofting recognises, and they paste as your library's components when the names match.</p>
-    <h3>Is it free?</h3>
-    <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+    <details open><summary><h3>Can I convert a Next.js app to Figma?</h3></summary>
+      <p>Not with Next.js itself, which has no Figma export. Lofting copies a page of the running app into Figma as editable layers, from the browser or the command line, on localhost or a deployed site.</p>
+    </details>
+    <details><summary><h3>Does it work on localhost?</h3></summary>
+      <p>Yes. Open <code>http://localhost:3000</code> and click the Lofting button, or run <code>npx lofting http://localhost:3000</code>.</p>
+    </details>
+    <details><summary><h3>Can it copy a protected Vercel preview?</h3></summary>
+      <p>With the browser extension, yes, if you can open the preview in that browser. The command line and the MCP server use a browser without your logins, so give them a public address or localhost.</p>
+    </details>
+    <details><summary><h3>Will my React components become Figma components?</h3></summary>
+      <p>No. You get frames, text, images and vectors. Layers are named after the shadcn/ui and MUI components Lofting recognises, and they paste as your library's components when the names match.</p>
+    </details>
+    <details><summary><h3>Is it free?</h3></summary>
+      <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+    </details>
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>

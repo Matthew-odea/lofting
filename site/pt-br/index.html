@@ -117,24 +117,33 @@
 
   <section class="faq" id="questions">
     <h2>Perguntas</h2>
-    <h3>Como copiar um site para o Figma?</h3>
-    <p>Adicione o Lofting ao navegador, abra a página e clique no botão do Lofting na barra de ferramentas. Quando aparecer "Copied" (copiado), cole em qualquer arquivo do Figma com Cmd+V, ou Ctrl+V no Windows. A página inteira chega como frames, texto editável, imagens e ícones. O <a href="/pt-br/copy-website-to-figma/">passo a passo</a> mostra tudo com imagens.</p>
-    <h3>É um conversor de HTML para Figma gratuito?</h3>
-    <p>Sim. O Lofting é grátis, sem limite de páginas e sem conta para criar.</p>
-    <h3>Preciso de um plugin do Figma?</h3>
-    <p>Não. A cópia passa pela área de transferência, então você cola como qualquer outra coisa. Funciona no app desktop do Figma e no Figma pelo navegador.</p>
-    <h3>Dá para copiar uma página em que estou logado?</h3>
-    <p>Dá. O Lofting copia a página do jeito que o seu navegador mostra, então páginas que pedem login e sites rodando no seu próprio computador também funcionam. A página nunca sai do seu computador.</p>
-    <h3>O Lofting cola os componentes do meu design system?</h3>
-    <p>Se a sua biblioteca do Figma tem componentes com os mesmos nomes dos da página, como o Button do MUI, eles são colados como instâncias dos seus, com variantes e texto. No app desktop do Figma, isso precisa de um pequeno programa auxiliar, que por enquanto é só para Mac.</p>
-    <h3>Funciona no Firefox e no Safari?</h3>
-    <p>Funciona no Chrome e no Firefox. No Firefox, um painel com rolagem própria é cortado onde termina na tela. O Safari não é suportado.</p>
-    <h3>Dá para copiar um site inteiro?</h3>
-    <p>Dá. Clique com o botão direito no botão do Lofting e escolha "Copy the whole site" (copiar o site inteiro), ou aceite quando ele oferecer, depois que você copiar uma segunda página do mesmo site. Ele mostra as páginas do site, uma de cada tipo, com prévia e quanto tempo cada uma vai levar. As que você escolher são coladas lado a lado, um frame para cada.</p>
-    <h3>Dá para usar pela linha de comando ou por um assistente de IA?</h3>
-    <p>Dá. <code>npx lofting &lt;url&gt;</code> copia uma página para a área de transferência, e <code>npx lofting mcp</code> deixa o Claude, o Cursor ou outra ferramenta de IA fazer isso por você. Precisa de Node.js e do Google Chrome, e não copia páginas que pedem login. A <a href="/features/#cli">página de recursos</a> (em inglês) mostra como configurar. Está <a href="https://www.npmjs.com/package/lofting">no npm</a>, e o código está <a href="https://github.com/Matthew-odea/lofting">no GitHub</a>.</p>
-    <h3>Qual a diferença para o html.to.design ou a extensão do próprio Figma?</h3>
-    <p>O Lofting funciona também no Firefox, é grátis sem limite e pode usar os componentes da sua biblioteca. O html.to.design importa uma página direto de um link e aplica seus estilos locais de texto e cor, o que o Lofting não faz. A <a href="#compare">comparação</a> acima tem o resto, e tem uma <a href="/pt-br/html-to-design-alternative/">análise mais de perto do html.to.design</a>.</p>
+    <details open><summary><h3>Como copiar um site para o Figma?</h3></summary>
+      <p>Adicione o Lofting ao navegador, abra a página e clique no botão do Lofting na barra de ferramentas. Quando aparecer "Copied" (copiado), cole em qualquer arquivo do Figma com Cmd+V, ou Ctrl+V no Windows. A página inteira chega como frames, texto editável, imagens e ícones. O <a href="/pt-br/copy-website-to-figma/">passo a passo</a> mostra tudo com imagens.</p>
+    </details>
+    <details><summary><h3>É um conversor de HTML para Figma gratuito?</h3></summary>
+      <p>Sim. O Lofting é grátis, sem limite de páginas e sem conta para criar.</p>
+    </details>
+    <details><summary><h3>Preciso de um plugin do Figma?</h3></summary>
+      <p>Não. A cópia passa pela área de transferência, então você cola como qualquer outra coisa. Funciona no app desktop do Figma e no Figma pelo navegador.</p>
+    </details>
+    <details><summary><h3>Dá para copiar uma página em que estou logado?</h3></summary>
+      <p>Dá. O Lofting copia a página do jeito que o seu navegador mostra, então páginas que pedem login e sites rodando no seu próprio computador também funcionam. A página nunca sai do seu computador.</p>
+    </details>
+    <details><summary><h3>O Lofting cola os componentes do meu design system?</h3></summary>
+      <p>Se a sua biblioteca do Figma tem componentes com os mesmos nomes dos da página, como o Button do MUI, eles são colados como instâncias dos seus, com variantes e texto. No app desktop do Figma, isso precisa de um pequeno programa auxiliar, que por enquanto é só para Mac.</p>
+    </details>
+    <details><summary><h3>Funciona no Firefox e no Safari?</h3></summary>
+      <p>Funciona no Chrome e no Firefox. No Firefox, um painel com rolagem própria é cortado onde termina na tela. O Safari não é suportado.</p>
+    </details>
+    <details><summary><h3>Dá para copiar um site inteiro?</h3></summary>
+      <p>Dá. Clique com o botão direito no botão do Lofting e escolha "Copy the whole site" (copiar o site inteiro), ou aceite quando ele oferecer, depois que você copiar uma segunda página do mesmo site. Ele mostra as páginas do site, uma de cada tipo, com prévia e quanto tempo cada uma vai levar. As que você escolher são coladas lado a lado, um frame para cada.</p>
+    </details>
+    <details><summary><h3>Dá para usar pela linha de comando ou por um assistente de IA?</h3></summary>
+      <p>Dá. <code>npx lofting &lt;url&gt;</code> copia uma página para a área de transferência, e <code>npx lofting mcp</code> deixa o Claude, o Cursor ou outra ferramenta de IA fazer isso por você. Precisa de Node.js e do Google Chrome, e não copia páginas que pedem login. A <a href="/features/#cli">página de recursos</a> (em inglês) mostra como configurar. Está <a href="https://www.npmjs.com/package/lofting">no npm</a>, e o código está <a href="https://github.com/Matthew-odea/lofting">no GitHub</a>.</p>
+    </details>
+    <details><summary><h3>Qual a diferença para o html.to.design ou a extensão do próprio Figma?</h3></summary>
+      <p>O Lofting funciona também no Firefox, é grátis sem limite e pode usar os componentes da sua biblioteca. O html.to.design importa uma página direto de um link e aplica seus estilos locais de texto e cor, o que o Lofting não faz. A <a href="#compare">comparação</a> acima tem o resto, e tem uma <a href="/pt-br/html-to-design-alternative/">análise mais de perto do html.to.design</a>.</p>
+    </details>
   </section>
 
   <section class="block yellow closing">

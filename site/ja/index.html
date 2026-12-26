@@ -117,24 +117,33 @@
 
   <section class="faq" id="questions">
     <h2>よくある質問</h2>
-    <h3>ウェブサイトをFigmaに取り込むには？</h3>
-    <p>ブラウザにLoftingを追加し、ページを開いてツールバーのLoftingボタンを押します。「Copied」と出たら、どのFigmaファイルでもCmd+V（WindowsはCtrl+V）で貼り付けます。ページ全体が、フレーム、編集できるテキスト、画像、アイコンとして入ります。</p>
-    <h3>HTMLをFigmaに変換するツールとして無料で使えますか？</h3>
-    <p>はい。Loftingは無料です。ページ数の制限もなく、アカウント登録もいりません。</p>
-    <h3>Figmaのプラグインは必要ですか？</h3>
-    <p>いりません。コピーはクリップボード経由なので、ほかのものと同じように貼り付けるだけです。Figmaのデスクトップアプリでもブラウザ版でも使えます。</p>
-    <h3>ログインが必要なページもコピーできますか？</h3>
-    <p>できます。ブラウザに表示されているとおりにコピーするので、ログインが必要なページも、自分のパソコンで動かしているサイトも大丈夫です。ページがパソコンの外に出ることはありません。</p>
-    <h3>デザインシステムのコンポーネントで貼り付けられますか？</h3>
-    <p>MUIのButtonのように、ページと同じ名前のコンポーネントがFigmaのライブラリにあれば、そのインスタンスとして貼り付けられます。バリアントもテキストもそのままです。Figmaのデスクトップアプリでは小さな補助アプリが必要で、今のところMac版だけです。</p>
-    <h3>FirefoxやSafariでも使えますか？</h3>
-    <p>ChromeとFirefoxで使えます。Firefoxでは、ページの中でスクロールするパネルが画面に見えている所で切れます。Safariには対応していません。</p>
-    <h3>サイト全体をコピーできますか？</h3>
-    <p>できます。Loftingボタンを右クリックして「Copy the whole site」（サイト全体をコピー）を選ぶか、同じサイトで2ページ目をコピーしたときに出る提案で「はい」を選びます。サイトのページが種類ごとに1つずつ、プレビューとかかる時間つきで表示されます。選んだページは1ページ1フレームで横に並んで貼り付けられます。</p>
-    <h3>コマンドラインやAIアシスタントから使えますか？</h3>
-    <p>使えます。<code>npx lofting &lt;url&gt;</code>でページをクリップボードにコピーでき、<code>npx lofting mcp</code>を使えばClaudeやCursorなどのAIツールに任せられます。Node.jsとGoogle Chromeが必要で、ログインが必要なページはコピーできません。設定方法は<a href="/features/#cli">機能のページ</a>（英語）にあります。<a href="https://www.npmjs.com/package/lofting">npm</a>で公開していて、コードは<a href="https://github.com/Matthew-odea/lofting">GitHub</a>にあります。</p>
-    <h3>html.to.designやFigma純正の拡張機能とは何が違いますか？</h3>
-    <p>LoftingはFirefoxでも使えて、回数制限なしで無料、ライブラリのコンポーネントも使えます。html.to.designはURLから直接ページをインポートでき、ローカルのテキストスタイルやカラースタイルも適用できます。これはLoftingにはできません。ほかの点は上の<a href="#compare">比較表</a>に、詳しくは<a href="/ja/html-to-design-alternative/">html.to.designとの比較</a>にまとめています。</p>
+    <details open><summary><h3>ウェブサイトをFigmaに取り込むには？</h3></summary>
+      <p>ブラウザにLoftingを追加し、ページを開いてツールバーのLoftingボタンを押します。「Copied」と出たら、どのFigmaファイルでもCmd+V（WindowsはCtrl+V）で貼り付けます。ページ全体が、フレーム、編集できるテキスト、画像、アイコンとして入ります。</p>
+    </details>
+    <details><summary><h3>HTMLをFigmaに変換するツールとして無料で使えますか？</h3></summary>
+      <p>はい。Loftingは無料です。ページ数の制限もなく、アカウント登録もいりません。</p>
+    </details>
+    <details><summary><h3>Figmaのプラグインは必要ですか？</h3></summary>
+      <p>いりません。コピーはクリップボード経由なので、ほかのものと同じように貼り付けるだけです。Figmaのデスクトップアプリでもブラウザ版でも使えます。</p>
+    </details>
+    <details><summary><h3>ログインが必要なページもコピーできますか？</h3></summary>
+      <p>できます。ブラウザに表示されているとおりにコピーするので、ログインが必要なページも、自分のパソコンで動かしているサイトも大丈夫です。ページがパソコンの外に出ることはありません。</p>
+    </details>
+    <details><summary><h3>デザインシステムのコンポーネントで貼り付けられますか？</h3></summary>
+      <p>MUIのButtonのように、ページと同じ名前のコンポーネントがFigmaのライブラリにあれば、そのインスタンスとして貼り付けられます。バリアントもテキストもそのままです。Figmaのデスクトップアプリでは小さな補助アプリが必要で、今のところMac版だけです。</p>
+    </details>
+    <details><summary><h3>FirefoxやSafariでも使えますか？</h3></summary>
+      <p>ChromeとFirefoxで使えます。Firefoxでは、ページの中でスクロールするパネルが画面に見えている所で切れます。Safariには対応していません。</p>
+    </details>
+    <details><summary><h3>サイト全体をコピーできますか？</h3></summary>
+      <p>できます。Loftingボタンを右クリックして「Copy the whole site」（サイト全体をコピー）を選ぶか、同じサイトで2ページ目をコピーしたときに出る提案で「はい」を選びます。サイトのページが種類ごとに1つずつ、プレビューとかかる時間つきで表示されます。選んだページは1ページ1フレームで横に並んで貼り付けられます。</p>
+    </details>
+    <details><summary><h3>コマンドラインやAIアシスタントから使えますか？</h3></summary>
+      <p>使えます。<code>npx lofting &lt;url&gt;</code>でページをクリップボードにコピーでき、<code>npx lofting mcp</code>を使えばClaudeやCursorなどのAIツールに任せられます。Node.jsとGoogle Chromeが必要で、ログインが必要なページはコピーできません。設定方法は<a href="/features/#cli">機能のページ</a>（英語）にあります。<a href="https://www.npmjs.com/package/lofting">npm</a>で公開していて、コードは<a href="https://github.com/Matthew-odea/lofting">GitHub</a>にあります。</p>
+    </details>
+    <details><summary><h3>html.to.designやFigma純正の拡張機能とは何が違いますか？</h3></summary>
+      <p>LoftingはFirefoxでも使えて、回数制限なしで無料、ライブラリのコンポーネントも使えます。html.to.designはURLから直接ページをインポートでき、ローカルのテキストスタイルやカラースタイルも適用できます。これはLoftingにはできません。ほかの点は上の<a href="#compare">比較表</a>に、詳しくは<a href="/ja/html-to-design-alternative/">html.to.designとの比較</a>にまとめています。</p>
+    </details>
   </section>
 
   <section class="block yellow closing">
