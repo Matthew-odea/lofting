@@ -97,7 +97,7 @@ for (const [path, page] of pages) {
 // Internal links and anchors resolve.
 for (const [path, page] of pages) {
   for (const link of page.links) {
-    if (/^(https?:|mailto:|data:|javascript:)/.test(link) && !link.startsWith(site)) continue;
+    if (/^(https?:|mailto:|data:|javascript:|cursor:)/.test(link) && !link.startsWith(site)) continue;
     const [target, hash] = (link.startsWith(site) ? link.slice(site.length) || '/' : link).split('#');
     const abs = target === '' ? path : target.startsWith('/') ? target : resolve(dirname(path + 'x'), target) + (target.endsWith('/') ? '/' : '');
     if (redirects.has(abs.split('?')[0]) || built.has(abs.split('?')[0])) continue;

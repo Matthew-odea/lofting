@@ -25,6 +25,9 @@ Facts, as of December 2026:
 - [HTML to Figma](https://lofting.dev/html-to-figma/): the three ways to run it (extension, terminal, AI assistant)
 - [HTML to Figma in Firefox](https://lofting.dev/html-to-figma-firefox/): the Firefox add-on and what differs from Chrome
 - [Localhost to Figma](https://lofting.dev/localhost-to-figma/): copying a page from a dev server or behind a login
+- [URL to Figma](https://lofting.dev/url-to-figma/): copying a page or a whole site from its address with npx lofting, and other tools that do it
+- [Claude Code to Figma](https://lofting.dev/claude-code-to-figma/): the Claude Code plugin and MCP server, a real run, and how it compares with Figma's code to canvas
+- [Cursor to Figma](https://lofting.dev/cursor-to-figma/): adding the MCP server to Cursor (now Grok Build) with mcp.json, and copying at phone width
 - [Storybook to Figma](https://lofting.dev/storybook-to-figma/): the lofting-storybook addon
 - [Copy to Figma button](https://lofting.dev/copy-to-figma-button/): the lofting-button web component for component library docs
 - [Privacy policy](https://lofting.dev/privacy/)
