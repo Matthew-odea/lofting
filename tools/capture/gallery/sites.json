@@ -102,7 +102,12 @@
     "name": "Profile",
     "url": "https://vue-pro.arco.design/profile/basic"
    }
-  ]
+  ],
+  "storage": {
+   "token": "12345",
+   "userRole": "admin",
+   "arco-locale": "en-US"
+  }
  },
  {
   "slug": "bootstrap-examples",

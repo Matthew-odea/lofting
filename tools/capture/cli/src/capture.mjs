@@ -1,12 +1,13 @@
 // A page, or a whole site, as the snapshot the extension copies (snapshot.mjs, Figma's own page-capture format), taken in
 // a headless Chrome. The page side is the extension's own (extension/tab.mjs, bundled to dist/page.js by build.mjs), run
 // in the order extension/worker.js runs it; this file does what the worker does there, with Playwright in its place.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright-core';
 import { fromSitemaps, host, merge, pick, settle } from '../../pages.mjs';
 
-const PAGE_SCRIPT = readFileSync(new URL('./page.js', import.meta.url), 'utf8');
+// Beside the bundle in dist; run from src (the gallery's copy.mjs imports this file), it's dist's.
+const PAGE_SCRIPT = readFileSync(existsSync(new URL('./page.js', import.meta.url)) ? new URL('./page.js', import.meta.url) : new URL('../dist/page.js', import.meta.url), 'utf8');
 const HEIGHT = 900;
 // A headless browser draws the whole viewport, so a panel taller than this is cut off rather than run it out of memory.
 const MAX_HEIGHT = 20000;

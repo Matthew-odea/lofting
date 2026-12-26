@@ -21,6 +21,8 @@ const height = (file) => readFileSync(file).readUInt32BE(20);
 const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
 export function render(site, notes) {
+  // Only pages already on the site: a related file from a batch not yet published would be a broken link.
+  notes = { ...notes, related: notes.related?.filter((r) => existsSync(`${siteDir}figma-files/${r}/index.html`)) };
   const url = `https://lofting.dev/figma-files/${site.slug}/`;
   const community = `https://www.figma.com/community/file/${site.community}`;
   const pages = site.pages.map((p) => ({ ...p, height: height(`${here}out/gallery/${site.slug}-${p.slug}.figma.png`) }));

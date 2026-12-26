@@ -16,8 +16,10 @@ const pressure = () => +execFileSync('sysctl', ['-n', 'kern.memorystatus_vm_pres
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // A screenshot in a window as tall as the page (to 16,000px), as the copy lays the page out at its full height.
-async function shot(browser, url, file) {
+const remember = (storage) => storage && ((s) => Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)));
+async function shot(browser, url, file, storage) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  if (storage) await page.addInitScript(remember(storage), storage);
   try {
     await page.goto(url, { waitUntil: 'load', timeout: 60000 });
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
@@ -39,6 +41,18 @@ async function shot(browser, url, file) {
   }
 }
 
+async function copyWith(storage, url, file) {
+  const { openBrowser, newContext, capturePage } = await import('../cli/src/capture.mjs');
+  const own = await openBrowser();
+  try {
+    const context = await newContext(own);
+    await context.addInitScript(remember(storage), storage);
+    writeFileSync(file, (await capturePage(context, url)).html);
+  } finally {
+    await own.close();
+  }
+}
+
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
   for (const arg of process.argv.slice(2)) {
@@ -47,8 +61,10 @@ try {
     for (const p of site.pages.filter((p) => !only || p.slug === only)) {
       while (pressure() >= 4) await wait(20000);
       const base = `${out}/${slug}-${p.slug}`;
-      await shot(browser, p.url, `${base}.png`);
-      const copy = () => execFileSync('node', [`${here}cli/dist/lofting.mjs`, p.url, '--out', `${base}.html`], { env: { ...process.env, LOFTING_NO_COUNT: '1' }, stdio: ['ignore', 'ignore', 'inherit'], timeout: 180000 });
+      await shot(browser, p.url, `${base}.png`, site.storage);
+      // A demo behind its own sign-in (Arco Design Pro's, with the details filled in): what signing in leaves in
+      // localStorage ("storage" in sites.json), set before the page loads, in the command line's own capture.
+      const copy = site.storage ? () => copyWith(site.storage, p.url, `${base}.html`) : () => execFileSync('node', [`${here}cli/dist/lofting.mjs`, p.url, '--out', `${base}.html`], { env: { ...process.env, LOFTING_NO_COUNT: '1' }, stdio: ['ignore', 'ignore', 'inherit'], timeout: 180000 });
       try {
         copy();
       } catch {

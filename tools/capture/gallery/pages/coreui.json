@@ -1,0 +1,48 @@
+{
+ "name": "CoreUI",
+ "what": "six free admin template pages",
+ "host": "coreui.io",
+ "owner": "CoreUI",
+ "intro": "This Figma file has six pages of the CoreUI free Bootstrap admin template, copied from coreui.io with Lofting. The template puts white content cards on a light grey page beside a dark sidebar. On the component pages each demo sits in its own card with Preview and Code tabs.",
+ "date": "26 December 2026",
+ "how": "We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter.",
+ "figures": [
+  {
+   "page": "buttons",
+   "y": 360,
+   "alt": "The Buttons page: the sidebar, solid buttons in each colour in their normal, active and disabled states, the same buttons with icons, and the start of the Button tags section.",
+   "figmaAlt": "The same part of the page in the Figma file. The sidebar icons and the icons inside the buttons are missing, and under Button tags the Input, Submit and Reset buttons are empty."
+  },
+  {
+   "page": "charts",
+   "y": 100,
+   "alt": "The Charts page: line, bar, doughnut and radar charts, each in a card with Preview and Code tabs.",
+   "figmaAlt": "The same part of the page in the Figma file. The line and bar charts draw random data on each visit, so their lines and bars differ. The doughnut and radar charts match."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.8%. The Login page is the closest, at 0.3%. For the Cards page, 1%, we compared the top 16,000 of its 16,601 pixels.",
+  "On the Cards, Buttons and Form controls pages the icons are missing: the CoreUI logo, the sidebar icons, the icons at the right of the header, the icons on the Preview and Code tabs, and the icons inside the \"Buttons with icons\" examples. The Dashboard and Charts pages keep theirs.",
+  "The blue banner at the top of the Cards, Buttons and Form controls pages has double the line spacing in Figma, so its last line runs over the banner's bottom edge.",
+  "Where a sentence has a bit of code in it, such as <code>.form-control-lg</code>, the code starts a new line in Figma. That makes some paragraphs taller than their space, and their last line overlaps the Preview tab below, on the Buttons, Cards and Form controls pages.",
+  "Under Button tags on the Buttons page, the Input, Submit and Reset buttons are empty. Link and Button keep their labels.",
+  "On the Form controls page the file inputs have lost their \"Choose file\" button and \"No file chosen\" text, and the colour picker is white where the page shows purple.",
+  "The cards under Top border on the Cards page have no coloured top borders in Figma.",
+  "On the page, the Docs and Try CoreUI PRO links sit at the bottom of the sidebar. In Figma they are right under Pages, near the top.",
+  "The traffic chart on the Dashboard and the line and bar charts on the Charts page draw random data on each visit, so their lines and bars differ from the screenshot."
+ ],
+ "licence": "The CoreUI free admin template is MIT licensed (<a href=\"https://github.com/coreui/coreui-free-bootstrap-admin-template/blob/main/LICENSE\">licence</a>).",
+ "faq": [
+  [
+   "Can I edit the charts?",
+   "Not their data. Each chart, with its axes and legend, is a picture of what the page drew, so you can resize or replace it but can't change its bars or lines. The card around it, with its title and its Preview and Code tabs, is editable layers."
+  ]
+ ],
+ "related": [
+  "adminlte",
+  "tabler"
+ ],
+ "title": "CoreUI Figma file: six free admin template pages",
+ "description": "A free Figma file of six pages of the CoreUI free Bootstrap admin template (dashboard, cards, buttons, forms, charts, login), copied as editable layers.",
+ "h1": "CoreUI Figma file, free"
+}
