@@ -28,7 +28,7 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: v
 
 /* The opening: centred, and on the home page the full width of the window, for the pieces at its edges. */
 .hero { text-align: center; padding: 40px 0 24px; }
-.hero h1 { font-size: clamp(40px, 5.4vw, 84px); margin: 12px 0 26px; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 84px); margin: 12px 0 clamp(30px, 2.6vw, 38px); }
 .hero p { font-size: clamp(19px, 3vw, 22px); max-width: 620px; margin: 0 auto; text-wrap: balance; }
 .hero .note { font-size: 14px; margin-bottom: 14px; }
 .button { display: inline-block; margin-top: 28px; padding: 12px 22px; background: var(--button); color: var(--button-fg); font-weight: 600; border: 2px solid var(--button-fg); border-radius: 8px; box-shadow: 0 4px 0 var(--button-fg); }
@@ -288,8 +288,8 @@ main:has(.proof) .faq details { margin-top: 20px; } main:has(.proof) .faq summar
 .sel i + i { border: 0; } .sel i + i::before, .sel i + i::after { top: auto; bottom: -6px; }
 .sel b { position: absolute; bottom: calc(100% + 9px); font: 600 13px/1.4 "IBM Plex Sans", sans-serif; color: var(--accent); white-space: nowrap; }
 .sel em { position: absolute; top: calc(100% + 12px); left: 40%; font: 600 12px/1 "IBM Plex Sans", sans-serif; padding: 4px 6px; background: var(--accent); color: #fff; border-radius: 3px; white-space: nowrap; }
-.sel.left { left: -70px; top: 194px; width: clamp(230px, 21vw, 400px); } .sel.left b { right: -4px; }
-.sel.right { right: -76px; top: 196px; width: clamp(240px, 19.5vw, 330px); } .sel.right b { left: -4px; }
+.sel.left { left: -70px; top: 204px; width: clamp(230px, 21vw, 400px); } .sel.left b { right: -4px; }
+.sel.right { right: -76px; top: 206px; width: clamp(240px, 19.5vw, 330px); } .sel.right b { left: -4px; }
 @media (min-width: 1200px) { .sel { display: block; } }
 
 /* The shots on a coloured canvas at the top of comparison pages, and the home page's closing band. */
