@@ -1,0 +1,42 @@
+{
+ "name": "daisyUI",
+ "what": "components and theme demo",
+ "host": "daisyui.com",
+ "owner": "daisyUI",
+ "intro": "This Figma file has two pages from daisyUI, the Tailwind CSS component library, copied from daisyui.com with Lofting. The theme generator page has the most in it, with cards, charts, forms and buttons in one theme.",
+ "date": "26 December 2026",
+ "how": "We first copied these pages on 19 December 2026 and deleted the ads beside the components list by hand. On 26 December we copied them again with a newer converter, hiding the ads before the copy, so nothing needed deleting.",
+ "figures": [
+  {
+   "page": "theme-generator",
+   "y": 0,
+   "alt": "The theme generator: the theme list and a demo of cards, charts and forms.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "all-components",
+   "y": 0,
+   "alt": "The components page: a preview card for each daisyUI component.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "The two frames differ from the live pages by 0.3% (the components list) and 1.1% (the theme generator).",
+  "daisyUI's class names, such as \"btn\" and \"card\", match Bootstrap's, so those layers are named \"Button\" and \"Card\".",
+  "We left out the daisyUI home page. Its sections slide in as you scroll, so most of the copy was blank space.",
+  "On the theme generator, the ticked checkboxes in the Preview card come out unticked, the price range and border width sliders are missing, and the page score ring is gone, with \"/100\" dropped onto the line below.",
+  "The stars under Nike Shoes are missing, and the clock in the menu bar is an empty black box.",
+  "The theme generator frame is 51 pixels taller than the page."
+ ],
+ "licence": "daisyUI is MIT licensed (<a href=\"https://github.com/saadeghi/daisyui/blob/master/LICENSE\">licence</a>), and the website is in the same repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "flowbite-admin",
+  "tailwind",
+  "shadcn-ui"
+ ],
+ "title": "daisyUI Figma file: components and theme demo, free",
+ "description": "A free Figma file of two daisyUI pages, the list of components and the theme generator's demo, copied from daisyui.com as editable layers.",
+ "h1": "daisyUI Figma file, free"
+}
