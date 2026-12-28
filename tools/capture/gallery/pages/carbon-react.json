@@ -3,40 +3,35 @@
  "what": "four Carbon React component pages",
  "host": "react.carbondesignsystem.com",
  "owner": "IBM",
- "intro": "This Figma file has four pages of Carbon's React component docs, copied from react.carbondesignsystem.com with Lofting. Each frame has Storybook's sidebar, open at that component, beside its docs page, set in IBM Plex Sans as on the site. The demos are editable layers: the sortable data table, the buttons, the tiles and the inline notifications.",
+ "intro": "This Figma file has four pages of Carbon's React component docs, copied from react.carbondesignsystem.com with Lofting: Data table, Button, Tile and Inline notification. Each frame is the whole docs page, set in IBM Plex Sans as on the site, from the first demo down to the prop tables and the feedback section at the foot. The demos are editable layers, among them the sortable data table and its expansion, selection, filtering and batch action variants.",
  "date": "28 December 2026",
- "how": "We first copied these pages on 19 December 2026 and again on 26 December. The first copy left out Storybook's sidebar. For this copy, on 28 December, we used a window as tall as the sidebar, so our screenshots of the live pages are whole pages too.",
+ "how": "We copied each docs page on its own, as Storybook loads it into its preview frame. The copy of 26 December was of the whole Storybook window, sidebar included, and in it the docs panel came out as a single picture, since Lofting draws a page shown inside a frame as a picture. This copy, of 28 December, has no sidebar, and its docs are layers throughout.",
  "figures": [
   {
    "page": "data-table",
    "y": 0,
-   "alt": "The top of the data table page: Storybook's sidebar, open at DataTable, and the sortable table demo.",
+   "alt": "The top of the data table page: the sortable table demo and the start of the table of contents.",
    "figmaAlt": "The same part of the page in the Figma file. It matches the page."
   },
   {
    "page": "inline-notification",
    "y": 0,
-   "alt": "The top of the inline notification page: its table of contents and an error notification demo.",
+   "alt": "The top of the notification page: its table of contents and an error notification demo.",
    "figmaAlt": "The same part of the page in the Figma file. It matches the page."
   }
  ],
  "faults": [
-  "Leaving out the bottom 300 pixels, the frames differ from the live pages by about 0.1%. Over the whole page it's about 1.6%, as at the bottom our screenshots have IBM's cookie notice and the frames have IBM's dark footer bar (Contact IBM, Privacy and the rest), which on the page stays at the bottom of the window.",
-  "The docs panel stops where the frame ends, at the bottom of the sidebar's list. Only the Inline notification frame has its whole docs page, down to the Component API table and the Feedback section. The Data table frame stops in the Getting started section, the Button frame in the Radius section and the Tile frame in the Improved Contrast Flag section, so their later examples and prop tables are missing."
+  "The frames differ from the live pages by about 0.6% on average, from 0.3% (Tile) to 0.9% (Inline notification).",
+  "Under each title, the links to the source code, usage guidelines and accessibility notes sit closer to the bars between them than on the site."
  ],
  "licence": "Carbon, its React Storybook included, is Apache 2.0 licensed (<a href=\"https://github.com/carbon-design-system/carbon/blob/main/LICENSE\">licence</a>).",
- "faq": [
-  [
-   "Is Storybook's sidebar in the file?",
-   "Yes. Each frame has the sidebar on the left, open at that component's entry, with the whole list of components rather than only the part that fits in the window."
-  ]
- ],
+ "faq": [],
  "related": [
   "spectrum-web-components",
   "primer-react",
   "material-web"
  ],
  "title": "Carbon Figma file: four Carbon React component pages, free",
- "description": "A free Figma file of four Carbon React component pages (data table, button, tile, inline notification), with their demos and Storybook's sidebar, copied as editable layers.",
+ "description": "A free Figma file of four Carbon React component docs pages (data table, button, tile, inline notification), with their demos and prop tables, copied as editable layers.",
  "h1": "Carbon Figma file, free"
 }
