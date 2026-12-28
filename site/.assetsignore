@@ -12,3 +12,7 @@ check.mjs
 llms-full.mjs
 indexnow.mjs
 faq.mjs
+google.mjs
+google.test.mjs
+bing.mjs
+bing.test.mjs
