@@ -2732,5 +2732,540 @@
     "url": "https://lit.dev/tutorials/"
    }
   ]
+ },
+ {
+  "slug": "kubernetes",
+  "title": "Kubernetes docs",
+  "owner": "Kubernetes",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://github.com/kubernetes/website/blob/main/LICENSE",
+  "repo": "https://github.com/kubernetes/website",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Docs home",
+    "url": "https://kubernetes.io/docs/home/"
+   },
+   {
+    "slug": "concepts",
+    "name": "Concepts",
+    "url": "https://kubernetes.io/docs/concepts/"
+   },
+   {
+    "slug": "basics",
+    "name": "Kubernetes basics tutorial",
+    "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+   }
+  ]
+ },
+ {
+  "slug": "typedoc",
+  "title": "TypeDoc docs",
+  "owner": "TypeStrong",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/TypeStrong/typedoc/blob/master/LICENSE",
+  "repo": "https://github.com/TypeStrong/typedoc",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://typedoc.org/"
+   },
+   {
+    "slug": "api",
+    "name": "API reference",
+    "url": "https://typedoc.org/api/"
+   },
+   {
+    "slug": "overview",
+    "name": "Overview",
+    "url": "https://typedoc.org/documents/Overview.html"
+   }
+  ]
+ },
+ {
+  "slug": "hugo-book",
+  "title": "Hugo Book theme",
+  "owner": "Alex Shpak",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/alex-shpak/hugo-book/blob/main/LICENSE",
+  "repo": "https://github.com/alex-shpak/hugo-book",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://book.alxs.dev/"
+   },
+   {
+    "slug": "introduction",
+    "name": "Introduction",
+    "url": "https://book.alxs.dev/docs/getting-started/introduction/"
+   },
+   {
+    "slug": "columns",
+    "name": "Columns shortcode",
+    "url": "https://book.alxs.dev/docs/content/shortcodes/columns/"
+   }
+  ]
+ },
+ {
+  "slug": "sphinx-book-theme",
+  "title": "Sphinx Book Theme",
+  "owner": "Executable Books",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/executablebooks/sphinx-book-theme/blob/main/LICENSE",
+  "repo": "https://github.com/executablebooks/sphinx-book-theme",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://sphinx-book-theme.readthedocs.io/en/stable/"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://sphinx-book-theme.readthedocs.io/en/stable/components/index.html"
+   },
+   {
+    "slug": "kitchen-sink",
+    "name": "Kitchen sink",
+    "url": "https://sphinx-book-theme.readthedocs.io/en/stable/reference/kitchen-sink/index.html"
+   }
+  ]
+ },
+ {
+  "slug": "quartz",
+  "title": "Quartz",
+  "owner": "Jacky Zhao",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jackyzha0/quartz/blob/v5/LICENSE.txt",
+  "repo": "https://github.com/jackyzha0/quartz",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://quartz.jzhao.xyz/"
+   },
+   {
+    "slug": "features",
+    "name": "Features",
+    "url": "https://quartz.jzhao.xyz/features/"
+   },
+   {
+    "slug": "graph-view",
+    "name": "Graph view",
+    "url": "https://quartz.jzhao.xyz/features/graph-view"
+   }
+  ]
+ },
+ {
+  "slug": "theme-ui",
+  "title": "Theme UI docs",
+  "owner": "System UI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/system-ui/theme-ui/blob/develop/LICENSE.md",
+  "repo": "https://github.com/system-ui/theme-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://theme-ui.com/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://theme-ui.com/getting-started"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://theme-ui.com/components"
+   }
+  ]
+ },
+ {
+  "slug": "oruga",
+  "title": "Oruga UI",
+  "owner": "Oruga",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/oruga-ui/oruga/blob/develop/LICENSE",
+  "repo": "https://github.com/oruga-ui/oruga",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://oruga-ui.com/"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://oruga-ui.com/components/button"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://oruga-ui.com/components/table"
+   },
+   {
+    "slug": "field",
+    "name": "Field",
+    "url": "https://oruga-ui.com/components/field"
+   }
+  ]
+ },
+ {
+  "slug": "materialize",
+  "title": "Materialize docs",
+  "owner": "Materialize",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Dogfalo/materialize/blob/v1-dev/LICENSE",
+  "repo": "https://github.com/Dogfalo/materialize",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://materializecss.com/"
+   },
+   {
+    "slug": "cards",
+    "name": "Cards",
+    "url": "https://materializecss.com/cards.html"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://materializecss.com/table.html"
+   },
+   {
+    "slug": "text-inputs",
+    "name": "Text inputs",
+    "url": "https://materializecss.com/text-inputs.html"
+   }
+  ]
+ },
+ {
+  "slug": "lucide",
+  "title": "Lucide icons",
+  "owner": "Lucide",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "repo": "https://github.com/lucide-icons/lucide",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://lucide.dev/"
+   },
+   {
+    "slug": "icons",
+    "name": "Icons",
+    "url": "https://lucide.dev/icons/"
+   },
+   {
+    "slug": "guide",
+    "name": "Guide",
+    "url": "https://lucide.dev/guide/"
+   }
+  ]
+ },
+ {
+  "slug": "wired-elements",
+  "title": "Wired Elements",
+  "owner": "Rough Stuff",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/rough-stuff/wiredjs.com/blob/master/LICENSE",
+  "repo": "https://github.com/rough-stuff/wiredjs.com",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://wiredjs.com/"
+   },
+   {
+    "slug": "showcase",
+    "name": "Showcase",
+    "url": "https://wiredjs.com/showcase.html"
+   }
+  ]
+ },
+ {
+  "slug": "tabi",
+  "title": "tabi Zola theme",
+  "owner": "welpo",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/welpo/tabi/blob/main/LICENSE",
+  "repo": "https://github.com/welpo/tabi",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://welpo.github.io/tabi/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://welpo.github.io/tabi/blog/"
+   },
+   {
+    "slug": "projects",
+    "name": "Projects",
+    "url": "https://welpo.github.io/tabi/projects/"
+   }
+  ]
+ },
+ {
+  "slug": "astro-cactus",
+  "title": "Astro Cactus",
+  "owner": "Chris Williams",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/chrismwilliams/astro-theme-cactus/blob/main/LICENSE",
+  "repo": "https://github.com/chrismwilliams/astro-theme-cactus",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-cactus.chriswilliams.dev/"
+   },
+   {
+    "slug": "posts",
+    "name": "Posts",
+    "url": "https://astro-cactus.chriswilliams.dev/posts/"
+   },
+   {
+    "slug": "markdown",
+    "name": "Markdown elements post",
+    "url": "https://astro-cactus.chriswilliams.dev/posts/markdown-elements/"
+   }
+  ]
+ },
+ {
+  "slug": "d3js",
+  "title": "D3 docs",
+  "owner": "Observable",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/d3/d3/blob/main/LICENSE",
+  "repo": "https://github.com/d3/d3",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://d3js.org/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://d3js.org/getting-started"
+   },
+   {
+    "slug": "line",
+    "name": "d3-shape line",
+    "url": "https://d3js.org/d3-shape/line"
+   }
+  ]
+ },
+ {
+  "slug": "redux",
+  "title": "Redux docs",
+  "owner": "Redux",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/reduxjs/redux/blob/master/LICENSE.md",
+  "repo": "https://github.com/reduxjs/redux",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://redux.js.org/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://redux.js.org/introduction/getting-started"
+   },
+   {
+    "slug": "essentials",
+    "name": "Redux Essentials, part 1",
+    "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts"
+   }
+  ]
+ },
+ {
+  "slug": "preact",
+  "title": "Preact site",
+  "owner": "Preact",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/preactjs/preact-www/blob/master/LICENSE",
+  "repo": "https://github.com/preactjs/preact-www",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://preactjs.com/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://preactjs.com/guide/v10/getting-started/"
+   },
+   {
+    "slug": "tutorial",
+    "name": "Tutorial",
+    "url": "https://preactjs.com/tutorial/"
+   }
+  ]
+ },
+ {
+  "slug": "playwright-docs",
+  "title": "Playwright docs",
+  "owner": "Microsoft",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://github.com/microsoft/playwright.dev/blob/main/LICENSE",
+  "repo": "https://github.com/microsoft/playwright.dev",
+  "pages": [
+   {
+    "slug": "intro",
+    "name": "Installation",
+    "url": "https://playwright.dev/docs/intro"
+   },
+   {
+    "slug": "writing-tests",
+    "name": "Writing tests",
+    "url": "https://playwright.dev/docs/writing-tests"
+   },
+   {
+    "slug": "page-api",
+    "name": "Page API",
+    "url": "https://playwright.dev/docs/api/class-page"
+   }
+  ]
+ },
+ {
+  "slug": "ng-zorro",
+  "title": "NG-ZORRO",
+  "owner": "NG-ZORRO",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/NG-ZORRO/ng-zorro-antd/blob/master/LICENSE",
+  "repo": "https://github.com/NG-ZORRO/ng-zorro-antd",
+  "pages": [
+   {
+    "slug": "introduction",
+    "name": "Introduction",
+    "url": "https://ng.ant.design/docs/introduce/en"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://ng.ant.design/components/button/en"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://ng.ant.design/components/table/en"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://ng.ant.design/components/form/en"
+   }
+  ]
+ },
+ {
+  "slug": "varlet",
+  "title": "Varlet UI",
+  "owner": "Varlet",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/varletjs/varlet/blob/dev/LICENSE",
+  "repo": "https://github.com/varletjs/varlet",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://varletjs.org/#/en-US/index"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://varletjs.org/#/en-US/button"
+   },
+   {
+    "slug": "cell",
+    "name": "Cell",
+    "url": "https://varletjs.org/#/en-US/cell"
+   }
+  ]
+ },
+ {
+  "slug": "base-ui",
+  "title": "Base UI docs",
+  "owner": "MUI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mui/base-ui/blob/master/LICENSE",
+  "repo": "https://github.com/mui/base-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://base-ui.com/"
+   },
+   {
+    "slug": "quick-start",
+    "name": "Quick start",
+    "url": "https://base-ui.com/react/overview/quick-start"
+   },
+   {
+    "slug": "dialog",
+    "name": "Dialog",
+    "url": "https://base-ui.com/react/components/dialog"
+   }
+  ]
+ },
+ {
+  "slug": "react-dev",
+  "title": "React docs",
+  "owner": "React",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://github.com/reactjs/react.dev/blob/main/LICENSE-DOCS.md",
+  "repo": "https://github.com/reactjs/react.dev",
+  "pages": [
+   {
+    "slug": "learn",
+    "name": "Quick start",
+    "url": "https://react.dev/learn"
+   },
+   {
+    "slug": "thinking-in-react",
+    "name": "Thinking in React",
+    "url": "https://react.dev/learn/thinking-in-react"
+   },
+   {
+    "slug": "reference",
+    "name": "Reference",
+    "url": "https://react.dev/reference/react"
+   }
+  ]
+ },
+ {
+  "slug": "echarts",
+  "title": "Apache ECharts site",
+  "owner": "Apache Software Foundation",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/apache/echarts-www/blob/master/LICENSE",
+  "repo": "https://github.com/apache/echarts-www",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://echarts.apache.org/en/index.html"
+   },
+   {
+    "slug": "features",
+    "name": "Features",
+    "url": "https://echarts.apache.org/en/feature.html"
+   },
+   {
+    "slug": "examples",
+    "name": "Examples",
+    "url": "https://echarts.apache.org/examples/en/index.html"
+   }
+  ]
  }
 ]
