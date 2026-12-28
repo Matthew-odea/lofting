@@ -15,13 +15,14 @@ const staged = args.includes('--staged');
 
 // check.mjs reads llms-full.txt, which is built and not in git: a fresh checkout has none, and a commit can't hold a stale one.
 const llms = staged || !existsSync(`${root}site/llms-full.txt`) ? [['site/llms-full.mjs']] : [];
+// --test-force-exit: vscode's tests leave a server open when one fails, and would never end.
 const quick = {
   privacy: { run: [['tools/capture/extension/privacy.test.mjs']], on: /^tools\/capture\/(extension\/|[^/]+\.mjs$|package)/, needs: ['tools/capture'] },
   count: { run: [['site/count.test.mjs']], on: /^site\/count/ },
   'figma-plugin': { run: [['tools/figma-plugin/test.mjs']], on: /^tools\/(figma-plugin\/|capture\/components\.mjs)/ },
   pages: { run: [['tools/capture/check-site.mjs']], on: /^tools\/capture\/(pages|check-site)\.mjs/, alone: true }, // it times itself, so nothing else runs meanwhile
   site: { run: [...llms, ['site/check.mjs']], on: /^site\// },
-  'vscode-quick': { run: [['--test', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped copy lofting.dev: vscode, below
+  'vscode-quick': { run: [['--test', '--test-force-exit', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped copy lofting.dev: vscode, below
   release: { run: [['tools/release.test.mjs']], on: /^tools\/release|\.rtk\.json$|CHANGELOG\.md$/ },
   hooks: { run: [['.githooks/hooks.test.mjs']], on: /^\.githooks\// },
 };
@@ -36,7 +37,7 @@ const slow = [
     anonymise: { run: [['tools/capture/check-anonymise.mjs']], needs: ['tools/capture'] },
     dashes: { run: [['tools/capture/check-dashes.mjs']], needs: ['tools/capture'] },
     cli: { run: [['tools/capture/cli/build.mjs'], ['tools/capture/cli/check.mjs']], needs: ['tools/capture', 'tools/capture/cli'] },
-    vscode: { run: [['--test', 'tools/vscode/extension.test.js']], needs: ['tools/vscode'] },
+    vscode: { run: [['--test', '--test-force-exit', 'tools/vscode/extension.test.js']], needs: ['tools/vscode'] },
   },
 ];
 
