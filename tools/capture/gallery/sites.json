@@ -255,6 +255,10 @@
     "name": "Theme generator",
     "url": "https://daisyui.com/theme-generator/"
    }
+  ],
+  "hide": [
+   "#carbon-container",
+   "a[href^=\"https://swag.daisyui.com\"]"
   ]
  },
  {
