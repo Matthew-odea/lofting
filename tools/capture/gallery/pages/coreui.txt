@@ -1,0 +1,5 @@
+Six pages of the CoreUI free Bootstrap admin template (Dashboard, Cards, Buttons, Form controls, Charts and Login), copied from coreui.io into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the charts, cards and forms keep their own layers. Most of the icons didn't come across. Use it as a starting point for an admin dashboard, or to see what Lofting makes of a real page.
+
+The CoreUI free admin template is MIT licensed (https://github.com/coreui/coreui-free-bootstrap-admin-template). This file isn't affiliated with CoreUI.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/coreui/
