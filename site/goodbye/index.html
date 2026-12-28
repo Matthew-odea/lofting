@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did you remove Lofting?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .why-not { display: grid; gap: 16px; max-width: 460px; margin: 32px 0 24px; }
+  .why-not button { padding: 12px 18px; background: #fff; color: var(--fg); font: inherit; font-weight: 600; text-align: left; border: 2px solid var(--edge); border-radius: 8px; box-shadow: 0 4px 0 var(--edge); cursor: pointer; }
+  .why-not button:hover { background: var(--button); }
+  .why-not button:disabled { color: var(--soft); background: var(--panel); box-shadow: none; cursor: default; }
+  .why-not button[aria-pressed=true] { color: var(--button-fg); background: var(--button); }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Why did you remove Lofting?</h1>
+  <p>It's gone from your browser. If you have a second, click the closest reason, so we know what to fix.</p>
+  <div class="why-not">
+    <button type="button" value="looked wrong">The copy looked wrong in Figma</button>
+    <button type="button" value="did not work">I couldn't get it to copy or paste</button>
+    <button type="button" value="other tool">I use another tool for this</button>
+    <button type="button" value="not needed">I don't need it any more</button>
+    <button type="button" value="something else">Something else</button>
+  </div>
+  <p id="said" role="status">Nothing is sent until you click. Then we get your answer, which browser it was, your country and whether you're on a computer, tablet or phone.</p>
+  <p>To tell us more, or get help with a page that didn't work, email <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>. If you removed it by mistake, add it again for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=goodbye">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=goodbye">Firefox</a>.</p>
+</main>
+<footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+<script>
+  // One answer, sent only when it's clicked (site/events.mjs keeps it). The extension puts the browser in this page's address.
+  const buttons = [...document.querySelectorAll('.why-not button')];
+  const said = document.getElementById('said');
+  for (const button of buttons) button.addEventListener('click', async () => {
+    const source = new URLSearchParams(location.search).get('browser') ?? (/Firefox/.test(navigator.userAgent) ? 'firefox' : 'chrome');
+    for (const b of buttons) b.disabled = true;
+    const sent = await fetch('/e', { method: 'POST', body: JSON.stringify({ kind: 'removed', page: '/goodbye/', source, detail: button.value }) }).then((r) => r.ok, () => false);
+    for (const b of buttons) b.disabled = sent;
+    button.setAttribute('aria-pressed', sent);
+    said.textContent = sent ? 'Thanks for telling us.' : "Your answer didn't reach us. Click it again, or send us an email.";
+  });
+</script>
+</body>
+</html>
