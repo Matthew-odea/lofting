@@ -195,6 +195,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <svg width="40" height="10"><path id="nodash" d="M0 5H40" stroke="#000" stroke-dasharray="0" style="stroke: color(srgb 0.0227556 0.435319 0.819751)"/></svg>
   <p id="wrapped" style="width:150px"><b>Bold</b> words that wrap over a few short lines</p>
   <i id="bi" class="bi bi-gear"></i>
+  <style>.ext::after{font-family:bootstrap-icons;content:"\\F1C5";padding-left:4px}.crumb::before{font-family:bootstrap-icons;content:"\\F285";padding-right:4px}</style>
+  <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
   <style>.dcheck{appearance:none;display:inline-grid;place-content:center;width:16px;height:16px;border:1px solid #000}.dcheck:checked::before{content:"";width:8px;height:8px;background:#000;clip-path:polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%)}#shown{display:none}.dcheck:checked + #shown{display:block}</style>
   <input type="checkbox" class="dcheck" checked><div id="shown">Shown after a checked box</div>
@@ -599,6 +601,8 @@ function checkSnapshot(html) {
   if (/color\(srgb/.test(nodash)) fail(`an SVG's inline style keeps color(srgb …), which Figma draws black (Tabler's charts): ${nodash}`);
   const wrapped = plain(textOf(byId('wrapped') ?? {})).trim();
   if (wrapped !== 'Bold words that wrap over a few short lines') fail(`a run split into a span a line lost the spaces it wrapped at, so Figma joins the words (Mantine, Radix): "${wrapped}"`);
+  const iconIn = (id) => byId(id)?.childNodes?.find((c) => c.tag === 'FIGMA-PSEUDO')?.childNodes?.some((c) => c.tag === 'SVG');
+  if (!iconIn('ext') || !iconIn('crumb')) fail("an icon font's glyph in an ::after, or in a ::before beside text, isn't drawn in the pseudo-element's copy (PyData's external links and breadcrumbs)");
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / bi-gear' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Bootstrap Icons icon (a ::before in an icon font Figma lacks) isn't drawn as an SVG (AdminLTE)");
   const sym = all.find(([n]) => n.content?.includes('id="usesym"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);

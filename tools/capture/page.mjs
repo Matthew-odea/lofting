@@ -74,16 +74,24 @@ export const findIcons = (pattern) => {
   // Font Awesome draws each icon as a ::before holding one private-use character (Loxo's <i class="fa-solid">).
   // The converter has no glyph for it and drew the first letter on the page instead: a "J" for each icon. So do other
   // icon fonts (Bootstrap Icons on AdminLTE), which Figma doesn't have either, so any ::before of one private-use
-  // character counts.
+  // character counts. In an ::after, or beside text or other boxes, the glyph goes in the pseudo-element's copy
+  // (prepare), laid out with what's beside it: drawn over the whole box, PyData's breadcrumb arrows landed mid-word.
   for (const el of everyElement()) {
-    const before = getComputedStyle(el, '::before');
-    const char = /^"(.)"( \/ ".*")?$/u.exec(before.content)?.[1]; // with alt text too: "\f007" / ""
-    if (!char || before.display === 'none' || !(/Font ?Awesome/.test(before.fontFamily) || /[\uE000-\uF8FF\u{F0000}-\u{10FFFD}]/u.test(char))) continue;
-    const family = before.fontFamily.split(',')[0].replace(/["']/g, '').trim();
-    el.dataset.icon = [...el.classList].find((c) => /^fa-/.test(c) && !/^fa-(solid|regular|light|thin|duotone|brands|sharp|fw|2?xs|sm|lg|2?xl|\dx)$/.test(c)) ?? [...el.classList].findLast((c) => c.includes('-')) ?? 'fa';
-    el.dataset.iconPseudo = '';
-    el.dataset.iconKey = ['fa', family, before.fontWeight, char.codePointAt(0)].join('|');
-    keys.add(el.dataset.iconKey);
+    for (const which of ['before', 'after']) {
+      const pseudo = getComputedStyle(el, `::${which}`);
+      const char = /^"(.)"( \/ ".*")?$/u.exec(pseudo.content)?.[1]; // with alt text too: "\f007" / ""
+      if (!char || pseudo.display === 'none' || !(/Font ?Awesome/.test(pseudo.fontFamily) || /[\uE000-\uF8FF\u{F0000}-\u{10FFFD}]/u.test(char))) continue;
+      const family = pseudo.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      const key = ['fa', family, pseudo.fontWeight, char.codePointAt(0)].join('|');
+      keys.add(key);
+      if (which === 'after' || el.children.length || el.textContent.trim()) {
+        el.dataset[which === 'before' ? 'iconBefore' : 'iconAfter'] = key;
+        continue;
+      }
+      el.dataset.icon = [...el.classList].find((c) => /^fa-/.test(c) && !/^fa-(solid|regular|light|thin|duotone|brands|sharp|fw|2?xs|sm|lg|2?xl|\dx)$/.test(c)) ?? [...el.classList].findLast((c) => c.includes('-')) ?? 'fa';
+      el.dataset.iconPseudo = '';
+      el.dataset.iconKey = key;
+    }
   }
   // A font the page carries in its CSS as a data: URL never comes over the network (Google's own UI icons).
   const embedded = [];
@@ -108,6 +116,21 @@ export const findIcons = (pattern) => {
 // Swap each icon findIcons marked for its glyph. Returns the icons it couldn't draw.
 export const placeIcons = (glyphs) => {
   const missing = new Set();
+  // For a pseudo-element's copy (prepare): the glyph in the middle of it, over its character, which stays for its size.
+  for (const el of everyElement()) {
+    for (const which of ['before', 'after']) {
+      const key = el.dataset?.[`icon${which === 'before' ? 'Before' : 'After'}`];
+      if (!key) continue;
+      const glyph = glyphs[key];
+      if (!glyph) {
+        missing.add('fa');
+        continue;
+      }
+      const { fontSize, color } = getComputedStyle(el, `::${which}`);
+      const [w, h] = [glyph.advance, glyph.ascent - glyph.descent].map((u) => (u * parseFloat(fontSize)) / glyph.em);
+      el.dataset[`icon${which === 'before' ? 'Before' : 'After'}Svg`] = `<svg viewBox="0 ${-glyph.ascent} ${glyph.advance} ${glyph.ascent - glyph.descent}" width="${w}" height="${h}" style="position:absolute;left:50%;top:50%;margin:${-h / 2}px 0 0 ${-w / 2}px">${glyph.paths.map((p) => `<path fill="${color}" d="${p.d}"/>`).join('')}</svg>`;
+    }
+  }
   for (const el of everyElement().filter((e) => e.dataset?.iconKey)) { // in shadow roots too (Material Web's top bar)
     const glyph = glyphs[el.dataset.iconKey];
     if (!glyph) {
@@ -1081,6 +1104,14 @@ export const prepare = async ([fontNames, locale]) => {
     else insert();
     if (same(boxes(host), was)) {
       for (const { copy } of pair) if (copy.style.maskImage !== 'none') await maskIcon(copy);
+      // An icon font's character (placeIcons): its glyph over it, the character kept, unseen, for its size.
+      for (const { which, copy } of pair) {
+        const glyph = el.dataset[`icon${which === 'before' ? 'Before' : 'After'}Svg`];
+        if (!glyph) continue;
+        copy.style.color = 'transparent';
+        if (getComputedStyle(copy).position === 'static') copy.style.position = 'relative';
+        copy.insertAdjacentHTML('beforeend', glyph);
+      }
       continue;
     }
     if (host !== el) (host.remove(), el.style.removeProperty('display'));
