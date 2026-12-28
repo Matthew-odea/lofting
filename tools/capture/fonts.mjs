@@ -54,10 +54,13 @@ export function iconGlyphs(wanted, iconFonts, faceFiles) {
       continue;
     }
     const [family, fill, name] = key.split('|');
+    // In any case, as CSS matches font names: a page may write the family in lower case.
+    const lower = family.toLowerCase();
+    const face = Object.entries(faceFiles).find(([k]) => k.toLowerCase() === lower)?.[1];
     const file =
-      iconFonts.findLast((f) => f.url && f.url === faceFiles[family]) ??
-      iconFonts.findLast((f) => f.familyName === family) ??
-      iconFonts.findLast((f) => f.familyName.startsWith(family));
+      iconFonts.findLast((f) => f.url && f.url === face) ??
+      iconFonts.findLast((f) => f.familyName.toLowerCase() === lower) ??
+      iconFonts.findLast((f) => f.familyName.toLowerCase().startsWith(lower));
     if (!file) continue;
     const font = (fonts[`${family}|${fill}`] ??= openIconFont(file.bytes, +fill));
     // fontkit can't lay out some variable fonts once an axis is set (Google Symbols), so then try the default instance.

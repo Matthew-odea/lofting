@@ -148,6 +148,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <h4 id="boldonly" style="font:700 16px Bold700, Georgia, serif">Loaded only in bold</h4>
   <p id="drawnfont" style="font:16px NoSuchFontAnywhere, 'Fira Code', monospace">Drawn in Fira Code</p>
   <span style="font:24px 'Material Symbols Outlined'">home</span>
+  <span style="font:24px 'material symbols outlined'">star</span>
   <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='red'/%3E%3C/svg%3E" style="width:80px;height:40px;mask-image:linear-gradient(to right, transparent, #000), linear-gradient(#000, transparent);mask-composite:intersect">
   <button id="mui-button" class="MuiButton-root MuiButton-outlined MuiButton-sizeSmall MuiButton-colorSecondary"><span class="MuiButton-startIcon"><svg width="16" height="16"><rect width="16" height="16"/></svg></span>Save draft</button>
   <style>:root { --bs-body-font-family: Inter }</style>
@@ -529,6 +530,7 @@ function checkSnapshot(html) {
   const label = all.find(([n]) => n.content?.includes('id="label"'))?.[0]?.content ?? '';
   if (!/<text[^>]*font-family="'Helvetica Neue', [^"]*Arial"[^>]*font-size="12px"/.test(label)) fail(`the SVG's text lost its font, so Figma draws it in a serif: ${label}`);
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / home' && (n.content?.startsWith('<svg') || n.childNodes?.some((c) => c.content?.startsWith('<svg'))))) fail('the Material Symbols icon isn\'t an SVG named for it');
+  if (!all.some(([n]) => n.owningReactComponent === 'Icon / star' && (n.content?.startsWith('<svg') || n.childNodes?.some((c) => c.content?.startsWith('<svg'))))) fail('a Material Symbols icon whose font is named in lower case is its name, not a picture (Lotus Docs)');
   const baked = all.find(([n]) => n.tag === 'IMG' && Math.round(n.rect.width) === 80 && Math.round(n.rect.height) === 40)?.[0];
   if (!baked?.attributes.currentSrc?.startsWith('data:image/png') || !doc.assets[baked.attributes.currentSrc]?.blob) fail('the picture with two masks isn\'t its baked screenshot, with the picture in the assets');
   // The rest of the line after a box in a paragraph is its own box, where the browser put it: Figma started it back at

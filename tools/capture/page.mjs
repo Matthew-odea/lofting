@@ -65,7 +65,7 @@ export const findIcons = (pattern) => {
   for (const el of everyElement()) {
     const style = getComputedStyle(el);
     const name = el.textContent.trim();
-    if (el.children.length || !name || style.display === 'none' || !new RegExp(pattern).test(style.fontFamily)) continue; // not a web component's <style>
+    if (el.children.length || !name || style.display === 'none' || !new RegExp(pattern, 'i').test(style.fontFamily)) continue; // not a web component's <style>; in any case, as CSS reads font names (Lotus Docs names its "material symbols outlined")
     const family = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
     el.dataset.icon = name;
     el.dataset.iconKey = [family, /"FILL" 1/.test(style.fontVariationSettings) ? 1 : 0, name].join('|');
@@ -104,7 +104,7 @@ export const findIcons = (pattern) => {
     } catch {} // another site's stylesheet
     for (const rule of rules) {
       const familyName = rule instanceof CSSFontFaceRule && rule.style.fontFamily.replace(/["']/g, '');
-      const data = familyName && new RegExp(pattern).test(familyName) && /url\("?data:[^,]*;base64,([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
+      const data = familyName && new RegExp(pattern, 'i').test(familyName) && /url\("?data:[^,]*;base64,([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
       if (data) embedded.push({ familyName, data });
       const src = familyName && /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
       if (src && !src.startsWith('data:')) files[familyName] = new URL(src, rule.parentStyleSheet.href ?? document.baseURI).href;
