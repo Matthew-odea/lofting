@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lofting: copy any website into Figma as editable layers</title>
-<meta name="description" content="A free Chrome and Firefox extension that turns the web page you're on, or a whole site, into editable Figma layers, HTML to Figma in one click. No plugin and no account.">
+<meta name="description" content="A free Chrome and Firefox extension that turns the web page you're on, or a whole site, into editable Figma layers. HTML to Figma in one click, with no account.">
 <link rel="canonical" href="https://lofting.dev/">
 <link rel="alternate" hreflang="en" href="https://lofting.dev/">
 <link rel="alternate" hreflang="ja" href="https://lofting.dev/ja/">
@@ -19,10 +19,15 @@
    "@type": "Organization",
    "@id": "https://lofting.dev/#org",
    "name": "Lofting",
+   "alternateName": "Lofting for Figma",
    "url": "https://lofting.dev/",
    "logo": "https://lofting.dev/icon.png",
    "email": "hello@lofting.dev",
    "sameAs": [
+    "https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli",
+    "https://addons.mozilla.org/en-US/firefox/addon/lofting/",
+    "https://www.youtube.com/@lofting_dev",
+    "https://www.producthunt.com/products/lofting",
     "https://github.com/Matthew-odea/lofting",
     "https://www.npmjs.com/package/lofting"
    ]
@@ -31,6 +36,7 @@
    "@type": "WebSite",
    "@id": "https://lofting.dev/#site",
    "name": "Lofting",
+   "alternateName": "Lofting for Figma",
    "url": "https://lofting.dev/",
    "publisher": {
     "@id": "https://lofting.dev/#org"
@@ -47,6 +53,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://lofting.dev/#app",
    "name": "Lofting",
+   "alternateName": "Lofting for Figma",
    "url": "https://lofting.dev/",
    "description": "A free browser extension for Chrome and Firefox that copies a web page into Figma as editable layers: frames, text, images and icons, with layers named after their components. Also a command line tool and MCP server (npx lofting).",
    "applicationCategory": "DesignApplication",
@@ -65,6 +72,7 @@
    "sameAs": [
     "https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli",
     "https://addons.mozilla.org/en-US/firefox/addon/lofting/",
+    "https://www.producthunt.com/products/lofting",
     "https://www.npmjs.com/package/lofting",
     "https://github.com/Matthew-odea/lofting"
    ],
@@ -73,108 +81,6 @@
     "price": "0",
     "priceCurrency": "USD"
    }
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://lofting.dev/#questions",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What is Lofting, in short?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Lofting is a browser extension that copies the web page you have open into Figma as editable layers: frames, text, images and icons. It's for designers who want a live site or app in Figma, and for developers handing a built page back to design. It's free, with no limit and no account, and it works on Figma's free plan. The code is open source under the MIT licence. It runs in Chrome and Firefox. Safari isn't supported. You paste with Cmd+V into Figma's desktop app or Figma in the browser. There's no Figma plugin to install. It also comes as a command line tool and MCP server (npx lofting), a Storybook addon and a Copy to Figma button for docs sites. It can't copy pages Chrome keeps extensions out of, such as the Chrome Web Store. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How do I copy a website into Figma?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Add Lofting to your browser, open the page and click Lofting's button in the toolbar. When it says Copied, paste into any Figma file with Cmd+V, or Ctrl+V on Windows. The whole page arrives as frames, editable text, images and icons."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is it a free HTML to Figma converter?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Lofting is free, with no limit on pages and no account to make, and it works on Figma's free plan."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do I need a Figma plugin?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. The copy goes through your clipboard, so you paste it like anything else. It works in Figma's desktop app and in Figma in the browser, with nothing to install in either."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can it copy a page I'm logged in to?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes, with the extension. It copies the page as your browser shows it, so pages behind a login and sites running on your own computer work too. The page never leaves your computer. Only the command line can't, because the Chrome it opens isn't signed in to anything."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can it copy an app made with Lovable, v0 or Bolt?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Open the app or its preview in your browser, private ones included, click Lofting's button and paste into Figma. There's a guide for each: Lovable to Figma, v0 to Figma and Bolt to Figma."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can it copy Storybook stories into Figma?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes, with the free lofting-storybook addon, for Storybook 10.1 and later. It adds one button that copies the story you're on and another that copies all of a component's stories, a frame each. They paste as layers you can edit, not as Figma components, and Storybook to Figma has the setup."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can it paste my design system's components?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes, if your Figma library has components with the same names as the page's, such as MUI's Button. They paste as instances of yours, with their variants and text. This needs a small helper from Lofting's options page, so far only for Chrome on a Mac. Without it they paste as layers with the components' names."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does it work in Firefox and Safari?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It works in Chrome and Firefox. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen. Safari isn't supported."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can it copy a whole site?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Right-click Lofting's button and choose Copy the whole site, or say yes when it offers after you copy a second page from one site. It shows the site's pages, one of each kind, with a preview and how long they'll take. The ones you pick paste as one frame each, side by side."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can I use it from the command line or an AI assistant?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. npx lofting <url> copies a page to your clipboard, and npx lofting mcp lets Claude, Cursor or another AI tool do it for you. It needs Node.js and Google Chrome. It can't copy pages behind a login, so use the extension for those. The features page shows how to set it up. It's on npm, and the code is on GitHub."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How is it different from html.to.design or Figma's own extension?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Lofting works in Firefox too, is free with no limit, and can use your library's components with a small Mac helper. Figma's own extension is for Chrome and needs a Professional, Education, Organization or Enterprise plan; the free Starter plan doesn't have it. html.to.design can import a page straight from a link and apply your local text and colour styles, which Lofting can't. The comparison above has the rest, and there's a closer look at html.to.design."
-     }
-    }
-   ]
   }
  ]
 }
@@ -244,18 +150,18 @@
   </section>
 
   <h2 id="compare">How it compares</h2>
-  <p class="narrow">Other tools copy web pages into Figma, and Figma makes one itself. If one of them does what you need, use it.</p>
+  <p class="narrow">Other tools copy web pages into Figma, <a href="/blog/html-to-figma-extensions-2026/">82 of them in the Chrome Web Store</a>, and Figma makes one itself. If one of them does what you need, use it. We also <a href="/blog/website-to-figma-accuracy-2026/">tested how close five tools get to the real page</a>, ours included.</p>
   <div class="scroll"><table class="compare">
     <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>Figma's own</th><th>html.to.design</th><th>Builder.io</th></tr>
     <tr><th scope="row">Works in Firefox too</th><td class=us><span class="b yes"></span>Chrome and Firefox</td><td><span class="b no"></span>Chrome only</td><td><span class="b no"></span>Chrome and browsers built on it</td><td><span class="b no"></span>Chrome only</td></tr>
     <tr><th scope="row">Free</th><td class=us><span class="b yes"></span>With no limit</td><td><span class="b half"></span>Not on the free Starter plan. Needs Professional, Education, Organization or Enterprise</td><td><span class="b half"></span>10 imports, then 10 a month with an account</td><td><span class="b yes"></span>Importing is free</td></tr>
     <tr><th scope="row">Nothing to install in Figma</th><td class=us><span class="b yes"></span>It goes through your clipboard</td><td><span class="b yes"></span>Clipboard too</td><td><span class="b yes"></span>Pastes from its extension, once you sign in</td><td><span class="b no"></span>Needs its plugin</td></tr>
-    <tr><th scope="row">Uses your library's components</th><td class=us><span class="b yes"></span>When the names match, with a small Mac helper</td><td><span class="b ask"></span>Its help page doesn't say</td><td><span class="b ask"></span>Its site doesn't say</td><td><span class="b ask"></span>Its guide doesn't say</td></tr>
+    <tr><th scope="row">Uses your library's components</th><td class=us><span class="b yes"></span>When the names match, with a small Mac helper</td><td><span class="b no"></span>Not yet, its help article says</td><td><span class="b ask"></span>Its site doesn't say</td><td><span class="b ask"></span>Its guide doesn't say</td></tr>
     <tr><th scope="row">Works from an AI assistant</th><td class=us><span class="b yes"></span>An MCP server, and a command line</td><td><span class="b yes"></span>Its MCP server, from the Starter plan up with limits, once a live site has its script added</td><td><span class="b yes"></span>Its MCP server, with its Figma plugin open</td><td><span class="b ask"></span>Its guide doesn't say</td></tr>
     <tr><th scope="row">You can install it today</th><td class=us><span class="b yes"></span>Chrome and Firefox</td><td><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes</td></tr>
     <tr><th scope="row">Does something we don't</th><td class="us last"></td><td>Pastes a page as a live code layer</td><td>Imports from a link and can apply your local styles</td><td>Turns a Figma design into code</td></tr>
   </table></div>
-  <p class="note">Read from each product's own pages (<a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figma's</a>, <a href="https://html.to.design/">html.to.design's</a>, <a href="https://www.builder.io/blog/html-to-figma">Builder.io's</a>) on 14 November 2026, the <a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">plans Figma's capture needs</a> on 28 December 2026, the AI assistant row on 28 November 2026, and html.to.design's column again on 9 December 2026 (<a href="/html-to-design-alternative/">more on html.to.design</a>). If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+  <p class="note">Read from each product's own pages (<a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figma's</a>, <a href="https://html.to.design/">html.to.design's</a>, <a href="https://www.builder.io/blog/html-to-figma">Builder.io's</a>) on 14 November 2026, the <a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">plans Figma's capture needs</a> and its components row on 28 December 2026, the AI assistant row on 28 November 2026, and html.to.design's column again on 9 December 2026 (<a href="/html-to-design-alternative/">more on html.to.design</a>). If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 
   <div class="pair">
     <section class="block pink">
@@ -298,19 +204,19 @@
       </ul>
     </details>
     <details><summary><h3>How do I copy a website into Figma?</h3></summary>
-      <p>Add Lofting to your browser, open the page and click Lofting's button in the toolbar. When it says Copied, paste into any Figma file with Cmd+V, or Ctrl+V on Windows. The whole page arrives as frames, editable text, images and icons.</p>
+      <p>Add Lofting to your browser, open the page and click Lofting's button in the toolbar. When it says Copied, paste into any Figma file with Cmd+V, or Ctrl+V on Windows. The whole page arrives as frames, editable text, images and icons. The <a href="/copy-website-to-figma/">step-by-step guide</a> has pictures of each step.</p>
     </details>
     <details><summary><h3>Is it a free HTML to Figma converter?</h3></summary>
-      <p>Yes. Lofting is free, with no limit on pages and no account to make, and it works on Figma's free plan.</p>
+      <p>Yes. Lofting is free, with no limit on pages and no account to make, and it works on Figma's free plan. You can run it from the browser, a terminal or an AI tool, and <a href="/html-to-figma/">HTML to Figma</a> explains all three.</p>
     </details>
     <details><summary><h3>Do I need a Figma plugin?</h3></summary>
       <p>No. The copy goes through your clipboard, so you paste it like anything else. It works in Figma's desktop app and in Figma in the browser, with nothing to install in either.</p>
     </details>
     <details><summary><h3>Can it copy a page I'm logged in to?</h3></summary>
-      <p>Yes, with the extension. It copies the page as your browser shows it, so pages behind a login and sites running on your own computer work too. The page never leaves your computer. Only the command line can't, because the Chrome it opens isn't signed in to anything.</p>
+      <p>Yes, with the extension. It copies the page as your browser shows it, so pages behind a login and <a href="/localhost-to-figma/">sites running on your own computer</a> work too. The page never leaves your computer. Only the command line can't, because the Chrome it opens isn't signed in to anything.</p>
     </details>
     <details><summary><h3>Can it copy an app made with Lovable, v0 or Bolt?</h3></summary>
-      <p>Yes. Open the app or its preview in your browser, private ones included, click Lofting's button and paste into Figma. There's a guide for each: <a href="/lovable-to-figma/">Lovable to Figma</a>, <a href="/v0-to-figma/">v0 to Figma</a> and <a href="/bolt-to-figma/">Bolt to Figma</a>.</p>
+      <p>Yes. Open the app or its preview in your browser, private ones included, click Lofting's button and paste into Figma. There's a guide for each: <a href="/lovable-to-figma/">Lovable to Figma</a>, <a href="/v0-to-figma/">v0 to Figma</a> and <a href="/bolt-to-figma/">Bolt to Figma</a>. Sites made with <a href="/framer-to-figma/">Framer</a>, <a href="/webflow-to-figma/">Webflow</a>, <a href="/wordpress-to-figma/">WordPress</a> or another builder copy the same way.</p>
     </details>
     <details><summary><h3>Can it copy Storybook stories into Figma?</h3></summary>
       <p>Yes, with the free lofting-storybook addon, for Storybook 10.1 and later. It adds one button that copies the story you're on and another that copies all of a component's stories, a frame each. They paste as layers you can edit, not as Figma components, and <a href="/storybook-to-figma/">Storybook to Figma</a> has the setup.</p>
@@ -319,16 +225,16 @@
       <p>Yes, if your Figma library has components with the same names as the page's, such as MUI's Button. They paste as instances of yours, with their variants and text. This needs a small helper from Lofting's options page, so far only for Chrome on a Mac. Without it they paste as layers with the components' names.</p>
     </details>
     <details><summary><h3>Does it work in Firefox and Safari?</h3></summary>
-      <p>It works in Chrome and Firefox. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen. Safari isn't supported.</p>
+      <p>It works in Chrome and Firefox. In Firefox, a panel that scrolls inside the page is cut off where it ends on screen, and <a href="/html-to-figma-firefox/">HTML to Figma in Firefox</a> lists the other differences. Safari isn't supported.</p>
     </details>
     <details><summary><h3>Can it copy a whole site?</h3></summary>
       <p>Yes. Right-click Lofting's button and choose Copy the whole site, or say yes when it offers after you copy a second page from one site. It shows the site's pages, one of each kind, with a preview and how long they'll take. The ones you pick paste as one frame each, side by side.</p>
     </details>
     <details><summary><h3>Can I use it from the command line or an AI assistant?</h3></summary>
-      <p>Yes. <code>npx lofting &lt;url&gt;</code> copies a page to your clipboard, and <code>npx lofting mcp</code> lets Claude, Cursor or another AI tool do it for you. It needs Node.js and Google Chrome. It can't copy pages behind a login, so use the extension for those. The <a href="/features/#cli">features page</a> shows how to set it up. It's <a href="https://www.npmjs.com/package/lofting">on npm</a>, and the code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>.</p>
+      <p>Yes. <code>npx lofting &lt;url&gt;</code> copies <a href="/url-to-figma/">a page from its address</a> to your clipboard, and <code>npx lofting mcp</code> lets <a href="/claude-code-to-figma/">Claude Code</a>, <a href="/cursor-to-figma/">Cursor</a> or another AI tool do it for you. It needs Node.js and Google Chrome. It can't copy pages behind a login, so use the extension for those. The <a href="/features/#cli">features page</a> shows how to set it up. It's <a href="https://www.npmjs.com/package/lofting">on npm</a>, and the code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>.</p>
     </details>
     <details><summary><h3>How is it different from html.to.design or Figma's own extension?</h3></summary>
-      <p>Lofting works in Firefox too, is free with no limit, and can use your library's components with a small Mac helper. Figma's own extension is for Chrome and needs a Professional, Education, Organization or Enterprise plan; the free Starter plan doesn't have it. html.to.design can import a page straight from a link and apply your local text and colour styles, which Lofting can't. The <a href="#compare">comparison</a> above has the rest, and there's a <a href="/html-to-design-alternative/">closer look at html.to.design</a>.</p>
+      <p>Lofting works in Firefox too, is free with no limit, and can use your library's components with a small Mac helper. Figma's own extension is for Chrome and needs a Professional, Education, Organization or Enterprise plan; the free Starter plan doesn't have it. html.to.design can import a page straight from a link and apply your local text and colour styles, which Lofting can't. The <a href="#compare">comparison</a> above has the rest, and there's a <a href="/html-to-design-alternative/">closer look at html.to.design</a>. For more tools, see <a href="/blog/best-html-to-figma-tools/">nine compared</a>.</p>
     </details>
   </section>
 

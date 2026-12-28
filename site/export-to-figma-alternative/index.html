@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A free Export to Figma alternative, with no sign-in</title>
 <link rel="canonical" href="https://lofting.dev/export-to-figma-alternative/">
-<meta name="description" content="The Export to Figma extension needs an account and gives 10 exports a month free. Lofting copies pages into Figma from Chrome or Firefox with no limit and no account.">
+<meta name="description" content="Export to Figma needs an account and gives 10 exports a month free. Lofting copies web pages into Figma from Chrome or Firefox with no limit and no account.">
 <meta property="og:title" content="A free Export to Figma alternative, with no sign-in">
 <meta property="og:description" content="Lofting and the Export to Figma extension copying the same pages, and how their price, accounts and features differ.">
 <meta property="og:image" content="https://lofting.dev/og.png">
@@ -13,15 +13,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Is Export to Figma free?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 10 exports a month. Its FAQ says copying a single element doesn't count towards them. Pro has no limit and costs $12 a year. On 25 December 2026 a lifetime licence was $29, which its pricing page called a deal ending on 31 December, against a usual $39."}},
- {"@type": "Question", "name": "Do I need an account to use Export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The extension's button says Sign In to Export until you sign in at exporttofigma.com. Lofting has no account."}},
- {"@type": "Question", "name": "Does Export to Figma work in Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It has a Firefox add-on, which had 173 users on 25 December 2026. That add-on was version 1.3.1, from August 2026, while Chrome had 1.3.3. Lofting is on both too."}},
- {"@type": "Question", "name": "Does Export to Figma upload the page to a server?", "acceptedAnswer": {"@type": "Answer", "text": "Its own pages say the capture happens in your browser, and the code of version 1.3.3 copies the page straight to the clipboard. The extension talks to exporttofigma.com to sign you in and count your exports. Its privacy policy says it does not collect or store browsing data from the pages you capture."}},
- {"@type": "Question", "name": "Is there a free alternative to Export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting is free with no limit and no account, in Chrome and Firefox, and it is open source under the MIT licence. In our accuracy test on 19 December 2026, Lofting came out closer to the live page on four of seven pages and Export to Figma on two. Lofting's paste of the seventh failed."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"A free Export to Figma alternative with no sign-in","item":"https://lofting.dev/export-to-figma-alternative/"}]}</script>
 <style>
   .scroll.fits::before { display: none; } /* this table fits a phone, so no swipe hint */
   @media (max-width: 760px) { .fits .compare tr:first-child th { font-size: 16px; } .fits .compare th[scope] { width: 25%; } .fits .compare th, .fits .compare td { padding: 14px 6px; } .fits .compare th[scope] { padding-left: 0; } }
@@ -72,7 +64,7 @@
   <p class="note">Sources, all read on 25 December 2026: Export to Figma's <a href="https://www.exporttofigma.com/">home page and FAQ</a>, <a href="https://www.exporttofigma.com/pricing">pricing</a>, <a href="https://www.exporttofigma.com/privacy">privacy policy</a>, <a href="https://www.exporttofigma.com/vs/html-to-design">comparison with html.to.design</a>, <a href="https://chromewebstore.google.com/detail/cmcmimoddnfpdjnbcafnaknhionhknfa">Chrome Web Store listing</a> (version 1.3.3, updated 19 December 2026), <a href="https://addons.mozilla.org/en-US/firefox/addon/export-to-figma/">Firefox listing</a> (version 1.3.1), and the code of the Chrome version. If we got something wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 
   <h2>Which one copies more accurately</h2>
-  <p>We copied the same pages with both, rendered each paste from Figma and compared it pixel by pixel with the live page. Lower numbers are closer. On three of the pages the two are within a point of each other.</p>
+  <p>We copied the same pages with both, rendered each paste from Figma and compared it pixel by pixel with the live page. Lower numbers are closer. On four of the pages the two are within a point of each other.</p>
   <div class="scroll fits">
   <table>
     <tr><th>Page</th><th class="n">Lofting</th><th class="n">Export to Figma</th></tr>
@@ -83,9 +75,10 @@
     <tr><td>Svelte's blog</td><td class="n best">3.8</td><td class="n">9.5</td></tr>
     <tr><td>Tailwind CSS's home page</td><td class="n best">6.8</td><td class="n">9.5</td></tr>
     <tr><td>Inter on Google Fonts</td><td class="n">12.5</td><td class="n best">12.1</td></tr>
+    <tr><td>A product in our Shopify store</td><td class="n best">0.9</td><td class="n best">0.9</td></tr>
   </table>
   </div>
-  <p class="note">The average difference per pixel, from 0 to 255, on 19 December 2026. Lofting's paste of Vite's docs made no frame in Figma, with no error. The test had an eighth page, a Shopify shop, which we're redoing and have left out here. The <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> has the method and the data.</p>
+  <p class="note">The average difference per pixel, from 0 to 255, on 19 December 2026. Lofting's paste of Vite's docs made no frame in Figma, with no error. The shop is a product page in our own Shopify store, copied with both on 25 December. The <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> has the method and the data.</p>
   <p>A copy took Lofting 4 seconds and Export to Figma 8 (the median across each tool's pages). The scores are close partly because both extensions record the page in Figma's own web capture format, and Figma builds the layers when you paste. Export to Figma's code builds on Figma's capture script. Lofting writes the format itself, after redrawing icons, masks and dashed borders, and names each layer after the page's UI components.</p>
 
   <h2>Privacy</h2>
@@ -110,7 +103,7 @@
       <p>No. Its own pages say the capture happens in your browser, and the code of version 1.3.3 copies the page straight to the clipboard. The extension talks to exporttofigma.com only to sign you in and count your exports.</p>
     </details>
     <details><summary><h3>Is there a free alternative to Export to Figma?</h3></summary>
-      <p>Lofting is free with no limit and no account, and it's MIT licensed, so the code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>. In our accuracy test Lofting came out closer to the live page on four of seven pages and Export to Figma on two. Lofting's paste of the seventh failed.</p>
+      <p>Lofting is free with no limit and no account, and it's MIT licensed, so the code is <a href="https://github.com/Matthew-odea/lofting">on GitHub</a>. In our accuracy test Lofting came out closer to the live page on four of eight pages and Export to Figma on two. They tied on one, and Lofting's paste of the last one failed.</p>
     </details>
   </section>
 

@@ -15,13 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Do I need the Builder.io Figma plugin to import HTML to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "For Builder.io's import, yes. A URL goes into its Figma plugin, and so does a section copied with its Chrome extension. Lofting needs no plugin: it puts the page on your clipboard and you paste it into Figma with Cmd+V."}},
- {"@type": "Question", "name": "Can Lofting turn a Figma design into code like Builder.io?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lofting copies web pages into Figma and that's all. Builder.io's plugin can also turn a design into code."}},
- {"@type": "Question", "name": "Does Lofting work in Firefox?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Firefox a panel that scrolls inside the page is cut off where it ends on screen, and other widths and dark mode are Chrome only. Builder.io's extension is on the Chrome Web Store, and its pages only mention Chrome."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"A Builder.io HTML to Figma alternative","item":"https://lofting.dev/builder-io-html-to-figma-alternative/"}]}</script>
 <style>
   .route { display: grid; grid-template-columns: 150px 1fr; gap: 18px 20px; align-items: center; margin: 28px 0 0 max(0px, 50% - 360px); }
   .route > b { font-weight: 600; color: var(--fg); }
@@ -61,7 +55,7 @@
   <p class="note">Sources, all read on 15 December 2026: Builder.io's <a href="https://chromewebstore.google.com/detail/cfldfgibklhmjhnkfighkbafbkbfcmij">Chrome Web Store listing</a> (50,000 users, rated 4.2 from 65 ratings), its <a href="https://www.builder.io/c/docs/chrome-extension">Chrome extension docs</a>, and its guides <a href="https://www.builder.io/blog/html-to-design">Convert HTML to Design in Figma</a> and <a href="https://www.builder.io/blog/html-to-figma">Convert a Website to Figma Designs for Free</a>. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 
   <h2>HTML to Figma without a plugin</h2>
-  <p>MUI's free checkout template, in Chrome and then in Figma after one click and a paste. We rendered the Figma frame at the page's size so you can compare them. Every label and price in it is text you can type over.</p>
+  <p>MUI's free checkout template, in Chrome and then in Figma after one click and a paste. We rendered the Figma frame at the page's size so you can compare them. Every label and price in it is text you can type over. In our <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a>, four pages were copied with all five tools. On those Lofting was off by 3.9 a pixel on average and Builder.io by 17.8, on a scale from 0 (identical) to 255. Builder.io kept the text, but none of its pastes had the page's pictures.</p>
   <div class="windows">
     <figure><figcaption>In the browser</figcaption><img src="../img/builder-io-html-to-figma-alternative-checkout-page.jpg" width="1000" height="629" loading="lazy" alt="MUI's checkout template in the browser: an order total down the left, and a shipping address form with a Next button."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../img/builder-io-html-to-figma-alternative-checkout-figma.jpg" width="1000" height="629" loading="lazy" alt="The same checkout page after Lofting pasted it into Figma, rendered at the same size."></figure>

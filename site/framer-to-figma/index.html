@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Framer to Figma: copy a Framer site into Figma with copy and paste, free</title>
+<title>Framer to Figma: copy a Framer site into Figma, free</title>
 <link rel="canonical" href="https://lofting.dev/framer-to-figma/">
-<meta name="description" content="Framer imports from Figma but can't export to it. Copy and paste a published Framer site into Figma as editable layers with Lofting, a free Chrome and Firefox extension. No plugin.">
+<meta name="description" content="Copy a published Framer site into Figma as editable layers with Lofting, a free Chrome and Firefox extension. Framer imports from Figma but can't export to it.">
 <meta property="og:title" content="Framer to Figma, free">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,14 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Can you export a Framer site to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Framer. Framer's Figma tools, including its official Figma to HTML with Framer plugin, bring Figma designs into Framer. To go the other way, copy the published site with a tool such as Lofting."}},
- {"@type": "Question", "name": "Is there a Framer to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Framer's own plugin goes from Figma to Framer. Lofting needs no Figma plugin: it's a browser extension that puts the copy on your clipboard, and you paste it into Figma with Cmd+V."}},
- {"@type": "Question", "name": "Will my Framer components come across as Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. You get frames, text, images and vectors, as the page draws them. Framer's components, variants and breakpoints stay in Framer."}},
- {"@type": "Question", "name": "Can I copy a Framer site that isn't published?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting copies pages a browser can open. Publish the site to its free framer.app address, or open a preview, then copy it."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Framer to Figma","item":"https://lofting.dev/framer-to-figma/"}]}</script>
 <style>
   .stage.cyan { background: #7fe0e8; }
   .caption { margin: 18px 0 0; font-size: 15px; }
@@ -32,7 +25,7 @@
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>Framer to Figma</h1>
-  <p>Framer's Figma plugin copies a design from Figma into Framer. Nothing in Framer copies a site back out. Lofting does that with copy and paste. It's a free extension for Chrome and Firefox: open your published Framer site, click the Lofting button and paste into Figma. You get layers you can edit, and you don't need a Figma plugin or an account.</p>
+  <p>To get a Framer site into Figma, publish it, open it in Chrome or Firefox, click the Lofting button and paste. Lofting is a free extension that copies the page as layers you can edit, with no Figma plugin and no account. Framer can't export to Figma itself: its own plugin copies designs the other way, from Figma into Framer.</p>
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=framer-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=framer-to-figma">Add to Firefox</a></p>
 
   <div class="stage cyan">
@@ -41,56 +34,61 @@
       <figure><figcaption>Pasted in Figma</figcaption><img src="../img/framer-to-figma-sift-figma.jpg" width="1000" height="625" alt="The same Sift page after Lofting pasted it into Figma, rendered at the same size. The heading wraps onto one more line and touches the paragraph under it."></figure>
     </div>
   </div>
-  <p class="caption">This is <a href="https://www.framer.com/marketplace/templates/sift/">Sift</a>, a free template made by Framer. We remixed it on a free Framer account, published it to <a href="https://pretty-screen-500210.framer.app/">its framer.app address</a> and copied it on 25 December 2026, then rendered the pasted frame at the page's size. Look at the heading. It wraps one line sooner in Figma and runs into the paragraph below, for the font reason explained further down.</p>
+  <p class="caption">This is <a href="https://www.framer.com/marketplace/templates/sift/">Sift</a>, a free template made by Framer. <a href="https://pretty-screen-500210.framer.app/">Our remix of it</a> is on a free Framer account, and we copied it on 25 December 2026. Look at the heading. It wraps one line sooner in Figma and runs into the paragraph below, for the font reason explained further down.</p>
 
   <h2>Copy a Framer site to Figma</h2>
   <ol>
     <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=framer-to-figma">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=framer-to-figma">Firefox</a>.</li>
-    <li>Publish the site in Framer and open it: <code>your-site.framer.app</code>, a free framer.website name, or your own domain.</li>
+    <li>In Framer, press Publish. Open the address it gives you, which ends in framer.app or framer.website on a free account, or your own domain.</li>
     <li>Click the Lofting button and wait for the tick.</li>
     <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
   </ol>
-  <p>You get the whole page, with animations stopped where they are. Right-click the button for more. "Copy part of the page" takes one section. "Copy the whole site" pastes each kind of page as its own frame. In Chrome you can also copy at phone, tablet or desktop width, which gives you the site's breakpoints as separate frames.</p>
+  <p>The paste is one frame, as tall as the page. Anything that was moving is caught mid-move, so let the page's opening animation finish before you click. For a single hero or footer, right-click the button and use "Copy part of the page".</p>
+
+  <h2>Copy each Framer breakpoint</h2>
+  <p>Sift changes layout at 1200 and 810 pixels, the same two widths Framer uses in <a href="https://www.framer.com/solutions/responsive-website-builder/">its own examples</a>. From 1200 up is desktop, 810 to 1199 is tablet and below 810 is phone. To get the other layouts in Chrome, right-click the Lofting button and choose "Copy at another width".</p>
+  <ul>
+    <li>Phone (390 pixels) gives you Framer's phone layout.</li>
+    <li>Desktop (1440 pixels) gives you the desktop one, whatever size your window is.</li>
+    <li>Tablet is 768 pixels, just under Framer's 810, so it gives you the phone layout again, only wider.</li>
+  </ul>
+  <p>For Framer's tablet layout, use a terminal: <code>npx lofting https://your-site.framer.app --width 1000</code>. We copied Sift both ways on 28 December 2026. At 768 the frame came out 6,638 pixels tall with the phone layout, and at 1000 it was 5,788 with the tablet one.</p>
 
   <h2>What Framer offers for Figma</h2>
   <p>Framer's <a href="https://www.framer.com/learn/figma-import/">Figma import guide</a> says to "install and run the official Figma to HTML with Framer plugin in Figma", copy layers with it and paste them onto the Framer canvas. The <a href="https://www.figma.com/community/plugin/1037108608720448600">plugin</a> describes itself the same way. We found nothing in Framer's guides or help that goes from Framer to Figma.</p>
-  <p>On a free account, publishing puts the site at a framer.app address that anyone can open, so both the extension and the command line can copy it.</p>
+  <p>A site published from a free Framer account is open to anyone with its framer.app address, which is why the terminal command above works on it without signing in.</p>
 
   <h2>What comes across, and what doesn't</h2>
-  <p>Text comes in as text you can retype, boxes as frames with auto layout, and pictures as images. Framer's components, variants and breakpoints don't become Figma components or variables. On Sift, these differed:</p>
+  <p>Sift's pictures, colours and spacing matched. These four things didn't:</p>
   <ul>
     <li>Headings run a little wider. Framer sets Inter as a variable font, here at weight 550 with its optical size for display text. Figma's Inter has neither, so the paste uses Inter Semi Bold, and some lines wrap sooner.</li>
     <li>The row of customer logos came out as plain white squares.</li>
     <li>The "Made in Framer" badge came out as a white bar.</li>
     <li>Text that Framer cuts short with an ellipsis was cut off at the edge with no "…".</li>
   </ul>
-  <p>The pictures, colours and spacing matched. The <a href="/features/">features page</a> lists the rest. To compare Lofting with html.to.design, Export to Figma and Figma's own capture, see the <a href="/#compare">comparison</a>.</p>
-
-  <h2>From a terminal</h2>
-  <p><code>npx lofting https://your-site.framer.app --site</code> copies the site from a Chrome window you don't see and puts it on your clipboard. Add <code>--out copy.html</code> to save it to a file.</p>
+  <p>Framer's components, variants and effects aren't in the copy. What you have in Figma is a drawing of the finished page, made of text, frames and pictures. Our <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> measures Lofting and four other tools on eight pages, though none of them is a Framer site.</p>
 
   <section class="faq">
     <h2>Questions</h2>
     <details open><summary><h3>Can you export a Framer site to Figma?</h3></summary>
-      <p>Not from Framer. Framer's Figma tools, including its official Figma to HTML with Framer plugin, bring Figma designs into Framer. To go the other way, copy the published site.</p>
+      <p>Not from inside Framer, which has no Figma export. Publish the site and copy it from your browser, as above.</p>
     </details>
     <details><summary><h3>Is there a Framer to Figma plugin?</h3></summary>
-      <p>Framer's own plugin goes from Figma to Framer. Lofting needs no Figma plugin. It's a browser extension that puts the copy on your clipboard, and you paste it with Cmd+V.</p>
+      <p>The official plugin is called Figma to HTML with Framer, and it goes from Figma to Framer. We found none from Framer for the way back. Lofting is a browser extension, so Figma needs no plugin.</p>
     </details>
     <details><summary><h3>Will my Framer components come across as Figma components?</h3></summary>
-      <p>No. You get frames, text, images and vectors, as the page draws them. Components, variants and breakpoints stay in Framer.</p>
+      <p>No. A Framer button arrives as a frame with text in it, looking the way it does on the page. Its variants and hover effects stay in Framer.</p>
     </details>
     <details><summary><h3>Can I copy a Framer site that isn't published?</h3></summary>
-      <p>Lofting copies pages a browser can open. Publish the site to its free framer.app address, or open a preview, then copy it.</p>
+      <p>Lofting copies pages a browser can open. Publish to the free framer.app address, or open a preview of the site, and copy that.</p>
     </details>
     <details><summary><h3>Is it free?</h3></summary>
-      <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+      <p>Yes. Lofting has no paid plan and no account, and the code is <a href="https://github.com/Matthew-odea/lofting">open source</a>. You don't need a paid Framer plan either, since a free framer.app address is enough.</p>
     </details>
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=framer-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=framer-to-figma">Add to Firefox</a></p>
-  <p class="note">Built with something else? See <a href="/webflow-to-figma/">Webflow</a>, <a href="/wix-to-figma/">Wix</a>, <a href="/wordpress-to-figma/">WordPress</a>, <a href="/shopify-to-figma/">Shopify</a> and <a href="/nextjs-to-figma/">Next.js</a>. Lofting isn't affiliated with Framer or Figma.</p>
-  <p class="note">Related: <a href="/webflow-to-figma/">Webflow to Figma</a> · <a href="/wix-to-figma/">Wix to Figma</a> · <a href="/wordpress-to-figma/">WordPress to Figma</a> · <a href="/copy-website-to-figma/">Copy a website to Figma</a></p>
+  <p class="note">Lofting isn't affiliated with Framer or Figma. Made it somewhere else? <a href="/webflow-to-figma/">Webflow to Figma</a> · <a href="/wix-to-figma/">Wix to Figma</a> · <a href="/lovable-to-figma/">Lovable to Figma</a> · <a href="/bolt-to-figma/">Bolt to Figma</a> · <a href="/url-to-figma/">URL to Figma</a> · <a href="/copy-website-to-figma/">Copy a website to Figma</a></p>
 </main>
 <footer>The site pictured is Framer's Sift template. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

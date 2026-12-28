@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code to Figma: copy the app Claude built into Figma, free</title>
+<title>Claude Code to Figma: copy the app Claude built, free</title>
 <link rel="canonical" href="https://lofting.dev/claude-code-to-figma/">
-<meta name="description" content="Ask Claude Code to copy the page it just built into Figma as editable layers, with Lofting's free MCP server and plugin. Setup, a real run, and how it compares with Figma's code to canvas.">
+<meta name="description" content="Ask Claude Code to copy the page it just built into Figma as editable layers, with a free MCP server. Setup, a real run, and Figma's code to canvas compared.">
 <meta property="og:title" content="Claude Code to Figma, free">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,26 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Can Claude Code export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself, but it can through an MCP server. Lofting's server copies a running page and puts it on your clipboard for you to paste into Figma. Figma's own MCP server has a capture tool too, which it calls code to canvas."}},
- {"@type": "Question", "name": "Do I need a paid Figma plan?", "acceptedAnswer": {"@type": "Answer", "text": "Not for Lofting. Copying needs no Figma account at all, and you paste into any Figma file you can edit. We took the pictures on this page in a draft on Figma's free plan."}},
- {"@type": "Question", "name": "Does it change my code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lofting opens the page in its own Chrome window, out of sight, and reads what it draws. Nothing is added to your app."}},
- {"@type": "Question", "name": "Can it copy a page I have to sign in to?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Claude Code. The MCP server's Chrome isn't signed in to anything. For those pages, use the Lofting extension in Chrome or Firefox, which copies the page in the browser you're signed in with."}},
- {"@type": "Question", "name": "What's the difference between the plugin and claude mcp add?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing in what they do. The plugin is the same MCP server, packaged so it installs in one step. claude mcp add sets the server up by hand, and you choose its scope."}},
- {"@type": "Question", "name": "Can Claude change the design in Figma afterwards?", "acceptedAnswer": {"@type": "Answer", "text": "Not through Lofting, which only copies into Figma. Figma's own MCP server can edit a file, so you can paste with Lofting and then ask Claude to restyle the paste through Figma's server."}}
-]}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "HowTo", "name": "How to copy a page from Claude Code into Figma",
- "description": "Add Lofting's MCP server to Claude Code, ask Claude to copy a running page, and paste it into Figma as editable layers.",
- "tool": [{"@type": "HowToTool", "name": "Claude Code"}, {"@type": "HowToTool", "name": "Node.js 20 or later and Google Chrome"}, {"@type": "HowToTool", "name": "Figma, in the browser or the desktop app"}],
- "step": [
-  {"@type": "HowToStep", "position": 1, "name": "Install the plugin", "text": "In Claude Code, run /plugin install lofting --marketplace Matthew-odea/lofting, or add the server on its own with claude mcp add lofting -- npx -y lofting mcp.", "url": "https://lofting.dev/claude-code-to-figma/#setup"},
-  {"@type": "HowToStep", "position": 2, "name": "Ask Claude to copy the page", "text": "With your dev server running, ask Claude to copy the page into Figma, giving its address, such as http://localhost:5173/.", "url": "https://lofting.dev/claude-code-to-figma/#ask"},
-  {"@type": "HowToStep", "position": 3, "name": "Paste into Figma", "text": "Open a Figma file you can edit and press Cmd+V, or Ctrl+V on Windows.", "url": "https://lofting.dev/claude-code-to-figma/#ask", "image": "https://lofting.dev/img/claude-code-to-figma-layers.jpg"}
- ]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Claude Code to Figma","item":"https://lofting.dev/claude-code-to-figma/"}]}</script>
 <style>
   .stage.peach { background-color: #ffb48f; }
   figure.wide { margin-top: 24px; }

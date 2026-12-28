@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redesign a website in Figma with Claude and Figma's MCP server</title>
+<title>Redesign a website in Figma with Claude and Figma's MCP</title>
 <link rel="canonical" href="https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/">
-<meta name="description" content="Copy a live web page into Figma with Lofting, then ask Claude to restyle it to your brand through Figma's MCP server. The five prompts we used, before and after pictures, and what went wrong.">
+<meta name="description" content="Copy a live web page into Figma, then ask Claude to restyle it to your brand through Figma's MCP server. The five prompts we used, and what went wrong.">
 <meta property="og:title" content="Redesign a website in Figma with Claude">
 <meta property="og:description" content="A live page copied into Figma with Lofting, then restyled to a made-up brand by Claude: the prompts, the pictures and the mistakes.">
 <meta property="og:image" content="https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg">
@@ -14,6 +14,7 @@
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lofting.dev/blog/"},{"@type":"ListItem","position":3,"name":"Redesign a website in Figma with Claude","item":"https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/"}]}</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article",
  "headline": "Redesign a website in Figma with Claude",
@@ -25,20 +26,7 @@
  "mainEntityOfPage": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "HowTo", "name": "How to redesign a website in Figma with Claude",
- "description": "Copy a live web page into Figma as editable layers with Lofting, then ask Claude to restyle it to your brand through Figma's MCP server.",
- "image": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg", "totalTime": "PT15M",
- "tool": [{"@type": "HowToTool", "name": "Lofting, the browser extension or npx lofting"}, {"@type": "HowToTool", "name": "Figma, on a Professional plan or above"}, {"@type": "HowToTool", "name": "Claude Code or Claude desktop, with Figma's MCP server"}],
- "step": [
-  {"@type": "HowToStep", "position": 1, "name": "Copy the page", "text": "Open the page and click the Lofting button, or ask Claude to copy the address with Lofting's MCP server.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps"},
-  {"@type": "HowToStep", "position": 2, "name": "Paste it into Figma", "text": "Open a Figma file you can edit and press Cmd+V, or Ctrl+V on Windows.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps", "image": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-before.jpg"},
-  {"@type": "HowToStep", "position": 3, "name": "Connect Figma's MCP server to Claude", "text": "In Claude Code, run claude mcp add --transport http figma https://mcp.figma.com/mcp and sign in to Figma when asked.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps"},
-  {"@type": "HowToStep", "position": 4, "name": "Give Claude your brand", "text": "Copy a link to the pasted frame and ask Claude to restyle a copy of it: your colours, typefaces, corner radius and spacing, and what to leave alone.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps", "image": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-after.jpg"},
-  {"@type": "HowToStep", "position": 5, "name": "Check it and follow up", "text": "Look over the result and send short follow-up prompts for anything that came out wrong.", "url": "https://lofting.dev/blog/redesign-a-website-in-figma-with-claude/#steps"}
- ]}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "VideoObject", "name": "Redesign a website in Figma with Claude", "description": "MUI's marketing page template copied into Figma with Lofting, then restyled by Claude to a made-up brand: colours, type, corners, copy and a component.", "thumbnailUrl": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-film.jpg", "uploadDate": "2026-12-25", "duration": "PT39S", "contentUrl": "https://lofting.dev/video/redesign-a-website-in-figma-with-claude.mp4"}
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "Redesign a website in Figma with Claude", "description": "MUI's marketing page template copied into Figma with Lofting, then restyled by Claude to a made-up brand: colours, type, corners, copy and a component.", "thumbnailUrl": "https://lofting.dev/img/redesign-a-website-in-figma-with-claude-film.jpg", "uploadDate": "2026-12-25T21:03:57+02:00", "duration": "PT39S", "contentUrl": "https://lofting.dev/video/redesign-a-website-in-figma-with-claude.mp4"}
 </script>
 <style>
   .byline { margin: 0 0 8px; font-size: 15px; }
