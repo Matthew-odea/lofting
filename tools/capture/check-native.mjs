@@ -144,6 +144,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <pre class="cue" style="width:200px;overflow:auto;padding:16px;margin:0;font:13px 'Fira Code';font-feature-settings:'calt' 0">a <= b and a very long line that runs past the box</pre>
   <p style="width:60px">alpha beta gamma</p>
   <p style="font:16px 'Fira Code'">n <= 1 = 2</p>
+  <style>@font-face{font-family:Bold700;font-weight:400;src:local("NoSuchFontAnywhere")}@font-face{font-family:Bold700;font-weight:700;src:local("Arial"),local("DejaVu Sans"),local("Helvetica")}</style>
+  <h4 id="boldonly" style="font:700 16px Bold700, Georgia, serif">Loaded only in bold</h4>
   <p id="drawnfont" style="font:16px NoSuchFontAnywhere, 'Fira Code', monospace">Drawn in Fira Code</p>
   <span style="font:24px 'Material Symbols Outlined'">home</span>
   <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='red'/%3E%3C/svg%3E" style="width:80px;height:40px;mask-image:linear-gradient(to right, transparent, #000), linear-gradient(#000, transparent);mask-composite:intersect">
@@ -572,7 +574,8 @@ function checkSnapshot(html) {
   const counter = (id) => plain(textOf(byId(id)?.childNodes?.find((c) => c.tag === 'FIGMA-PSEUDO') ?? { childNodes: [] }));
   if (counter('step2') !== 'II. ' || counter('sec2') !== '2 ' || counter('sec21') !== '2.1 ') fail(`numbers a page writes with CSS counters are missing or wrong (Just the Docs' lists): ${JSON.stringify([counter('step2'), counter('sec2'), counter('sec21')])}`);
   if (byId('fieldlabel')?.styles.whiteSpace !== 'nowrap') fail("a grid's one-line label can wrap in Figma, whose letters come out a hair wider (Read the Docs' field lists)");
-  if (!/^"?Fira Code/.test(byId('drawnfont')?.styles.fontFamily ?? '')) fail(`text names first a font the page hasn't got, so Figma, which may have it, draws it in that (Read the Docs' headings): ${byId('drawnfont')?.styles.fontFamily}`);
+  if (!/^"?Bold700/.test(byId('boldonly')?.styles.fontFamily ?? '')) fail(`a web font the page loaded only in bold isn't taken as the font it's drawn in, so another is put first (Read the Docs' Roboto Slab headings came out in Gelasio): ${byId('boldonly')?.styles.fontFamily}`);
+  if (!/^"?Fira Code/.test(byId('drawnfont')?.styles.fontFamily ?? '')) fail(`text names first a font the page hasn't got, so Figma, which may have it, draws it in that : ${byId('drawnfont')?.styles.fontFamily}`);
   if (!byId('gradchevron')?.styles.backgroundImage?.startsWith('url("data:image/png')) fail(`a small gradient the page places in a box isn't drawn into a picture, so Figma fills the whole box with it (Docsify's sidebar chevrons): ${byId('gradchevron')?.styles.backgroundImage?.slice(0, 60)}`);
   if (byId('cliplink')?.styles.overflowX || byId('cliplink')?.styles.textDecorationLine) fail("an inline link keeps overflow: clip, which CSS ignores and Figma doesn't, or an underline in a transparent colour (Docsify's headings)");
   const glowbox = byId('glowbox');

@@ -385,7 +385,11 @@ export const prepare = async ([fontNames, locale]) => {
     }
   }
   const measure = document.createElement('canvas').getContext('2d');
+  // A web font the page loaded counts, in whatever weights it loaded: measuring in the default weight missed Read the
+  // Docs' Roboto Slab, loaded only in bold, so its headings were put in Gelasio, Georgia's stand-in.
+  const loaded = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/^["']|["']$/g, '').toLowerCase()));
   const installed = (family) =>
+    loaded.has(family.toLowerCase()) ||
     ['monospace', 'serif'].some((base) => {
       measure.font = `72px ${base}`;
       const without = measure.measureText('mmmmmmmmmmlli').width;
@@ -402,8 +406,8 @@ export const prepare = async ([fontNames, locale]) => {
     if (!drawnIn.has(fontFamily)) {
       const families = cssSplit(fontFamily).map((f) => f.replace(/^["']|["']$/g, ''));
       const family = families.find((f) => /^(sans-serif|serif|monospace)$/i.test(f) || installed(f));
-      // Or the one drawn, when the page names first a font it hasn't got, which Figma may have: Read the Docs' headings
-      // name Gelasio, which Figma has, and are drawn in Roboto Slab.
+      // Or the one drawn, when the page names first a font it hasn't got: Figma may have that one, and would draw the
+      // text in a font the page never showed.
       const later = family !== families[0] && !/^(sans-serif|serif|monospace)$/i.test(family ?? '') ? family : undefined;
       drawnIn.set(fontFamily, family && (realNames[family.toLowerCase()] ?? SAME_WIDTHS[family.toLowerCase()] ?? later));
     }
