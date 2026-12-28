@@ -87,7 +87,7 @@ export const collectors = [
   { name: 'chrome', run: chrome },
   { name: 'github', run: github },
   { name: 'cloudflare', run: cloudflare, needs: ['CF_ANALYTICS_TOKEN', 'CF_ACCOUNT_ID'] },
-  { name: 'google', run: google, needs: ['GOOGLE_SERVICE_ACCOUNT'] },
+  { name: 'google', run: google, needs: ['GOOGLE_SIGN_IN'] },
   { name: 'bing', run: bing, needs: ['BING_API_KEY'] },
 ];
 
