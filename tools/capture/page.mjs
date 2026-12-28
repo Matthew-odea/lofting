@@ -347,8 +347,8 @@ export const prepare = async ([fontNames, locale]) => {
       wrap.append(text);
       // As wide as the run was, space and all, which an inline-block drops at its end.
       Object.assign(wrap.style, { display: 'inline-block', whiteSpace: 'nowrap', width: `${was.width}px`, textAlign: 'left', textIndent: '0' });
-      const now = wrap.getBoundingClientRect();
-      if (Math.abs(now.left - was.left) > 0.5 || Math.abs(now.top - was.top) > 2) wrap.replaceWith(text);
+      const now = rects(text)[0];
+      if (!now || Math.abs(now.left - was.left) > 0.5 || Math.abs(now.top - was.top) > 0.5) wrap.replaceWith(text);
     }
   }
   // A mask whose gradients are opaque all the way hides nothing, e.g. MUI Skeleton's wave variant uses

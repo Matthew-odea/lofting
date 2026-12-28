@@ -199,7 +199,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p id="wrapped" style="width:150px"><b>Bold</b> words that wrap over a few short lines</p>
   <i id="bi" class="bi bi-gear"></i>
   <style>#quotedsvg{width:26px;height:26px;background:rgb(139, 92, 246) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="white"><rect width="16" height="16"/></svg>') no-repeat 50% 50%}</style><div id="quotedsvg"></div>
-  <h2 id="gradline" style="width:600px;text-align:center;font:700 32px sans-serif">Light components<br>for <span style="background:linear-gradient(90deg, red, blue);-webkit-background-clip:text;background-clip:text;color:transparent">Vue 3</span></h2>
+  <h2 id="gradline" style="width:600px;text-align:center;font:700 32px/0.9 sans-serif">Light components<br>for <span style="background:linear-gradient(90deg, red, blue);-webkit-background-clip:text;background-clip:text;color:transparent">Vue 3</span></h2>
   <style>.halfsvg svg{width:50%;height:50%}</style><span class="halfsvg" style="display:inline-flex"><i id="bihalf" class="bi bi-gear" style="font-size:20px"></i></span>
   <style>.ext::after{font-family:bootstrap-icons;content:"\\F1C5";padding-left:4px}.crumb::before{font-family:bootstrap-icons;content:"\\F285";padding-right:4px}</style>
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
