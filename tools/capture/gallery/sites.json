@@ -1488,7 +1488,11 @@
   "fonts": {
    "Avenir": "Nunito Sans",
    "SimSun": "Noto Sans SC"
-  }
+  },
+  "hide": [
+   "div.top-rice",
+   "div.slick-slider"
+  ]
  },
  {
   "slug": "vuepress",

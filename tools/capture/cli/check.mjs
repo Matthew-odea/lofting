@@ -53,7 +53,7 @@ const server = createServer(async (req, res) => {
     return res.writeHead(204).end();
   }
   if (req.url === '/pic.svg') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end(PIC);
-  const body = { '/': page('Lofting check', '<h1>Hello from Lofting</h1><button class="MuiButton-root">Go</button><img src="/pic.svg" style="mask-image: linear-gradient(black, transparent)"><div style="position:fixed;bottom:0">We use cookies. <button>Accept</button></div>'), '/about': page('About', '<h1>About us</h1>') }[req.url] ?? (req.url.startsWith('/products/') ? page('Product', `<h1>Product ${req.url.slice(10)}</h1>`) : null);
+  const body = { '/': page('Lofting check', '<h1>Hello from Lofting</h1><button class="MuiButton-root">Go</button><img src="/pic.svg" style="mask-image: linear-gradient(black, transparent)"><div style="position:fixed;bottom:0">We use cookies. <button>Accept</button></div><div style="height:2000px"></div><div id="affix" style="height:10px">Pinned</div><script>addEventListener(\'scroll\', () => requestAnimationFrame(() => { affix.style.position = scrollY ? \'fixed\' : \'\'; affix.style.top = \'0px\'; }));</script>'), '/about': page('About', '<h1>About us</h1>') }[req.url] ?? (req.url.startsWith('/products/') ? page('Product', `<h1>Product ${req.url.slice(10)}</h1>`) : null);
   res.writeHead(body ? 200 : 404, { 'content-type': 'text/html' }).end(body ?? 'Not found');
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -86,6 +86,8 @@ try {
   assert.match(home.text, /Hello from Lofting/);
   assert.doesNotMatch(home.text, /We use cookies/, 'a cookie banner is left out');
   assert.ok(Object.keys(home.doc.assets).some((k) => k.startsWith('data:image/png')), 'the masked picture comes out as a picture of itself');
+  const pinned = (function find(n) { return n.attributes?.id === 'affix' ? n : n.childNodes?.map(find).find(Boolean); })(home.doc.root);
+  assert.ok(pinned?.rect.y > 1000, `a box the page pins while it scrolls comes out pinned at the top (Ant Design Vue's sidebar): y ${pinned?.rect.y}`);
   console.log('command line: copies a page to a file');
 
   // With no clipboard, the copy goes to the system's temporary folder, not the folder it was run in.

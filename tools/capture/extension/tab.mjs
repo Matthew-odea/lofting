@@ -70,6 +70,9 @@ async function loadLazy() {
     await new Promise((r) => setTimeout(r, 120));
   }
   scrollTo({ top: 0, behavior: 'instant' });
+  // The page's scroll handlers see the move back up only in the next frames, and freeze() stops those: a box pinned
+  // to the window while the page scrolled stayed pinned at the top (Ant Design Vue's sidebar, through the lofting package).
+  await new Promise((r) => setTimeout(r, 120));
   await Promise.all([...document.images].filter((img) => !img.complete).map((img) => new Promise((r) => {
     img.addEventListener('load', r, { once: true });
     img.addEventListener('error', r, { once: true });

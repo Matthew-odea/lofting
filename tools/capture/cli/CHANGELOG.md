@@ -26,6 +26,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - An outline that a page writes from its headings no longer shows Lofting's own markup as text (Rspress's "On this page").
 - Pictures inside a box with `z-index: 0` that the page puts behind its content come out, where they were missing (Vuetify's images).
 - Icon-font icons drawn in an `::after`, or in a `::before` beside text, come out in their place, no longer missing or in the middle of the text (PyData's breadcrumbs and notes).
+- A box a page pins to the window while it scrolls, such as Ant Design's Affix, comes out in its place, no longer pinned at the top over the header.
 
 ## 0.1.10 - 2026-12-28
 ### Changed
