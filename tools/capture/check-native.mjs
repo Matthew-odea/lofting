@@ -192,6 +192,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
   <icon-host></icon-host><scroll-host></scroll-host>
   <p style="font:medium serif"><code id="mono">bare monospace</code></p>
+  <table style="border-collapse:collapse"><tr><td id="maxcell" style="max-width:50px;white-space:nowrap">a cell wider than its max-width</td></tr></table>
+  <p id="wrapcode" style="width:260px;font:16px/24px Arial">You can set <code style="background:rgb(238, 238, 238);padding:0 4px;font:14px monospace">one two three four five</code> of it.</p>
   <h3 id="standin2" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:100px;margin:0">Build <b>fast</b></h3>
   <h3 id="standin" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:125px;margin:0">December 2026</h3>
   <style>@keyframes fadein { from { opacity: 0 } to { opacity: 1 } } #slide { appearance: none; width: 200px; height: 24px } #slide::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: rgb(120, 60, 220) }</style>
@@ -549,6 +551,10 @@ function checkSnapshot(html) {
   if (!logo?.childNodes.some((c) => /<rect[^>]*fill="rgb\(255, 255, 255\)"/.test(c.content ?? ''))) fail(`a white box masked by an SVG of black shapes, with a second mask layer of none, came out a white square (Framer's logos): ${JSON.stringify(logo?.childNodes.map((c) => c.content?.slice(0, 200)))}`);
   if (Math.round(byId('cell2')?.rect.width ?? 0) < 200) fail(`a table cell on a page with a float shrank to its text, and its borders with it (Spectrum Web Components' property tables): ${byId('cell2')?.rect.width}`);
   const find = byId('find')?.childNodes.filter((c) => c.nodeType === 1).map((c) => c.attributes?.id ?? c.tag);
+  if (byId('maxcell')?.styles.maxWidth) fail(`a table cell keeps its max-width, which browsers ignore and Figma doesn't, so it stops short of its column (Element Plus's tables)`);
+  const wrapcode = byId('wrapcode');
+  const codes = (wrapcode?.childNodes ?? []).flatMap((c) => (c.tag === 'CODE' ? [c] : (c.childNodes ?? []).filter((k) => k.tag === 'CODE')));
+  if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);
   const ring = byId('ring')?.styles ?? {};
   if (ring.borderTopWidth !== '1px' || ring.borderLeftColor !== 'rgb(220, 223, 230)' || ring.paddingLeft !== '10px' || ring.boxShadow) fail(`a field's border drawn as an inset ring, which Figma drops, isn't a border (Element Plus's fields): ${JSON.stringify([ring.borderTopWidth, ring.borderLeftColor, ring.paddingLeft, ring.boxShadow])}`);
   const bgwrap = byId('bgwrap')?.childNodes.map((c) => c.attributes?.id ?? c.tag);
