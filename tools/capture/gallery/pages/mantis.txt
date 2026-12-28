@@ -1,0 +1,7 @@
+Mantis, the free admin template from CodedThemes built with React and MUI, copied from its demo at mantisdashboard.com into Figma with Lofting, a free browser extension. The pages share a white sidebar, grouped into navigation, authentication, utilities and support, with a card for the Pro version at its foot, and a top bar with search, a GitHub link, a notification count and an avatar. The dashboard has four figures with small coloured percentage tags, a unique visitor area chart with month and week tabs, an income bar chart, a recent orders table with coloured status dots and an analytics report. The Typography page sets out the Inter type scale, H1 to H6, with sizes, weights and line heights, and the Color page has the primary and secondary scales as stacked swatches with their hex values. The login page is a white card over large blue and green chevrons. In Figma the chevrons lose their blur, the visitor chart's two areas come out as flat blue without their fade, and a few short labels on the Typography page wrap onto a second line.
+
+Mantis is MIT licensed (https://github.com/codedthemes/mantis-free-react-admin-template). This file isn't affiliated with Mantis or CodedThemes.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
