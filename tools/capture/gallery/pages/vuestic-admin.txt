@@ -1,0 +1,7 @@
+Vuestic Admin, the free Vue 3 admin template built with the Vuestic UI library, copied from its demo at admin-demo.vuestic.dev into Figma with Lofting, a free browser extension. The pages share a light sidebar and a header with the spaced-out VUESTIC wordmark, support and about links and a notification count. The dashboard has a revenue report with thin monthly bars, a yearly breakdown ring, a monthly earnings sparkline, four figure cards with coloured icons, a world map shaded by revenue beside a table of top regions, and a timeline of made-up activity. The pricing page lays out three plans, Startup, Advanced and Enterprise, with the middle one raised on a pale green card and ticks for what each includes. The FAQ page has a search box, nine topic cards with blue line icons, a request-a-demo strip with a small illustration and open and closed questions. The login page is a white form beside a solid blue panel with the wordmark. The dashboard's figures are random, so they differ from one visit to the next. In Figma two of the sidebar's icons come out as letters.
+
+Vuestic Admin is MIT licensed (https://github.com/epicmaxco/vuestic-admin). This file isn't affiliated with Vuestic or Epicmax.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

@@ -1,0 +1,9 @@
+{
+ "card": "Vuestic Admin, a free Vue 3 admin template: the dashboard with a world map of revenue, the pricing plans, the FAQ page and the login page.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0
+  }
+ ]
+}
