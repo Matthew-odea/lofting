@@ -1,0 +1,9 @@
+{
+ "card": "VitePress's own docs: the home page, Getting started and both config references, Site config being a single frame over 22,000 pixels tall. The soft glow behind the home page's logo comes out as a hard-edged circle.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

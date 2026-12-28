@@ -22,7 +22,7 @@
  ],
  "faults": [
   "The four frames differ from the live pages by about 0.6% each.",
-  "On the Input page, the textarea has lost its resize handle, and the placeholders in the large inputs (\"Large\", \"Large Input\") come out dark, so they look like typed text.",
+  "On the Input page, the textarea has lost its resize handle.",
   "We left out the Data table page. Its table scrolls inside a box 140,000 pixels tall."
  ],
  "licence": "Naive UI, its documentation site included, is MIT licensed (<a href=\"https://github.com/tusen-ai/naive-ui/blob/main/LICENSE\">licence</a>).",
