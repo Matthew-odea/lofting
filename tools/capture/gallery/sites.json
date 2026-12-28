@@ -2469,7 +2469,10 @@
   "imagesNote": "Scanned page source: unsplash.",
   "batch": 5,
   "kind": "sites",
-  "file": "cyH8rp0UWAhxuUEwEKS90K"
+  "file": "cyH8rp0UWAhxuUEwEKS90K",
+  "photos": [
+   "img[src*=\"/docs/screenshot\"]"
+  ]
  },
  {
   "slug": "sneat",
