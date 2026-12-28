@@ -1,6 +1,6 @@
 // node site/count.test.mjs: what the count endpoint keeps of a good count, and that it drops anything else.
 import assert from 'node:assert/strict';
-import { row } from './count.mjs';
+import { install, nth, row, save } from './count.mjs';
 
 const [day, ...rest] = row({ v: '0.2.0', browser: 'chrome', ok: true, layers: 812.4, components: 30, instances: 0, kits: ['MUI', '<script>'], helper: false, library: true, notes: 1, seconds: 9, url: 'https://secret.example' });
 assert.match(day, /^\d{4}-\d\d-\d\d$/);
@@ -14,4 +14,20 @@ assert.deepEqual(row({ ok: true, v: ['1'], browser: ['chrome'], error: ['blocked
 assert.equal(row({ ok: 'true' }), null);
 assert.equal(row({ layers: 3 }), null);
 assert.equal(row(null), null);
+// How many captures so far: one of three words
+assert.deepEqual(['first', 'few', 'many', 'lots', 3, ['first'], undefined].map((n) => nth({ ok: true, nth: n })), ['first', 'few', 'many', null, null, null, null]);
+// The extension being added
+assert.deepEqual(install({ install: true, v: '0.3.8', browser: 'firefox', url: 'https://secret.example' }), { kind: 'install', source: 'firefox', detail: '0.3.8' });
+assert.deepEqual(install({ install: true, v: '<b>', browser: 'chrome' }), { kind: 'install', source: 'chrome', detail: null });
+for (const body of [{ install: 'true', browser: 'chrome' }, { install: true, browser: 'cli' }, { install: true }, { ok: true }, null]) assert.equal(install(body), null);
+// Each goes to its own table, with a value for every column
+const db = { prepare: (sql) => ({ bind: (...values) => ({ sql, values }) }) };
+for (const [body, table] of [[{ ok: true, nth: 'few' }, 'captures'], [{ install: true, v: '0.3.8', browser: 'chrome' }, 'events']]) {
+  const { sql, values } = save(db, body);
+  assert.ok(sql.startsWith(`insert into ${table} `));
+  assert.equal(sql.match(/\?/g).length, values.length);
+  assert.equal(sql.match(/\((.*?)\)/)[1].split(',').length, values.length);
+}
+assert.equal(save(db, { ok: true, nth: 'few' }).values.at(-1), 'few');
+assert.equal(save(db, { layers: 3 }), null);
 console.log('ok (count.mjs)');

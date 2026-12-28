@@ -80,8 +80,19 @@ own stylesheets, fonts and pictures again from the addresses it loaded them from
 Nothing from the example goes to Lofting or anywhere else, and the button sends no counts. The website's own privacy
 policy covers the rest of that website.
 
-**This website.** lofting.dev counts its visits with Cloudflare Web Analytics, which sets no cookies and doesn't follow
-you to other sites. Its home page, and the pages about Lovable, v0, Bolt and html.to.design, each have a short film from YouTube. A
+**This website.** lofting.dev keeps its own count of visits. For each page you open, it keeps the page's address on this
+site, the name of the site that linked you here (this one, if you came from another of its pages) or the source and
+campaign named in the link, your country, whether you're on a computer, a phone or a tablet, and the day, without the
+time. If you click a link to Lofting in Chrome's or Firefox's store, on npm or on GitHub, or to a file on Figma Community,
+or if you copy a command or press the Copy to Figma button, it keeps the same details and which of those it was. It sets no cookies, stores nothing in your browser and gives
+you no identifier, so it can't tell whether two visits were by the same person. Your IP address is used to look up the
+country and to refuse more than 60 of these counts a minute from one place, and isn't stored. If your browser sends Do Not
+Track or Global Privacy Control, none of this is kept. When a search engine or an AI tool fetches a page, the site keeps
+that tool's name, the page and the day. Links to the stores name the page they're on, so the stores can report how many
+people came from each page.
+
+**Other services on this website.** lofting.dev also counts visits with Cloudflare Web Analytics, which sets no cookies
+and doesn't follow you to other sites. Its home page, and the pages about Lovable, v0, Bolt and html.to.design, each have a short film from YouTube. A
 page loads nothing from YouTube until you press play; then the film plays from youtube-nocookie.com, YouTube's privacy-enhanced mode, and YouTube's own privacy policy
 applies to it.
 

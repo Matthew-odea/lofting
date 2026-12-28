@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<script src="/visits.js" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
  {"@type": "Question", "name": "Can I convert a Next.js app to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Next.js itself, which has no Figma export. Lofting copies a page of the running app into Figma as editable layers, from the browser or from the command line, on localhost or a deployed site."}},
@@ -32,7 +33,7 @@
 <main>
   <h1>Next.js to Figma</h1>
   <p>Next.js has no way to turn an app into a Figma file. Lofting copies the running app instead: open a page in Chrome or Firefox, click the Lofting button and paste into Figma, where it lands as layers you can edit. It's free, and it works on <code>localhost</code>, a Vercel preview you're signed in to, or production. There's a command line and an MCP server for the same job, so your coding agent can copy a page too.</p>
-  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=nextjs-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=nextjs-to-figma">Add to Firefox</a></p>
 
   <div class="stage lilac">
     <div class="windows">
@@ -44,7 +45,7 @@
 
   <h2>Copy a Next.js page to Figma</h2>
   <ol>
-    <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</li>
+    <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=nextjs-to-figma">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=nextjs-to-figma">Firefox</a>.</li>
     <li>Run <code>next dev</code> and open <code>http://localhost:3000</code>, or open your deployed site.</li>
     <li>Click the Lofting button and wait for the tick. To keep a menu or dialog open in the copy, open it and press Alt+Shift+L instead (Option+Shift+L on a Mac).</li>
     <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
@@ -80,7 +81,7 @@
     </details>
   </section>
 
-  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=nextjs-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=nextjs-to-figma">Add to Firefox</a></p>
   <p class="note">Built with something else? See <a href="/v0-to-figma/">v0</a>, <a href="/lovable-to-figma/">Lovable</a>, <a href="/wordpress-to-figma/">WordPress</a>, <a href="/webflow-to-figma/">Webflow</a> and <a href="/framer-to-figma/">Framer</a>. Lofting isn't affiliated with Vercel, Next.js or Figma.</p>
   <p class="note">Related: <a href="/localhost-to-figma/">Localhost to Figma</a> · <a href="/v0-to-figma/">v0 to Figma</a> · <a href="/lovable-to-figma/">Lovable to Figma</a> · <a href="/storybook-to-figma/">Storybook to Figma</a></p>
 </main>

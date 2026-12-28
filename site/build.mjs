@@ -1,11 +1,11 @@
 // node site/build.mjs: writes site/privacy/index.html from the extension's privacy policy, so there is one copy to edit,
-// llms-full.txt (llms-full.mjs), and the Copy to Figma button's files (button.js, button-converter.js and button-converter@<version>.js) from tools/button.
+// llms-full.txt (llms-full.mjs), what every page shares (faq.mjs, finish.mjs), and the Copy to Figma button's files (button.js, button-converter.js and button-converter@<version>.js) from tools/button.
 // shortcut: handles only what privacy.md uses (a heading, paragraphs, **bold**, `code`, <address>); use a Markdown package if it grows.
 import { readFileSync, writeFileSync } from 'node:fs';
 await import('../tools/button/build.mjs');
 const here = new URL('.', import.meta.url);
-(await import('./faq.mjs')).faqAll(new URL('.', import.meta.url).pathname); // FAQ questions as <details> boxes
-writeFileSync(new URL('llms-full.txt', here), (await import('./llms-full.mjs')).llmsFull());
+(await import('./faq.mjs')).everyPage(here.pathname); // FAQ questions as <details> boxes, the visits script and tagged store links
+const { finish } = await import('./finish.mjs');
 const md = readFileSync(new URL('../tools/capture/extension/store/privacy.md', here), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
@@ -13,7 +13,7 @@ const blocks = md.trim().split(/\n\s*\n/).map((b) => b.replace(/\n/g, ' '));
 if (!blocks[0].startsWith('# ')) throw new Error('privacy.md should start with its title');
 const title = blocks[0].slice(2);
 const body = blocks.slice(1).map((b) => `  <p>${inline(b)}</p>`).join('\n');
-writeFileSync(new URL('privacy/index.html', here), `<!doctype html>
+writeFileSync(new URL('privacy/index.html', here), finish(`<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,4 +36,5 @@ ${body}
 </main>
 <footer><a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </html>
-`);
+`, '/privacy/'));
+writeFileSync(new URL('llms-full.txt', here), (await import('./llms-full.mjs')).llmsFull()); // last, as it quotes the pages above

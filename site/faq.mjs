@@ -1,7 +1,9 @@
 // Turns each question in a page's <section class="faq"> (an <h3> and the answer after it) into a <details> box, so the
-// list reads as questions you can open. Runs from build.mjs over every page; pages already done are left alone.
+// list reads as questions you can open. everyPage() does that and finish.mjs's part for each page; build.mjs runs it, and pages
+// already done are left alone.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { finish } from './finish.mjs';
 
 export function faq(html) {
   return html.replace(/(<section class="faq"[^>]*>\s*<h2[^>]*>.*?<\/h2>)([\s\S]*?)(\n\s*<\/section>)/g, (all, head, body, end) => {
@@ -16,13 +18,13 @@ export function faq(html) {
   });
 }
 
-export function faqAll(dir) {
+export function everyPage(dir, path = '/') {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
-    if (statSync(p).isDirectory()) faqAll(p);
+    if (statSync(p).isDirectory()) everyPage(p, `${path}${f}/`);
     else if (f === 'index.html' || f === '404.html') {
       const html = readFileSync(p, 'utf8');
-      const out = faq(html);
+      const out = finish(faq(html), path);
       if (out !== html) writeFileSync(p, out);
     }
   }
