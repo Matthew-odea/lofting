@@ -1821,6 +1821,10 @@
    "img[src*=\"/ideal-img/\"]",
    "img[srcset*=\"/ideal-img/\"]",
    "article[aria-label*=\"YouTube\"]"
+  ],
+  "hide": [
+   "main > div:has([class*=\"tweetsSection\"])",
+   "main > div:has(.avatar--vertical)"
   ]
  },
  {
