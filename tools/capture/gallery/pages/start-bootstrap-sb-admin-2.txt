@@ -1,0 +1,7 @@
+SB Admin 2, Start Bootstrap's free admin template for Bootstrap 4, copied from its demo at startbootstrap.github.io into Figma with Lofting, a free browser extension. Every page but the login has the blue gradient sidebar, with its rocket card offering the Pro version, and a white top bar with search, alert and message counts and a user drawn by unDraw. The dashboard has four stat cards (monthly and annual earnings, tasks, pending requests), an earnings line chart, a doughnut of revenue sources, progress bars for projects, an unDraw illustration and colour cards. The Cards page shows the basic, dropdown and collapsible card examples. The Charts page has the area, bar and doughnut charts, which are drawn on a canvas, so each comes into Figma as a picture rather than as shapes. The login page is a white card on the blue gradient, its stock photo a grey box. In Figma the stat cards' thick coloured left edge becomes a thin coloured outline all round, the collapsible card's arrow is drawn twice and the back-to-top button sits at the foot of the first screen, not of the page.
+
+SB Admin 2 is MIT licensed (https://github.com/StartBootstrap/startbootstrap-sb-admin-2). This file isn't affiliated with Start Bootstrap.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
