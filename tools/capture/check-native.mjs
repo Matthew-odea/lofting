@@ -209,6 +209,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <input type="range" id="slide" value="50">
   <table style="border-collapse:collapse"><tr><td id="cell2" style="width:200px;border:1px solid #000;padding:4px">Short</td></tr></table>
   <div id="ring" style="box-shadow:rgb(220, 223, 230) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Activity name</div>
+  <div id="okring" style="box-shadow:oklch(0.92 0.004 286.32) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Search...</div>
   <div id="bgwrap" style="position:relative;height:20px"><div id="pagebg" style="position:absolute;left:0;top:0;width:50px;height:20px;z-index:0;background:rgb(9, 9, 9)"></div><div><span style="position:relative">Over the background</span></div></div>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
   <div style="position:relative;height:60px;overflow:hidden;clip-path:inset(0)"><img id="parallax" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='blue'/%3E%3C/svg%3E" style="position:fixed;left:0;top:0;width:50%;height:100vh;object-fit:cover"></div>
@@ -573,6 +574,7 @@ function checkSnapshot(html) {
   if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);
   const ring = byId('ring')?.styles ?? {};
   if (ring.borderTopWidth !== '1px' || ring.borderLeftColor !== 'rgb(220, 223, 230)' || ring.paddingLeft !== '10px' || ring.boxShadow) fail(`a field's border drawn as an inset ring, which Figma drops, isn't a border (Element Plus's fields): ${JSON.stringify([ring.borderTopWidth, ring.borderLeftColor, ring.paddingLeft, ring.boxShadow])}`);
+  if (byId('okring')?.styles.borderTopWidth !== '1px' || byId('okring')?.styles.boxShadow) fail(`an inset ring in an oklch() colour isn't a border, so Figma drops it (Nuxt UI's buttons): ${JSON.stringify(byId('okring')?.styles)}`);
   const bgwrap = byId('bgwrap')?.childNodes.map((c) => c.attributes?.id ?? c.tag);
   if (bgwrap?.[0] !== 'pagebg') fail(`an absolute background went after a box in the flow holding positioned text, so it covered it (Ant Design Pro's whole page): ${JSON.stringify(bgwrap)}`);
   if (find?.at(-1) !== 'glass') fail(`an absolute icon before a field in the flow paints under the field in Figma's layer order (Spectrum's search field): ${JSON.stringify(find)}`);

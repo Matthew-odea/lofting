@@ -487,7 +487,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Nor an inset ring (Element Plus draws its fields' borders as "<colour> 0 0 0 1px inset", and they came out bare). On a
     // box with no border, one ring with no offset or blur is a border of its width, taken out of the padding to keep
     // what's inside in place.
-    const inset = /^(rgba?\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow);
+    const inset = /^([a-z]+\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow); // any colour: Nuxt UI's are oklch()
     const sides = ['Top', 'Right', 'Bottom', 'Left'];
     if (inset && sides.every((d) => !parseFloat(cs[`border${d}Width`]) && parseFloat(cs[`padding${d}`]) >= +inset[2])) {
       for (const d of sides) Object.assign(styles, { [`border${d}Width`]: `${inset[2]}px`, [`border${d}Style`]: 'solid', [`border${d}Color`]: inset[1], [`padding${d}`]: `${parseFloat(cs[`padding${d}`]) - inset[2]}px` });
