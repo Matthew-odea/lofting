@@ -998,6 +998,20 @@ export async function snapshot(title = document.title, given = {}, library = nul
       n.childNodes.forEach(inline);
     };
     inline(root);
+    // A first child's top margin that collapses through its box (nothing between their tops) is the box's, as CSS lays
+    // it out. Left on the child, Figma laid the box out from its own top and lost the margin: Lotus Docs' hero, in a
+    // display: table section, came out 48px high.
+    const collapse = (n) => {
+      if (n.nodeType !== 1) return;
+      n.childNodes.forEach(collapse);
+      const first = n.childNodes.find((c) => c.nodeType === 1 || c.text?.trim());
+      const m = first?.nodeType === 1 && !/absolute|fixed/.test(first.styles.position ?? '') ? parseFloat(first.styles.marginTop) : 0;
+      if (m > 0 && Math.abs(first.rect.y - n.rect.y) < 0.5 && !parseFloat(n.styles.paddingTop) && !parseFloat(n.styles.borderTopWidth)) {
+        n.styles.marginTop = `${Math.max(parseFloat(n.styles.marginTop) || 0, m)}px`;
+        first.styles.marginTop = '0px';
+      }
+    };
+    collapse(root);
     // A positioned box paints over the boxes in the flow after it, and Figma paints in layer order: Spectrum's search
     // field drew over its magnifying glass (absolute, before the <input>). Move an absolute box up to the next positioned
     // sibling, past the ones in the flow, which it doesn't push about. z-indexed boxes are lift()'s.

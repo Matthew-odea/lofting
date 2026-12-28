@@ -48,6 +48,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - A fixed header stays over the page on a site whose body has `overflow-x: hidden`, where it was hidden under the content after it (Lotus Docs).
 - An inset shadow spread over the whole box, as Bootstrap draws its striped and hovered table rows, comes out as a colour over the box's background, where it was missing.
 - Emoji among symbols (⭐, ❤️) keep their colour, where they were drawn as black outlines from Noto Sans Symbols.
+- A first child's top margin that collapses through its box goes on the box, as CSS lays it out, where Figma lost it and moved the content up (Lotus Docs' hero).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

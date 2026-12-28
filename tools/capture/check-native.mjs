@@ -206,6 +206,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
   <svg style="display:none"><svg id="symsvg" viewBox="0 0 100 100"><rect width="100" height="100"/></svg></svg><svg id="usesvg" width="20" height="20"><use href="#symsvg"/></svg>
+  <section style="display:table;width:100px;padding-top:10px"><div id="mcol"><div id="mchild" style="margin-top:20px;height:10px">Margin</div></div></section>
   <p id="emoji">Love ❤️ and ⭐ then →</p>
   <div id="stripe" style="width:40px;height:20px;background:#fff;box-shadow:inset 0 0 0 9999px rgba(0, 0, 0, 0.05)"></div>
   <svg id="usefill" width="20" height="20"><defs><linearGradient id="ufg"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><path id="ufp" d="M0 0h20v20H0z"/></defs><use href="#ufp" fill="url(#ufg)"/></svg>
@@ -663,6 +664,7 @@ function checkSnapshot(html) {
   const symSvg = all.find(([n]) => n.content?.includes('id="usesvg"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(symSvg) || /<svg[^>]*viewBox="0 0 100 100"/.test(symSvg)) fail(`a <use> of a 100-unit <svg> in a sprite sheet isn't scaled to fit, and Figma, which ignores a nested <svg>'s viewBox, draws it five times too big (Geekdoc's icons): ${symSvg}`);
   if (!/linear-gradient\(rgba\(0, 0, 0, 0\.05\)/.test(byId('stripe')?.styles.backgroundImage ?? '') || (byId('stripe')?.styles.boxShadow ?? 'none') !== 'none') fail(`an inset shadow spread over the whole box, which Figma draws as nothing, isn't a background colour over the box's own (Bootstrap's table stripes): ${byId('stripe')?.styles.backgroundImage} ${byId('stripe')?.styles.boxShadow}`);
+  if (byId('mcol')?.styles.marginTop !== '20px' || parseFloat(byId('mchild')?.styles.marginTop)) fail(`a first child's top margin that collapses through its box stays on the child, so Figma loses it (Lotus Docs' hero, 48px high): ${byId('mcol')?.styles.marginTop} ${byId('mchild')?.styles.marginTop}`);
   const emojiSyms = all.filter(([n, up]) => up.includes(byId('emoji')) && n.tag === 'FIGMA-SYMBOL').map(([n]) => textOf(n));
   if (emojiSyms.join() !== '→') fail(`emoji were put in Noto Sans Symbols, which draws them as black outlines (Hugoplate's heart and star), or the arrow beside them wasn't: ${JSON.stringify(emojiSyms)}`);
   const useFill = all.find(([n]) => n.content?.includes('id="usefill"'))?.[0]?.content ?? '';
