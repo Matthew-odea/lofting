@@ -11,7 +11,7 @@ Only open work belongs here, a line or two each. When something is done, move it
 ## 1. Extension and packages
 
 - **Extension 0.3.7 in the stores** (Matt approved it, 28 Dec): live on Firefox. Chrome still showed 0.3.6 on 28 Dec and publishes 0.3.7 once reviewed. Opera's moderators have had 0.3.4 to 0.3.7 waiting since 19 Dec (`tools/capture/extension/store/listing.md`).
-- **npm releases without a token** (suggested, 26 Dec): the workflow is in the repo (`.github/workflows/publish.yml`) but no release had used it by 28 Dec, and each package's settings on npmjs.com have to name it first. Changelogs are written for the next releases, `lofting` 0.1.9 and the button and Storybook addon with it. The current token expires on 4 Jan 2027, and npm stops that kind in January.
+- **npm releases without a token** (suggested, 26 Dec): the workflow is ready (`.github/workflows/publish.yml`, `node tools/release.mjs <package> <version> --go --ci`). npm won't accept it until the `lofting` account has two-step sign-in, which waits on Matt, below. Then, on each package's Settings page: GitHub Actions, owner `Matthew-odea`, repository `lofting`, workflow `publish.yml`, no environment, "Allow npm publish" ticked, and a release within 2 days or it lapses. The current token works until 4 Jan 2027, and npm stops that kind in January.
 - **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Also watch for Figma's desktop app refusing our own layers again, as it did that morning for no known reason (`tools/capture/qa/2026-11-14-library-instances.md`).
 - **Windows and Linux:** `npx lofting`'s clipboard has never been tried for real on either.
 
@@ -34,6 +34,7 @@ Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 
 On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma plugin, Show HN and Reddit), so they wait until he picks them up.
 
+- **Two-step sign-in on the `lofting` npm account** (found 28 Dec): npm offers only a security key or fingerprint, so he has to be at his Mac. Needed before the token expires on 4 Jan 2027.
 - **Is the site's current look the brand?** He chose the icon on 15 Nov 2026; the look was left undecided (`notes/2026-11.md`, "Brand").
 - **Cloudflare dashboard** (his personal account): look at the setting that blocks AI crawlers.
 - **Publish the Figma plugin:** two-factor sign-in on the Figma account hello@lofting.dev (he approved it on 19 Dec), then Figma's desktop app signed in to it. Steps in `tools/figma-plugin/store.md`.
