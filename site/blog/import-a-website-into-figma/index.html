@@ -20,7 +20,7 @@
  "headline": "Can you import a website into Figma?",
  "description": "Four ways to import a website into Figma, and what comes through as editable layers and what doesn't, with a worked example.",
  "image": ["https://lofting.dev/img/import-a-website-into-figma-mui-figma.jpg", "https://lofting.dev/img/import-a-website-into-figma-mui-page.jpg"],
- "datePublished": "2026-12-15", "dateModified": "2026-12-15",
+ "datePublished": "2026-12-15", "dateModified": "2026-12-28",
  "author": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/"},
  "publisher": {"@type": "Organization", "name": "Lofting", "url": "https://lofting.dev/", "logo": {"@type": "ImageObject", "url": "https://lofting.dev/icon.png"}},
  "mainEntityOfPage": "https://lofting.dev/blog/import-a-website-into-figma/"}
@@ -50,7 +50,7 @@
   <p>Yes. You can import a website into Figma as editable layers, with frames, text you can type over, images and icons. You need a browser extension or a Figma plugin to do it, or you settle for a screenshot. We make one of the extensions, Lofting, so further down there's a real page next to its paste, with the parts that went wrong.</p>
   <ul class="ways">
     <li>A browser extension that copies the page, such as Lofting. You paste the result into Figma.</li>
-    <li>Figma's own Chrome extension, if you're on a paid Figma plan.</li>
+    <li>Figma's own Chrome extension, if you're on a Professional, Education, Organization or Enterprise plan.</li>
     <li>A Figma plugin that takes a URL, such as html.to.design's or Builder.io's.</li>
     <li>A screenshot, when a picture will do.</li>
   </ul>
@@ -61,7 +61,7 @@
   <p>An extension reads the page as your browser has drawn it, after its CSS and scripts have run, and turns it into Figma layers. Because it works in your own browser, it can copy pages you're logged in to and sites running on your own computer. <a href="/">Lofting</a> is one, and it's free and works in Chrome and Firefox. You click its button, then press Cmd+V in Figma. When we looked on 10 December 2026 there were over 80 extensions like it in the Chrome Web Store, most with under 1,000 users. <a href="/blog/best-html-to-figma-tools/">The best HTML to Figma tools</a> compares the main ones.</p>
 
   <h3 style="margin-top:32px">2. Figma's own Chrome extension</h3>
-  <p>Figma makes a Chrome extension that captures a web page, or one element of it, as editable design layers. Its <a href="https://help.figma.com/hc/en-us/articles/9067379354135">help article</a> (read 15 December 2026) says the capture "turns on automatically once you're signed in to a paid plan". It's Chrome only. There's a <a href="/figma-chrome-extension-alternative/">comparison of Figma's extension and Lofting</a>.</p>
+  <p>Figma makes a Chrome extension that captures a web page, or one element of it, as editable design layers. It needs a Professional, Education, Organization or Enterprise plan; the free Starter plan doesn't have it (<a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">Figma's help article</a>, read 28 December 2026). It's Chrome only. There's a <a href="/figma-chrome-extension-alternative/">comparison of Figma's extension and Lofting</a>.</p>
 
   <h3 style="margin-top:32px">3. URL to Figma, with a plugin</h3>
   <p>Some Figma plugins take a web address and build the page in your file, so you stay in Figma. Both of these were read from their own pages on 15 December 2026:</p>
@@ -99,7 +99,7 @@
     <li>Text stays text, in the page's own font where Figma has it, so you can type over it.</li>
     <li>Photos come in as images, and SVG icons as vectors.</li>
     <li>Lofting copies down to the footer, not just what's on screen. In Chrome it also opens out panels that scroll inside the page.</li>
-    <li>On a site built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, they can paste as instances of yours. The <a href="/features/">features page</a> shows both close up.</li>
+    <li>On a site built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, they can paste as instances of yours, with a small helper (Chrome on a Mac only, so far). The <a href="/features/">features page</a> shows both close up.</li>
   </ul>
 
   <h2>What doesn't come through</h2>

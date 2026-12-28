@@ -20,7 +20,7 @@
  {"@type": "Question", "name": "Can I convert a Next.js app to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Next.js itself, which has no Figma export. Lofting copies a page of the running app into Figma as editable layers, from the browser or from the command line, on localhost or a deployed site."}},
  {"@type": "Question", "name": "Does it work on localhost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open http://localhost:3000 in Chrome or Firefox and click the Lofting button, or run npx lofting http://localhost:3000."}},
  {"@type": "Question", "name": "Can it copy a protected Vercel preview?", "acceptedAnswer": {"@type": "Answer", "text": "With the browser extension, yes, if you can open the preview in that browser. The command line and the MCP server use a browser without your logins, so give them a public address or localhost."}},
- {"@type": "Question", "name": "Will my React components become Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. You get frames, text, images and vectors. Lofting names layers after the shadcn/ui and MUI components it recognises, such as Button or Card, and if your Figma library has components with the same names they paste as instances of yours."}}
+ {"@type": "Question", "name": "Will my React components become Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. You get frames, text, images and vectors. Lofting names layers after the shadcn/ui and MUI components it recognises, such as Button or Card, and if your Figma library has components with the same names they can paste as instances of yours, with a small helper for Chrome on a Mac."}}
 ]}
 </script>
 <style>
@@ -59,7 +59,7 @@
   <p>Vercel's <a href="https://vercel.com/docs/deployment-protection">Deployment Protection</a> can put previews behind a login: Standard Protection "protects all domains except production domains". The extension runs in your own browser, so if you can open a preview there, you can copy it. The command line and MCP server aren't signed in to anything, so point them at production or <code>localhost</code>.</p>
 
   <h2>What comes across, and what doesn't</h2>
-  <p>Text comes in as text, boxes as frames with auto layout, and pictures and icons as images and vectors. Your React components don't become Figma components with props. Lofting does name layers after the shadcn/ui and MUI components it recognises: on the SaaS Starter it found shadcn/ui's Button. If your Figma library has a component with the same name, the paste uses yours.</p>
+  <p>Text comes in as text, boxes as frames with auto layout, and pictures and icons as images and vectors. Your React components don't become Figma components with props. Lofting does name layers after the shadcn/ui and MUI components it recognises: on the SaaS Starter it found shadcn/ui's Button. If your Figma library has a component with the same name, the paste can use yours, with a small helper for Chrome on a Mac.</p>
   <p>If you built the app with v0, <a href="/v0-to-figma/">v0 to Figma</a> covers its previews. v0 can <a href="https://v0.app/docs/figma">import a Figma design</a> on paid plans, but it doesn't export one.</p>
 
   <section class="faq">
@@ -74,7 +74,7 @@
       <p>With the browser extension, yes, if you can open the preview in that browser. The command line and the MCP server use a browser without your logins, so give them a public address or localhost.</p>
     </details>
     <details><summary><h3>Will my React components become Figma components?</h3></summary>
-      <p>No. You get frames, text, images and vectors. Layers are named after the shadcn/ui and MUI components Lofting recognises, and they paste as your library's components when the names match.</p>
+      <p>No. You get frames, text, images and vectors. Layers are named after the shadcn/ui and MUI components Lofting recognises, and with a small helper for Chrome on a Mac they can paste as your library's components when the names match.</p>
     </details>
     <details><summary><h3>Is it free?</h3></summary>
       <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>

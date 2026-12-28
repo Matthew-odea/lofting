@@ -20,7 +20,7 @@
  {"@type": "Question", "name": "Can v0 export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "No. v0's Figma integration imports a Figma design into v0, on paid v0 plans, and its docs describe no export. Asked about it on Vercel's community forum in March 2026, a reply said the feature didn't exist yet. Lofting copies the running v0 app into Figma instead."}},
  {"@type": "Question", "name": "Is there a v0 to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Vercel. Lofting needs no Figma plugin: it puts the copy on your clipboard and you paste it with Cmd+V."}},
  {"@type": "Question", "name": "Does it work on a protected Vercel preview?", "acceptedAnswer": {"@type": "Answer", "text": "With the browser extension, yes, as long as you can open the preview in that browser. The command line and MCP server use a browser without your logins, so give them a public address."}},
- {"@type": "Question", "name": "Will the shadcn/ui components come through?", "acceptedAnswer": {"@type": "Answer", "text": "As layers named after the shadcn/ui components Lofting recognises, such as Button or Card. If your Figma library has components with the same names, they paste as instances of yours."}},
+ {"@type": "Question", "name": "Will the shadcn/ui components come through?", "acceptedAnswer": {"@type": "Answer", "text": "As layers named after the shadcn/ui components Lofting recognises, such as Button or Card. If your Figma library has components with the same names, they can paste as instances of yours, with a small helper for Chrome on a Mac."}},
  {"@type": "Question", "name": "Why does Figma say a font is missing?", "acceptedAnswer": {"@type": "Answer", "text": "In our copy of the SalesOps template, Figma marked the font as missing because it came through as DM Sans 9pt. The text still looked right. To edit it, pick DM Sans in Figma's font menu."}}
 ]}
 </script>
@@ -104,7 +104,7 @@
       <p>With the extension, yes, as long as you can open the preview in that browser. The command line and MCP server use a browser without your logins, so give them a public address.</p>
     </details>
     <details><summary><h3>Will the shadcn/ui components come through?</h3></summary>
-      <p>As layers named after the shadcn/ui components Lofting recognises, such as Button or Card. If your Figma library has components with the same names, they paste as instances of yours.</p>
+      <p>As layers named after the shadcn/ui components Lofting recognises, such as Button or Card. If your Figma library has components with the same names, they can paste as instances of yours, with a small helper for Chrome on a Mac.</p>
     </details>
     <details><summary><h3>Why does Figma say a font is missing?</h3></summary>
       <p>In our copy of SalesOps, Figma marked the font as missing because it came through as "DM Sans 9pt". The text still looked right. To edit it, pick DM Sans in Figma's font menu.</p>
