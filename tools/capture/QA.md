@@ -80,7 +80,6 @@ Written for `capture.mjs`'s layers (Oct and Nov 2026), with the snapshot's own l
 - **Figma's import ignores some styles it's sent** (10 Dec 2026, on a test page through the snapshot): `text-shadow`, and `mix-blend-mode` (`multiply` drew as normal). The values are in the snapshot; Figma drops them.
 - **Web fonts Figma doesn't have** (Stripe's Söhne, react.dev's Optimistic, MDN's code font) are drawn in a stand-in, which is wider or narrower, so inline code and links shift along their line (react.dev, MDN). The snapshot can't carry a font file.
 - **Frames inside web components** stay grey boxes (MDN's live example). The screenshot that draws a frame only reaches the page's own elements.
-- **CSS border triangles** (GitHub's dropdown carets, a box with three transparent borders) are missing in the snapshot's paste.
 - **A radial mask on a parent of a screenshot canvas** isn't applied to the screenshot (Stripe's developers wave keeps hard edges).
 - **CSS `clip: rect()`** isn't read, so a picture cut by it shows whole (Tailwind's dark-mode demo, 13 Nov 2026).
 - **Native browser parts** such as the resize grip of a `resize`-able box have no layer.

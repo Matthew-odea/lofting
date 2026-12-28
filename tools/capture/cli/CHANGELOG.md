@@ -18,6 +18,12 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Pages whose own panel scrolls come out whole when a box inside it holds a long list that scrolls on its own (Angular Material's virtual scroll), no longer cut off at the window's height.
 - Text set in a weight the page has no font file for keeps the weight the browser draws, no longer thinner or bolder in Figma (Lato on Start Bootstrap's themes).
 - Shapes inside an SVG that the page turns with CSS keep their turn, such as the arrow of an open menu section (Hextra).
+- Pictures set as a box's background keep the page's CSS filter, such as dark-theme arrows the page turns white (React Bootstrap).
+- Icons drawn through a mask on a `::before` holding a space come out as their icon, no longer as a coloured square (VuePress's notes).
+- Triangles drawn with CSS borders, such as Bootstrap's dropdown carets, come out, where they were missing.
+- A select's arrow placed from its right edge, as Bootstrap 5 places it, stays at the right, no longer at the left.
+- A sidebar the height of the window comes out the page's full height together with the box inside it that holds its background (SB Admin).
+- An outline that a page writes from its headings no longer shows Lofting's own markup as text (Rspress's "On this page").
 
 ## 0.1.10 - 2026-12-28
 ### Changed
