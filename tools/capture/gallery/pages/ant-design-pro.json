@@ -4,7 +4,7 @@
  "host": "preview.pro.ant.design",
  "owner": "Ant Group",
  "intro": "This Figma file has five pages of Ant Design Pro, the admin template built on Ant Design, copied from preview.pro.ant.design with Lofting. Menus, cards, buttons and form fields are layers named after their Ant Design components, so you can pick them out in the layers panel.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "We first copied these pages on 19 December 2026 and had to fix two things by hand: the fixed background covered each page, and each page was cut off at the window's height. We copied them again on 26 December with a newer converter, and neither fix was needed.",
  "figures": [
   {
@@ -42,5 +42,6 @@
  ],
  "title": "Ant Design Figma file: five Ant Design Pro pages, free",
  "description": "A free Figma file of five Ant Design Pro pages (Analysis, Workplace, Table list, Advanced form, Advanced profile), copied from the live preview as editable layers.",
- "h1": "Ant Design Figma file, free"
+ "h1": "Ant Design Figma file, free",
+ "photos": "The sample avatars and the other companies' logos in the workplace's project list are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
 }

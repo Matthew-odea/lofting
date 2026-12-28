@@ -35,7 +35,10 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
       for (const s of img.closest('picture')?.querySelectorAll('source') ?? []) s.remove();
       [img.srcset, img.src] = ['', grey(img.naturalWidth, img.naturalHeight)]; // the same size, so the layout stays
     }
-    for (const el of document.querySelectorAll(chosen ? `[style*="url("], ${chosen}` : '[style*="url("]')) {
+  };
+  // Backgrounds: every element's, now and then (Mantine's heroes set an Unsplash photo from a stylesheet).
+  const backgrounds = () => {
+    for (const el of document.querySelectorAll('body *')) {
       if (el instanceof HTMLImageElement) continue;
       const bg = getComputedStyle(el).backgroundImage;
       if (bg !== 'none' && (STOCK.test(bg) || (chosen && el.matches(chosen)))) for (const [k, v] of [['background-image', 'none'], ['background-color', GREY]]) el.style.setProperty(k, v, 'important');
@@ -43,7 +46,9 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
   };
   addEventListener('DOMContentLoaded', () => {
     swap();
-    new MutationObserver(swap).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset', 'style'] });
+    new MutationObserver(swap).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset'] });
+    backgrounds();
+    setInterval(backgrounds, 1000);
   });
 };
 const own = (site) => ({ storage: site.storage, hide: site.hide, photos: site.photos, answers404: site.answers404 });

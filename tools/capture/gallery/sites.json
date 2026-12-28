@@ -73,7 +73,11 @@
   ],
   "fonts": {
    "Alibaba Sans": "Noto Sans SC"
-  }
+  },
+  "photos": [
+   "img[src*=\"rmsportal\"][src$=\".png\"]",
+   "img[src*=\"antfincdn\"][src$=\".png\"]"
+  ]
  },
  {
   "slug": "arco-design-pro",
@@ -113,7 +117,11 @@
    "token": "12345",
    "userRole": "admin",
    "arco-locale": "en-US"
-  }
+  },
+  "photos": [
+   "img[src*=\"a8c8cdb109cb051163646151a4a5083b\"]",
+   ".arco-carousel img"
+  ]
  },
  {
   "slug": "bootstrap-examples",
@@ -238,6 +246,10 @@
     "name": "Login",
     "url": "https://coreui.io/demos/bootstrap/5.1/free/login.html"
    }
+  ],
+  "photos": [
+   "img[src*=\"assets/img/avatars/\"]",
+   "img[src*=\"assets/img/full\"]"
   ]
  },
  {
@@ -262,6 +274,10 @@
   "hide": [
    "#carbon-container",
    "a[href^=\"https://swag.daisyui.com\"]"
+  ],
+  "photos": [
+   "img[src*=\"images/stock/\"]",
+   "img[src*=\"images/profile/\"]"
   ]
  },
  {
@@ -291,6 +307,9 @@
   "hide": [
    "aside div:has(> p.title)",
    ".toc-content > :not(.toc-content__heading):not(.el-anchor)"
+  ],
+  "photos": [
+   "img[src*=\"hamburger\"]"
   ]
  },
  {
@@ -326,6 +345,11 @@
     "name": "Sign in",
     "url": "https://flowbite-admin-dashboard.vercel.app/authentication/sign-in/"
    }
+  ],
+  "photos": [
+   "img[src*=\"/images/people/\"]",
+   "img[src*=\"/images/products/\"]",
+   "img[src*=\"/images/users/\"]"
   ]
  },
  {
@@ -412,6 +436,10 @@
     "name": "Application cards",
     "url": "https://ui.mantine.dev/category/app-cards/"
    }
+  ],
+  "photos": [
+   "img[src*=\"imgur.com\"]",
+   "img[src*=\"/.demo/avatars/\"]"
   ]
  },
  {
@@ -485,6 +513,9 @@
   ],
   "hide": [
    "[role=dialog]:has(#cookie-consent-dialog-title)"
+  ],
+  "photos": [
+   "img[src*=\"static/images/avatar\"]"
   ]
  },
  {
@@ -516,7 +547,10 @@
     "url": "https://www.naiveui.com/en-US/os-theme/components/form"
    }
   ],
-  "answers404": true
+  "answers404": true,
+  "photos": [
+   "img[src*=\"07akioni\"]"
+  ]
  },
  {
   "slug": "nuxt-ui-templates",
@@ -642,6 +676,10 @@
     "name": "Login",
     "url": "https://sakai.primevue.org/auth/login"
    }
+  ],
+  "photos": [
+   "img[src*=\"primevue/images/product\"]",
+   "img[src*=\"primevue/images/avatar\"]"
   ]
  },
  {
@@ -712,6 +750,9 @@
     "name": "Authentication",
     "url": "https://ui.shadcn.com/examples/authentication"
    }
+  ],
+  "photos": [
+   "img[src*=\"/avatars/\"]"
   ]
  },
  {
@@ -803,6 +844,11 @@
     "name": "Sign in",
     "url": "https://preview.tabler.io/sign-in.html"
    }
+  ],
+  "photos": [
+   "[style*=\"static/avatars\"]",
+   "[style*=\"static/photos\"]",
+   "img[src*=\"static/photos\"]"
   ]
  },
  {
