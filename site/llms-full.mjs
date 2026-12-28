@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('.', import.meta.url);
 const voids = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr']);
 const skipTags = new Set(['script', 'style', 'svg', 'figure', 'nav', 'template']);
-const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&rarr;/g, '→').replace(/&#9654;&#xFE0E;/g, '').replace(/&amp;/g, '&');
+export const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&rarr;/g, '→').replace(/&#9654;&#xFE0E;/g, '').replace(/&amp;/g, '&');
 
 // shortcut: a tag-stack reader, enough for this site's hand-written HTML; use a real parser if pages get messier.
 export function text(html) {

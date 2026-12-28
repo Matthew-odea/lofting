@@ -15,13 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Can Anima import a website into Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anima's docs say you paste a URL into the chat of Buddy, its Figma plugin, and it brings the page onto your canvas as editable Figma layers. Its blog describes this for public websites."}},
- {"@type": "Question", "name": "Is Anima's Figma plugin the same thing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anima's Figma to code plugin turns designs into code. Importing a website happens in Buddy, which is a separate Figma plugin."}},
- {"@type": "Question", "name": "Can Lofting copy a page I'm logged in to?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lofting copies the page as your browser shows it, so pages behind a login and sites on localhost work. Nothing leaves your computer except an anonymous count you can turn off."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Anima website to Figma: a free alternative","item":"https://lofting.dev/anima-website-to-figma-alternative/"}]}</script>
 <style>
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
   .two .block { padding: 24px 28px; }
@@ -50,6 +44,7 @@
 
   <h2>What Lofting's paste looks like</h2>
   <p>Here is the tasks example from shadcn/ui's site, before and after. In Figma the table is built from layers rather than a picture, and the task titles are text you can edit.</p>
+  <p>We put five pages through Buddy for our <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a>. It kept the text, and on Bootstrap's Product page it came closer to the original than Lofting did. It also copied Vite's docs, which Lofting couldn't. On a long blog post it made a frame one screen tall that hid the rest of the article. It took about 6 minutes a page, since it builds phone, tablet and desktop frames every time. Lofting took about 4 seconds.</p>
   <div class="windows">
     <figure><figcaption>shadcn/ui's tasks page</figcaption><img src="../img/anima-website-to-figma-alternative-tasks-page.jpg" width="1000" height="781" loading="lazy" alt="The tasks example on shadcn/ui's site in the browser: a heading, filter buttons and a table of tasks with status and priority."></figure>
     <figure><figcaption>The same page in Figma</figcaption><img src="../img/anima-website-to-figma-alternative-tasks-figma.jpg" width="1000" height="781" loading="lazy" alt="The tasks page after Lofting pasted it into Figma, rendered at the same size."></figure>
@@ -88,8 +83,8 @@
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=anima-website-to-figma-alternative">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=anima-website-to-figma-alternative">Add to Firefox</a></p>
-  <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). It isn't affiliated with Anima or Figma. See also the <a href="/builder-io-html-to-figma-alternative/">Builder.io HTML to Figma alternative</a> the <a href="/codia-web2figma-alternative/">Codia Web2Figma alternative</a> · <a href="/export-to-figma-alternative/">Export to Figma alternative</a> and the <a href="/export-to-figma-alternative/">Export to Figma alternative</a>.</p>
-  <p class="note">Related: <a href="/html-to-design-alternative/">html.to.design alternative</a> · <a href="/builder-io-html-to-figma-alternative/">Builder.io alternative</a> · <a href="/codia-web2figma-alternative/">Codia Web2Figma alternative</a> · <a href="/blog/best-html-to-figma-tools/">Best HTML to Figma tools</a></p>
+  <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). It isn't affiliated with Anima or Figma.</p>
+  <p class="note">Related: <a href="/html-to-design-alternative/">html.to.design alternative</a> · <a href="/builder-io-html-to-figma-alternative/">Builder.io alternative</a> · <a href="/codia-web2figma-alternative/">Codia Web2Figma alternative</a> · <a href="/export-to-figma-alternative/">Export to Figma alternative</a> · <a href="/blog/best-html-to-figma-tools/">Best HTML to Figma tools</a></p>
 </main>
 <footer><a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

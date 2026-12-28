@@ -3,6 +3,10 @@ What changed in each version of the `lofting-storybook` npm package. The format 
 
 ## Unreleased
 
+## 0.1.3 - 2026-12-28
+### Changed
+- Published by GitHub straight from the public source, so npm shows the commit each version was built from.
+
 ## 0.1.2 - 2026-12-28
 ### Fixed
 - Form field borders, wrapped inline code, table cells and highlighted words: the converter fixes in the `lofting` package's 0.1.9.

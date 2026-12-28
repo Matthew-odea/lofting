@@ -3,6 +3,10 @@ What changed in each version of the `lofting` npm package. The format is based o
 
 ## Unreleased
 
+## 0.1.10 - 2026-12-28
+### Changed
+- Published by GitHub straight from the public source, so npm shows the commit each version was built from.
+
 ## 0.1.9 - 2026-12-28
 ### Fixed
 - Form fields whose border is drawn as an inset ring keep it (Element Plus).

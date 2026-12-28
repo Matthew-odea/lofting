@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copy to Figma button for docs sites: free and open source</title>
 <link rel="canonical" href="https://lofting.dev/copy-to-figma-button/">
-<meta name="description" content="Add a Copy to Figma button beside each example on your component library's docs. Readers paste the example into Figma as editable layers, with nothing to install. Free, MIT licensed.">
+<meta name="description" content="Add a Copy to Figma button beside each example in your component library's docs. Readers paste it into Figma as editable layers, with nothing to install.">
 <meta property="og:title" content="A Copy to Figma button for your docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,14 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Do my readers need the Lofting extension?", "acceptedAnswer": {"@type": "Answer", "text": "No. The button runs on your page, in the reader's browser. They click it and paste into Figma, in the browser or the desktop app."}},
- {"@type": "Question", "name": "Does it work with React, Vue or Svelte?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The button is a custom element, <lofting-copy>, so it works in any framework or in plain HTML. Import the lofting-button package once and use the element wherever an example is."}},
- {"@type": "Question", "name": "Does the button send my examples anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The copy is made in the reader's browser and goes to their clipboard. The button sends nothing to Lofting and counts nothing."}},
- {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. It's MIT licensed, the same as the Lofting extension."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"A Copy to Figma button for your docs","item":"https://lofting.dev/copy-to-figma-button/"}]}</script>
 <style>
   main pre { white-space: pre; }
   main code { white-space: normal; overflow-wrap: anywhere; } /* a long command would widen the page on a phone */
@@ -48,6 +41,7 @@
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>A Copy to Figma button for your docs</h1>
+  <p class="note">Updated <time datetime="2026-12-25">25 December 2026</time></p>
   <p>Put a "Copy to Figma" button beside each example in your component library's docs. A reader clicks it, then pastes into Figma, and the example arrives as editable layers: text they can retype, frames with auto layout, and vectors for icons. They don't need an extension or an account. It's the same converter as the <a href="/">Lofting extension</a>, and it's free and open source (MIT).</p>
 
   <div class="example">

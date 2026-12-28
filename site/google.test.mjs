@@ -1,11 +1,10 @@
-// node site/google.test.mjs: the sign-in Google gets is signed as it asks, and its answers become the right rows. The answers
+// node site/google.test.mjs: Google is asked to sign in with the refresh token, and its answers become the right rows. The answers
 // follow the API's published schema with made-up numbers.
 import assert from 'node:assert/strict';
 import { google } from './google.mjs';
 
-const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
-const pem = `-----BEGIN PRIVATE KEY-----\n${Buffer.from(await crypto.subtle.exportKey('pkcs8', privateKey)).toString('base64').replace(/.{64}/g, '$&\n')}\n-----END PRIVATE KEY-----\n`;
-const env = { GOOGLE_SERVICE_ACCOUNT: JSON.stringify({ client_email: 'reader@example.iam.gserviceaccount.com', private_key: pem }) };
+const signIn = { client_id: 'an-id', client_secret: 'a-secret', refresh_token: 'a-refresh-token' };
+const env = { GOOGLE_SIGN_IN: JSON.stringify(signIn) };
 
 const answers = {
   'OVERALL DATE': [{ keys: ['2026-01-05'], clicks: 2, impressions: 40, ctr: 0.05, position: 12.5 }],
@@ -17,10 +16,9 @@ const answers = {
   'GENERATIVE_AI DATE': [{ keys: ['2026-01-05'], clicks: 1, impressions: 6, ctr: 0.17 }],
 };
 const asked = [];
-let signIn;
 globalThis.fetch = async (url, { headers, body }) => {
   if (url === 'https://oauth2.googleapis.com/token') {
-    signIn = body.get('assertion').split('.');
+    assert.deepEqual(Object.fromEntries(body), { ...signIn, grant_type: 'refresh_token' });
     return Response.json({ access_token: 'a-token', expires_in: 3599, token_type: 'Bearer' });
   }
   assert.equal(url, 'https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Alofting.dev/searchAnalytics/query');
@@ -47,15 +45,8 @@ assert.deepEqual(await google(env), [
 ]);
 assert.equal((Date.parse(asked[0].endDate) - Date.parse(asked[0].startDate)) / 864e5, 10);
 
-const [head, claims, signature] = signIn;
-const read = (part) => JSON.parse(Buffer.from(part, 'base64url'));
-assert.deepEqual(read(head), { alg: 'RS256', typ: 'JWT' });
-const { iat, exp, ...rest } = read(claims);
-assert.deepEqual(rest, { iss: 'reader@example.iam.gserviceaccount.com', scope: 'https://www.googleapis.com/auth/webmasters.readonly', aud: 'https://oauth2.googleapis.com/token' });
-assert.equal(exp - iat, 3600);
-assert.match(signature, /^[\w-]+$/);
-assert.ok(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', publicKey, Buffer.from(signature, 'base64url'), new TextEncoder().encode(`${head}.${claims}`)));
-
 globalThis.fetch = async (url) => (url.includes('oauth2') ? Response.json({ access_token: 'a-token' }) : Response.json({ error: { code: 403, message: 'no access to the property' } }, { status: 403 }));
 await assert.rejects(google(env), /Search Console answered 403: no access to the property/);
+globalThis.fetch = async () => Response.json({ error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }, { status: 400 });
+await assert.rejects(google(env), /^Error: Google sign-in answered 400: Token has been expired or revoked.$/);
 console.log('ok (google.mjs)');

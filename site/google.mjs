@@ -1,15 +1,12 @@
 // Google searches that showed lofting.dev, for the private stats page: how often, clicks and position, each day, by page and by
-// query, from the Search Console API. Reads as a service account with restricted (read-only) access to the property, whose JSON
-// key is the Worker secret GOOGLE_SERVICE_ACCOUNT.
+// query, from the Search Console API. Reads as hello@lofting.dev, who gave our own Google app ("Lofting search stats", in the Google
+// Cloud project lofting-search-stats) leave to view Search Console and nothing else. The Worker secret GOOGLE_SIGN_IN holds that
+// app's client_id and client_secret and the refresh_token, as JSON.
 //
 // A name is `impressions`, `clicks` or `position` for the whole day, or that with `|page|/html-to-figma/` or `|query|the words`
 // after it (split on the first two bars: a query can hold one). Google leaves rare queries out, so they add up to less than the day.
 // `google-ai` is the part of `google` shown in Google's AI features; Google gives no queries or positions for it.
 const SITE = 'sc-domain:lofting.dev';
-const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
-const TOKEN = 'https://oauth2.googleapis.com/token';
-
-const base64url = (data) => btoa(String.fromCharCode(...new Uint8Array(data))).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 
 async function json(res, who) {
   const body = await res.json().catch(() => ({}));
@@ -17,16 +14,9 @@ async function json(res, who) {
   return body;
 }
 
-async function token({ client_email, private_key }) {
-  const now = Math.floor(Date.now() / 1000);
-  const text = new TextEncoder();
-  const part = (o) => base64url(text.encode(JSON.stringify(o)));
-  const unsigned = `${part({ alg: 'RS256', typ: 'JWT' })}.${part({ iss: client_email, scope: SCOPE, aud: TOKEN, iat: now, exp: now + 3600 })}`;
-  const der = Uint8Array.from(atob(private_key.replace(/-----[^-]+-----|\s/g, '')), (c) => c.charCodeAt(0));
-  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
-  const signature = base64url(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, text.encode(unsigned)));
-  const body = new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${signature}` });
-  return (await json(await fetch(TOKEN, { method: 'POST', body }), 'Google sign-in')).access_token;
+async function token(signIn) {
+  const body = new URLSearchParams({ ...JSON.parse(signIn), grant_type: 'refresh_token' });
+  return (await json(await fetch('https://oauth2.googleapis.com/token', { method: 'POST', body }), 'Google sign-in')).access_token;
 }
 
 // Rows for the metrics table. Addresses that differ only by http or www are one page here, so they are added up, with position
@@ -51,7 +41,7 @@ export const page = (url) => `|page|${new URL(url).pathname}`;
 
 // Google finishes a day's numbers two or three days later, so each run reads the last 10 days again.
 export async function google(env, days = 10) {
-  const authorization = `Bearer ${await token(JSON.parse(env.GOOGLE_SERVICE_ACCOUNT))}`;
+  const authorization = `Bearer ${await token(env.GOOGLE_SIGN_IN)}`;
   const day = (ago) => new Date(Date.now() - ago * 864e5).toISOString().slice(0, 10);
   const read = async (by, scope) => {
     const res = await fetch(`https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE)}/searchAnalytics/query`, {
