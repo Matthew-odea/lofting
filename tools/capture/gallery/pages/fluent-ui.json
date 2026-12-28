@@ -1,0 +1,9 @@
+{
+ "card": "Three pages of Microsoft's Fluent UI React v9 docs: the introduction with its glassy 9 banner, and the Button and Card pages with their best practices, live examples and long props tables.",
+ "figures": [
+  {
+   "page": "button",
+   "y": 0
+  }
+ ]
+}

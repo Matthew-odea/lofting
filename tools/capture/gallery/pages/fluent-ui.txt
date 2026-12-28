@@ -1,0 +1,7 @@
+Three pages of the docs of Fluent UI React v9, Microsoft's React components, copied from react.fluentui.dev into Figma with Lofting, a free browser extension. The docs are a Storybook. The introduction has the version number under its title, a wide banner of a glass 9 in pinks and lilacs, and three "What's new" tiles with purple shapes. The Button and Card pages share one layout: a theme menu, an LTR and RTL switch and a Copy Page button along the top, a contents list on the right, best practices, then each example in a framed box with zoom buttons and links to open it in a playground, StackBlitz or a new tab. Each page ends with a props table of names, descriptions, types and defaults. The site asks for Segoe UI, Windows' font, and Figma on the web doesn't have it, so the file uses Inter. Inter runs wider than the font the page was drawn in, so code labels overlap the word before them and a few long prop names are cut off. The Card examples' pictures, app logo and the avatar photo are grey boxes. The Table page is left out, as it runs to 68,000 pixels.
+
+Fluent UI is MIT licensed (https://github.com/microsoft/fluentui). This file isn't affiliated with Fluent UI or Microsoft.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
