@@ -97,6 +97,8 @@ async function shot(browser, url, file, extra) {
       walk(document.body);
       return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, innerHeight + most);
     });
+    // PrimeVue's 58,000px DataTable page stalled its copy for ten minutes; Figma's render of a page this tall comes back scaled down.
+    if (height > 25000) throw new Error(`${url} is ${height}px tall, over the 25,000px a gallery page can be: pick a shorter page`);
     await page.setViewportSize({ width: 1440, height: Math.min(Math.max(height, 900), 16000) });
     await page.waitForTimeout(1000);
     await page.screenshot({ path: file, fullPage: true });
