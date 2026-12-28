@@ -15,11 +15,7 @@
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the official Tabler Figma file?","acceptedAnswer":{"@type":"Answer","text":"No. We copied Tabler's public pages with Lofting, and Tabler had no part in it."}},{"@type":"Question","name":"Is the file free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}},{"@type":"Question","name":"Can I copy other Tabler pages into Figma myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account."}},{"@type":"Question","name":"Are the layers real Figma components?","acceptedAnswer":{"@type":"Answer","text":"No. They're plain frames and groups, and Lofting didn't recognise Tabler's components, so the layers are named after the page's HTML elements."}}]}
-</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -31,13 +27,14 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716015907847914837">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has four frames, side by side inside one frame named "Tabler templates". Each is 1,440 pixels wide, the width we copied them at.</p>
+  <p>Four frames side by side in a frame named "Tabler templates", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://preview.tabler.io/">Dashboard</a>, 3,708 pixels tall</li>
     <li><a href="https://preview.tabler.io/dashboard-crm.html">CRM dashboard</a>, 1,973 pixels tall</li>
     <li><a href="https://preview.tabler.io/pricing.html">Pricing</a>, 1,296 pixels tall</li>
     <li><a href="https://preview.tabler.io/sign-in.html">Sign in</a>, 900 pixels tall</li>
   </ul>
+  <p>Lofting didn't recognise Tabler's components, so the layers carry the names of the page's HTML elements.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
@@ -48,37 +45,20 @@
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-tabler-crm-dashboard-page.jpg" width="960" height="800" loading="lazy" alt="The CRM dashboard: revenue chart, pipeline funnel and a table of deals."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-tabler-crm-dashboard-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 26 December 2026, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. That comparison gives the percentages below: the average difference per pixel, where 0% means identical. We first copied these pages on 19 December and had to fix four faults by hand. This copy needed no fixes.</p>
+  <p>We copied these pages on 28 December 2026. We first copied these pages on 19 December and had to fix four faults by hand. The copies since needed no fixes. The demo's photos of people, the avatars beside names and comments, are grey boxes in the file and in the pictures on this page, as they aren't ours to share.</p>
 
   <h2>What came out differently</h2>
-  <p>On average the frames differ from the live pages by about 1%. The sign-in page is the closest, at 0.2%.</p>
+  <p>On average the frames differ from the live pages by about 0.7%. The sign-in page is the closest, at 0.2%.</p>
   <p>The round Customize button floats at the bottom right of the window. In Figma it sits beside the traffic chart, where the bottom of the window was when we copied the page.</p>
   <p>The small sparkline charts draw random data on each visit, so their lines differ from the screenshot.</p>
+  <p>On the CRM dashboard, the small arrows after the top menu's items are missing.</p>
 
   <h2>Licence</h2>
-  <p>Tabler is MIT licensed (<a href="https://github.com/tabler/tabler/blob/dev/LICENSE">licence</a>), and the preview is built from that repository. Figma Community shares the file under CC BY 4.0.</p>
+  <p>Tabler is MIT licensed (<a href="https://github.com/tabler/tabler/blob/dev/LICENSE">licence</a>), and the preview is built from that repository. Tabler had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Tabler Figma file?</h3></summary>
-      <p>No. We copied Tabler's public pages with Lofting, and Tabler had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Tabler pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No. They're plain frames and groups, and Lofting didn't recognise Tabler's components, so the layers are named after the page's HTML elements.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716015907847914837">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-tabler">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-tabler">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>, such as <a href="/figma-files/adminlte/">AdminLTE templates</a>, <a href="/figma-files/coreui/">CoreUI templates</a> and <a href="/figma-files/flowbite-admin/">Flowbite template</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this, such as <a href="/figma-files/adminlte/">AdminLTE templates</a>, <a href="/figma-files/coreui/">CoreUI templates</a> and <a href="/figma-files/flowbite-admin/">Flowbite template</a>, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-tabler">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-tabler">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to Tabler. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
