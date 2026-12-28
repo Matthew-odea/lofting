@@ -532,7 +532,15 @@ export const prepare = async ([fontNames, locale]) => {
       if (style[prop] === 'none') continue;
       const layers = cssSplit(style[prop]);
       const kept = layers.filter((l) => cssAlpha(/(rgba?|color)\([^)]*\)/.exec(l)?.[0] ?? '') > 0);
-      if (kept.length < layers.length) el.style[prop] = kept.join(', ') || 'none';
+      // An inset shadow spread past the box's middle is a colour over its background (Bootstrap's table stripes,
+      // inset 0 0 0 9999px), which Figma drew as nothing: so a background picture of that colour, over the box's own.
+      const over = (l) => {
+        const m = /^(.+?) 0px 0px 0px ([\d.]+)px inset$/.exec(l);
+        return prop === 'boxShadow' && m && +m[2] * 2 >= Math.min(el.clientWidth, el.clientHeight) && style.backgroundImage === 'none' && m[1];
+      };
+      const fills = kept.filter(over);
+      if (fills.length) el.style.backgroundImage = fills.map((l) => `linear-gradient(${over(l)}, ${over(l)})`).join(', ');
+      if (kept.length < layers.length || fills.length) el.style[prop] = kept.filter((l) => !over(l)).join(', ') || 'none';
     }
   }
 
