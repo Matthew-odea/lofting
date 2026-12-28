@@ -31,6 +31,8 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Raised and lowered text, such as a count in a `<sup>`, stays raised, where it sat on the line (PaperMod's tags).
 - Content a page lays over a picture with a negative margin, such as a card's title over its photo, stays over it, where it went missing (Vuetify).
 - Numbers a page writes with CSS counters, such as a numbered list's "1." and "2.", come out, where they were missing (Just the Docs, Eleventy).
+- Text a page sets in a font it names first but hasn't got comes out in the font the page draws it in, not in that first font where Figma has it (Read the Docs' headings, named Gelasio, drawn in Roboto Slab).
+- One-line labels in grid and flex boxes no longer wrap in Figma, whose letters can come out a hair wider (Read the Docs' field lists).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
 
 ## 0.1.10 - 2026-12-28

@@ -959,6 +959,16 @@ export async function snapshot(title = document.title, given = {}, library = nul
       for (const c of n.childNodes) own(c, n.styles.whiteSpace ? n.styles.whiteSpace === 'pre' : pre);
     };
     own(root, false);
+    // Figma sets a grid's or flex box's own text at the width the page gave it, and its letters can come out a hair wider,
+    // so a one-line label wrapped (Read the Docs' field lists). Where none of such a box's text wraps on the page, it
+    // doesn't wrap in Figma.
+    const oneLine = (n) => (n.nodeType === 3 ? n.lineCount <= 1 : n.childNodes.every(oneLine));
+    const unwrap = (n) => {
+      if (n.nodeType !== 1) return;
+      if (/grid|flex/.test(n.styles.display ?? '') && !n.styles.whiteSpace && n.childNodes.some((c) => c.nodeType === 3 && c.text.trim()) && oneLine(n)) n.styles.whiteSpace = 'nowrap';
+      else n.childNodes.forEach(unwrap);
+    };
+    unwrap(root);
     // A positioned box paints over the boxes in the flow after it, and Figma paints in layer order: Spectrum's search
     // field drew over its magnifying glass (absolute, before the <input>). Move an absolute box up to the next positioned
     // sibling, past the ones in the flow, which it doesn't push about. z-indexed boxes are lift()'s.

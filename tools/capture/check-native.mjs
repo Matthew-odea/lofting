@@ -144,6 +144,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <pre class="cue" style="width:200px;overflow:auto;padding:16px;margin:0;font:13px 'Fira Code';font-feature-settings:'calt' 0">a <= b and a very long line that runs past the box</pre>
   <p style="width:60px">alpha beta gamma</p>
   <p style="font:16px 'Fira Code'">n <= 1 = 2</p>
+  <p id="drawnfont" style="font:16px NoSuchFontAnywhere, 'Fira Code', monospace">Drawn in Fira Code</p>
   <span style="font:24px 'Material Symbols Outlined'">home</span>
   <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='red'/%3E%3C/svg%3E" style="width:80px;height:40px;mask-image:linear-gradient(to right, transparent, #000), linear-gradient(#000, transparent);mask-composite:intersect">
   <button id="mui-button" class="MuiButton-root MuiButton-outlined MuiButton-sizeSmall MuiButton-colorSecondary"><span class="MuiButton-startIcon"><svg width="16" height="16"><rect width="16" height="16"/></svg></span>Save draft</button>
@@ -252,6 +253,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.steps{counter-reset:step} .steps li{counter-increment:step;list-style:none} .steps li::before{content:counter(step, upper-roman) ". "} .nest{counter-reset:sec} .nest > div{counter-increment:sec} .nest > div::before{content:counters(sec, ".") " "}</style>
   <ol class="steps"><li>One</li><li id="step2">Two</li></ol>
   <div class="nest"><div>A</div><div id="sec2">B<div class="nest"><div id="sec21">C</div></div></div></div>
+  <dl style="display:grid;grid-template-columns:fit-content(30%) auto"><dt id="fieldlabel" style="display:grid;grid-template-columns:max-content auto;font-weight:bold">Author<span>:</span></dt><dd>Someone</dd></dl>
   <span id="caret" style="display:inline-block;width:0;height:0;border-top:6px solid rgb(10, 20, 30);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0"></span>
   <div id="inverted" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;) 50% / 32px 32px;filter:invert(1)"></div>
   <div id="invertedimg" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;);filter:invert(1)"></div>
@@ -567,6 +569,8 @@ function checkSnapshot(html) {
   if (byId('overlay')?.styles.position !== 'absolute') fail("a flex item laid over its sibling by a negative margin stays in the flow, where Figma's auto layout puts it after the sibling, out of the box (Vuetify's card titles)");
   const counter = (id) => plain(textOf(byId(id)?.childNodes?.find((c) => c.tag === 'FIGMA-PSEUDO') ?? { childNodes: [] }));
   if (counter('step2') !== 'II. ' || counter('sec2') !== '2 ' || counter('sec21') !== '2.1 ') fail(`numbers a page writes with CSS counters are missing or wrong (Just the Docs' lists): ${JSON.stringify([counter('step2'), counter('sec2'), counter('sec21')])}`);
+  if (byId('fieldlabel')?.styles.whiteSpace !== 'nowrap') fail("a grid's one-line label can wrap in Figma, whose letters come out a hair wider (Read the Docs' field lists)");
+  if (!/^"?Fira Code/.test(byId('drawnfont')?.styles.fontFamily ?? '')) fail(`text names first a font the page hasn't got, so Figma, which may have it, draws it in that (Read the Docs' headings): ${byId('drawnfont')?.styles.fontFamily}`);
   const glowbox = byId('glowbox');
   if (!glowbox?.childNodes?.some((c) => c.tag === 'IMG' && c.attributes.currentSrc?.startsWith('data:image/png')) || glowbox.childNodes.some((c) => c.tag === 'DIV' && c.styles.visibility !== 'hidden')) fail("a blurred box of empty boxes isn't drawn, blur, clip-path and all, into a picture, so Figma fills its whole box with flat colour (Vuetify's hero)");
   const glow = byId('glow')?.childNodes?.find((c) => c.tag === 'IMG');

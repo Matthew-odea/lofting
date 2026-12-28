@@ -400,8 +400,12 @@ export const prepare = async ([fontNames, locale]) => {
   for (const el of elements) {
     const { fontFamily } = getComputedStyle(el);
     if (!drawnIn.has(fontFamily)) {
-      const family = cssSplit(fontFamily).map((f) => f.replace(/^["']|["']$/g, '')).find((f) => /^(sans-serif|serif|monospace)$/i.test(f) || installed(f));
-      drawnIn.set(fontFamily, family && (realNames[family.toLowerCase()] ?? SAME_WIDTHS[family.toLowerCase()]));
+      const families = cssSplit(fontFamily).map((f) => f.replace(/^["']|["']$/g, ''));
+      const family = families.find((f) => /^(sans-serif|serif|monospace)$/i.test(f) || installed(f));
+      // Or the one drawn, when the page names first a font it hasn't got, which Figma may have: Read the Docs' headings
+      // name Gelasio, which Figma has, and are drawn in Roboto Slab.
+      const later = family !== families[0] && !/^(sans-serif|serif|monospace)$/i.test(family ?? '') ? family : undefined;
+      drawnIn.set(fontFamily, family && (realNames[family.toLowerCase()] ?? SAME_WIDTHS[family.toLowerCase()] ?? later));
     }
     const alias = drawnIn.get(fontFamily);
     if (alias && !fontFamily.startsWith(`"${alias}"`)) el.style.fontFamily = `"${alias}", ${fontFamily}`;
