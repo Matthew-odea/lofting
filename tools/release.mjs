@@ -115,8 +115,9 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
     for (const d of new Set(['tools/capture', dir])) if (existsSync(`${tree}/${d}/package-lock.json`)) install(`${tree}/${d}`);
     return tree;
   };
+  const waiting = +git('rev-list', '--count', 'HEAD', '--not', '--remotes=origin');
   const push = {
-    name: `Push main and the tag ${tag} to GitHub`,
+    name: `Push main and the tag ${tag} to GitHub${waiting ? ` (${waiting} other commits aren't there yet and go too)` : ''}`,
     done: () => tagged() && tagOnGitHub() && git('log', '--oneline', 'origin/main..HEAD', '--', ...paths, converter, ...vscode) === '',
     run: () => run('git', ['push', '--atomic', 'origin', 'main', `refs/tags/${tag}`]),
   };
