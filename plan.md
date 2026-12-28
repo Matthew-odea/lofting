@@ -54,9 +54,10 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 
 ## Lookalike kits (Matt, 28 Dec 2026): idea agreed, not building yet
 
-- Free, open-source kits that look like well-known sites, so an AI tool can build, say, a page of charts that looks like Clay from ready-made parts. Matt's call: other people's looks are the stronger draw, not a kit of your own product. Nothing is sold.
-- Suggested first kit: Clay-style, with charts. Then the same page built by an AI with and without the kit, comparing cost and closeness.
-- Suggested limits: our own code, no logos, illustrations or paid fonts, and each kit says it isn't made by the brand.
+- Free, open-source kits that look like well-known sites, with reference screens and a sample to copy from, for AI tools. Matt wants near-identical, and hundreds.
+- Researched and tested 28 Dec. Blind judges, a page of charts "like Clay", out of 10 for looking like Clay: no help 3, the popular written guide 2, Open Design's Clay kit 3, our trial parts 7, real screens 7.5. A cheaper AI: no help 2, screens 4.5, trial parts 6. One page each, so a strong hint, not proof.
+- Nobody found with real screens, near-identical parts and a sample page, free, for many companies. Open Design (https://github.com/nexu-io/open-design) is nearest, but its Clay parts don't look like Clay.
+- Suggested, not decided: ten kits that pass a blind test, plus a command that makes a kit from any address, rather than hundreds kept up by hand (2 of 5 sites checked changed their look in 2026). In its own repo, with our own code and no logos or paid fonts.
 
 ## Suggested, not decided
 
