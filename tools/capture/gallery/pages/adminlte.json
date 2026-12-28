@@ -1,0 +1,40 @@
+{
+ "name": "AdminLTE",
+ "what": "five AdminLTE 4 pages",
+ "host": "adminlte.io",
+ "owner": "Colorlib",
+ "intro": "This Figma file has five pages of the AdminLTE 4 demo, copied from adminlte.io with Lofting. AdminLTE is a Bootstrap admin template, so buttons, cards, badges and inputs are layers named after their Bootstrap components.",
+ "date": "26 December 2026",
+ "how": "We first copied these pages on 19 December 2026, and then the sidebar on Dashboard v2 stopped at the window's height, so we lengthened it by hand. We copied them again on 26 December with a newer converter, and the sidebar came out the full length of the page without help.",
+ "figures": [
+  {
+   "page": "dashboard-v2",
+   "y": 0,
+   "alt": "Dashboard v2: the dark sidebar, four figure cards, the monthly recap chart with goal progress bars, and the chat, members and figure tiles below.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "pricing",
+   "y": 0,
+   "alt": "The pricing page: three plans, the monthly and yearly switch, and a table comparing their features.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.6%. The Login page is the closest, at 0.2%.",
+  "On the site the sidebar's menu scrolls inside the window. In Figma it's shown in full, so the Dashboard, Profile and Pricing frames are taller than the pages, with blank space beside the sidebar at the bottom.",
+  "The \"More info\" links in the coloured boxes on the Dashboard are underlined in Figma, and the small % after the bounce rate sits lower than on the page.",
+  "The icons that were missing from the first copy, in the sidebar, the coloured boxes and the profile's About card, are all there now."
+ ],
+ "licence": "AdminLTE is MIT licensed (<a href=\"https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE\">licence</a>). The demo pages are built from the same repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "coreui",
+  "tabler",
+  "bootstrap-examples"
+ ],
+ "title": "AdminLTE Figma file: five AdminLTE 4 pages, free",
+ "description": "A free Figma file of five AdminLTE 4 demo pages (two dashboards, profile, pricing, login), copied from adminlte.io as editable layers.",
+ "h1": "AdminLTE Figma file, free"
+}
