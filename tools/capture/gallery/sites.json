@@ -1892,11 +1892,6 @@
   "repo": "https://github.com/squidfunk/mkdocs-material",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://squidfunk.github.io/mkdocs-material/"
-   },
-   {
     "slug": "getting-started",
     "name": "Getting started",
     "url": "https://squidfunk.github.io/mkdocs-material/getting-started/"
