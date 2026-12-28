@@ -2040,11 +2040,6 @@
   "repo": "https://github.com/quasarframework/quasar",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://quasar.dev/"
-   },
-   {
     "slug": "components",
     "name": "Components",
     "url": "https://quasar.dev/components"
@@ -2055,13 +2050,12 @@
     "url": "https://quasar.dev/vue-components/button"
    },
    {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://quasar.dev/vue-components/table"
+    "slug": "input",
+    "name": "Input",
+    "url": "https://quasar.dev/vue-components/input/"
    }
   ],
   "imagesNote": "Scanned page source: avatar, sponsor.",
-  "doubt": "Home page has sponsor logos (real brands); copy component pages instead, or check.",
   "batch": 5,
   "kind": "ui-kits",
   "file": "UvKbtu002M7GJAllu6pbCU"
