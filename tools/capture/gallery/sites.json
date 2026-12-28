@@ -713,6 +713,10 @@
   "licenceUrl": "https://github.com/satnaing/shadcn-admin/blob/main/LICENSE",
   "file": "uvTdNAVlgGT9lqKRXJIX4m",
   "community": "1716049314344460704",
+  "kind": "dashboards",
+  "hide": [
+   "[data-sidebar=\"footer\"] > div:has(> span.text-xs)"
+  ],
   "pages": [
    {
     "slug": "dashboard",
@@ -744,8 +748,7 @@
     "name": "Sign in",
     "url": "https://shadcn-admin.netlify.app/sign-in"
    }
-  ],
-  "kind": "dashboards"
+  ]
  },
  {
   "slug": "shadcn-ui",

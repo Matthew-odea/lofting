@@ -1,0 +1,7 @@
+Five pages of the Flowbite admin dashboard (Dashboard, Products, Users, Settings and Sign in), copied from flowbite-admin-dashboard.vercel.app into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the tables, forms and cards keep their own layers. The dashboard's charts came through empty; a fix to the copy before pasting brought the bar charts back, but the traffic donut chart is still missing, as is the GitHub star button on Settings. A few words in the chat run together. Use it as a starting point for an admin dashboard, or to see what Lofting makes of a real page.
+
+The Flowbite admin dashboard is MIT licensed (https://github.com/themesberg/flowbite-admin-dashboard). This file isn't affiliated with Flowbite.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/flowbite-admin/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/flowbite-admin/

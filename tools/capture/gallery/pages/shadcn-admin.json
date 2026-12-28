@@ -1,0 +1,33 @@
+{
+ "name": "Shadcn admin",
+ "what": "six Shadcn Admin pages",
+ "host": "shadcn-admin.netlify.app",
+ "owner": "Sat Naing",
+ "intro": "This Figma file has six pages of Shadcn Admin, an open-source admin template built with shadcn/ui, copied from its live demo with Lofting.",
+ "date": "28 December 2026",
+ "how": "We hid a sponsored link at the foot of the sidebar, as it advertises another company's product. The rest needed no fixes.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0,
+   "alt": "The dashboard: four figure cards, an overview bar chart and recent sales.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, apart from the chart's bars, which the demo makes up on each visit."
+  },
+  {
+   "page": "tasks",
+   "y": 0,
+   "alt": "The tasks table, with labels, status and priority columns and long titles cut short.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 1.3%. The sign-in page is the closest, at 0.2%.",
+  "The dashboard's bar chart draws random figures on each visit, so its bars differ from the screenshot. That accounts for most of the dashboard's 3.3%."
+ ],
+ "licence": "Shadcn Admin is MIT licensed (<a href=\"https://github.com/satnaing/shadcn-admin/blob/main/LICENSE\">licence</a>), and the demo is built from that repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "title": "Shadcn admin Figma file: six Shadcn Admin pages, free",
+ "description": "A free Figma file of six Shadcn Admin pages (dashboard, tasks, users, apps, settings, sign in), a shadcn/ui admin template, copied as editable layers.",
+ "h1": "Shadcn admin Figma file, free"
+}

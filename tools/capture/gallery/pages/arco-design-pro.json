@@ -24,8 +24,7 @@
   "On average the frames differ from the live pages by about 1%. The Step form is the closest, at 0.4%.",
   "Even in English, the demo shows some sample data in Chinese, such as the announcements and the card list.",
   "The demo makes up the search table's rows and the chart's figures on each visit, so those differ from the screenshots.",
-  "On the card list, the switches that are on show their knob on the left, the side an off switch uses.",
-  "On the step form, the red stars that mark required fields are missing, and the Activity Name field's grey placeholder wraps onto a second line.",
+  "On the step form, the Activity Name field's grey placeholder wraps onto a second line.",
   "In the Quick Operation card, \"Content Management\" breaks in the middle of \"Management\"."
  ],
  "licence": "Arco Design Pro for Vue is MIT licensed (<a href=\"https://github.com/arco-design/arco-design-pro-vue/blob/main/LICENSE\">licence</a>), and the demo is built from that repository. Its pictures load from Arco's own servers.",
