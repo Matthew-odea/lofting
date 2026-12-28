@@ -1,0 +1,7 @@
+The documentation of Material for MkDocs, a documentation theme for the MkDocs site builder, copied from squidfunk.github.io/mkdocs-material into Figma with Lofting, a free browser extension: the Getting started, Admonitions and Code blocks pages. Each has the indigo header with search and the repository's stars, the section's pages on the left, the table of contents on the right and the text in Roboto between them. Getting started covers installing with pip, Docker or git. Admonitions shows the call-out boxes in each colour, with changed and removed titles, nested, collapsible and inline ones, and the full list of types. Code blocks shows titles, line numbers, highlighted lines, numbered annotations and the copy and select buttons. Most examples show the Markdown, in Roboto Mono, with what it makes. The theme's parallax home page is left out, as it scrolls inside a frame of its own.
+
+Material for MkDocs is MIT licensed (https://github.com/squidfunk/mkdocs-material). This file isn't affiliated with Material for MkDocs or MkDocs.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
