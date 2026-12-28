@@ -213,7 +213,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="ring" style="box-shadow:rgb(220, 223, 230) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Activity name</div>
   <div id="wkgrad" style="background:-webkit-linear-gradient(120deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255));-webkit-background-clip:text;background-clip:text;color:transparent;font:700 40px Arial">VitePress</div>
   <div id="zflow" style="position:relative;z-index:10;display:flex;flex-direction:column"><header id="zhead" style="position:sticky;top:0;z-index:50;height:64px;background:#eee">Header</header><main id="zmain" style="height:100px">Page</main></div>
-  <div id="inoutline" style="outline:2px solid rgb(28, 32, 36);outline-offset:-1px;width:100px;height:20px"></div>
+  <div id="inoutline" style="outline:2px solid rgb(28, 32, 36);outline-offset:-1px;width:100px;height:20px;background:#fff">x</div>
+  <label style="position:relative;display:block;width:152px;height:32px"><input type="radio" id="bareoutline" style="appearance:none;position:absolute;inset:0;margin:0;outline:2px solid rgb(28, 32, 36);outline-offset:-1px"></label>
   <div id="okring" style="box-shadow:oklch(0.92 0.004 286.32) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Search...</div>
   <div id="bgwrap" style="position:relative;height:20px"><div id="pagebg" style="position:absolute;left:0;top:0;width:50px;height:20px;z-index:0;background:rgb(9, 9, 9)"></div><div><span style="position:relative">Over the background</span></div></div>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
@@ -585,6 +586,7 @@ function checkSnapshot(html) {
   if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);
   const ring = byId('ring')?.styles ?? {};
   if (ring.borderTopWidth !== '1px' || ring.borderLeftColor !== 'rgb(220, 223, 230)' || ring.paddingLeft !== '10px' || ring.boxShadow) fail(`a field's border drawn as an inset ring, which Figma drops, isn't a border (Element Plus's fields): ${JSON.stringify([ring.borderTopWidth, ring.borderLeftColor, ring.paddingLeft, ring.boxShadow])}`);
+  if (byId('bareoutline')?.styles.borderTopWidth !== '2px') fail(`an outline round a box with nothing in or behind it is a shadow, which Figma draws from the box's fill, so not at all (Radix Themes' chosen options): ${JSON.stringify(byId('bareoutline')?.styles)}`);
   if (byId('wkgrad')?.styles.backgroundImage !== 'linear-gradient(-30deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255))') fail(`a -webkit- gradient goes in as it is, which Figma's import doesn't read (VitePress's gradient heading): ${byId('wkgrad')?.styles.backgroundImage}`);
   {
     const kids = byId('zflow')?.childNodes.filter((c) => c.nodeType === 1) ?? [];

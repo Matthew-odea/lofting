@@ -516,7 +516,12 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const ring = parseFloat(cs.outlineWidth) + Math.min(0, parseFloat(cs.outlineOffset) || 0);
     if (cs.outlineStyle !== 'none' && ring > 0 && !(parseFloat(cs.outlineOffset) > 0) && cssAlphaOk(cs.outlineColor)) {
       const shadow = `${cs.outlineColor} 0px 0px 0px ${ring}px`;
-      styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
+      // A shadow takes its shape from the box's fill, so round a box with none Figma drew nothing (Radix Themes' chosen
+      // options: radios with only an outline, over the option). An empty box has nothing for a border to push about,
+      // so there the outline is a border as wide, inside the box: shortcut, an outline set outside moves in by its width.
+      const bare = !cssAlphaOk(cs.backgroundColor) && cs.backgroundImage === 'none' && !el.children.length && !el.textContent.trim() && ['Top', 'Right', 'Bottom', 'Left'].every((k) => !parseFloat(cs[`border${k}Width`]));
+      if (bare) for (const k of ['Top', 'Right', 'Bottom', 'Left']) Object.assign(styles, { [`border${k}Width`]: cs.outlineWidth, [`border${k}Style`]: cs.outlineStyle, [`border${k}Color`]: cs.outlineColor });
+      else styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
       for (const k of ['outlineStyle', 'outlineWidth', 'outlineColor']) delete styles[k];
     }
     const wght = /"wght"\s+([\d.]+)/.exec(cs.fontVariationSettings)?.[1] ?? cs.fontWeight;
