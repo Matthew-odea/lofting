@@ -43,6 +43,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - Icons in an icon font keep their size where the page has its own rules for an `<svg>` (Buefy's theme switcher drew them at half size).
 - Text sharing a line with gradient text stays where it is, where Figma laid it out as if the gradient text weren't there (Buefy's hero title).
 - Small repeated gradients on an inline link, such as PaperCSS's wavy underlines, are drawn into a picture of each line, where Figma filled the link with them.
+- Footnote marks and other runs raised with `position: relative` and `top`, as normalize.css does it, stay raised (Hugo Coder).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

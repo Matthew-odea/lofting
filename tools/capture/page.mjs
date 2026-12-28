@@ -1268,14 +1268,20 @@ export const prepare = async ([fontNames, locale]) => {
     el.style.setProperty('border-color', 'transparent', 'important');
     el.insertAdjacentHTML('beforeend', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:${-l.w}px;top:${-t.w}px">${shapes.filter(([x]) => seen.includes(x)).map(([x, p]) => `<polygon points="${p}" fill="${x.c}"/>`).join('')}</svg>`);
   }
-  // A blurred box with nothing in it (the glow behind VitePress's, VuePress's and Rspress's logos) came out hard-edged,
-  // as Figma's import takes no filter. Draw it, blur and all, into a picture over it, through an SVG of its background.
   // Figma's import puts a raised or lowered run (<sup>, <sub>) into its paragraph's text, where a range can't be raised:
-  // PaperMod's tag counts sat on the line. As an inline block it's a layer of its own, at its place; only a run on one
-  // line, as a block can't wrap.
+  // PaperMod's tag counts sat on the line, and so did Hugo Coder's footnote marks, raised by position: relative and top,
+  // as normalize.css does. As an inline block it's a layer of its own, at its place; only a run on one line, as a block
+  // can't wrap. Undone if its text moves.
   for (const el of everyElement()) {
     const s = getComputedStyle(el);
-    if (s.display === 'inline' && /^(super|sub|-?[\d.]+(px|%|em))$/.test(s.verticalAlign) && s.verticalAlign !== '0px' && el.textContent.trim() && el.getClientRects().length === 1 && ![...el.querySelectorAll('*')].some((c) => getComputedStyle(c).display !== 'inline')) el.style.display = 'inline-block';
+    const raised = (/^(super|sub|-?[\d.]+(px|%|em))$/.test(s.verticalAlign) && s.verticalAlign !== '0px') || (s.position === 'relative' && (parseFloat(s.top) || parseFloat(s.bottom)));
+    if (s.display !== 'inline' || !raised || !el.textContent.trim() || el.getClientRects().length !== 1 || [...el.querySelectorAll('*')].some((c) => getComputedStyle(c).display !== 'inline')) continue;
+    const was = el.getClientRects()[0];
+    el.style.display = 'inline-block';
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const now = range.getBoundingClientRect();
+    if (Math.abs(now.left - was.left) > 0.5 || Math.abs(now.top - was.top) > 0.5) el.style.display = '';
   }
   // Figma fills a box with each gradient whatever size and place the page gives it, and repeats none: Docsify's sidebar
   // chevrons, two 6px gradients at the right, filled every link with grey stripes. Draw such backgrounds into a picture
@@ -1307,6 +1313,8 @@ export const prepare = async ([fontNames, locale]) => {
       for (const [k, v] of Object.entries({ 'background-image': `url("${png}")`, 'background-size': '100% 100%', 'background-position': '0px 0px', 'background-repeat': 'no-repeat', 'background-origin': 'padding-box', 'background-clip': 'padding-box' })) el.style.setProperty(k, v, 'important');
     } catch {}
   }
+  // A blurred box with nothing in it (the glow behind VitePress's, VuePress's and Rspress's logos) came out hard-edged,
+  // as Figma's import takes no filter. Draw it, blur and all, into a picture over it, through an SVG of its background.
   const wide = document.documentElement.scrollWidth;
   const LOOK = ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat', 'border-radius', 'clip-path'];
   for (const el of everyElement()) {
