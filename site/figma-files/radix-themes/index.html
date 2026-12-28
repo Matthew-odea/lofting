@@ -17,7 +17,6 @@
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Free Figma files","item":"https://lofting.dev/figma-files/"},{"@type":"ListItem","position":3,"name":"Radix UI Figma file, free","item":"https://lofting.dev/figma-files/radix-themes/"}]}</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -29,54 +28,37 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716010769823278405">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has one frame, inside a frame named "Radix Themes examples". It is 1,440 pixels wide, the width the page was copied at.</p>
+  <p>One frame in a frame named "Radix Themes examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://www.radix-ui.com/themes/playground">Playground</a>, 20,842 pixels tall</li>
   </ul>
+  <p>Lofting didn't recognise Radix UI's components, so the layers carry the names of the page's HTML elements.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-radix-themes-playground-page.jpg" width="960" height="800" loading="lazy" alt="The top of the playground: alert dialog buttons, aspect ratio pictures and the theme panel."></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-radix-themes-playground-page.jpg" width="960" height="800" loading="lazy" alt="The top of the playground: the theme panel, the alert dialog buttons and the aspect ratio examples."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-radix-themes-playground-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
   </div>
   <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-radix-themes-playground-lower-page.jpg" width="960" height="800" loading="lazy" alt="Further down: the inset cards and the start of the kbd section."></figure>
-    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-radix-themes-playground-lower-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. In the inset cards, some words lost the space between them where a line wrapped."></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-radix-themes-icon-button-page.jpg" width="960" height="800" loading="lazy" alt="Further down: the icon buttons in each variant and colour, then the Inset cards."></figure>
+    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-radix-themes-icon-button-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page, the outline and surface buttons&#x27; borders included."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 19 December 2026, in a window 1,440 pixels wide. We used Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a new Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. The percentages below are that comparison: the average difference per pixel, where 0% means identical.</p>
+  <p>We copied this page on 28 December 2026. We first copied it on 19 December 2026. That copy lost the space before a link that starts a new line ("firstApple"), the outline round the theme panel's selected options, and the borders of the outline and surface buttons. This copy, of 28 December, keeps all three. The photos in the playground (the aspect ratio and inset examples, and the avatars) are grey boxes in the file and in the pictures on this page, as they aren't ours to share.</p>
 
   <h2>What came out differently</h2>
-  <p>The frame differs from the live page by about 1%.</p>
-  <p>A few large headings are set with tight letter spacing on the site. In Figma they come out a little wider, so the last word wraps onto a line of its own and overlaps the next heading.</p>
-  <p>In the Inset section, some words lost the space between them where the line wrapped on the site ("andtechnique"). That's a bug in Lofting.</p>
-  <p>We left out the Radix home page. Its example cards are drawn smaller with a CSS scale, which Figma doesn't have, so they came in full size and ran off the right edge.</p>
-  <p>In the theme panel, the selected options lost the outline that marks them, and the outline style of icon button lost its border.</p>
+  <p>Over the top 16,000 of its 20,842 pixels, which is as far as our screenshot of the live page goes, the frame differs from the page by about 0.9%.</p>
+  <p>In the theme panel, the accent and grey colour swatches lose the ring that marks the selected one.</p>
+  <p>The grey links' faint underline comes out as dark as their text.</p>
+  <p>The largest headings come out a little wider than on the site, though they still break onto the same lines.</p>
+  <p>We left out the Radix home page. When we first copied it, its example cards, which the site shrinks with a CSS scale, came in full size and ran off the right edge.</p>
 
   <h2>Licence</h2>
-  <p>The Radix website, playground included, is MIT licensed (<a href="https://github.com/radix-ui/website/blob/main/LICENSE">licence</a>). Figma Community shares the file under CC BY 4.0.</p>
+  <p>The Radix website, playground included, is MIT licensed (<a href="https://github.com/radix-ui/website/blob/main/LICENSE">licence</a>). WorkOS had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Radix Themes Figma file?</h3></summary>
-      <p>No. We copied Radix Themes's public pages with Lofting, and WorkOS had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Radix Themes pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No. They're plain frames and groups, and Lofting didn't recognise Radix Themes' components, so the layers are named after the page's HTML elements.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716010769823278405">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-radix-themes">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-radix-themes">Add Lofting to Firefox</a></p>
   <p class="related">More UI kits in the gallery: <a href="/figma-files/shadcn-ui/">shadcn/ui examples</a>, <a href="/figma-files/shoelace/">Shoelace examples</a> and <a href="/figma-files/spectrum-web-components/">Spectrum Web Components docs</a>.</p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has the rest, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-radix-themes">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-radix-themes">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to WorkOS. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
