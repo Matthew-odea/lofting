@@ -43,7 +43,7 @@ More in the [command line's README](tools/capture/cli/README.md). The MCP server
 
 ## Privacy
 
-The copy is made in your browser and goes only to your clipboard. The extension and the command line each send one anonymous count per copy, with nothing from the page, and you can turn it off (`--no-count` on the command line). Details: https://lofting.dev/privacy/
+The copy is made in your browser and goes only to your clipboard. The extension sends one anonymous count when you add it and one for each copy (whether it worked, how many layers, which UI library, whether it's your first). The command line sends one for each copy. None of them has the page's address or anything on it, and you can turn them off, in the extension's options or with `--no-count` on the command line. Details: https://lofting.dev/privacy/
 
 ## Working on the code
 

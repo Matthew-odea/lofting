@@ -119,7 +119,14 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
   const push = {
     name: `Push main and the tag ${tag} to GitHub${waiting ? ` (${waiting} other commits aren't there yet and go too)` : ''}`,
     done: () => tagged() && tagOnGitHub() && git('log', '--oneline', 'origin/main..HEAD', '--', ...paths, converter, ...vscode) === '',
-    run: () => run('git', ['push', '--atomic', 'origin', 'main', `refs/tags/${tag}`]),
+    run: () => {
+      const go = () => run('git', ['push', '--atomic', 'origin', 'main', `refs/tags/${tag}`]);
+      try { go(); } catch { // someone else pushed main meanwhile, perhaps with these commits: take theirs in and look again
+        git('fetch', 'origin');
+        git('merge', '--no-edit', 'origin/main');
+        if (!push.done()) go();
+      }
+    },
   };
 
   const list = [{
@@ -174,14 +181,16 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
         writeFileSync(`${checkout()}/.npmrc-release`, '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n'); // npm fills it in from its environment
         run('npm', ['publish', '--userconfig', `${tree}/.npmrc-release`], { cwd: `${tree}/${dir}`, env: { ...process.env, NPM_TOKEN: secret(NPM_TOKEN) } });
       }
-      await until(`${npm} ${version} on npm`, () => onNpm(npm, version));
+      // Installs read npm's list of versions, which can be minutes behind the version's own address, and which npm keeps a copy of here.
+      const listed = () => { try { return ask('npm', ['view', `${npm}@${version}`, 'version', '--prefer-online']) === version; } catch { return false; } };
+      await until(`${npm} ${version} on npm`, async () => await onNpm(npm, version) && listed());
     },
   });
   if (name === 'cli') list.push({
     name: `Pin lofting ${version} in VS Code's extension and commit it`,
     done: () => !behind(JSON.parse(committed(vscode[0])).dependencies.lofting, version),
     run: () => change(vscode, `Pin lofting ${version} in the VS Code extension`, () => {
-      run('npm', ['install', `lofting@${version}`, '--save-exact', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: at('tools/vscode') });
+      run('npm', ['install', `lofting@${version}`, '--prefer-online', '--save-exact', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: at('tools/vscode') });
     }),
   }, push, {
     name: `List lofting ${version} in the MCP registry`,
