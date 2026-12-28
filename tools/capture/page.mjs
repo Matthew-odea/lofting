@@ -178,6 +178,63 @@ export const placeIcons = (glyphs) => {
 //   types itself out is shown whole on purpose (see capture()).
 // - Fonts, SVG, list markers, canvases and more, each explained where it's done.
 // Returns the pseudo-elements left out because copying them moved something.
+// What a ::before or ::after built from CSS counters says ("2.1 ", "IV. "), which the page's styles don't tell: Chrome
+// gives back content as written, counter(step). Worked out once, for the whole page, as CSS does: a counter-reset starts
+// a counter for the element's siblings after it and what they hold; a nested one hides it inside (Just the Docs' and
+// Eleventy's numbered lists came out without their numbers).
+let counted; // reset by each prepare()
+const countersOf = (el, which) => {
+  if (!counted) {
+    counted = new Map();
+    const stacks = new Map(); // a counter's name: its open instances, outermost first, each with the parent it's scoped to
+    const pairs = (value, by) => [...value.matchAll(/([A-Za-z_][\w-]*)(?:\s+(-?\d+))?/g)].filter(([, name]) => name !== 'none').map(([, name, n]) => [name, n === undefined ? by : +n]);
+    const stack = (name) => stacks.get(name) ?? stacks.set(name, []).get(name);
+    const apply = (s, parent, listItem) => {
+      for (const [name, n] of pairs(s.counterReset, 0)) {
+        const open = stack(name);
+        if (open.at(-1)?.parent === parent) open.pop(); // a sibling's, which this one replaces
+        open.push({ value: n, parent });
+      }
+      const top = (name) => { const open = stack(name); if (!open.length) open.push({ value: 0, parent }); return open.at(-1); };
+      for (const [name, n] of pairs(s.counterSet, 0)) top(name).value = n; // reset, set, then increment, as CSS does
+      const increments = pairs(s.counterIncrement, 1);
+      if (listItem && !increments.some(([name]) => name === 'list-item')) increments.push(['list-item', 1]);
+      for (const [name, n] of increments) top(name).value += n;
+    };
+    const format = (n, style) => {
+      const letters = (n, a) => { let out = ''; for (; n > 0; n = Math.floor((n - 1) / 26)) out = String.fromCharCode(a + ((n - 1) % 26)) + out; return out; };
+      const roman = (n) => [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((out, [v, r]) => { for (; n >= v; n -= v) out += r; return out; }, '');
+      if (style === 'none') return '';
+      if (/^(disc|circle|square)$/.test(style)) return { disc: '•', circle: '◦', square: '▪' }[style];
+      if (n > 0 && /^lower-(alpha|latin)$/.test(style)) return letters(n, 97);
+      if (n > 0 && /^upper-(alpha|latin)$/.test(style)) return letters(n, 65);
+      if (n > 0 && n < 4000 && /^(lower|upper)-roman$/.test(style)) return style === 'lower-roman' ? roman(n).toLowerCase() : roman(n);
+      return style === 'decimal-leading-zero' && n >= 0 && n < 10 ? `0${n}` : String(n);
+    };
+    const say = (e, content) => content.replace(/"((?:[^"\\]|\\.)*)"|counters\(\s*([\w-]+)\s*,\s*"((?:[^"\\]|\\.)*)"\s*(?:,\s*([\w-]+)\s*)?\)|counter\(\s*([\w-]+)\s*(?:,\s*([\w-]+)\s*)?\)|attr\(\s*([\w-]+)\s*\)|(?:no-)?(?:open|close)-quote|\s+/g,
+      (_, text, names, sep, namesStyle, name, nameStyle, attr) => (text !== undefined ? text.replace(/\\(.)/g, '$1') : names ? (stack(names).length ? stack(names) : [{ value: 0 }]).map((c) => format(c.value, namesStyle ?? 'decimal')).join(sep.replace(/\\(.)/g, '$1')) : name ? format(stack(name).at(-1)?.value ?? 0, nameStyle ?? 'decimal') : attr ? (e.getAttribute(attr) ?? '') : ''));
+    const walk = (e) => {
+      const s = getComputedStyle(e);
+      if (s.display === 'none') return;
+      apply(s, e.parentElement, s.display === 'list-item');
+      const said = {};
+      const pseudo = (w) => {
+        const p = getComputedStyle(e, `::${w}`);
+        if (p.content === 'none' || p.content === 'normal' || p.display === 'none') return;
+        apply(p, e, p.display === 'list-item');
+        if (/counters?\(/.test(p.content)) said[w] = say(e, p.content.replace(/\s+\/\s+(?=[^)]*$).*$/, ''));
+      };
+      pseudo('before');
+      for (const c of e.children) walk(c);
+      pseudo('after');
+      if (Object.keys(said).length) counted.set(e, said);
+      for (const open of stacks.values()) while (open.at(-1)?.parent === e) open.pop(); // scopes this element held end with it
+    };
+    walk(document.documentElement);
+  }
+  return counted.get(el)?.[which];
+};
+
 export const prepare = async ([fontNames, locale]) => {
   // Our own tags are custom-element names, which a page's ":not(:defined) { opacity: 0 }" hid, with what's in them:
   // Shoelace's list bullets and emoji. Defined, they show. The extension's world has no registry: its worker does this.
@@ -1044,6 +1101,7 @@ export const prepare = async ([fontNames, locale]) => {
     keepEnds(li, () => li.prepend(copy), () => copy.remove());
   }
 
+  counted = undefined;
   // Both of an element's copies go in together: the copied sizes are what the browser worked out
   // with both pseudo-elements present, so one copy next to the other original can lay out differently.
   const copies = new Map();
@@ -1056,7 +1114,7 @@ export const prepare = async ([fontNames, locale]) => {
       if (masked(style) && !ring(style) && !fade(style) && !icon) continue;
       const copy = document.createElement('figma-pseudo');
       for (const prop of style) copy.style.setProperty(prop, style.getPropertyValue(prop));
-      copy.textContent = /^"((?:[^"\\]|\\.)*)"(?: \/ .*)?$/.exec(style.content)?.[1] ?? ''; // without alt text: "[" / "" (Wikipedia's [edit])
+      copy.textContent = /^"((?:[^"\\]|\\.)*)"(?: \/ .*)?$/.exec(style.content)?.[1] ?? countersOf(el, which) ?? ''; // without alt text: "[" / "" (Wikipedia's [edit])
       // The symbol pass above only sees text nodes: a tick in a ::before drew as "v" (lofting.dev's table).
       const symbolFamily = [IN_SYMBOLS, IN_SYMBOLS_2].findIndex((set) => copy.textContent && [...copy.textContent].every((c) => set.test(c)));
       if (symbolFamily >= 0) copy.style.fontFamily = `"Noto Sans Symbols${symbolFamily ? ' 2' : ''}", ${style.fontFamily}`;

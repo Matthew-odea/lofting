@@ -36,6 +36,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - The page's background, when a page sets it on the body, no longer covers boxes the page puts behind the body's content (Rspress's hero gradient).
 - Raised and lowered text, such as a count in a `<sup>`, stays raised, where it sat on the line (PaperMod's tags).
 - Content a page lays over a picture with a negative margin, such as a card's title over its photo, stays over it, where it went missing (Vuetify).
+- Numbers a page writes with CSS counters, such as a numbered list's "1." and "2.", come out, where they were missing (Just the Docs, Eleventy).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
 
 ## 0.3.7 - 2026-12-28
