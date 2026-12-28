@@ -2149,12 +2149,12 @@
    {
     "slug": "getting-started",
     "name": "Getting started",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/getting-started.html"
+    "url": "https://react-spectrum.adobe.com/v3/getting-started.html"
    },
    {
     "slug": "button",
     "name": "Button",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/Button.html"
+    "url": "https://react-spectrum.adobe.com/v3/Button.html"
    }
   ],
   "imagesNote": "Scanned page source: avatar.",
