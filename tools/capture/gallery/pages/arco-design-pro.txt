@@ -1,0 +1,7 @@
+Five pages of Arco Design Pro's Vue demo in English (Workplace, Search table, Card list, Step form and Profile), copied from vue-pro.arco.design into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and the charts, tables and cards keep their own layers. Some of the demo's sample data is in Chinese, as it is on the live demo. The switches on the card list show their knob on the wrong side, the step form's select and date fields lost their placeholders, and the workplace carousel shows a different slide. Use it as a starting point for an admin dashboard, or to see what Lofting makes of a real page.
+
+Arco Design Pro for Vue is MIT licensed (https://github.com/arco-design/arco-design-pro-vue). This file isn't affiliated with Arco Design or ByteDance.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/arco-design-pro/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/arco-design-pro/

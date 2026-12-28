@@ -1,0 +1,34 @@
+{
+ "name": "Material Web",
+ "what": "Buttons, Text fields and Theming",
+ "host": "material-web.dev",
+ "owner": "Google",
+ "intro": "This Figma file has three pages of Material Web, Google's Material 3 web components, copied from material-web.dev with Lofting. The Buttons and Text fields pages show every variant with its property table, and Theming explains the design tokens.",
+ "date": "28 December 2026",
+ "how": "The first copy, on 19 December 2026, needed three fixes by hand: closed code samples came through open over the text below them, the Material Symbols icons came through as cut-off words, and the top bar's icons were missing. Lofting handles all three itself now. The site scrolls its content inside a panel, so we still copy it in a window as tall as the panel's content.",
+ "figures": [
+  {
+   "page": "buttons",
+   "y": 0,
+   "alt": "The top of the Buttons page: the hero picture, the five button types and the start of the usage section.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, labels included."
+  },
+  {
+   "page": "theming",
+   "y": 0,
+   "alt": "The top of the Theming page, with Material 3 example screens and its contents list.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "The frames differ from the live pages by 1.4% (Buttons), 1.8% (Text fields, over its top 16,000 pixels) and 1.1% (Theming).",
+  "Figma on the web doesn't have Google Sans, the site's font, so its text is set in Roboto, and Google Sans Mono in Roboto Mono.",
+  "The Buttons and Theming frames run on past the end of the page, with about 780 and 210 pixels of empty panel at the bottom.",
+  "The round outline of the arrow beside \"View interactive demo inline\" is missing."
+ ],
+ "licence": "Material Web, its catalogue site and the pictures in it included, is Apache 2.0 licensed (<a href=\"https://github.com/material-components/material-web/blob/main/LICENSE\">licence</a>), and so is Material Symbols.",
+ "faq": [],
+ "title": "Material Web Figma file: Buttons, Text fields and Theming, free",
+ "description": "A free Figma file of three Material Web pages (Buttons, Text fields, Theming), Material 3 components with demos and property tables, copied as editable layers.",
+ "h1": "Material Web Figma file, free"
+}

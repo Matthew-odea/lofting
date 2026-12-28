@@ -21,8 +21,8 @@
   }
  ],
  "faults": [
-  "On average the frames differ from the live pages by about 1.3%. The sign-in page is the closest, at 0.2%.",
-  "The dashboard's bar chart draws random figures on each visit, so its bars differ from the screenshot. That accounts for most of the dashboard's 3.3%."
+  "On average the frames differ from the live pages by about 1.2%. The sign-in page is the closest, at 0.2%.",
+  "The dashboard's bar chart draws random figures on each visit, so its bars differ from the screenshot. That accounts for most of the dashboard's 2.7%."
  ],
  "licence": "Shadcn Admin is MIT licensed (<a href=\"https://github.com/satnaing/shadcn-admin/blob/main/LICENSE\">licence</a>), and the demo is built from that repository.",
  "faq": [],
