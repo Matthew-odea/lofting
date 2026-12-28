@@ -2020,10 +2020,13 @@
    }
   ],
   "imagesNote": "Scanned page source: avatar, testimonial.",
-  "doubt": "Testimonial components may use stock photos of people; check the marketing page.",
   "batch": 5,
   "kind": "ui-kits",
-  "file": "hf9aBZeGiINhzjTJAfH96g"
+  "file": "hf9aBZeGiINhzjTJAfH96g",
+  "photos": [
+   "img[src*=\"/thumbnails/templates/storefront\"]",
+   "img[src*=\"/thumbnails/templates/saas-landing-page\"]"
+  ]
  },
  {
   "slug": "quasar",
