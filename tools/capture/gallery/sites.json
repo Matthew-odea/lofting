@@ -1082,7 +1082,10 @@
   "repo": "https://github.com/web-infra-dev/rspress",
   "batch": 3,
   "kind": "docs",
-  "file": "mzfLjE4lZ0QNDSu37jXeIW"
+  "file": "mzfLjE4lZ0QNDSu37jXeIW",
+  "fonts": {
+   "Inter var experimental": "Inter"
+  }
  },
  {
   "slug": "hextra",
@@ -1176,7 +1179,10 @@
   "repo": "https://github.com/timlrx/tailwind-nextjs-starter-blog",
   "batch": 3,
   "kind": "sites",
-  "file": "HuLZmc73VacMaoob4Wlrfu"
+  "file": "HuLZmc73VacMaoob4Wlrfu",
+  "photos": [
+   "main img"
+  ]
  },
  {
   "slug": "tailblocks",
@@ -1194,7 +1200,10 @@
   "repo": "https://github.com/mertJF/tailblocks",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "meXCMRmwjpx94VtQ8DbEp8"
+  "file": "meXCMRmwjpx94VtQ8DbEp8",
+  "fonts": {
+   "Google Sans Text": "Roboto"
+  }
  },
  {
   "slug": "vuetify",
@@ -1293,7 +1302,11 @@
   "repo": "https://github.com/uber/baseweb",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "QD9Gbn9lk80NGMUh3AgJpa"
+  "file": "QD9Gbn9lk80NGMUh3AgJpa",
+  "fonts": {
+   "Uber Move Text": "Inter",
+   "Uber Move Mono": "Roboto Mono"
+  }
  },
  {
   "slug": "start-bootstrap-sb-admin",
@@ -1362,7 +1375,10 @@
   "repo": "https://github.com/tailwindtoolbox/Landing-Page",
   "batch": 3,
   "kind": "sites",
-  "file": "xKXL9Yeeja4NtfbRqeROsx"
+  "file": "xKXL9Yeeja4NtfbRqeROsx",
+  "photos": [
+   "img[src*=\"hero.png\"]"
+  ]
  },
  {
   "slug": "vant",
@@ -1395,7 +1411,10 @@
   "repo": "https://github.com/youzan/vant",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "RuJ5YPYvby3u4ZCSnHpojs"
+  "file": "RuJ5YPYvby3u4ZCSnHpojs",
+  "photos": [
+   "img[src*=\"opencollective.com\"]"
+  ]
  },
  {
   "slug": "tdesign",
@@ -1428,7 +1447,13 @@
   "repo": "https://github.com/Tencent/tdesign-vue-next",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "zwgnqDkrsvlIhhrhGhFD8G"
+  "file": "zwgnqDkrsvlIhhrhGhFD8G",
+  "fonts": {
+   "TencentSans": "Noto Sans SC"
+  },
+  "photos": [
+   "img[src*=\"avatar\"]"
+  ]
  },
  {
   "slug": "ant-design-vue",
@@ -1461,7 +1486,11 @@
   "repo": "https://github.com/vueComponent/ant-design-vue",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "G9mBSA0pP7kCPH2sECRJ04"
+  "file": "G9mBSA0pP7kCPH2sECRJ04",
+  "fonts": {
+   "Avenir": "Nunito Sans",
+   "SimSun": "Noto Sans SC"
+  }
  },
  {
   "slug": "vuepress",
@@ -1682,191 +1711,10 @@
   "repo": "https://github.com/pure-css/pure",
   "batch": 4,
   "kind": "css",
-  "file": "ucH3O9xl3Z6s27IIjJlzFL"
- },
- {
-  "slug": "skeleton-css",
-  "title": "Skeleton CSS",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/dhg/Skeleton/blob/master/LICENSE.md",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "http://getskeleton.com/"
-   }
-  ],
-  "owner": "Dave Gamache",
-  "repo": "https://github.com/dhg/Skeleton",
-  "batch": 4,
-  "kind": "css"
- },
- {
-  "slug": "picnic",
-  "title": "Picnic CSS",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/franciscop/picnic/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://picnicss.com/"
-   },
-   {
-    "slug": "docs",
-    "name": "Docs",
-    "url": "https://picnicss.com/documentation"
-   }
-  ],
-  "owner": "Picnic",
-  "repo": "https://github.com/franciscop/picnic",
-  "batch": 4,
-  "kind": "css",
-  "file": "oyIk6srtmjqufGYOKxlGAY"
- },
- {
-  "slug": "chota",
-  "title": "Chota docs",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/jenil/chota/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://jenil.github.io/chota/"
-   }
-  ],
-  "owner": "Chota",
-  "repo": "https://github.com/jenil/chota",
-  "batch": 4,
-  "kind": "css"
- },
- {
-  "slug": "simple-css",
-  "title": "Simple.css",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/kevquirk/simple.css/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://simplecss.org/"
-   },
-   {
-    "slug": "demo",
-    "name": "Demo",
-    "url": "https://simplecss.org/demo"
-   }
-  ],
-  "owner": "Simple.css",
-  "repo": "https://github.com/kevquirk/simple.css",
-  "batch": 4,
-  "kind": "css"
- },
- {
-  "slug": "new-css",
-  "title": "new.css",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/xz/new.css/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://newcss.net/"
-   }
-  ],
-  "owner": "new.css",
-  "repo": "https://github.com/xz/new.css",
-  "batch": 4,
-  "kind": "css"
- },
- {
-  "slug": "sakura",
-  "title": "sakura.css demo",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/oxalorg/sakura/blob/master/LICENSE.txt",
-  "pages": [
-   {
-    "slug": "demo",
-    "name": "Demo",
-    "url": "https://oxal.org/projects/sakura/demo/"
-   }
-  ],
-  "owner": "sakura",
-  "repo": "https://github.com/oxalorg/sakura",
-  "batch": 4,
-  "kind": "css"
- },
- {
-  "slug": "concrete-css",
-  "title": "Concrete.css",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/louismerlin/concrete.css/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://concrete.style/"
-   }
-  ],
-  "owner": "Concrete.css",
-  "repo": "https://github.com/louismerlin/concrete.css",
-  "batch": 4,
-  "kind": "css"
- },
- {
-  "slug": "98-css",
-  "title": "98.css",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/jdan/98.css/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://jdan.github.io/98.css/"
-   }
-  ],
-  "owner": "98.css",
-  "repo": "https://github.com/jdan/98.css",
-  "batch": 4,
-  "kind": "css",
-  "file": "9N0aYTaWM3jOD4eDf5oUnQ"
- },
- {
-  "slug": "xp-css",
-  "title": "XP.css",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/botoxparty/XP.css/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://botoxparty.github.io/XP.css/"
-   }
-  ],
-  "owner": "XP.css",
-  "repo": "https://github.com/botoxparty/XP.css",
-  "batch": 4,
-  "kind": "css",
-  "file": "X1HAxNnkQk04LIAv7cRkeT"
- },
- {
-  "slug": "7-css",
-  "title": "7.css",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/khang-nd/7.css/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://khang-nd.github.io/7.css/"
-   }
-  ],
-  "owner": "7.css",
-  "repo": "https://github.com/khang-nd/7.css",
-  "batch": 4,
-  "kind": "css",
-  "file": "VK5MCrBrmALMEAWAY0daqW"
+  "file": "ucH3O9xl3Z6s27IIjJlzFL",
+  "photos": [
+   "img[src*=\"gallery@2x\"]"
+  ]
  },
  {
   "slug": "papercss",
@@ -1929,7 +1777,8 @@
   "owner": "panr",
   "repo": "https://github.com/panr/hugo-theme-terminal",
   "batch": 4,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "rkqOQ15mnycngcod2zUNlM"
  },
  {
   "slug": "hugo-relearn",
@@ -1951,7 +1800,8 @@
   "owner": "Sören Weber",
   "repo": "https://github.com/McShelby/hugo-theme-relearn",
   "batch": 4,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "D9tDTEiVDdOKrylGJh8qZu"
  },
  {
   "slug": "loveit",
@@ -1973,41 +1823,8 @@
   "owner": "Dillon",
   "repo": "https://github.com/dillonzq/LoveIt",
   "batch": 4,
-  "kind": "sites"
- },
- {
-  "slug": "doit",
-  "title": "DoIt Hugo theme",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/HEIGE-PCloud/DoIt/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://hugodoit.pages.dev/"
-   }
-  ],
-  "owner": "HEIGE-PCloud",
-  "repo": "https://github.com/HEIGE-PCloud/DoIt",
-  "batch": 4,
-  "kind": "sites"
- },
- {
-  "slug": "fixit",
-  "title": "FixIt Hugo theme",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/hugo-fixit/FixIt/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://fixit.lruihao.cn/"
-   }
-  ],
-  "owner": "Lruihao",
-  "repo": "https://github.com/hugo-fixit/FixIt",
-  "batch": 4,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "CmgN5xbNWDIfx8S8BprVDf"
  },
  {
   "slug": "hugo-bearblog",
@@ -2029,7 +1846,8 @@
   "owner": "Jan Raasch",
   "repo": "https://github.com/janraasch/hugo-bearblog",
   "batch": 4,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "sTA459A7nepbTjpUUOoy6O"
  },
  {
   "slug": "lotus-docs",
@@ -2051,7 +1869,8 @@
   "owner": "Colin Wilson",
   "repo": "https://github.com/colinwilson/lotusdocs",
   "batch": 4,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "ZVwNUYfo7fV2CrqOD69j1w"
  },
  {
   "slug": "geekdoc",
@@ -2116,23 +1935,6 @@
   ],
   "owner": "Michael Rose",
   "repo": "https://github.com/mmistakes/minimal-mistakes",
-  "batch": 4,
-  "kind": "sites"
- },
- {
-  "slug": "so-simple",
-  "title": "So Simple theme",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/mmistakes/so-simple-theme/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://mmistakes.github.io/so-simple-theme/"
-   }
-  ],
-  "owner": "Michael Rose",
-  "repo": "https://github.com/mmistakes/so-simple-theme",
   "batch": 4,
   "kind": "sites"
  },
