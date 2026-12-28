@@ -1094,8 +1094,7 @@ export const prepare = async ([fontNames, locale]) => {
     } else if (el.placeholder) {
       const placeholder = getComputedStyle(el, '::placeholder');
       el.style.setProperty('transition', 'none', 'important'); // shadcn/ui's fields animate their colour, which held it at black
-      // A mix comes out as color(srgb …), which Figma may not read, so only where there's an opacity to fold in.
-      el.style.color = placeholder.opacity === '1' ? placeholder.color : `color-mix(in srgb, ${placeholder.color} ${placeholder.opacity * 100}%, transparent)`;
+      el.style.color = `color-mix(in srgb, ${placeholder.color} ${placeholder.opacity * 100}%, transparent)`;
     }
   }
   // The same in text that keeps its line breaks: a blank line between feedback paragraphs (whitespace-pre-line) shifted

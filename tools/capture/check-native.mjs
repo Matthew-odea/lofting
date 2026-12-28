@@ -576,7 +576,7 @@ function checkSnapshot(html) {
   if (/\n/.test(textOf(byId('smallcode') ?? {})) || byId('smallcode')?.childNodes.some((c) => c.tag === 'BR')) fail(`smaller inline code on the same line starts a new line (CoreUI's ".form-control-lg"): ${JSON.stringify(textOf(byId('smallcode') ?? {}))}`);
   const ib = textOf(byId('inputbuttons') ?? {});
   if (!ib.includes('Send it') || !ib.includes('Choose file') || !ib.includes('No file chosen')) fail(`an input button or a file input came out without its label (CoreUI's Button tags and file inputs): ${JSON.stringify(ib)}`);
-  if (!/120/.test(byId('fadeph')?.styles.color ?? '')) fail(`a field that animates its colour kept its text colour for the placeholder, not the placeholder's grey (shadcn/ui): ${byId('fadeph')?.styles.color}`);
+  if (!/120|0\.47/.test(byId('fadeph')?.styles.color ?? '')) fail(`a field that animates its colour kept its text colour for the placeholder, not the placeholder's grey (shadcn/ui): ${byId('fadeph')?.styles.color}`);
   const swatchOf = (n) => n?.styles?.backgroundColor === 'rgb(88, 86, 214)' || n?.childNodes?.some(swatchOf);
   if (!swatchOf(byId('inputbuttons'))) fail("a colour input came out without its colour (CoreUI's colour picker)");
   const clampText = textOf(byId('clamp1') ?? {});
