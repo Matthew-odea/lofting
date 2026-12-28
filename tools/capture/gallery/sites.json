@@ -2146,30 +2146,20 @@
   "repo": "https://github.com/adobe/react-spectrum",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/index.html"
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://react-spectrum.adobe.com/react-spectrum/getting-started.html"
    },
    {
     "slug": "button",
     "name": "Button",
     "url": "https://react-spectrum.adobe.com/react-spectrum/Button.html"
-   },
-   {
-    "slug": "tableview",
-    "name": "TableView",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/TableView.html"
-   },
-   {
-    "slug": "picker",
-    "name": "Picker",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/Picker.html"
    }
   ],
   "imagesNote": "Scanned page source: avatar.",
-  "doubt": "Brand is Adobe; demos use Adobe-style placeholder images, check.",
   "batch": 5,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "hiBOhPacnGAVt2oxqgtJ3h"
  },
  {
   "slug": "primevue",
