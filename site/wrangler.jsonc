@@ -15,6 +15,8 @@
     { "name": "EVENT_LIMIT", "namespace_id": "4002", "simple": { "limit": 60, "period": 60 } }
   ],
   "d1_databases": [{ "binding": "DB", "database_name": "lofting-counts", "database_id": "d0ba99eb-95f4-4e18-9b86-1a340e6b885f" }],
+  // wrangler dev serves over http; this has the Worker see https, as visitors use, so it doesn't redirect every page.
+  "dev": { "upstream_protocol": "https" },
   "routes": [
     { "pattern": "lofting.dev", "custom_domain": true },
     { "pattern": "www.lofting.dev", "custom_domain": true }
