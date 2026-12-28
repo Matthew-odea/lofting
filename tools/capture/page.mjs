@@ -285,12 +285,11 @@ export const prepare = async ([fontNames, locale]) => {
       if (!(rule instanceof CSSFontFaceRule)) continue;
       const alias = rule.style.fontFamily.replace(/["']/g, '');
       const file = /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1]?.split('/').pop();
-      const name = fontNames[file]?.replace(/ Variable$/, '');
       // Google Fonts names a weight it cuts from a variable font after the font's default instance: the apps' Fira
-      // Code 400 is "Fira Code Light", which Figma lacks, so it drew a stand-in with gaps between the letters. The
-      // page's own name is the family there.
-      const weights = '(Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold|ExtraBold|Black)';
-      if (name?.toLowerCase().startsWith(`${alias.toLowerCase()} `) && new RegExp(`^ ${weights}$`, 'i').test(name.slice(alias.length))) continue;
+      // Code 400 is "Fira Code Light", which Figma lacks, so it drew a stand-in with gaps between the letters. And
+      // Fontsource's variable Source Sans 3, which a page calls "Source Sans 3 Variable", is "Source Sans 3 ExtraLight"
+      // inside (AdminLTE's text all came out in a missing font). The family is the name without the weight.
+      const name = fontNames[file]?.replace(/ Variable$/, '').replace(/ (Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold|ExtraBold|Black)$/i, '');
       // A family split into a file per weight has names like "IBM Plex Mono Medm", so take the shortest.
       if (name && name !== alias && !(realNames[alias.toLowerCase()]?.length <= name.length)) realNames[alias.toLowerCase()] = name;
     }
@@ -304,7 +303,11 @@ export const prepare = async ([fontNames, locale]) => {
       return measure.measureText('mmmmmmmmmmlli').width !== without;
     });
   const drawnIn = new Map(); // font-family list -> the name to put first
-  for (const el of everyElement()) {
+  // Chrome sets bare `monospace` at 13px where the size comes from the default (Primer's <code>); with a family put
+  // before it, the same text is 16px. Keep each element's size as it was.
+  const elements = everyElement();
+  const sizes = elements.map((el) => getComputedStyle(el).fontSize);
+  for (const el of elements) {
     const { fontFamily } = getComputedStyle(el);
     if (!drawnIn.has(fontFamily)) {
       const family = cssSplit(fontFamily).map((f) => f.replace(/^["']|["']$/g, '')).find((f) => /^(sans-serif|serif|monospace)$/i.test(f) || installed(f));
@@ -313,6 +316,7 @@ export const prepare = async ([fontNames, locale]) => {
     const alias = drawnIn.get(fontFamily);
     if (alias && !fontFamily.startsWith(`"${alias}"`)) el.style.fontFamily = `"${alias}", ${fontFamily}`;
   }
+  elements.forEach((el, i) => getComputedStyle(el).fontSize !== sizes[i] && el.style.setProperty('font-size', sizes[i], 'important'));
   // The converter takes each font's Latin subset from Fontsource, which has no → ← ✓ ▸ ⏱ ⌘, and drew glyph 0 for
   // them: "R" for ←, nothing for → (oral-instructor 4-add-students). Chrome draws them from a fallback font. Give each
   // run of the symbol blocks a family that has it, whose own subset fontLoader fetches: Noto Sans Symbols for the
@@ -356,14 +360,21 @@ export const prepare = async ([fontNames, locale]) => {
     if (!svgFiles.has(src)) {
       const data = async () => {
         const [head, body] = [src.slice(0, src.indexOf(',')), src.slice(src.indexOf(',') + 1)];
-        return /;base64$/.test(head) ? atob(body) : decodeURIComponent(body);
+        if (/;base64$/.test(head)) return atob(body);
+        try {
+          return decodeURIComponent(body);
+        } catch {
+          return body; // a bare % in it (an SVG written straight into the address)
+        }
       };
       svgFiles.set(src, src.startsWith('data:') ? data() : fetchFile(src).then((r) => r.text(), () => ''));
     }
     return svgFiles.get(src);
   };
   const maskIcon = async (el, style = getComputedStyle(el)) => {
-    const src = /^url\("(.+)"\)$/.exec(style.maskImage)?.[1];
+    // One picture, with any layers of none (Framer's "url(…), none"); Chrome escapes the picture's own quotes.
+    const layers = cssSplit(style.maskImage).filter((l) => l !== 'none');
+    const src = layers.length === 1 ? /^url\("(.+)"\)$/.exec(layers[0])?.[1]?.replace(/\\(.)/g, '$1') : null;
     if (!src || el.hasChildNodes() || !el.getBoundingClientRect().width) return;
     const text = await svgText(src).catch(() => '');
     const was = el.getBoundingClientRect();
@@ -375,7 +386,12 @@ export const prepare = async ([fontNames, locale]) => {
     }
     // A line icon (fill="none", stroke="currentColor") stays one: filled, MDN's chevrons came out as triangles.
     if (svg.getAttribute('fill') !== 'none') svg.setAttribute('fill', style.backgroundColor);
+    // The mask takes only the shapes, so each is drawn in the box's colour, whatever its own: Framer's logos are paths
+    // filled black, masking a white box, and came out as white squares.
+    for (const shape of svg.querySelectorAll('[fill], [stroke]')) for (const p of ['fill', 'stroke']) if (shape.getAttribute(p) && !/^(none|url\()/.test(shape.getAttribute(p))) shape.setAttribute(p, style.backgroundColor);
     svg.style.cssText = `display:block;width:100%;height:100%;color:${style.backgroundColor}`;
+    // At once: Docusaurus's GitHub icon has a transition on its background, so it was still dark when copied, a square.
+    el.style.setProperty('transition', 'none', 'important');
     el.style.setProperty('mask-image', 'none');
     el.style.backgroundColor = 'transparent';
     const now = el.getBoundingClientRect();
@@ -781,6 +797,54 @@ export const prepare = async ([fontNames, locale]) => {
       : input.checked ? `<rect x=".5" y=".5" width="12" height="12" rx="2" ry="2" fill="${accent}" stroke="${accent}"/><path d="M3.5 6.8l2 2 4-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` : '<rect x=".5" y=".5" width="12" height="12" rx="2" ry="2" fill="#fff" stroke="#767676"/>';
     overlay(input, 'display:flex;align-items:center;justify-content:center', `<svg width="13" height="13" viewBox="0 0 13 13">${svg}</svg>`);
   }
+  // A range input's track and thumb are the browser's own parts, so a slider came out missing (Grommet, daisyUI's price
+  // slider). Draw them from the page's rules for ::-webkit-slider-runnable-track and ::-webkit-slider-thumb, which
+  // getComputedStyle can't read, in the order the page lists them (shortcut: not by specificity), or as Chrome draws its
+  // own when the page has none.
+  const partCss = (el, part) => {
+    let css = '';
+    const read = (rules) => {
+      for (const rule of rules) {
+        if (rule instanceof CSSMediaRule ? matchMedia(rule.conditionText).matches : rule instanceof CSSSupportsRule || rule instanceof CSSLayerBlockRule) read(rule.cssRules);
+        else if (rule instanceof CSSStyleRule && rule.selectorText.includes(`::-webkit-slider-${part}`)) {
+          const hit = cssSplit(rule.selectorText).some((sel) => {
+            if (!sel.includes(`::-webkit-slider-${part}`) || /:(hover|focus|active)/.test(sel)) return false;
+            try {
+              return el.matches(sel.replace(`::-webkit-slider-${part}`, '').trim() || '*');
+            } catch {
+              return false;
+            }
+          });
+          if (hit) css += rule.style.cssText;
+        }
+      }
+    };
+    for (const sheet of [...document.styleSheets, ...(el.getRootNode().adoptedStyleSheets ?? [])]) {
+      try {
+        read(sheet.cssRules);
+      } catch {} // another site's stylesheet
+    }
+    return css;
+  };
+  for (const input of document.querySelectorAll('input[type=range]')) {
+    if (!shown(input)) continue;
+    const s = getComputedStyle(input);
+    const accent = s.accentColor === 'auto' ? '#0075ff' : s.accentColor;
+    const [min, max] = [+(input.min || 0), +(input.max || 100)];
+    const at = max > min ? Math.min(1, Math.max(0, (+input.value - min) / (max - min))) : 0;
+    const { width: W, height: H } = input.getBoundingClientRect();
+    const own = s.appearance === 'none';
+    const track = own ? partCss(input, 'runnable-track') : '';
+    const thumb = own ? partCss(input, 'thumb') : '';
+    if (own && !track && !thumb) continue; // styled some other way, which the copy of its box keeps
+    const pct = `${(at * 100).toFixed(2)}%`;
+    overlay(input, '', `<div style="height:4px;border-radius:2px;background:linear-gradient(to right, ${accent} ${pct}, #efefef ${pct});box-shadow:inset 0 0 0 1px #b2b2b2;${track};position:absolute;left:0;right:0;width:auto;margin:0;top:50%;transform:translateY(-50%)"></div>` +
+      `<div style="width:16px;height:16px;border-radius:50%;background:${accent};${thumb};position:absolute;margin:0;transform:none"></div>`);
+    const o = input.previousElementSibling;
+    const knob = o.lastElementChild;
+    const k = knob.getBoundingClientRect();
+    Object.assign(knob.style, { left: `${at * (W - k.width)}px`, top: `${(H - k.height) / 2}px` });
+  }
   // A date or time field shows its format until filled, and then the value. Chrome writes both in the computer's
   // locale (dd/mm/yyyy here), not the page's (en-US), so the locale comes from Node, which reads the same setting.
   const DATE_TYPES = { date: 'date', 'datetime-local': 'both', time: 'time', month: 'month' };
@@ -1143,7 +1207,14 @@ export const unmask = async ([solo, src]) => {
 // shimmer turns a little on every animation frame, and the layers are read a few seconds after the screenshot.
 export const freeze = () => {
   window.requestAnimationFrame = () => 0;
-  for (const animation of document.getAnimations()) animation.pause();
+  // One that ends is taken to its end, as a reader who waited would see it: paused, sections fading in as the page
+  // scrolled came out half faded (Dawn, Wix). One that runs for ever (a spinner) stops where it is.
+  for (const animation of document.getAnimations()) {
+    try {
+      if (animation.timeline instanceof DocumentTimeline && Number.isFinite(animation.effect?.getComputedTiming().endTime) && animation.playbackRate > 0) animation.finish();
+      else animation.pause();
+    } catch {} // one Chrome won't move (a scroll timeline that isn't running) stays as drawn
+  }
   for (const id of window.__timers ?? []) clearTimeout(id); // clears intervals too: they share one list of ids
   window.__timers?.clear();
 };

@@ -1,0 +1,41 @@
+{
+ "name": "Bootstrap",
+ "what": "six Bootstrap example pages",
+ "host": "getbootstrap.com",
+ "owner": "Bootstrap",
+ "intro": "This Figma file has six of the example pages that come with Bootstrap 5.3, copied from getbootstrap.com with Lofting. They use Bootstrap's own components with few changes, and buttons, cards, navbars and form fields are layers named after them.",
+ "date": "26 December 2026",
+ "how": "We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter. We left out Bootstrap's Product example: in the first copy its two rotated device pictures came into Figma upright and covered the headline, and we haven't copied it again.",
+ "figures": [
+  {
+   "page": "pricing",
+   "y": 0,
+   "alt": "Bootstrap's pricing example: three plan cards and a comparison table.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, apart from the font (Inter in place of the system font) and the purple theme switcher button at the right edge."
+  },
+  {
+   "page": "blog",
+   "y": 0,
+   "alt": "The top of the blog example, with its serif headings.",
+   "figmaAlt": "The same part of the page in the Figma file. The serif headings are lighter, and the featured post's title breaks after \"featured\" rather than before it."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 1.2%. The Sign in page is the closest, at 0.1%, and the Blog page differs most, at 2.4%.",
+  "Bootstrap asks for the computer's own system font. The copy uses Inter in its place, so the letters and weights look slightly different, though we saw no body text wrap differently.",
+  "The Blog example's headings use Playfair Display. The page loads only Playfair's bold weights, so the browser draws the lighter headings it asks for in bold anyway. Figma has every weight of Playfair, so it uses the lighter weights the page asked for, and the headings look thinner. The featured post's title also breaks one word later.",
+  "On the site, the purple theme switcher button stays in the bottom right corner of the window. In the file it sits where that corner was when we copied the page, 900 pixels down, and the small arrow beside its sun icon is missing.",
+  "On the Checkout page the arrows of the Country and State dropdowns are at the left end of each box, over the start of \"Choose...\", instead of at the right.",
+  "On the Dashboard page the table has lost the grey stripes on every other row, and the This week button has lost its small arrow."
+ ],
+ "licence": "Bootstrap's code is MIT licensed and its docs are CC BY 3.0 (<a href=\"https://github.com/twbs/bootstrap/blob/main/LICENSE\">licence</a>). The examples are part of the Bootstrap repository, in <code>site/src/assets/examples</code>.",
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "coreui",
+  "adminlte",
+  "tabler"
+ ],
+ "title": "Bootstrap Figma template: six Bootstrap examples, free",
+ "description": "A free Bootstrap Figma template: a Figma file of six of Bootstrap 5.3's example pages (Album, Pricing, Checkout, Blog, Dashboard, Sign in), copied from getbootstrap.com as editable layers.",
+ "h1": "Bootstrap Figma template, free"
+}

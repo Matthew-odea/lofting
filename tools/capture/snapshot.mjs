@@ -181,11 +181,33 @@ export async function snapshot(title = document.title, given = {}, library = nul
     return { rect: { x: x + sx, y: y + sy, width, height, quad }, inner: (up ?? new DOMMatrix()).translate(x, y).multiply(m).translate(-x, -y) };
   };
 
+  // An SVG picture went in as an SVG, which Figma's import draws only in part (Docusaurus's logo and its undraw
+  // illustrations: a shape or two of each). Drawn to a PNG first, at twice its size, up to 2,048 pixels a side.
+  const flatten = async (blob) => {
+    if (blob.type !== 'image/svg+xml') return blob;
+    const src = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const [w, h] = [img.naturalWidth, img.naturalHeight];
+      if (!w || !h) return blob; // shortcut: an SVG with only a viewBox has no size to draw at, so stays an SVG; draw it at its box's size if Figma drops those too
+      const k = Math.min(2048 / Math.max(w, h), Math.max(2, 256 / Math.max(w, h)));
+      const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) });
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      return (await new Promise((done) => canvas.toBlob(done, 'image/png'))) ?? blob;
+    } catch {
+      return blob; // the page's rules refused the picture, or the SVG wouldn't draw: as it was
+    } finally {
+      URL.revokeObjectURL(src);
+    }
+  };
   const asset = (url) => {
     if (!url || assets[url]) return;
     if (given[url]) return void (assets[url] = { url, blob: given[url] });
     assets[url] = { url, blob: null };
     pending.push(fetchFile(url).then((r) => r.blob()).then(async (blob) => {
+      blob = await flatten(blob);
       const data = await new Promise((done) => {
         const reader = new FileReader();
         reader.onload = () => done(reader.result);
@@ -229,10 +251,40 @@ export async function snapshot(title = document.title, given = {}, library = nul
     return s.display === 'inline' && s.position === 'static' && s.opacity === '1' && s.textDecorationLine === 'none' && s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && s.maskImage === 'none' &&
       ['Top', 'Right', 'Bottom', 'Left'].every((d) => !parseFloat(s[`border${d}Width`]) && !parseFloat(s[`padding${d}`]));
   };
-  let floats;
-  const hasFloat = () => (floats ??= [...document.querySelectorAll('body *')].some((e) => getComputedStyle(e).float !== 'none'));
+  // Fonts Figma will have: Google's (all of them are in Figma), so those the page loads from Google, the common ones
+  // sites host themselves, and the ones page.mjs puts before a system font for its widths. Any other web font (Vite's
+  // APK Protocol) Figma draws in a stand-in, which wraps elsewhere: its heading overlapped the paragraph below.
+  const COMMON = /^(inter|roboto|open sans|lato|poppins|montserrat|source sans 3|source sans pro|noto sans|ibm plex (sans|mono|serif)|jetbrains mono|dm sans|dm mono|manrope|nunito|nunito sans|work sans|fira (code|sans|mono)|space grotesk|space mono|outfit|plus jakarta sans|raleway|rubik|mulish|karla|barlow|figtree|onest|public sans|lexend|geist|geist mono|roboto mono|merriweather|playfair display|lora|pt sans|ubuntu|oswald|quicksand|arimo|tinos|cousine|gelasio)$/;
+  // A family a page declares itself, in a stylesheet it can read, is Google's only if the file comes from Google; one
+  // it can't read is Google's if the page links Google Fonts' stylesheet (Typekit's, say, is neither).
+  const own = new Map(); // family -> loaded from Google
+  for (const sheet of document.styleSheets) {
+    try {
+      for (const r of sheet.cssRules) if (r instanceof CSSFontFaceRule) {
+        const f = r.style.fontFamily.replace(/["']/g, '').toLowerCase();
+        own.set(f, own.get(f) || /fonts\.gstatic\.com/.test(r.style.getPropertyValue('src')));
+      }
+    } catch {} // another site's stylesheet
+  }
+  const linksGoogle = [...document.styleSheets].some((s) => /fonts\.googleapis\.com/.test(s.href ?? ''));
+  const familyOf = (cs) => cs.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase();
+  const loaded = new Set([...document.fonts].filter((x) => x.status === 'loaded').map((x) => x.family.replace(/["']/g, '').toLowerCase()));
+  const inFigma = (f) => COMMON.test(f) || own.get(f) === true || (!own.has(f) && linksGoogle && loaded.has(f));
+  const standIn = (cs) => {
+    const wght = /"wght"\s+([\d.]+)/.exec(cs.fontVariationSettings)?.[1] ?? cs.fontWeight;
+    return !inFigma(familyOf(cs)) || +wght % 100 !== 0 || /"opsz"/.test(cs.fontVariationSettings);
+  };
+  let floats, ellipsisCanvas;
+  const cssAlphaOk = (c) => !/^(transparent|rgba\(.*,\s*0\))$/.test(c);
+  const floatBoxes = () => (floats ??= [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).float !== 'none').map((e) => e.getBoundingClientRect()));
+  const hasFloat = () => floatBoxes().length > 0;
+  // A float that sits inside the box's rows and columns, which its text flows round.
+  const besideFloat = (r) => floatBoxes().some((f) => f.width && f.top < r.bottom && f.bottom > r.top && f.left < r.right && f.right > r.left);
 
   const text = (nodes, cs) => {
+    // White space alone between a flex or grid box's items isn't drawn, even under white-space: pre (shadcn/ui's code
+    // blocks, a grid of line spans): sent, it became 55 empty layers outside the frame.
+    if (/flex|grid/.test(cs.display) && nodes.every((n) => !/[^ \t\n\r\f]/.test(n.data))) return null;
     const range = document.createRange();
     range.setStart(nodes[0], 0);
     range.setEnd(nodes.at(-1), nodes.at(-1).length);
@@ -249,6 +301,32 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const lines = new Set(boxes.map((r) => Math.round(r.top + r.height / 2)));
     font(cs);
     let value = nodes.map((n) => n.data).join('');
+    // Text Figma draws in a stand-in font (a system font such as -apple-system, or Framer's Inter at weight 550 and a
+    // display optical size) is wider or narrower, so Figma wrapped it elsewhere: Grommet's calendar heading broke inside
+    // "December", Framer's heading took a line more. Break each line where the browser did; build() then keeps them.
+    const breakable = standIn(cs) && !/^(pre|nowrap)$/.test(cs.whiteSpace);
+    let broken = breakable && lines.size > 1;
+    if (broken) {
+      const keepSpaces = /^(pre-wrap|break-spaces)$/.test(cs.whiteSpace);
+      const one = document.createRange();
+      let [out, last] = ['', null];
+      for (const t of nodes) {
+        for (let i = 0; i < t.length; i++) {
+          let ch = t.data[i];
+          if (!keepSpaces && /[ \t\n\r\f]/.test(ch)) {
+            ch = ch === '\n' && cs.whiteSpace === 'pre-line' ? '\n' : ' ';
+            if (/[ \n]$/.test(out) || !out) continue;
+          }
+          one.setStart(t, i);
+          one.setEnd(t, i + 1);
+          const r = [...one.getClientRects()].find((b) => b.width > 0);
+          if (r && last && r.top > last.top + last.height / 2 && !out.endsWith('\n')) out = / $/.test(out) ? `${out.slice(0, -1)}\n` : `${out}\n`;
+          if (r) last = r;
+          out += ch;
+        }
+      }
+      value = out;
+    }
     // Figma trims a text's edge spaces, which the page draws between inline pieces ("text-5xl text-white" lost its
     // gaps). A no-break space survives, and at the end of a line it draws nothing; centred text keeps its own.
     const keeps = /^pre|break-spaces/.test(cs.whiteSpace); // otherwise a run of spaces and newlines draws as one space
@@ -257,6 +335,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const drawn = (node, from, to) => (edge.setStart(node, from), edge.setEnd(node, to), [...edge.getClientRects()].some((r) => r.width > 0));
     const first = nodes[0].data.length - nodes[0].data.trimStart().length;
     const last = nodes.at(-1).data.length - nodes.at(-1).data.trimEnd().length;
+    // In a stand-in font that line break is kept too: Docusaurus's heading broke before its bold "quickly", and Figma,
+    // in a narrower font, put the word on the line above, over the picture beside it.
     // Unless the line broke at it, with words on the other side: page.mjs puts each line of a wrapped run in a span of
     // its own (Mantine's headings and lists), and without the space Figma joined the lines' words ("componentsand"). A
     // plain space, which Figma can break at.
@@ -274,9 +354,34 @@ export async function snapshot(title = document.title, given = {}, library = nul
       const there = [...edge.getClientRects()].filter((r) => r.width > 0);
       return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + 2 : there.at(-1).top < here[0].top - 2);
     };
-    if (/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? ' ' : ''));
-    const node = lined({ nodeType: 3, id: id(), text: value, rect: rectOf(range.getBoundingClientRect()), lineCount: Math.max(1, lines.size) }, boxes);
+    if (/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? (breakable && at ? ((broken = true), '\n') : ' ') : ''));
+    let rect = range.getBoundingClientRect();
+    // Text the page cuts short with an ellipsis (text-overflow) went in whole, and Figma clipped it mid-letter with no
+    // "…" (shadcn-admin's task titles). Cut it where the browser drew the ellipsis.
+    const holder = nodes[0].parentElement;
+    if (cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && holder && lines.size === 1) {
+      const box = holder.getBoundingClientRect();
+      const right = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+      if (rect.right > right + 0.5) {
+        const measure = (ellipsisCanvas ??= document.createElement('canvas').getContext('2d'));
+        measure.font = cs.font;
+        const room = right - measure.measureText('…').width;
+        const one = document.createRange();
+        let kept = '';
+        cut: for (const t of nodes) for (let i = 0; i < t.length; i++) {
+          one.setStart(t, i);
+          one.setEnd(t, i + 1);
+          const r = [...one.getClientRects()].find((b) => b.width > 0);
+          if (r && r.right > room + 0.5) break cut;
+          kept += t.data[i];
+        }
+        value = `${kept.replace(/\s+/g, ' ').trim()}…`;
+        rect = new DOMRect(rect.left, rect.top, Math.max(0, right - rect.left), rect.height);
+      }
+    }
+    const node = lined({ nodeType: 3, id: id(), text: value, rect: rectOf(rect), lineCount: Math.max(1, lines.size) }, boxes);
     Object.defineProperty(node, 'dom', { value: nodes }); // for splitting it into lines
+    Object.defineProperty(node, 'broken', { value: broken });
     return node;
   };
 
@@ -369,6 +474,21 @@ export async function snapshot(title = document.title, given = {}, library = nul
     }
     // page.mjs draws each list marker as a box of its own, and Figma's import drew the item's own as well: two bullets.
     if (el.querySelector(':scope > [data-pseudo="::marker"]')) styles.listStyleType = 'none';
+    // A weight between Figma's instances (Framer's Inter Variable at 550) went to the heavier one, which is wider too:
+    // round it to the nearest, a tie to the lighter.
+    // Figma's import draws no outline (Vite's "View on GitHub" lost its ring). One that hugs the box is a shadow with no
+    // blur, spread as wide as the outline; one set off from it would fill the gap, so stays an outline.
+    const ring = parseFloat(cs.outlineWidth);
+    if (cs.outlineStyle !== 'none' && ring > 0 && !parseFloat(cs.outlineOffset) && cssAlphaOk(cs.outlineColor)) {
+      const shadow = `${cs.outlineColor} 0px 0px 0px ${ring}px`;
+      styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
+      for (const k of ['outlineStyle', 'outlineWidth', 'outlineColor']) delete styles[k];
+    }
+    const wght = /"wght"\s+([\d.]+)/.exec(cs.fontVariationSettings)?.[1] ?? cs.fontWeight;
+    if (+wght % 100) {
+      styles.fontWeight = String(Math.min(900, Math.max(100, Math.round((wght - 1) / 100) * 100)));
+      if (styles.fontVariationSettings) styles.fontVariationSettings = styles.fontVariationSettings.replace(/"wght"\s+[\d.]+/, `"wght" ${styles.fontWeight}`);
+    }
     if (styles.webkitTextFillColor === cs.color) delete styles.webkitTextFillColor; // as Figma's: only where it isn't the text's colour
     const attributes = {};
     for (const { name, value } of el.attributes) if (!/^(class|style|on)/.test(name) && !name.startsWith('data-')) attributes[name] = value;
@@ -453,6 +573,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
       }
     }
     flush();
+    if (node.childNodes.some((c) => c.broken)) styles.whiteSpace = 'pre'; // its lines broken above, and none more
     if (!node.childNodes.length && !shows(box) && el !== document.documentElement) return null;
     // A run of text over several lines is one piece, so split it into a piece a line, where the browser broke it.
     const perLine = (c) => {
@@ -566,7 +687,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       range.selectNodeContents(el);
       const right = Math.max(...[...range.getClientRects()].map((r) => r.right));
       const inner = box.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
-      if (right > box.left && inner - right > 24) {
+      // Only a box that draws nothing of its own, beside a float: a table cell on a page with a float somewhere (the
+      // Storybook docs of Spectrum Web Components) shrank to its text, and its borders with it.
+      const plainBox = /^(block|flow-root|list-item)$/.test(cs.display) && /^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor) && cs.backgroundImage === 'none' && cs.boxShadow === 'none' && ['Top', 'Right', 'Bottom', 'Left'].every((d) => !parseFloat(cs[`border${d}Width`]));
+      if (plainBox && besideFloat(box) && right > box.left && inner - right > 24) {
         const width = Math.min(box.width, right - box.left + Math.max(8, (right - box.left) * 0.05) + parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth));
         styles.width = `${width}px`;
         node.rect.width = width;
@@ -593,7 +717,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // A box pinned to the window from near its top to its foot (a sidebar of height or max-height 100vh, a fixed
     // background) ends at the window's height, with the page going on below it: AdminLTE's dark sidebar stopped part
     // way down. A screenshot of the whole page lays it out at the page's height, so stretch it to the page's foot.
-    if (/fixed|sticky/.test(cs.position) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && Math.abs(box.bottom - innerHeight) < 2) {
+    // Not a picture: Dawn's banner photos, fixed to the window for a parallax, were stretched and so zoomed in.
+    if (/fixed|sticky/.test(cs.position) && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && Math.abs(box.bottom - innerHeight) < 2) {
       node.rect.height = page.height - box.top;
       Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
     }
@@ -630,7 +755,16 @@ export async function snapshot(title = document.title, given = {}, library = nul
           lift(c);
           // A box in the page's flow left a gap when lifted, which Figma's auto layout closed: everything under the
           // toolbar of mui.com's template pages moved up 53px. An empty box of its size keeps its place.
-          return s && /absolute|fixed/.test(s.position) ? [] : [{ nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] }];
+          if (s && /absolute|fixed/.test(s.position)) return [];
+          const room = { nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] };
+          // And the box itself, now in another parent, sits where it was drawn, out of that parent's flow: left in it,
+          // Webflow's "Contact us" became the last item of its navbar's row and pushed the logo past the frame's edge.
+          const at = ctx.el ? getComputedStyle(ctx.el) : { borderLeftWidth: '0', borderTopWidth: '0' };
+          // Only what places it among its old siblings: its own flex direction and alignment lay out what's inside it
+          // (shadcn/ui's page wrapper, a column, became a row and pushed the page body off the frame).
+          for (const k of Object.keys(c.styles)) if (/^(margin|flex(Grow|Shrink|Basis)?$|alignSelf|justifySelf|grid(Row|Column)|order|float|clear)/.test(k)) delete c.styles[k];
+          Object.assign(c.styles, { position: 'absolute', left: `${c.rect.x - ctx.rect.x - parseFloat(at.borderLeftWidth)}px`, top: `${c.rect.y - ctx.rect.y - parseFloat(at.borderTopWidth)}px`, right: 'auto', bottom: 'auto' });
+          return [room];
         }
         if (s && stacking(s)) lift(c);
         else visit(c, clipped || (s && s.overflow !== 'visible'));
@@ -638,12 +772,47 @@ export async function snapshot(title = document.title, given = {}, library = nul
       });
     };
     visit(ctx, false);
-    if (!lifted.length) return;
+    // Its own children with a z-index are in its layers already, but still in the page's order: Vite's "Get Started"
+    // has a ::before at z-index -2 and an ::after at -1, which painted over its label.
+    if (!lifted.length && !ctx.childNodes.some((c) => zOf(c))) return;
     ctx.childNodes = [...ctx.childNodes, ...lifted].map((c, i) => [c, i]).sort(([a, i], [b, j]) => zOf(a) - zOf(b) || i - j).map(([c]) => c);
   };
 
   try {
     const root = element(document.documentElement);
+    // A box inside one set above to keep its lines says its own white-space, should Figma pass it down: its text,
+    // not broken, still wraps.
+    const own = (n, pre) => {
+      if (n.nodeType !== 1) return;
+      if (pre && !n.styles.whiteSpace && n.childNodes.some((c) => c.nodeType === 3 && c.lineCount > 1)) n.styles.whiteSpace = 'normal';
+      for (const c of n.childNodes) own(c, n.styles.whiteSpace ? n.styles.whiteSpace === 'pre' : pre);
+    };
+    own(root, false);
+    // A positioned box paints over the boxes in the flow after it, and Figma paints in layer order: Spectrum's search
+    // field drew over its magnifying glass (absolute, before the <input>). Move an absolute box up to the next positioned
+    // sibling, past the ones in the flow, which it doesn't push about. z-indexed boxes are lift()'s.
+    // Says whether anything in n is positioned, which paints with them in the page's order: a box in the flow holding
+    // positioned boxes keeps the held ones before it too (Ant Design Pro's fixed background covered its whole page).
+    const paintOrder = (n) => {
+      if (n.nodeType !== 1) return false;
+      const out = [];
+      let held = [];
+      let any = false;
+      for (const c of n.childNodes) {
+        const s = c.el && getComputedStyle(c.el);
+        const positioned = s && s.position !== 'static' && /^(auto|0)$/.test(s.zIndex);
+        const inside = paintOrder(c);
+        any ||= inside || (s && s.position !== 'static');
+        if (positioned && /absolute|fixed/.test(s.position)) held.push(c);
+        else {
+          if (positioned || inside) (out.push(...held), (held = []));
+          out.push(c);
+        }
+      }
+      n.childNodes = [...out, ...held];
+      return any;
+    };
+    paintOrder(root);
     lift(root);
     // The page ends at the window's edges; Figma's frame grew to fit what hangs past them (IKEA's drawers: 1816px wide).
     // Figma's import makes the frame clip only when the body clips too.
