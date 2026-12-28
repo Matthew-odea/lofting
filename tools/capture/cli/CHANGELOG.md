@@ -2,6 +2,15 @@
 What changed in each version of the `lofting` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Fixed
+- Submit and other input buttons, file inputs and colour inputs come out with their label or colour, no longer as empty boxes.
+- Outlines set inside a box's edge, and outlines on boxes that draw nothing else (custom radio buttons), come out as the page draws them.
+- Older `-webkit-` gradients come out, which Figma left blank.
+- A sticky header stays in place, no longer moved up over the page below it.
+- Placeholder text in fields that fade their text colour comes out grey, no longer black.
+- Text in a web component's slots keeps its place, no longer joined to the next slot's text.
+- A space before a link that starts a new line is kept.
+- Code blocks on a page with a floated box keep their blank lines.
 
 ## 0.1.10 - 2026-12-28
 ### Changed

@@ -2,6 +2,8 @@
 What changed in each version of the `lofting-storybook` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Fixed
+- Input buttons, file and colour inputs, outlines, older gradients, sticky headers, placeholders, slotted text and code blocks: the converter fixes in the `lofting` package's next version.
 
 ## 0.1.3 - 2026-12-28
 ### Changed

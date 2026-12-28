@@ -8,6 +8,16 @@ What changed in each version of the Lofting browser extension. The format is bas
 ### Changed
 - The anonymous count after each copy also says whether it was your first, 2nd to 5th or a later one, and adding Lofting sends one count. If you update from an earlier version, Lofting tells you this after a copy, before any count says it.
 
+### Fixed
+- Submit and other input buttons, file inputs and colour inputs come out with their label or colour, no longer as empty boxes.
+- Outlines set inside a box's edge, and outlines on boxes that draw nothing else (custom radio buttons), come out as the page draws them.
+- Older `-webkit-` gradients come out, which Figma left blank.
+- A sticky header stays in place, no longer moved up over the page below it.
+- Placeholder text in fields that fade their text colour comes out grey, no longer black.
+- Text in a web component's slots keeps its place, no longer joined to the next slot's text.
+- A space before a link that starts a new line is kept.
+- Code blocks on a page with a floated box keep their blank lines.
+
 ## 0.3.7 - 2026-12-28
 ### Changed
 - New store name, screenshots and listing text: "Lofting for Figma: copy any website or HTML page".
