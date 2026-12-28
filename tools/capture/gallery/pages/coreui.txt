@@ -2,4 +2,6 @@ Six pages of the CoreUI free Bootstrap admin template (Dashboard, Cards, Buttons
 
 The CoreUI free admin template is MIT licensed (https://github.com/coreui/coreui-free-bootstrap-admin-template). This file isn't affiliated with CoreUI.
 
-Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/coreui/
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/coreui/

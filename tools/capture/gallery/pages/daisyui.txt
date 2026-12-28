@@ -2,4 +2,6 @@ Two of daisyUI's pages, the list of all components and the theme generator, copi
 
 daisyUI is MIT licensed (https://github.com/saadeghi/daisyui). This file isn't affiliated with daisyUI.
 
-Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/daisyui/
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/daisyui/

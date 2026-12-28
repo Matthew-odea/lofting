@@ -1,5 +1,7 @@
 Five of Mantine UI's example pages (Hero headers, Features, Stats, Authentication and Application cards), copied from ui.mantine.dev into Figma with Lofting, a free browser extension. That makes 31 ready-made sections, each in its own preview box as on the site. Every frame is editable: text is text, icons are vectors, and buttons, inputs, cards and badges are named after their Mantine components. Use it as a starting point for a Mantine design, or to see what Lofting makes of a real page.
 
-Mantine UI is MIT licensed (https://github.com/mantinedev/ui.mantine.dev). The photos come from Unsplash, as on the site. This file isn't affiliated with Mantine.
+Mantine UI is MIT licensed (https://github.com/mantinedev/ui.mantine.dev). The photos and avatars are grey boxes, as they aren't ours to share. This file isn't affiliated with Mantine.
 
-Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/mantine-ui/
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/mantine-ui/

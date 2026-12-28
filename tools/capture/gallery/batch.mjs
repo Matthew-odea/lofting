@@ -64,8 +64,9 @@ for (const slug of slugs) {
     if (site.community && !existsSync(desc)) await wait(3000);
     if (text && !text.includes('Lofting')) process.exit(console.error(`${slug}: the live description didn't come back: ${text.slice(0, 200)}`) ?? 1);
     if (text) {
-      const linked = text.replace(/https:\/\/lofting\.dev(\/figma-files\/[\w-]*\/?|\/)?(?![\w/.-])/g, own);
-      writeFileSync(desc, `${linked === text && !text.includes(own) ? `${text.trim()}\n\nMore about this copy: ${own}` : linked.trim()}\n`);
+      // Only a link to a gallery page: "Lofting is free for Chrome and Firefox" keeps the home page's.
+      const linked = text.replace(/https:\/\/lofting\.dev\/figma-files\/[\w-]*\/?(?![\w/.-])/g, own).replace(/(Lofting is free for Chrome and Firefox: )\S+/, '$1https://lofting.dev');
+      writeFileSync(desc, `${linked.includes(own) ? linked.trim() : `${linked.trim()}\n\nMore about this copy: ${own}`}\n`);
     }
     const out = site.community
       ? py('gallery/publish.py', 'update', ...(existsSync(desc) ? [desc] : []), ...pics)
