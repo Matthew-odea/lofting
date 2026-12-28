@@ -2124,11 +2124,6 @@
     "slug": "card",
     "name": "Card",
     "url": "https://react.fluentui.dev/iframe.html?viewMode=docs&id=components-card-card--docs"
-   },
-   {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://react.fluentui.dev/iframe.html?viewMode=docs&id=components-table--docs"
    }
   ],
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
@@ -2196,7 +2191,8 @@
   ],
   "photos": [
    "img[src*=\"/avatar/\"]"
-  ]
+  ],
+  "file": "TIar5rXzSmjbwxxwLbSzPR"
  },
  {
   "slug": "semi-design",
@@ -2215,16 +2211,6 @@
     "slug": "button",
     "name": "Button",
     "url": "https://semi.design/en-US/input/button"
-   },
-   {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://semi.design/en-US/show/table"
-   },
-   {
-    "slug": "form",
-    "name": "Form",
-    "url": "https://semi.design/en-US/input/form"
    }
   ],
   "imagesNote": "Scanned page source: avatar, testimonial.",
