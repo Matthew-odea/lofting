@@ -257,7 +257,6 @@ small { display: block; font-size: 14px; color: var(--soft); max-width: 60ch; }
   .path tr { display: grid; grid-template-columns: 1fr 72px 72px; border-top: 1px solid var(--grid); padding: 8px 0; } .path thead tr { border: 0; }
   .path td, .path th { border: 0; padding: 0; min-width: 0 !important; } .path td:first-child { display: contents; } .path small { grid-column: 1 / -1; order: 1; }
 }
-.words td:not(:first-child) { text-align: left; }  .words th { text-align: left; }
 details { margin-top: 8px; } summary { cursor: pointer; color: var(--soft); font-size: 14px; } details .scroll { max-height: 320px; overflow-y: auto; }
 .alert { border-left: 4px solid var(--bad); margin: 16px 0; } .alert p { color: var(--ink); margin: 0; }
 .legend { display: flex; gap: 16px; font-size: 14px; margin: 0 0 8px; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
@@ -294,7 +293,7 @@ ${data.searches.length ? `<h2>Searches that showed Lofting</h2><p>In the last 28
 <p>Asked for once a day, at 6:00 UTC, and kept for good. The lines show up to 90 days.</p>
 ${elsewhere || '<section>Nothing yet.</section>'}
 <h2>What failed or isn’t connected</h2>
-<section class="words">${failing.length || missing.length ? table(['', ''], [...failing.map((f) => [title(f.name), `Failed on ${f.days.join(', ')}: ${f.reason}`]), ...missing.map((m) => [m.what, `Not connected: needs the secret${m.needs.length > 1 ? 's' : ''} ${m.needs.join(' and ')}`])]) : 'Everything is connected, and nothing has failed in the last 28 days.'}</section>
+<section class="path">${failing.length || missing.length ? table([''], [...failing.map((f) => [[title(f.name), `Failed on ${f.days.join(', ')}: ${f.reason}`]]), ...missing.map((m) => [[m.what, `Not connected: needs the secret${m.needs.length > 1 ? 's' : ''} ${m.needs.join(' and ')}`]])]) : 'Everything is connected, and nothing has failed in the last 28 days.'}</section>
 </html>
 `;
 }
