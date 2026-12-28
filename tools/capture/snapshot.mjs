@@ -592,7 +592,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (el instanceof HTMLInputElement) attributes.type ??= el.type;
     if (el instanceof HTMLInputElement && el.type === 'password') delete attributes.value;
     else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) attributes.value = el.value;
-    for (const url of cs.backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)) asset(new URL(url[1], location.href).href);
+    // The whole quoted address: an SVG's own url(#mask) inside one cut it short (VitePress's feature icon came out blank).
+    for (const [, quoted, bare] of cs.backgroundImage.matchAll(/url\("((?:[^"\\]|\\.)*)"\)|url\(([^)"]*)\)/g)) asset(new URL((quoted ?? bare).replace(/\\(.)/g, '$1'), location.href).href);
     let run = [];
     const inline = (n) => n?.nodeType === Node.ELEMENT_NODE && /^inline/.test(getComputedStyle(n).display);
     const flush = () => {

@@ -241,7 +241,7 @@ export const kits = () => [...new Set(inScope().map((el) => recognise(el)?.libra
 // let the page read them (no CORS header). Not tried first: a refused fetch drops the picture from the cache.
 export function otherSites() {
   const urls = new Set([...document.images].map((img) => img.currentSrc));
-  for (const el of document.querySelectorAll('*')) for (const [, url] of getComputedStyle(el).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)) urls.add(new URL(url, location.href).href);
+  for (const el of document.querySelectorAll('*')) for (const [, quoted, bare] of getComputedStyle(el).backgroundImage.matchAll(/url\("((?:[^"\\]|\\.)*)"\)|url\(([^)"]*)\)/g)) urls.add(new URL((quoted ?? bare).replace(/\\(.)/g, '$1'), location.href).href); // as snapshot.mjs reads them
   return [...urls].filter((url) => /^https?:/.test(url) && new URL(url).origin !== location.origin);
 }
 let given = {};

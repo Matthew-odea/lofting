@@ -229,6 +229,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="okring" style="box-shadow:oklch(0.92 0.004 286.32) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Search...</div>
   <div id="bgwrap" style="position:relative;height:20px"><div id="pagebg" style="position:absolute;left:0;top:0;width:50px;height:20px;z-index:0;background:rgb(9, 9, 9)"></div><div><span style="position:relative">Over the background</span></div></div>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
+  <span id="bgmask" style="display:inline-block;width:30px;height:18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3Cmask id='m'%3E%3Crect width='30' height='18' fill='%23fff'/%3E%3C/mask%3E%3Crect mask='url(%23m)' width='30' height='18' fill='red'/%3E%3C/svg%3E&quot;)"></span>
   <img id="viewonly" alt="" style="width:30px;height:18px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3Crect width='30' height='18' fill='red'/%3E%3C/svg%3E">
   <div style="position:relative;height:60px;overflow:hidden;clip-path:inset(0)"><img id="parallax" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='blue'/%3E%3C/svg%3E" style="position:fixed;left:0;top:0;width:50%;height:100vh;object-fit:cover"></div>
   <pre><code id="gridcode" style="display:grid">
@@ -527,6 +528,7 @@ function checkSnapshot(html) {
   if (!doc.assets[byId('evicted')?.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site that was gone from the cache isn't in the assets");
   if (!byId('missing') || doc.assets[byId('missing').attributes.currentSrc]) fail('a missing picture (a 404) went in as its error page, not left out');
   const drawing = doc.assets[byId('parallax')?.attributes.currentSrc]?.blob?.type;
+  if (!Object.entries(doc.assets).some(([u, a]) => u.includes('url(%23m)') && u.includes('%3C/svg%3E') && a.blob?.type === 'image/png')) fail(`a background SVG with url(#mask) inside its address went in cut short at that bracket (VitePress's feature icon): ${Object.keys(doc.assets).filter((u) => u.includes('mask')).map((u) => u.slice(-60))}`);
   if (doc.assets[byId('viewonly')?.attributes.currentSrc]?.blob?.type !== 'image/png') fail(`an SVG picture with only a viewBox went in as an SVG, which Figma drew blank (VitePress's feature icon): ${doc.assets[byId('viewonly')?.attributes.currentSrc]?.blob?.type}`);
   if (drawing !== 'image/png') fail(`an SVG picture went in as an SVG, which Figma draws only in part (Docusaurus's illustrations): ${drawing}`);
   // Figma's paste drops the whole page over one picture that isn't strict base64 (vite.dev's guide, 19 Dec 2026).

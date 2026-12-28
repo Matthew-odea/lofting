@@ -18,7 +18,8 @@ What changed in each version of the Lofting browser extension. The format is bas
 - A space before a link that starts a new line is kept.
 - Code blocks on a page with a floated box keep their blank lines.
 - Buttons whose border is drawn as an inset ring keep it when they have no padding, or more than one ring (Radix Themes).
-- SVG pictures and backgrounds with only a viewBox come out as drawn; one with a mask or blur came out blank.
+- SVG pictures and backgrounds with only a viewBox, or with a mask or gradient named inside their address, come out as drawn, no longer blank.
+- A canvas with nothing drawn on it is left out, no longer a clear picture over the page that takes every click in Figma.
 
 ## 0.3.7 - 2026-12-28
 ### Changed
