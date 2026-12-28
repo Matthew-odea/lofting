@@ -21,13 +21,13 @@
   }
  ],
  "faults": [
-  "The two frames differ from the live pages by 0.3% (the components list) and 1.1% (the theme generator).",
+  "The two frames differ from the live pages by 0.4% (the components list) and 1% (the theme generator).",
   "daisyUI's class names, such as \"btn\" and \"card\", match Bootstrap's, so those layers are named \"Button\" and \"Card\".",
   "We left out the daisyUI home page. Its sections slide in as you scroll, so most of the copy was blank space.",
   "On the theme generator, the ticked checkboxes in the Preview card come out unticked. The price range and border width sliders are missing.",
   "The page score ring is gone too, and \"/100\" has dropped onto the line below the score.",
   "The stars under Nike Shoes are missing, and the clock in the menu bar is an empty black box.",
-  "The theme generator frame is 51 pixels taller than the page."
+  "Beside the components list, a box advertises one of daisyUI's own products and changes on each visit, so the screenshot and the file show different ones."
  ],
  "licence": "daisyUI is MIT licensed (<a href=\"https://github.com/saadeghi/daisyui/blob/master/LICENSE\">licence</a>), and the website is in the same repository.",
  "faq": [],
