@@ -1183,6 +1183,34 @@ export const prepare = async ([fontNames, locale]) => {
     el.style.setProperty('border-color', 'transparent', 'important');
     el.insertAdjacentHTML('beforeend', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:${-l.w}px;top:${-t.w}px">${shapes.filter(([x]) => seen.includes(x)).map(([x, p]) => `<polygon points="${p}" fill="${x.c}"/>`).join('')}</svg>`);
   }
+  // A blurred box with nothing in it (the glow behind VitePress's, VuePress's and Rspress's logos) came out hard-edged,
+  // as Figma's import takes no filter. Draw it, blur and all, into a picture over it, through an SVG of its background.
+  for (const el of everyElement()) {
+    if (!(el instanceof HTMLElement) || el.children.length || el.textContent.trim()) continue;
+    const s = getComputedStyle(el);
+    const blur = parseFloat(/^blur\(([\d.]+)px\)$/.exec(s.filter)?.[1]);
+    if (!blur || (s.backgroundImage === 'none' && !cssAlpha(s.backgroundColor)) || s.backgroundImage.includes('url(')) continue;
+    const [w, h, pad] = [el.offsetWidth, el.offsetHeight, Math.ceil(3 * blur)];
+    if (!w || !h) continue;
+    const look = ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat', 'border-radius'].map((p) => `${p}:${s.getPropertyValue(p)}`).join(';').replace(/"/g, "'");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;${look}"></div></foreignObject></svg>`;
+    try {
+      const drawn = new Image();
+      drawn.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      await drawn.decode();
+      const canvas = Object.assign(document.createElement('canvas'), { width: w + 2 * pad, height: h + 2 * pad });
+      const context = canvas.getContext('2d');
+      context.filter = s.filter;
+      context.drawImage(drawn, pad, pad);
+      const picture = Object.assign(new Image(), { alt: '', src: canvas.toDataURL() }); // throws where the browser won't read it back
+      picture.style.cssText = `position:absolute;left:${-pad - parseFloat(s.borderLeftWidth)}px;top:${-pad - parseFloat(s.borderTopWidth)}px;width:${w + 2 * pad}px;height:${h + 2 * pad}px;max-width:none`;
+      if (s.position === 'static') el.style.position = 'relative';
+      el.style.setProperty('background', 'none', 'important');
+      el.style.setProperty('filter', 'none', 'important');
+      el.append(picture);
+      await picture.decode();
+    } catch {}
+  }
   await bakeImageFilters();
   return reverted;
 };

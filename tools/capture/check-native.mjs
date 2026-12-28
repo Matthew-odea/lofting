@@ -244,6 +244,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="pickone" style="width:70px;height:20px;padding:0;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0h16L8 12z'/%3E%3C/svg%3E&quot;) no-repeat calc(100% - 12px) 50% / 16px 12px"></div>
   <style>#hd::before{content:"#"}</style><h4 id="hd">Heading</h4><p id="outline">Heading</p>
   <script>new MutationObserver(() => { document.getElementById('outline').textContent = document.getElementById('hd').innerHTML; }).observe(document.getElementById('hd'), { childList: true });</script>
+  <div id="glow" style="width:40px;height:40px;border-radius:50%;background-image:linear-gradient(red, blue);filter:blur(4px)"></div>
   <span id="caret" style="display:inline-block;width:0;height:0;border-top:6px solid rgb(10, 20, 30);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0"></span>
   <div id="inverted" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;) 50% / 32px 32px;filter:invert(1)"></div>
   <div id="invertedimg" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;);filter:invert(1)"></div>
@@ -553,6 +554,8 @@ function checkSnapshot(html) {
   const negParent = all.find(([n]) => n.childNodes?.some((c) => c.attributes?.id === 'negimg'))?.[0];
   if (!negParent || negParent.childNodes.findIndex((c) => c.nodeType === 1) !== negParent.childNodes.indexOf(byId('negimg')) || byId('negimg').styles.zIndex) fail(`a picture with z-index -1 in a box with z-index 0 isn't first in that box without its z-index, so Figma painted it under the page (Vuetify's pictures): ${JSON.stringify(byId('negimg')?.styles.zIndex)}`);
   if (textOf(byId('outline') ?? {}).includes('figma-pseudo')) fail(`a page that copies a heading's HTML into its outline as text (Rspress) copied the ::before's copy as markup: ${textOf(byId('outline')).slice(0, 80)}`);
+  const glow = byId('glow')?.childNodes?.find((c) => c.tag === 'IMG');
+  if (!glow?.attributes.currentSrc?.startsWith('data:image/png') || Math.round(glow.rect.width) !== 64) fail(`a blurred glow isn't drawn, blur and all, into a picture 12px bigger each side, so it came out hard-edged (VitePress's logo): ${glow?.rect.width}`);
   const caret = byId('caret')?.childNodes?.find((n) => n.tag === 'SVG')?.content ?? '';
   if (!/<polygon[^>]*points="0,0 12,0 6,6 6,6"[^>]*fill="rgb\(10, 20, 30\)"/.test(caret)) fail(`a caret drawn with CSS borders isn't drawn as a triangle, which Figma left out (Bootstrap's dropdown caret): ${caret.slice(0, 200)}`);
   const bgOf = (n) => n?.styles?.backgroundImage?.match(/url\("((?:[^"\\]|\\.)*)"\)/)?.[1];
