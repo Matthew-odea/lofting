@@ -1292,7 +1292,8 @@
   "owner": "Uber",
   "repo": "https://github.com/uber/baseweb",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "QD9Gbn9lk80NGMUh3AgJpa"
  },
  {
   "slug": "start-bootstrap-sb-admin",
@@ -1324,7 +1325,8 @@
   "owner": "Start Bootstrap",
   "repo": "https://github.com/StartBootstrap/startbootstrap-sb-admin",
   "batch": 3,
-  "kind": "dashboards"
+  "kind": "dashboards",
+  "file": "17u7hpuCayj1yg2r5mhzz3"
  },
  {
   "slug": "start-bootstrap-freelancer",
@@ -1341,7 +1343,8 @@
   "owner": "Start Bootstrap",
   "repo": "https://github.com/StartBootstrap/startbootstrap-freelancer",
   "batch": 3,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "EFdv5ivHpD0rowP05qcFnN"
  },
  {
   "slug": "tailwind-toolbox-landing",
@@ -1358,7 +1361,8 @@
   "owner": "Tailwind Toolbox",
   "repo": "https://github.com/tailwindtoolbox/Landing-Page",
   "batch": 3,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "xKXL9Yeeja4NtfbRqeROsx"
  },
  {
   "slug": "vant",
@@ -1390,7 +1394,8 @@
   "owner": "Youzan",
   "repo": "https://github.com/youzan/vant",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "RuJ5YPYvby3u4ZCSnHpojs"
  },
  {
   "slug": "tdesign",
@@ -1422,7 +1427,8 @@
   "owner": "Tencent",
   "repo": "https://github.com/Tencent/tdesign-vue-next",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "zwgnqDkrsvlIhhrhGhFD8G"
  },
  {
   "slug": "ant-design-vue",
