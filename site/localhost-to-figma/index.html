@@ -27,11 +27,14 @@
   <h2>From a terminal</h2>
   <p>With your dev server running, <code>npx lofting http://localhost:3000</code> puts the copy on your clipboard. It needs Node.js and Google Chrome. Add <code>--site</code> to copy the app's other pages too, one frame each.</p>
 
+  <h2>An HTML file saved on your computer</h2>
+  <p>Give it a local address first. Run <code>npx serve</code> in the folder the file is in (it needs Node.js), open the address it prints and click the Lofting button. In Chrome you can skip that and open the file itself, once you turn on "Allow access to file URLs" for Lofting in <code>chrome://extensions</code>; without it, Lofting can't copy the file. We tried both on 28 December 2026. Opened from disk, the page came through except for the pictures saved in a folder beside it. Served, the pictures came too.</p>
+
   <h2>From your coding assistant</h2>
   <p><code>npx lofting mcp</code> lets Claude Code, Cursor or another AI tool copy the screen it just built, so you can check it in Figma. In Claude Code: <code>claude mcp add lofting -- npx -y lofting mcp</code>. The setup for each is on <a href="/claude-code-to-figma/">Claude Code to Figma</a> and <a href="/cursor-to-figma/">Cursor to Figma</a>.</p>
 
   <h2>Why designers use it this way</h2>
-  <p>The screens in Figma drift from what was built, and apps made with <a href="/lovable-to-figma/">Lovable</a>, <a href="/v0-to-figma/">v0</a> or <a href="/bolt-to-figma/">Bolt</a> often never had a Figma file at all. Copying the running app puts the real screens back in the file, named after their components when the app uses MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra. If your Figma library has components with the same names, they paste as instances of yours.</p>
+  <p>The screens in Figma drift from what was built, and apps made with <a href="/lovable-to-figma/">Lovable</a>, <a href="/v0-to-figma/">v0</a> or <a href="/bolt-to-figma/">Bolt</a> often never had a Figma file at all. Copying the running app puts the real screens back in the file, named after their components when the app uses MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra. If your Figma library has components with the same names, they can paste as instances of yours, with a small helper (Chrome on a Mac only, so far).</p>
   <p>The copy goes to your clipboard and nowhere else. The <a href="/privacy/">privacy policy</a> says what the extension sends: one anonymous count a capture, which you can turn off.</p>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=localhost-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=localhost-to-figma">Add to Firefox</a></p>

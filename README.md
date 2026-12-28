@@ -29,7 +29,7 @@ Right-click the button for more:
 - **Copy at another width** (Chrome only): phone, tablet, laptop or desktop, or phone, tablet and desktop together in one paste.
 - **Copy in light or dark mode** (Chrome only).
 
-If the site is built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, the paste uses yours.
+If the site is built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, the paste can use yours, with a small helper (Chrome on a Mac only, so far).
 
 ## From the command line or an AI tool
 

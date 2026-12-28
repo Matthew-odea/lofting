@@ -17,19 +17,20 @@
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Is there a free HTML to Figma converter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lofting is free, with no limit on pages and no account. It runs as a Chrome or Firefox extension, as npx lofting in a terminal, or as an MCP server for AI assistants."}},
+ {"@type": "Question", "name": "Is there a free HTML to Figma converter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lofting is free, with no limit on pages and no account, and it works on Figma's free plan. It runs as a Chrome or Firefox extension, as npx lofting in a terminal, or as an MCP server for AI assistants."}},
  {"@type": "Question", "name": "Is Lofting a Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "No. It copies the page to your clipboard, and you paste it into Figma's desktop app or Figma in the browser with Cmd+V. You don't install anything in Figma."}},
- {"@type": "Question", "name": "Does it read my HTML and CSS code?", "acceptedAnswer": {"@type": "Answer", "text": "It reads the page your browser has drawn, after the CSS and scripts have run, rather than the source files. So a page built with React, Vue or any other framework comes out as it looks on screen."}}
+ {"@type": "Question", "name": "Does it read my HTML and CSS code?", "acceptedAnswer": {"@type": "Answer", "text": "It reads the page your browser has drawn, after the CSS and scripts have run, rather than the source files. So a page built with React, Vue or any other framework comes out as it looks on screen."}},
+ {"@type": "Question", "name": "Can I copy an HTML file saved on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run npx serve in the folder the file is in, open the address it prints and copy the page as usual. That needs Node.js. In Chrome you can also open the file itself, but only after you turn on \"Allow access to file URLs\" for Lofting in chrome://extensions. When we tried that on 28 December 2026, the text and layout came through, and pictures saved in a folder beside the file were left out. Through npx serve they came through as well."}}
 ]}
 </script>
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>HTML to Figma</h1>
-  <p>Lofting is a free HTML to Figma converter. It turns a web page into Figma layers you can edit, for designers and developers who want a built page in their Figma file. It works from the page as your browser draws it, after the CSS and scripts have run, so pages built with React, Vue or any other framework come out looking as they do on screen. You can run it three ways.</p>
+  <p>Lofting is a free HTML to Figma converter, <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence. It turns a web page into Figma layers you can edit, for designers and developers who want a built page in their Figma file, and it works on Figma's free plan. It reads the page as your browser draws it, after the CSS and scripts have run, so pages built with React, Vue or any other framework come out looking as they do on screen. You can run it three ways.</p>
 
   <h2>From your browser</h2>
-  <p>The extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Chrome</a> and <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Firefox</a> copies the page you're on. Click its button, wait for the tick, then paste into Figma with Cmd+V. Pages behind a login work, because it reads what your browser already has open. So do apps made with <a href="/lovable-to-figma/">Lovable</a>, <a href="/v0-to-figma/">v0</a> or <a href="/bolt-to-figma/">Bolt</a>, previews included. The <a href="/copy-website-to-figma/">step-by-step guide</a> has pictures.</p>
+  <p>The extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Chrome</a> and <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Firefox</a> copies the page you're on. Click its button, wait for the tick, then paste into Figma with Cmd+V. Pages behind a login work, because it reads what your browser already has open. So do apps made with <a href="/lovable-to-figma/">Lovable</a>, <a href="/v0-to-figma/">v0</a> or <a href="/bolt-to-figma/">Bolt</a>, previews included. For a whole site, right-click the button and choose "Copy the whole site". You pick pages from a grid of previews, and they paste side by side, a frame each. The <a href="/copy-website-to-figma/">step-by-step guide</a> has pictures.</p>
 
   <h2>From a terminal</h2>
   <p><code>npx lofting &lt;url&gt;</code> makes the same copy from a Chrome window you don't see and puts it on your clipboard. Add <code>--site</code> to copy the whole site. It needs Node.js and Google Chrome. Its Chrome isn't signed in to anything, so use the extension for pages behind a login.</p>
@@ -42,20 +43,23 @@ Copied "MUI: A popular React UI framework" in 4.8 s: 1,187 layers.</pre>
   <p>Or add the server on its own with <code>claude mcp add lofting -- npx -y lofting mcp</code>. Other tools take the same command in their MCP settings. The <a href="/features/#cli">features page</a> shows the settings file, and <a href="/claude-code-to-figma/">Claude Code to Figma</a> and <a href="/cursor-to-figma/">Cursor to Figma</a> walk through each. To have Claude restyle the paste afterwards, see <a href="/blog/redesign-a-website-in-figma-with-claude/">redesign a website in Figma with Claude</a>.</p>
 
   <h2>What the conversion keeps</h2>
-  <p>Lofting copies the page in Figma's own web capture format, and Figma builds the layers from it. You get frames, editable text, images and icons, for the whole page rather than only the part on screen. Where the page uses MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, layers are named after their components. If your Figma library has components with the same names, they paste as instances of yours. In Figma's desktop app that needs a small helper, which is Mac only for now.</p>
+  <p>Lofting copies the page in Figma's own web capture format, and Figma builds the layers from it. You get frames, editable text, images and icons, for the whole page rather than only the part on screen. Where the page uses MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, layers are named after their components. If your Figma library has components with the same names, they can paste as instances of yours. That needs a small helper, so far only for Chrome on a Mac. Everything else pastes into Figma's desktop app or Figma in the browser with nothing to install.</p>
   <p>The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each capture, and you can turn that off. The <a href="/privacy/">privacy policy</a> says what's in it.</p>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Add to Firefox</a></p>
   <section class="faq">
     <h2>Questions</h2>
     <details open><summary><h3>Is there a free HTML to Figma converter?</h3></summary>
-      <p>Yes. Lofting is free, with no limit on pages and no account. It runs as a Chrome or Firefox extension, as <code>npx lofting</code> in a terminal, or as an MCP server for AI assistants.</p>
+      <p>Yes. Lofting is free, with no limit on pages and no account, and it works on Figma's free plan. It runs as a Chrome or Firefox extension, as <code>npx lofting</code> in a terminal, or as an MCP server for AI assistants.</p>
     </details>
     <details><summary><h3>Is Lofting a Figma plugin?</h3></summary>
       <p>No. It copies the page to your clipboard, and you paste it into Figma's desktop app or Figma in the browser with Cmd+V. You don't install anything in Figma.</p>
     </details>
     <details><summary><h3>Does it read my HTML and CSS code?</h3></summary>
       <p>It reads the page your browser has drawn, after the CSS and scripts have run, rather than the source files. So a page built with React, Vue or any other framework comes out as it looks on screen.</p>
+    </details>
+    <details><summary><h3>Can I copy an HTML file saved on my computer?</h3></summary>
+      <p>Yes. Run <code>npx serve</code> in the folder the file is in, open the address it prints and copy the page as usual. That needs Node.js. In Chrome you can also open the file itself, but only after you turn on "Allow access to file URLs" for Lofting in <code>chrome://extensions</code>. When we tried that on 28 December 2026, the text and layout came through, and pictures saved in a folder beside the file were left out. Through <code>npx serve</code> they came through as well.</p>
     </details>
   </section>
 
