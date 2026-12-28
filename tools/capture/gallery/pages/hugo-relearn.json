@@ -1,0 +1,9 @@
+{
+ "card": "The docs of Relearn, a documentation theme for Hugo: its home page and the Shortcodes chapter, a grid of cards for badges, buttons, callouts, maths and the rest, beside the green-topped sidebar.",
+ "figures": [
+  {
+   "page": "shortcodes",
+   "y": 0
+  }
+ ]
+}

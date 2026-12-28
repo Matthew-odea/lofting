@@ -1,0 +1,7 @@
+The documentation of Relearn, a theme for the Hugo site builder, copied from mcshelby.github.io/hugo-theme-relearn into Figma with Lofting, a free browser extension: the home page and the Shortcodes chapter. The site is built with the theme itself, so it shows the theme's own sidebar: a green header with the logo and search, then the chapters, each opening to its pages. The home page has a picture of the theme on a laptop, a tablet and a phone, then the feature list, grouped under headings. The Shortcodes chapter is a grid of cards, one for each shortcode the theme adds to Markdown, among them badges, buttons, callouts, expandable sections, icons, maths, Mermaid diagrams and tabs, each with a picture of what it draws. The text is in Roboto Flex. The two menus at the foot of the sidebar, for the language and the colours, show a small arrow in Figma that the page hides.
+
+Relearn is MIT licensed (https://github.com/McShelby/hugo-theme-relearn). This file isn't affiliated with Relearn or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
