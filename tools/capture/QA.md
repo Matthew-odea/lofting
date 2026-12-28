@@ -66,7 +66,7 @@ Written for `capture.mjs`'s layers (Oct and Nov 2026), with the snapshot's own l
 - **Transforms.**
   - Rotated elements that have children are drawn unrotated at their enlarged box (Tailwind's book cover and 3D card). A rotated icon button is worse: its unrotated icon is also squeezed into the rotated box.
   - Scales on elements that hold images or SVG aren't redrawn ("Sort by" on Google Fonts is inside an element that holds an SVG).
-- **CSS generated content.** `counter()`, `open-quote` and `close-quote` can't be read from the page. So code line numbers (Tailwind), backlink letters and quote marks (Wikipedia) are missing. `header::after` on Wikipedia moves the layout when copied, so it's left out.
+- **CSS generated content.** `open-quote` and `close-quote` can't be read from the page, so Wikipedia's quote marks are missing. `counter()` and `counters()` are worked out from the page's counter rules since 28 Dec 2026 (Eleventy's and Just the Docs' numbered lists); Tailwind's code line numbers and Wikipedia's backlink letters haven't been checked again since. `header::after` on Wikipedia moves the layout when copied, so it's left out.
 - **Masks.**
   - Masks made of several layers, and radial masks, are left out. Figma masks take one layer. A glow made of a 9-layer `::before` mask comes out as a thin line or not at all.
   - An SVG `mask=` is dropped, on a path (the V in the Google Fonts footer logo) or a `<foreignObject>` (masked progress rings come out as squares of gradient; a set's `before` can redraw them as plain circles).
