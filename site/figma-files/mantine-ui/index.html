@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -28,7 +27,7 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716008193118648640">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has 5 frames, side by side inside one frame named "Mantine UI examples". Each is 1,440 pixels wide, the width the pages were copied at.</p>
+  <p>Five frames side by side in a frame named "Mantine examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://ui.mantine.dev/category/hero/">Hero headers</a>, 4,786 pixels tall</li>
     <li><a href="https://ui.mantine.dev/category/features/">Features</a>, 3,614 pixels tall</li>
@@ -36,6 +35,7 @@
     <li><a href="https://ui.mantine.dev/category/authentication/">Authentication</a>, 2,937 pixels tall</li>
     <li><a href="https://ui.mantine.dev/category/app-cards/">Application cards</a>, 3,970 pixels tall</li>
   </ul>
+  <p>Lofting named 823 layers after the component they came from, 30 components in all, most often "Text", "Group", "Center", "ActionIcon", "UnstyledButton" and "Badge". A variant follows a slash, as in "Button / gradient / xl". The layers are plain frames, not Figma components, but you can search for these names in the layers panel.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
@@ -46,39 +46,21 @@
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-mantine-ui-stats-page.jpg" width="960" height="800" loading="lazy" alt="Stats sections: progress cards and a card with a ring chart."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-mantine-ui-stats-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 19 December 2026, in a window 1,440 pixels wide. We used Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a new Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. The percentages below are that comparison: the average difference per pixel, where 0% means identical.</p>
+  <p>We copied these pages on 28 December 2026. In the first copy, on 19 December 2026, a word ran into the next wherever a line of hero text wrapped, as in "componentsand". Lofting keeps those spaces now. The Unsplash photos behind the hero sections and on the cards, and the avatars, are grey boxes in the file and in the pictures on this page, as they aren't ours to share.</p>
 
   <h2>What came out differently</h2>
-  <p>The five frames differ from the live pages by under 1.5%.</p>
-  <p>Some of the large hero headings wrap a word differently from the site.</p>
-  <p>Where a line of hero text wraps, the space at the wrap is lost and two words run together, such as "componentsand". That's a bug in Lofting.</p>
-  <p>A few of the stats sections show different numbers on every visit, so they don't match the screenshot.</p>
+  <p>On average the frames differ from the live pages by about 0.5%. Authentication is the closest, at 0.2%.</p>
+  <p>In "PharmLand is not just for pharmacists", the gap before the highlighted "not" is narrower than on the site.</p>
+  <p>The second line of the first hero heading, "components library", starts a few pixels further right than on the site.</p>
+  <p>On the Stats page, the Mantine logo in the header is black instead of blue.</p>
 
   <h2>Licence</h2>
-  <p>Mantine UI is MIT licensed (<a href="https://github.com/mantinedev/ui.mantine.dev/blob/master/LICENCE">licence</a>). The photos in the hero sections are from Unsplash, as they are on the site. Figma Community shares the file under CC BY 4.0.</p>
+  <p>Mantine UI is MIT licensed (<a href="https://github.com/mantinedev/ui.mantine.dev/blob/master/LICENCE">licence</a>). The photos in the hero sections are from Unsplash, as they are on the site. Mantine had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Mantine Figma file?</h3></summary>
-      <p>No. We copied Mantine's public pages with Lofting, and Mantine had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Mantine pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No, they're plain frames without variants or properties. Each is named after the component it came from, such as "Button", so you can search the layers panel for one.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716008193118648640">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-mantine-ui">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-mantine-ui">Add Lofting to Firefox</a></p>
   <p class="related">More UI kits in the gallery: <a href="/figma-files/material-web/">Material Web examples</a>, <a href="/figma-files/naive-ui/">Naive UI examples</a> and <a href="/figma-files/primer-react/">Primer React stories</a>.</p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has the rest, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-mantine-ui">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-mantine-ui">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to Mantine. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
