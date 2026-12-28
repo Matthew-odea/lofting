@@ -32,19 +32,24 @@
 <header><img src="/icon.png" alt=""><a href="/ko/">Lofting</a><nav><a href="/features/">기능</a><a href="#compare">비교</a><a href="/privacy/">개인정보</a></nav></header>
 <main>
   <section class="hero">
-    <img src="/icon.png" alt="">
-    <h1>Lofting</h1>
-    <p>Lofting은 웹 페이지를 편집 가능한 Figma 레이어로 복사하는 무료 Chrome·Firefox 확장 프로그램이에요. 버튼을 누르고, 피그마에 붙여 넣으면 끝이에요.</p>
+    <h1>어떤 웹사이트든 피그마로 복사하세요</h1>
+    <p>Lofting은 버튼을 누르고 Figma에 붙여 넣으면 웹 페이지가 편집 가능한 레이어로 들어오는 Chrome·Firefox 확장 프로그램이에요.</p>
     <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko&amp;utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=ko">Chrome에 추가</a>
     <a class="button" href="https://addons.mozilla.org/ko/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=ko">Firefox에 추가</a>
-    <small>무료, 계정 없이 써요.</small>
+    <ul class="proof">
+      <li><b>무료</b>계정 없이, <a href="https://github.com/Matthew-odea/lofting">오픈 소스</a></li>
+      <li><b>플러그인 없이</b>Figma에 바로 붙여 넣기</li>
+      <li><a class="review" lang="en" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli/reviews?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=ko"><span class="sr">5 out of 5 stars</span><svg viewBox="0 0 110 20" aria-hidden="true"><path id="star" transform="translate(1)" d="M10 1.5l2.6 5.6 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.8l6-.7z"/><use href="#star" x="22"/><use href="#star" x="44"/><use href="#star" x="66"/><use href="#star" x="88"/></svg><q>So easy to use!</q>Rex Hirst, Chrome Web Store, 16&nbsp;Nov&nbsp;2026</a></li>
+    </ul>
+    <div class="sel left" aria-hidden="true"><b>Card</b><img src="/img/edge-chart.webp" width="367" height="480" alt="" loading="lazy"><i></i></div>
+    <div class="sel right" aria-hidden="true"><b>Card / primary / gradient</b><img src="/img/edge-map.webp" width="465" height="407" alt="" loading="lazy"><i></i><i></i><em>465 × 407</em></div>
   </section>
 
-  <div class="stage">
+  <div class="stage band blue">
     <svg class="arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 40 C 36 6, 80 4, 110 34 M110 34 l-16 -3 M110 34 l-3 -16"/></svg>
   <div class="windows">
-    <figure><figcaption>1. 버튼 누르기</figcaption><img src="/copied.png" width="1280" height="800" alt="브라우저에 열린 대시보드 페이지. 'Copied. Paste into Figma with Cmd+V.'라는 메시지가 떠 있어요."></figure>
-    <figure><figcaption>2. 피그마에 붙여 넣기</figcaption><img src="/pasted.png" width="1280" height="800" alt="같은 대시보드를 Figma에 붙여 넣은 모습. 레이어 패널에 레이어가 나열돼 있어요."></figure>
+    <figure><figcaption>1. 버튼 누르기</figcaption><img src="/img/copied.webp" fetchpriority="high" width="1280" height="800" alt="브라우저에 열린 대시보드 페이지. 'Copied. Paste into Figma with Cmd+V.'라는 메시지가 떠 있어요."></figure>
+    <figure><figcaption>2. 피그마에 붙여 넣기</figcaption><img src="/img/pasted.webp" width="1280" height="800" alt="같은 대시보드를 Figma에 붙여 넣은 모습. 레이어 패널에 레이어가 나열돼 있어요."></figure>
   </div>
     <b class="toast">Copied. Paste into Figma with Cmd+V.</b>
   </div>
@@ -59,6 +64,7 @@
 
   <p class="more"><a class="button" href="/features/">자세히 보기(영어) <span aria-hidden="true">&rarr;</span></a></p>
 
+  <section class="band yellow watch">
   <h2 id="film">직접 보기</h2>
   <a class="film" href="https://youtu.be/lYWTSbUcJ-8"><img src="/img/film.jpg" width="1280" height="720" loading="lazy" alt="데모 영상 재생: 확장 프로그램이 대시보드와 사이트 전체를 복사하고, Figma에 붙여 넣는 장면"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
   <p class="film-note">재생 버튼을 눌러야 YouTube에서 불러와요.</p>
@@ -74,6 +80,7 @@
       e.currentTarget.replaceWith(f);
     });
   </script>
+  </section>
 
   <h2 id="compare">다른 도구와 비교</h2>
   <p class="narrow">웹 페이지를 Figma로 복사하는 도구는 여럿 있고, Figma도 직접 하나 만들었어요. 필요한 걸 해 주는 도구가 있다면 그걸 쓰세요.</p>
@@ -105,7 +112,7 @@
   </div>
 
   <section class="why" id="why">
-    <div class="ship"><img src="/img/ship.svg" width="1000" height="380" alt="선미부터 선수까지 그린 배. 선미는 파란 종이 위 흰 선화, 가운데는 사다리가 기대 있는 뼈대, 선수는 받침목 위에 올라 깃발을 단 노란 선체로 완성돼 있어요."><b class="tag" style="left:5.5%;top:15%">도면</b><b class="tag" style="right:5%;bottom:7%">실물</b></div>
+    <div class="ship"><img src="/img/ship.svg" width="2800" height="380" alt="선미부터 선수까지 그린 배. 선미는 파란 종이 위 흰 선화, 가운데는 사다리가 기대 있는 뼈대, 선수는 받침목 위에 올라 깃발을 단 노란 선체로 완성돼 있어요."><b class="tag" style="left:calc(var(--gut) + 8px);top:19%">도면</b><b class="tag" style="right:calc(var(--gut) + 8px);bottom:7%">실물</b></div>
     <div class="cols">
       <h2 class="big">2026년이에요. 디자인도 코드만큼 쉬워야죠.</h2>
       <div>
@@ -152,7 +159,7 @@
     <p>이 확장 프로그램은 Lofting의 첫 번째 도구예요. 세 가지가 더 나올 예정이에요.</p>
     <div class="chips"><a href="/features/">제품이 디자인과 어디서 어긋났는지 보여 주는 리포트</a><a href="/features/">출시된 그대로를 따라가는 Figma 파일</a><a href="/features/">변수까지</a></div>
   </section>
-  <section class="cta">
+  <section class="cta band blue">
     <img src="/icon.png" alt="" width="72" height="72" loading="lazy">
     <h2>웹 페이지를 편집 가능한 Figma 레이어로 복사해요.</h2>
     <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=ko&amp;utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=ko">Chrome에 추가</a>

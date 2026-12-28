@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-900 0 2800 380" width="2800" height="380">
       <defs>
         <clipPath id="hull"><path d="M120 150 C 300 185, 650 185, 900 120 C 890 190, 860 240, 820 262 L 200 262 C 160 240, 130 200, 120 150 Z"/></clipPath>
-        <clipPath id="paper"><path d="M30 40 L470 28 454 54 L470 80 L454 106 L470 132 L454 158 L470 184 L454 210 L470 236 L454 262 L470 288 L454 314 L470 340 L45 345 Z"/></clipPath>
+        <clipPath id="paper"><path d="M-910 40 L470 28 454 54 L470 80 L454 106 L470 132 L454 158 L470 184 L454 210 L470 236 L454 262 L470 288 L454 314 L470 340 L-910 345 Z"/></clipPath>
         <clipPath id="built"><path d="M650 100 V150 H630 V172 H670 V195 H640 V218 H680 V240 H655 V280 H1000 V100 Z"/></clipPath>
         <clipPath id="open"><path d="M462 0H1000V380H462Z"/></clipPath>
       </defs>
       <g stroke="#14161a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M30 40 L470 28 454 54 L470 80 L454 106 L470 132 L454 158 L470 184 L454 210 L470 236 L454 262 L470 288 L454 314 L470 340 L45 345 Z" fill="#8fb0ff" stroke-width="3"/>
-        <g clip-path="url(#paper)" stroke="#fff" stroke-width="1.5" opacity=".45"><path d="M60 0V380"/><path d="M100 0V380"/><path d="M140 0V380"/><path d="M180 0V380"/><path d="M220 0V380"/><path d="M260 0V380"/><path d="M300 0V380"/><path d="M340 0V380"/><path d="M380 0V380"/><path d="M420 0V380"/><path d="M460 0V380"/><path d="M0 60H480"/><path d="M0 100H480"/><path d="M0 140H480"/><path d="M0 180H480"/><path d="M0 220H480"/><path d="M0 260H480"/><path d="M0 300H480"/><path d="M0 340H480"/></g>
+        <path d="M-910 40 L470 28 454 54 L470 80 L454 106 L470 132 L454 158 L470 184 L454 210 L470 236 L454 262 L470 288 L454 314 L470 340 L-910 345 Z" fill="#8fb0ff" stroke-width="3"/>
+        <g clip-path="url(#paper)" stroke="#fff" stroke-width="1.5" opacity=".45"><path d="M-900 0V380"/><path d="M-860 0V380"/><path d="M-820 0V380"/><path d="M-780 0V380"/><path d="M-740 0V380"/><path d="M-700 0V380"/><path d="M-660 0V380"/><path d="M-620 0V380"/><path d="M-580 0V380"/><path d="M-540 0V380"/><path d="M-500 0V380"/><path d="M-460 0V380"/><path d="M-420 0V380"/><path d="M-380 0V380"/><path d="M-340 0V380"/><path d="M-300 0V380"/><path d="M-260 0V380"/><path d="M-220 0V380"/><path d="M-180 0V380"/><path d="M-140 0V380"/><path d="M-100 0V380"/><path d="M-60 0V380"/><path d="M-20 0V380"/><path d="M20 0V380"/><path d="M60 0V380"/><path d="M100 0V380"/><path d="M140 0V380"/><path d="M180 0V380"/><path d="M220 0V380"/><path d="M260 0V380"/><path d="M300 0V380"/><path d="M340 0V380"/><path d="M380 0V380"/><path d="M420 0V380"/><path d="M460 0V380"/><path d="M-900 60H480"/><path d="M-900 100H480"/><path d="M-900 140H480"/><path d="M-900 180H480"/><path d="M-900 220H480"/><path d="M-900 260H480"/><path d="M-900 300H480"/><path d="M-900 340H480"/></g>
         <g clip-path="url(#paper)" stroke="#fff">
           <path d="M120 150 C 300 185, 650 185, 900 120 C 890 190, 860 240, 820 262 L 200 262 C 160 240, 130 200, 120 150 Z"/>
           <g clip-path="url(#hull)" stroke-width="2" stroke-dasharray="7 6"><path d="M170 100V290"/><path d="M222 100V290"/><path d="M274 100V290"/><path d="M326 100V290"/><path d="M378 100V290"/><path d="M430 100V290"/><path d="M100 226H480"/></g>
@@ -16,7 +16,7 @@
         <g fill="#ffc93c" stroke-width="3"><circle cx="192" cy="161" r="9"/><circle cx="283" cy="169" r="9"/><circle cx="400" cy="173" r="9"/></g>
         <g transform="rotate(-14 120 330)" stroke-width="3"><rect x="72" y="318" width="104" height="14" fill="#ffc93c"/><rect x="60" y="318" width="12" height="14" fill="#ffb3c7"/><path d="M176 318l20 7-20 7z" fill="#fff"/></g>
 
-        <path d="M450 300H965"/>
+        <path d="M450 300H1910"/>
         <g fill="#b4e3a0" stroke-width="3"><rect x="490" y="264" width="34" height="36" rx="3"/><rect x="570" y="264" width="34" height="36" rx="3"/><rect x="660" y="264" width="34" height="36" rx="3"/><rect x="750" y="264" width="34" height="36" rx="3"/><rect x="810" y="264" width="34" height="36" rx="3"/></g>
         <g clip-path="url(#open)">
           <g clip-path="url(#hull)"><path d="M476 100 q-10 90 0 180"/><path d="M500 100 q-10 90 0 180"/><path d="M524 100 q-10 90 0 180"/><path d="M548 100 q-10 90 0 180"/><path d="M572 100 q-10 90 0 180"/><path d="M596 100 q-10 90 0 180"/><path d="M620 100 q-10 90 0 180"/><path d="M644 100 q-10 90 0 180"/><path d="M668 100 q-10 90 0 180"/><path d="M120 180 C 300 215, 650 215, 900 150" stroke-width="2"/><path d="M120 212 C 300 247, 650 247, 900 182" stroke-width="2"/></g>

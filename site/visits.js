@@ -12,7 +12,7 @@
   else send('view');
 
   const LINKS = {
-    chrome: /^https:\/\/chromewebstore\.google\.com\/.*bmjakekghfkgkamicoldfpnbkopfdfli/,
+    chrome: /^https:\/\/chromewebstore\.google\.com\/.*bmjakekghfkgkamicoldfpnbkopfdfli(?!\/reviews)/, // the link to a review isn't an install
     firefox: /^https:\/\/addons\.mozilla\.org\/.*\/addon\/lofting\//,
     npm: /^https:\/\/www\.npmjs\.com\/package\/lofting/,
     github: /^https:\/\/github\.com\/Matthew-odea\//,

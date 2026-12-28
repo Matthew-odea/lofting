@@ -193,24 +193,24 @@
 <header><img src="icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <section class="hero">
-    <img src="icon.png" alt="">
-    <h1>Lofting</h1>
-    <p>Lofting is a free Chrome and Firefox extension that copies a web page into Figma as layers you can edit. Click the button, then paste.</p>
+    <h1>Copy any website into Figma</h1>
+    <p>Lofting is a Chrome and Firefox extension: click its button on a web page, paste into Figma, and you get layers you can edit.</p>
     <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=home">Add to Chrome</a>
     <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=home">Add to Firefox</a>
-    <small>Free, with no account.</small>
     <ul class="proof">
-      <li><b>Free</b>no account, no limit</li>
+      <li><b>Free</b>no account, and <a href="https://github.com/Matthew-odea/lofting">open source</a></li>
       <li><b>No plugin</b>paste straight into Figma</li>
-      <li><a href="https://github.com/Matthew-odea/lofting"><b>MIT</b>licence, with the code on GitHub</a></li>
+      <li><a class="review" lang="en" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli/reviews?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=home"><span class="sr">5 out of 5 stars</span><svg viewBox="0 0 110 20" aria-hidden="true"><path id="star" transform="translate(1)" d="M10 1.5l2.6 5.6 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.8l6-.7z"/><use href="#star" x="22"/><use href="#star" x="44"/><use href="#star" x="66"/><use href="#star" x="88"/></svg><q>So easy to use!</q>Rex Hirst, Chrome Web Store, 16&nbsp;Nov&nbsp;2026</a></li>
     </ul>
+    <div class="sel left" aria-hidden="true"><b>Card</b><img src="img/edge-chart.webp" width="367" height="480" alt="" loading="lazy"><i></i></div>
+    <div class="sel right" aria-hidden="true"><b>Card / primary / gradient</b><img src="img/edge-map.webp" width="465" height="407" alt="" loading="lazy"><i></i><i></i><em>465 × 407</em></div>
   </section>
 
-  <div class="stage">
+  <div class="stage band blue">
     <svg class="arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 40 C 36 6, 80 4, 110 34 M110 34 l-16 -3 M110 34 l-3 -16"/></svg>
   <div class="windows">
-    <figure><figcaption>1. Click the button</figcaption><img src="copied.png" width="1280" height="800" alt="A dashboard page in the browser with the message: Copied. Paste into Figma with Cmd+V."></figure>
-    <figure><figcaption>2. Paste into Figma</figcaption><img src="pasted.png" width="1280" height="800" alt="The same dashboard pasted in Figma, with its layers listed in the layers panel."></figure>
+    <figure><figcaption>1. Click the button</figcaption><img src="img/copied.webp" fetchpriority="high" width="1280" height="800" alt="A dashboard page in the browser with the message: Copied. Paste into Figma with Cmd+V."></figure>
+    <figure><figcaption>2. Paste into Figma</figcaption><img src="img/pasted.webp" width="1280" height="800" alt="The same dashboard pasted in Figma, with its layers listed in the layers panel."></figure>
   </div>
     <b class="toast">Copied. Paste into Figma with Cmd+V.</b>
   </div>
@@ -225,6 +225,7 @@
 
   <p class="more"><a class="button" href="/features/">See them close up <span aria-hidden="true">&rarr;</span></a></p>
 
+  <section class="band yellow watch">
   <h2 id="film">See it work</h2>
   <a class="film" href="https://youtu.be/lYWTSbUcJ-8"><img src="img/film.jpg" width="1280" height="720" loading="lazy" alt="Play the demo film: the extension copying a dashboard and a whole site, and the pastes in Figma"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
   <p class="film-note">It loads from YouTube only when you press play.</p>
@@ -240,6 +241,7 @@
       e.currentTarget.replaceWith(f);
     });
   </script>
+  </section>
 
   <h2 id="compare">How it compares</h2>
   <p class="narrow">Other tools copy web pages into Figma, and Figma makes one itself. If one of them does what you need, use it.</p>
@@ -271,7 +273,7 @@
   </div>
 
   <section class="why" id="why">
-    <div class="ship"><img src="img/ship.svg" width="1000" height="380" alt="A ship drawn from stern to bow. The stern is a white line drawing on blue paper, the middle is bare ribs with a ladder against them, and the bow is a finished yellow hull on its building blocks, flying a flag."><b class="tag" style="left:5.5%;top:15%">The drawing</b><b class="tag" style="right:5%;bottom:7%">The real thing</b></div>
+    <div class="ship"><img src="img/ship.svg" width="2800" height="380" alt="A ship drawn from stern to bow. The stern is a white line drawing on blue paper, the middle is bare ribs with a ladder against them, and the bow is a finished yellow hull on its building blocks, flying a flag."><b class="tag" style="left:calc(var(--gut) + 8px);top:19%">The drawing</b><b class="tag" style="right:calc(var(--gut) + 8px);bottom:7%">The real thing</b></div>
     <div class="cols">
       <h2 class="big">It's 2026. Design should be as easy as code.</h2>
       <div>
@@ -335,7 +337,7 @@
     <p>This extension is the first thing from Lofting. Three more are on the way.</p>
     <div class="chips"><a href="/features/">A report of where your product has drifted</a><a href="/features/">A Figma file that mirrors what shipped</a><a href="/features/">Your variables too</a></div>
   </section>
-  <section class="cta">
+  <section class="cta band blue">
     <img src="icon.png" alt="" width="72" height="72" loading="lazy">
     <h2>Copy a web page into Figma as layers you can edit.</h2>
     <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=home">Add to Chrome</a>

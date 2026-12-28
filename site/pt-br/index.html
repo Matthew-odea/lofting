@@ -32,19 +32,24 @@
 <header><img src="/icon.png" alt=""><a href="/pt-br/">Lofting</a><nav><a href="/features/">Recursos</a><a href="#compare">Comparação</a><a href="/privacy/">Privacidade</a></nav></header>
 <main>
   <section class="hero">
-    <img src="/icon.png" alt="">
-    <h1>Lofting</h1>
-    <p>O Lofting é uma extensão gratuita para Chrome e Firefox que copia uma página da web para o Figma como camadas editáveis. Clique no botão e cole no Figma.</p>
+    <h1>Copie qualquer site para o Figma</h1>
+    <p>O Lofting é uma extensão para Chrome e Firefox: clique no botão, cole no Figma e a página chega como camadas que você pode editar.</p>
     <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=pt-BR&amp;utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=pt-br">Adicionar ao Chrome</a>
     <a class="button" href="https://addons.mozilla.org/pt-BR/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=pt-br">Adicionar ao Firefox</a>
-    <small>Grátis e sem criar conta.</small>
+    <ul class="proof">
+      <li><b>Grátis</b>sem conta e com <a href="https://github.com/Matthew-odea/lofting">código aberto</a></li>
+      <li><b>Sem plugin</b>cole direto no Figma</li>
+      <li><a class="review" lang="en" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli/reviews?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=pt-br"><span class="sr">5 out of 5 stars</span><svg viewBox="0 0 110 20" aria-hidden="true"><path id="star" transform="translate(1)" d="M10 1.5l2.6 5.6 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.8l6-.7z"/><use href="#star" x="22"/><use href="#star" x="44"/><use href="#star" x="66"/><use href="#star" x="88"/></svg><q>So easy to use!</q>Rex Hirst, Chrome Web Store, 16&nbsp;Nov&nbsp;2026</a></li>
+    </ul>
+    <div class="sel left" aria-hidden="true"><b>Card</b><img src="/img/edge-chart.webp" width="367" height="480" alt="" loading="lazy"><i></i></div>
+    <div class="sel right" aria-hidden="true"><b>Card / primary / gradient</b><img src="/img/edge-map.webp" width="465" height="407" alt="" loading="lazy"><i></i><i></i><em>465 × 407</em></div>
   </section>
 
-  <div class="stage">
+  <div class="stage band blue">
     <svg class="arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 40 C 36 6, 80 4, 110 34 M110 34 l-16 -3 M110 34 l-3 -16"/></svg>
   <div class="windows">
-    <figure><figcaption>1. Clique no botão</figcaption><img src="/copied.png" width="1280" height="800" alt="Um dashboard aberto no navegador com a mensagem do Lofting, em inglês: Copied. Paste into Figma with Cmd+V. (Copiado. Cole no Figma com Cmd+V.)"></figure>
-    <figure><figcaption>2. Cole no Figma</figcaption><img src="/pasted.png" width="1280" height="800" alt="O mesmo dashboard colado no Figma, com as camadas listadas no painel de camadas."></figure>
+    <figure><figcaption>1. Clique no botão</figcaption><img src="/img/copied.webp" fetchpriority="high" width="1280" height="800" alt="Um dashboard aberto no navegador com a mensagem do Lofting, em inglês: Copied. Paste into Figma with Cmd+V. (Copiado. Cole no Figma com Cmd+V.)"></figure>
+    <figure><figcaption>2. Cole no Figma</figcaption><img src="/img/pasted.webp" width="1280" height="800" alt="O mesmo dashboard colado no Figma, com as camadas listadas no painel de camadas."></figure>
   </div>
     <b class="toast">Copied. Paste into Figma with Cmd+V.</b>
   </div>
@@ -59,6 +64,7 @@
 
   <p class="more"><a class="button" href="/features/">Ver de perto (em inglês) <span aria-hidden="true">&rarr;</span></a></p>
 
+  <section class="band yellow watch">
   <h2 id="film">Veja funcionando</h2>
   <a class="film" href="https://youtu.be/lYWTSbUcJ-8"><img src="/img/film.jpg" width="1280" height="720" loading="lazy" alt="Assistir ao vídeo de demonstração: a extensão copiando um dashboard e um site inteiro, e o resultado colado no Figma"><b aria-hidden="true">&#9654;&#xFE0E;</b></a>
   <p class="film-note">O vídeo só carrega do YouTube quando você clica para assistir.</p>
@@ -74,6 +80,7 @@
       e.currentTarget.replaceWith(f);
     });
   </script>
+  </section>
 
   <h2 id="compare">Comparando com as outras</h2>
   <p class="narrow">Existem outras ferramentas que copiam páginas da web para o Figma, e o próprio Figma tem uma. Se alguma delas resolve o seu caso, use.</p>
@@ -105,7 +112,7 @@
   </div>
 
   <section class="why" id="why">
-    <div class="ship"><img src="/img/ship.svg" width="1000" height="380" alt="Um navio desenhado da popa à proa. A popa é um desenho de linhas brancas em papel azul, o meio é só o cavername com uma escada encostada, e a proa é um casco amarelo pronto, sobre os picadeiros, com uma bandeira."><b class="tag" style="left:5.5%;top:15%">O desenho</b><b class="tag" style="right:5%;bottom:7%">O navio de verdade</b></div>
+    <div class="ship"><img src="/img/ship.svg" width="2800" height="380" alt="Um navio desenhado da popa à proa. A popa é um desenho de linhas brancas em papel azul, o meio é só o cavername com uma escada encostada, e a proa é um casco amarelo pronto, sobre os picadeiros, com uma bandeira."><b class="tag" style="left:calc(var(--gut) + 8px);top:19%">O desenho</b><b class="tag" style="right:calc(var(--gut) + 8px);bottom:7%">O navio de verdade</b></div>
     <div class="cols">
       <h2 class="big">Estamos em 2026. Design devia ser tão fácil quanto código.</h2>
       <div>
@@ -152,7 +159,7 @@
     <p>Esta extensão é a primeira coisa do Lofting. Mais três estão a caminho.</p>
     <div class="chips"><a href="/features/">Um relatório de onde o seu produto se afastou do design</a><a href="/features/">Um arquivo do Figma igual ao que foi publicado</a><a href="/features/">Suas variáveis também</a></div>
   </section>
-  <section class="cta">
+  <section class="cta band blue">
     <img src="/icon.png" alt="" width="72" height="72" loading="lazy">
     <h2>Copie uma página da web para o Figma como camadas editáveis.</h2>
     <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?hl=pt-BR&amp;utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=pt-br">Adicionar ao Chrome</a>
