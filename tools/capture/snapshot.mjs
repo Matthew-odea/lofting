@@ -945,6 +945,11 @@ export async function snapshot(title = document.title, given = {}, library = nul
   };
 
   try {
+    // A page that writes a heading's HTML into its outline as text (Rspress's "On this page") wrote prepare()'s ::before
+    // copies in too, as markup, when they went in. Take that out of the text before it's read.
+    for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode(); ) {
+      if (w.currentNode.data.includes('<figma-pseudo')) w.currentNode.data = w.currentNode.data.replace(/<figma-pseudo\b[^>]*>[\s\S]*?<\/figma-pseudo>/g, '');
+    }
     const root = element(document.documentElement);
     // A box inside one set above to keep its lines says its own white-space, should Figma pass it down: its text,
     // not broken, still wraps.
