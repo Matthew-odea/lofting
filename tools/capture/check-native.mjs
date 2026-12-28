@@ -193,6 +193,9 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <icon-host></icon-host><scroll-host></scroll-host>
   <p style="font:medium serif"><code id="mono">bare monospace</code></p>
   <table style="border-collapse:collapse"><tr><td id="maxcell" style="max-width:50px;white-space:nowrap">a cell wider than its max-width</td></tr></table>
+  <p id="standinwrap" style="width:300px;font:22px system-ui"><a href="#">Buttons</a> help people initiate actions, from
+  sending an email, to sharing a document, to
+  liking a post.</p>
   <h2 id="centregap" style="width:600px;text-align:center;font:700 28px Arial">PharmLand is <mark style="background:rgb(220, 235, 255);padding:0 4px">not</mark> just for pharmacists</h2>
   <p id="wrapcode" style="width:260px;font:16px/24px Arial">You can set <code style="background:rgb(238, 238, 238);padding:0 4px;font:14px monospace">one two three four five</code> of it.</p>
   <h3 id="standin2" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:100px;margin:0">Build <b>fast</b></h3>
@@ -555,6 +558,9 @@ function checkSnapshot(html) {
   if (byId('maxcell')?.styles.maxWidth) fail(`a table cell keeps its max-width, which browsers ignore and Figma doesn't, so it stops short of its column (Element Plus's tables)`);
   const gapTexts = []; const texts = (n) => (n.nodeType === 3 ? gapTexts.push(n.text) : (n.childNodes ?? []).forEach(texts)); texts(byId('centregap') ?? {});
   if (!/\u00a0$/.test(gapTexts[0] ?? '') || !/^\u00a0/.test(gapTexts[2] ?? '')) fail(`centred text loses the spaces round a highlighted word, which Figma trims (Mantine's "PharmLand is not just"): ${JSON.stringify(gapTexts)}`);
+  const sw = byId('standinwrap')?.childNodes ?? [];
+  const doubled = sw.filter((c, i) => c.tag === 'BR' && i && /\n$/.test(textOf(sw[i - 1])));
+  if (!sw.length || doubled.length) fail(`a line in a stand-in font ends with a newline and a line break too, so Figma double spaces it (Material Web's banner): ${JSON.stringify(sw.map((c) => c.tag ?? c.text))}`);
   const wrapcode = byId('wrapcode');
   const codes = (wrapcode?.childNodes ?? []).flatMap((c) => (c.tag === 'CODE' ? [c] : (c.childNodes ?? []).filter((k) => k.tag === 'CODE')));
   if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);

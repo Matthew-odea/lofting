@@ -728,9 +728,12 @@ export async function snapshot(title = document.title, given = {}, library = nul
       // which made the piece continuing its second line look like a new one.
       const starts = [];
       let last = null;
+      // A piece in a stand-in font already ends its line with a newline (text(), above): a line break after it as well
+      // made two, and Material Web's and CoreUI's banners came out double spaced, their last line over the next block.
+      const tail = (n) => (n?.nodeType === 3 ? n.text : n?.childNodes?.length ? tail(n.childNodes.at(-1)) : '');
       for (const [i, c] of node.childNodes.entries()) {
         if (!c.lines) continue;
-        if (last !== null && c.lines[0] > last + 2 && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR') starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
+        if (last !== null && c.lines[0] > last + 2 && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR' && !tail(node.childNodes[i - 1]).endsWith('\n')) starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
         last = last === null ? c.lines[1] : Math.max(last, c.lines[1]);
       }
       // A line drops the space it starts with, which a no-break space (above) wouldn't, so take it off.
