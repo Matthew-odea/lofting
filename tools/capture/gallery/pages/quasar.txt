@@ -1,0 +1,7 @@
+Two pages of the docs of Quasar, the Vue.js framework, copied from quasar.dev in its dark theme into Figma with Lofting, a free browser extension. Both have the two-row header, with the Quasar logo, search and a version menu, and the sidebar of sections with small blue icons. The components index has a search box, a row of blue filter chips (Buttons, Inputs, Loading, Media and more) and a grid of dark tiles, one per component, each with its group in small capitals, its name in Montserrat and a line on what it is for. The Button page opens with links to related components and the QBtn API panel, its props listed in orange tags, then runs through standard, custom-colour, icon, round, square and custom-content buttons, design, alignment, sizes, padding, progress and ripple, each example in a card with its code buttons. The body text is Roboto. Photos in Quasar's examples are grey boxes.
+
+Quasar is MIT licensed (https://github.com/quasarframework/quasar). This file isn't affiliated with Quasar.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
