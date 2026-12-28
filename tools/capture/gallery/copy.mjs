@@ -29,7 +29,8 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
   // other companies' products, and Read the Docs' version menu, which floats over the page.
   hide = [...hide, '#carbonads', '[id^="carbonads"]', '.VPCarbonAds', '[data-ea-publisher]', '[data-ea-type]', '#ethical-ad-placement', '.ethical-fixedfooter', '.ethical-sidebar', 'readthedocs-flyout', 'ins.adsbygoogle', '.fc-consent-root', 'iframe[id^="google_ads"]', 'iframe[src*="googlesyndication"]'];
   if (hide.length) addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: `${hide.join(',')}{display:none!important}` })));
-  const STOCK = /unsplash\.com|picsum\.photos|pexels\.com|pravatar\.cc|randomuser\.me|gravatar\.com|avatars\.githubusercontent\.com|github\.com\/[^/]+\.png/i;
+  // Unsplash by name too: Hugo themes keep its photos on their own site, named after it (Congo's thumbnails).
+  const STOCK = /unsplash|picsum\.photos|pexels\.com|pravatar\.cc|randomuser\.me|gravatar\.com|avatars\.githubusercontent\.com|github\.com\/[^/]+\.png/i;
   // Pictures a demo names as people's (avatars, users, team): photos as a rule. Drawings come as SVG, and stay.
   const PEOPLE = /\/(avatars?|users?|people|profiles?|team|faces?|authors?)\/[^?#]*\.(jpe?g|png|webp|avif)/i;
   const chosen = photos.join(',');
