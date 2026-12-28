@@ -119,7 +119,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>html, body { height: 100% }</style>
 <body style="margin:0;font:16px Inter, sans-serif">
-<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"></aside>
+<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside>
 <header style="height:60px"><div style="position:relative"><div style="position:absolute;top:30px;left:20px;z-index:50;width:200px;height:80px;background:#fff">Raised menu</div></div></header>
 <main style="background:#eee;padding:20px">
   <div style="position:sticky;top:0;z-index:30;background:#fafafa">Top bar</div>
@@ -238,6 +238,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="bgwrap" style="position:relative;height:20px"><div id="pagebg" style="position:absolute;left:0;top:0;width:50px;height:20px;z-index:0;background:rgb(9, 9, 9)"></div><div><span style="position:relative">Over the background</span></div></div>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
   <span id="bgmask" style="display:inline-block;width:30px;height:18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3Cmask id='m'%3E%3Crect width='30' height='18' fill='%23fff'/%3E%3C/mask%3E%3Crect mask='url(%23m)' width='30' height='18' fill='red'/%3E%3C/svg%3E&quot;)"></span>
+  <div style="background:#fff;position:relative"><div style="position:relative;z-index:0;overflow:hidden;width:40px;height:20px"><div style="height:20px"></div><img id="negimg" alt="" style="position:absolute;z-index:-1;inset:0;width:40px;height:20px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='2'%3E%3Crect width='4' height='2' fill='green'/%3E%3C/svg%3E"></div></div>
+  <div id="pickone" style="width:70px;height:20px;padding:0;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0h16L8 12z'/%3E%3C/svg%3E&quot;) no-repeat calc(100% - 12px) 50% / 16px 12px"></div>
   <span id="caret" style="display:inline-block;width:0;height:0;border-top:6px solid rgb(10, 20, 30);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0"></span>
   <div id="inverted" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;) 50% / 32px 32px;filter:invert(1)"></div>
   <div id="invertedimg" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;);filter:invert(1)"></div>
@@ -544,6 +546,8 @@ function checkSnapshot(html) {
   if (!byId('missing') || doc.assets[byId('missing').attributes.currentSrc]) fail('a missing picture (a 404) went in as its error page, not left out');
   const drawing = doc.assets[byId('parallax')?.attributes.currentSrc]?.blob?.type;
   if (!Object.entries(doc.assets).some(([u, a]) => u.includes('url(%23m)') && u.includes('%3C/svg%3E') && a.blob?.type === 'image/png')) fail(`a background SVG with url(#mask) inside its address went in cut short at that bracket (VitePress's feature icon): ${Object.keys(doc.assets).filter((u) => u.includes('mask')).map((u) => u.slice(-60))}`);
+  const negParent = all.find(([n]) => n.childNodes?.some((c) => c.attributes?.id === 'negimg'))?.[0];
+  if (!negParent || negParent.childNodes.findIndex((c) => c.nodeType === 1) !== negParent.childNodes.indexOf(byId('negimg')) || byId('negimg').styles.zIndex) fail(`a picture with z-index -1 in a box with z-index 0 isn't first in that box without its z-index, so Figma painted it under the page (Vuetify's pictures): ${JSON.stringify(byId('negimg')?.styles.zIndex)}`);
   const caret = byId('caret')?.childNodes?.find((n) => n.tag === 'SVG')?.content ?? '';
   if (!/<polygon[^>]*points="0,0 12,0 6,6 6,6"[^>]*fill="rgb\(10, 20, 30\)"/.test(caret)) fail(`a caret drawn with CSS borders isn't drawn as a triangle, which Figma left out (Bootstrap's dropdown caret): ${caret.slice(0, 200)}`);
   const bgOf = (n) => n?.styles?.backgroundImage?.match(/url\("((?:[^"\\]|\\.)*)"\)/)?.[1];
@@ -583,6 +587,8 @@ function checkSnapshot(html) {
   if (!(doc.documentRect.height > doc.viewportRect.height)) fail(`the page fits the window (${doc.documentRect.height}px), so the body and sidebar cases test nothing`);
   if (Math.round(body.rect.y + body.rect.height) !== doc.documentRect.height) fail(`a body of height: 100% is ${body.rect.height}px, cut off at the window's height, so Figma hides the page below it (Ant Design Pro, Tabler)`);
   if (Math.round(byId('side')?.rect.height) !== doc.documentRect.height) fail(`a sidebar of height: 100vh stops at ${byId('side')?.rect.height}px, not the page's foot (AdminLTE)`);
+  if (Math.round(byId('sidefill')?.rect.height) !== doc.documentRect.height) fail(`a box of height 100% in a sidebar of height: 100vh stops at ${byId('sidefill')?.rect.height}px, not the page's foot (SB Admin)`);
+  if (byId('pickone')?.styles.backgroundPositionX !== '42px') fail(`a background placed with calc(100% - 12px), which Figma reads as 0, isn't in pixels (Bootstrap's select arrow): ${byId('pickone')?.styles.backgroundPositionX}`);
   const zero = all.find(([n]) => n.attributes?.id === 'zero');
   if (!zero || zero[0].styles.zIndex || zero[1].at(-1).tag === 'HTML' || zero[1].at(-1).tag === 'BODY') fail('a z-index 0 background was lifted, or kept its z-index, so Figma paints it over the content after it (Ant Design Pro)');
   const nodash = all.find(([n]) => n.content?.includes('id="nodash"'))?.[0]?.content ?? '';

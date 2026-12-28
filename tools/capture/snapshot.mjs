@@ -853,8 +853,27 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // way down. A screenshot of the whole page lays it out at the page's height, so stretch it to the page's foot.
     // Not a picture: Dawn's banner photos, fixed to the window for a parallax, were stretched and so zoomed in.
     if (/fixed|sticky/.test(cs.position) && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && Math.abs(box.bottom - innerHeight) < 2) {
+      const was = node.rect.height;
       node.rect.height = page.height - box.top;
       Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
+      // And what fills it: SB Admin's dark sidebar is a box of height 100% inside the pinned one, and still stopped.
+      const fill = (n) => {
+        for (const c of n.childNodes) {
+          if (c.nodeType !== 1 || Math.abs(c.rect.y - node.rect.y) > 1 || Math.abs(c.rect.height - was) > 1) continue;
+          c.rect.height = node.rect.height;
+          Object.assign(c.styles, { height: `${c.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
+          fill(c);
+        }
+      };
+      fill(node);
+    }
+    // Figma's import reads no calc() in a background's place, and put Bootstrap's select arrow (calc(100% - 12px)) at
+    // the left. Worked out in pixels, for one picture of a size in pixels in the padding box.
+    const size = cs.backgroundSize.split(' ');
+    for (const [axis, i, box] of [['X', 0, el.clientWidth], ['Y', 1, el.clientHeight]]) {
+      const [, pc, sign, px] = /^calc\(([\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(styles[`backgroundPosition${axis}`] ?? '') ?? [];
+      const picture = parseFloat(size[i]);
+      if (pc && box && /px$/.test(size[i] ?? '') && cs.backgroundOrigin === 'padding-box' && !cs.backgroundImage.includes('),')) styles[`backgroundPosition${axis}`] = `${((box - picture) * pc) / 100 + (sign === '-' ? -px : +px)}px`;
     }
     // A box that runs past the window's bottom (a page-length background, the body) stops at it, as Figma would grow
     // the frame to it: Wikipedia's article came out 43,080px tall.
@@ -920,6 +939,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const taken = [];
     if (byZ(ctx.childNodes).filter(inFlow).some((c, i) => c !== flow[i])) ctx.childNodes = ctx.childNodes.map((c) => (zOf(c) && inFlow(c) ? (taken.push(c), unflow(c, ctx)) : c));
     ctx.childNodes = byZ([...ctx.childNodes, ...taken, ...lifted]);
+    // In that order now, a negative z-index says nothing more, and Figma painted it under the page's backgrounds when
+    // the context's own z-index 0 was dropped (above): Vuetify's pictures (z-index -1) were missing.
+    for (const c of ctx.childNodes) if (zOf(c) < 0) delete c.styles.zIndex;
   };
 
   try {

@@ -1214,6 +1214,9 @@
   "title": "Vuetify docs",
   "licence": "MIT",
   "licenceUrl": "https://github.com/vuetifyjs/vuetify/blob/master/LICENSE.md",
+  "hide": [
+   "a.vo-promotions-card-vuetify"
+  ],
   "pages": [
    {
     "slug": "home",
