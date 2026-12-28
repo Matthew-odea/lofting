@@ -2,6 +2,8 @@
 // row a day, since most of them show only today's or the last fortnight's. /stats (stats.mjs) shows them.
 // A collector is async (env) => [{ day, source, name, value }], listed in collectors below. One that fails is kept as a row
 // with source 'failed' and the name '<collector>: <what went wrong>', and doesn't stop the others.
+import { bing } from './bing.mjs';
+import { google } from './google.mjs';
 
 export const daysBefore = (day, n) => new Date(Date.parse(day) - n * 864e5).toISOString().slice(0, 10);
 export const todayIs = () => new Date().toISOString().slice(0, 10);
@@ -85,9 +87,8 @@ export const collectors = [
   { name: 'chrome', run: chrome },
   { name: 'github', run: github },
   { name: 'cloudflare', run: cloudflare, needs: ['CF_ANALYTICS_TOKEN', 'CF_ACCOUNT_ID'] },
-  // Google Search Console and Bing go here, from google.mjs and bing.mjs:
-  // { name: 'google', run: google, needs: ['GOOGLE_SERVICE_ACCOUNT'] },
-  // { name: 'bing', run: bing, needs: ['BING_API_KEY'] },
+  { name: 'google', run: google, needs: ['GOOGLE_SERVICE_ACCOUNT'] },
+  { name: 'bing', run: bing, needs: ['BING_API_KEY'] },
 ];
 
 // One statement however many rows, as the free plan allows 50 a run.
