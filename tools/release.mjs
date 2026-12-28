@@ -119,7 +119,14 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
   const push = {
     name: `Push main and the tag ${tag} to GitHub${waiting ? ` (${waiting} other commits aren't there yet and go too)` : ''}`,
     done: () => tagged() && tagOnGitHub() && git('log', '--oneline', 'origin/main..HEAD', '--', ...paths, converter, ...vscode) === '',
-    run: () => run('git', ['push', '--atomic', 'origin', 'main', `refs/tags/${tag}`]),
+    run: () => {
+      const go = () => run('git', ['push', '--atomic', 'origin', 'main', `refs/tags/${tag}`]);
+      try { go(); } catch { // someone else pushed main meanwhile, perhaps with these commits: take theirs in and look again
+        git('fetch', 'origin');
+        git('merge', '--no-edit', 'origin/main');
+        if (!push.done()) go();
+      }
+    },
   };
 
   const list = [{
