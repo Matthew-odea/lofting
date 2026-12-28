@@ -1,0 +1,9 @@
+{
+ "card": "Base Web's docs: the home page, then Button, Input and Table, where each component sits above a form of its props. Uber's own fonts aren't free, so the text is in Inter and Roboto Mono.",
+ "figures": [
+  {
+   "page": "button",
+   "y": 0
+  }
+ ]
+}

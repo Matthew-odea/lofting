@@ -1,0 +1,7 @@
+Base Web's documentation, copied from baseweb.design into Figma with Lofting, a free browser extension: the home page and the Button, Input and Table (semantic) pages. Base Web is Uber's React component library. The Button and Input pages open with a playground: the component at the top, then a form of its props (kind, size, shape, disabled and the rest) as text fields, radio buttons, checkboxes and menus, then the code. The long sidebar lists every component, grouped as inputs, navigation, content, surfaces and so on. The site sets its text in Uber Move, which isn't a free font, so the file uses Inter and Roboto Mono in its place.
+
+Base Web is MIT licensed (https://github.com/uber/baseweb). This file isn't affiliated with Uber.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
