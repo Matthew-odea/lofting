@@ -1,0 +1,7 @@
+Lotus Docs, a documentation theme for the Hugo site builder, copied from lotusdocs.dev into Figma with Lofting, a free browser extension. There are two pages. The home page has a pale blue gradient hero, with the title, two buttons and a screenshot of the theme in dark mode running off the right edge. Under it are nine features, each with a small blue icon, then tabs for dark mode, custom fonts and accent colour above a slider that splits a docs page into its dark and light versions. The docs index is a grid of ten cards, one per section, beside the sidebar. The icons are Google's Material Symbols, drawn as vectors, and the text is Inter.
+
+Lotus Docs is MIT licensed (https://github.com/colinwilson/lotusdocs). This file isn't affiliated with Lotus Docs or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
