@@ -12,3 +12,8 @@ check.mjs
 llms-full.mjs
 indexnow.mjs
 faq.mjs
+finish.mjs
+events.mjs
+events.test.mjs
+deploy.sh
+worker.test.mjs
