@@ -1,0 +1,7 @@
+Vuetify's documentation, copied from vuetifyjs.com into Figma with Lofting, a free browser extension: the home page and the Buttons, Cards and Data tables pages. Vuetify is a Vue component library built on Material Design. Every example is shown working above its code, so the file has each button variant and size, cards of many kinds, and sortable, grouped and paginated tables; Buttons and Data tables are single frames of 17,000 to 19,000 pixels. The soft blue behind the home page's hero is drawn into a picture with its blur. The demos' photos of places, products and people, and the sponsors' logos, are grey boxes the same size, as they aren't Vuetify's to give away.
+
+Vuetify is MIT licensed (https://github.com/vuetifyjs/vuetify). This file isn't affiliated with Vuetify.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
