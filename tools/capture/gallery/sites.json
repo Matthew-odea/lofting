@@ -2440,6 +2440,9 @@
   "hide": [
    "iframe.embed-video",
    "iframe[src*=\"giscus\"]"
+  ],
+  "photos": [
+   "img[src*=\"devices-mockup\"]"
   ]
  },
  {
@@ -2538,7 +2541,8 @@
     "name": "Sketchy",
     "url": "https://bootswatch.com/sketchy/"
    }
-  ]
+  ],
+  "file": "D1UR3VY1wIB36zNZTDjZgf"
  },
  {
   "slug": "bulma",
