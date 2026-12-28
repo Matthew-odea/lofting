@@ -1967,11 +1967,6 @@
   "repo": "https://github.com/fuma-nama/fumadocs",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://fumadocs.dev/"
-   },
-   {
     "slug": "docs",
     "name": "Docs",
     "url": "https://fumadocs.dev/docs"
@@ -1980,13 +1975,21 @@
     "slug": "ui",
     "name": "UI",
     "url": "https://fumadocs.dev/docs/ui"
+   },
+   {
+    "slug": "markdown",
+    "name": "Markdown",
+    "url": "https://www.fumadocs.dev/docs/next/markdown"
    }
   ],
   "imagesNote": "Scanned page source: avatar, sponsor.",
   "doubt": "Home page mentions sponsors and avatars; check for logos or people.",
   "batch": 5,
   "kind": "docs",
-  "file": "sb37CdMzdSAR2wmKoUbZrl"
+  "file": "sb37CdMzdSAR2wmKoUbZrl",
+  "hide": [
+   "#nd-toc div:has(> a[href$=\"/sponsors\"])"
+  ]
  },
  {
   "slug": "hyperui",
@@ -2050,7 +2053,8 @@
   "imagesNote": "Scanned page source: avatar, sponsor.",
   "doubt": "Home page has sponsor logos (real brands); copy component pages instead, or check.",
   "batch": 5,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "UvKbtu002M7GJAllu6pbCU"
  },
  {
   "slug": "evergreen",
