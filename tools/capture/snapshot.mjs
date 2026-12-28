@@ -602,6 +602,17 @@ export async function snapshot(title = document.title, given = {}, library = nul
     }
     flush();
     if (node.childNodes.some((c) => c.broken)) styles.whiteSpace = 'pre'; // its lines broken above, and none more
+    // A row spread with space-between whose other boxes draw nothing, so were left out: Figma put the one left at the
+    // start (Arco's card switches sat at the left of their cards). Place it where the browser did.
+    const flow = node.childNodes.filter((c) => !/absolute|fixed/.test(c.styles?.position ?? ''));
+    if (/flex/.test(cs.display) && !/reverse/.test(cs.flexDirection) && /^space-/.test(cs.justifyContent) && flow.length === 1) {
+      const row = !/column/.test(cs.flexDirection);
+      const [at, size, from, to] = row ? ['x', 'width', 'Left', 'Right'] : ['y', 'height', 'Top', 'Bottom'];
+      const start = node.rect[at] + parseFloat(cs[`padding${from}`]) + parseFloat(cs[`border${from}Width`]);
+      const end = node.rect[at] + node.rect[size] - parseFloat(cs[`padding${to}`]) - parseFloat(cs[`border${to}Width`]);
+      const [before, after] = [flow[0].rect[at] - start, end - flow[0].rect[at] - flow[0].rect[size]];
+      styles.justifyContent = Math.abs(before - after) < 2 ? 'center' : after < before ? 'flex-end' : 'flex-start';
+    }
     if (!node.childNodes.length && !shows(box) && el !== document.documentElement) return null;
     // A run of text over several lines is one piece, so split it into a piece a line, where the browser broke it.
     function perLine(c) {
