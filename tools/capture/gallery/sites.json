@@ -954,7 +954,8 @@
   "repo": "https://github.com/pradyunsg/furo",
   "batch": 3,
   "kind": "docs",
-  "file": "s738qvMz42yOcMRj1wCTM8"
+  "file": "s738qvMz42yOcMRj1wCTM8",
+  "community": "1719477900750082125"
  },
  {
   "slug": "pydata-sphinx-theme",
