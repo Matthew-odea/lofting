@@ -1,0 +1,7 @@
+React Bootstrap's own documentation, copied from react-bootstrap.netlify.app into Figma with Lofting, a free browser extension, in the site's dark theme: the home page and the Buttons, Forms and Tables pages. Every example is shown working, under a Result label, above the code that makes it, so the file has each button variant, size and state, the form controls, and striped and bordered tables. Buttons and Tables are single frames over 14,000 pixels tall. The sidebar, with its arrows and the open Components section, and the outline on the right are their own layers.
+
+React Bootstrap is MIT licensed (https://github.com/react-bootstrap/react-bootstrap). This file isn't affiliated with React Bootstrap or Bootstrap.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

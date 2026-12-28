@@ -1,0 +1,9 @@
+{
+ "card": "React Bootstrap's own docs in their dark theme: the home page, then Buttons, Forms and Tables, each example shown working above its code. Buttons and Tables are single frames over 14,000 pixels tall.",
+ "figures": [
+  {
+   "page": "buttons",
+   "y": 0
+  }
+ ]
+}
