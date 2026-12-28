@@ -61,7 +61,7 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 ## Suggested, not decided
 
 - **Direction: keep a team's Figma and its live product the same** (28 Dec, answering Matt's question about Anima). Plain copying is turning into a built-in: Figma's own code to canvas is on every plan, but "as flat layers, without a connection to your libraries" (https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/). In order: publish the plugin that swaps in the reader's components; update an earlier copy in place and show what changed; then the drift report across a whole product, the likeliest thing to charge for. Not an app builder like Anima (from $20 a seat, against Lovable, v0 and Bolt), nor another DESIGN.md extractor (over a dozen exist). Untested: nobody has asked us for drift reports, so first a page for teams on lofting.dev with a real example, and five teams asked.
-- **Measuring** (28 Dec): most of it was built that day (`CLAUDE.md`, `site/`). Left: the extension saying whether a copy is a reader's first, which `/count` already takes.
+- **Measuring** (28 Dec): most of it was built that day (`site/CLAUDE.md`). Left: the extension saying whether a copy is a reader's first, which `/count` already takes.
 - **More search pages** (25 Dec): whole site to Figma, logged-in page to Figma, UI audit in Figma; comparisons with Figma's code-to-canvas capture, Wireframeit and Weblify.
 - **A 9:16 cut of the launch film** (28 Nov), if Shorts or Reels are wanted.
 

@@ -63,7 +63,7 @@ Where things are:
 - `tools/capture/page.mjs` is the converter that runs in the page. The extension, the command line and the scripts all share it.
 - `tools/capture/extension/` is the Chrome and Firefox extension, and `tools/capture/cli/` is the npm package.
 - `site/` is https://lofting.dev.
-- `CLAUDE.md` is the detailed map of the repo, `plan.md` is what's being worked on next, and `notes/` is what's done.
+- Each script says what it does and how to run it at its top. `CLAUDE.md` has the rules for working here, `plan.md` is what's being worked on next, and `notes/` is what's done.
 
 ## Licence
 

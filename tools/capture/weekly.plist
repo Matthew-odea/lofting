@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Runs weekly.command in iTerm every Monday at 9:30. Install it once:
+<!-- Runs weekly.command in iTerm every Monday at 9:30. Not installed as of 28 Dec 2026. Install it once:
        sed "s|DIR|$PWD|" weekly.plist > ~/Library/LaunchAgents/local.design-workspace.weekly.plist
        launchctl load ~/Library/LaunchAgents/local.design-workspace.weekly.plist
      from tools/capture. iTerm, because it already has the permissions the paste needs. -->
