@@ -891,6 +891,16 @@
   "title": "VitePress docs",
   "licence": "MIT",
   "licenceUrl": "https://github.com/vuejs/vitepress/blob/main/LICENSE",
+  "owner": "VitePress contributors",
+  "repo": "https://github.com/vuejs/vitepress",
+  "batch": 3,
+  "kind": "docs",
+  "file": "kS3Etr49qyjwhrXY1KRTU1",
+  "hide": [
+   "#VPCarbonAds",
+   ".VPCarbonAds",
+   "#carbonads"
+  ],
   "pages": [
    {
     "slug": "home",
@@ -912,12 +922,7 @@
     "name": "Default theme config",
     "url": "https://vitepress.dev/reference/default-theme-config"
    }
-  ],
-  "owner": "VitePress contributors",
-  "repo": "https://github.com/vuejs/vitepress",
-  "batch": 3,
-  "kind": "docs",
-  "file": "kS3Etr49qyjwhrXY1KRTU1"
+  ]
  },
  {
   "slug": "furo",

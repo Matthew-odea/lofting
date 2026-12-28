@@ -451,6 +451,12 @@ export async function snapshot(title = document.title, given = {}, library = nul
       up = outer;
     }
   };
+  const OPPOSITE = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  const unprefix = (v) => v
+    .replace(/-webkit-(repeating-)?linear-gradient\(\s*(-?[\d.]+)deg/g, (m, rep, a) => `${rep ?? ''}linear-gradient(${90 - a}deg`)
+    .replace(/-webkit-(repeating-)?linear-gradient\(\s*((?:top|bottom|left|right)(?:\s+(?:top|bottom|left|right))?)\s*,/g, (m, rep, sides) => `${rep ?? ''}linear-gradient(to ${sides.split(/\s+/).map((d) => OPPOSITE[d]).join(' ')},`)
+    .replace(/-webkit-((?:repeating-)?radial-gradient)\(\s*((?:center|top|bottom|left|right)(?:\s+(?:center|top|bottom|left|right))?)\s*,/g, '$1(at $2,')
+    .replace(/-webkit-((?:repeating-)?(?:linear|radial)-gradient)\(/g, '$1(');
   const build = (el) => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || el.dataset?.captureCover !== undefined) return null; // the extension's picture over the window
@@ -466,6 +472,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
       // A size is the box's own, never the plain <div>'s; an inline box has none (Figma's never gives one).
       if (p === 'width' || p === 'height' ? v !== 'auto' : v !== def[p]) styles[camel(p)] = v;
     }
+    // Figma's import reads no -webkit- gradient (VitePress's gradient "VitePress" heading was missing), so the standard
+    // one: the old syntax's angle runs anticlockwise from the right, and a side is where it starts, not where it goes.
+    if (styles.backgroundImage?.includes('-webkit-')) styles.backgroundImage = unprefix(styles.backgroundImage);
     // A flex or grid item with a z-index paints with the positioned boxes, in the page's order, but Figma's import paints
     // a plain box under them: Material Web's button labels (z-index 0) went under the button's absolute background.
     if (cs.position === 'static' && zApplies && cs.zIndex !== 'auto') styles.position = 'relative';
