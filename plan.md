@@ -52,10 +52,10 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 - **Listings with no answer recorded:** AlternativeTo (since 9 Dec), Toools.design, SaaSHub and Chrome's spotlight form (14 Dec), Sidebar (17 Dec), grok-build.directory and mcp.directory (19 Dec). uneed's free launch slot is 4 Sept 2027.
 - **Reddit:** the r/FigmaDesign and r/SideProject posts are held by its spam filter, with no reply from the moderators by 14 Dec.
 
-## Lookalike kits (Matt, 28 Dec 2026)
+## Lookalike kits (Matt, 28 Dec 2026): idea agreed, not building yet
 
 - Free, open-source kits that look like well-known sites, so an AI tool can build, say, a page of charts that looks like Clay from ready-made parts. Matt's call: other people's looks are the stronger draw, not a kit of your own product. Nothing is sold.
-- First kit: Clay-style, with charts. Then the same page built by an AI with and without the kit, comparing cost and closeness.
+- Suggested first kit: Clay-style, with charts. Then the same page built by an AI with and without the kit, comparing cost and closeness.
 - Suggested limits: our own code, no logos, illustrations or paid fonts, and each kit says it isn't made by the brand.
 
 ## Suggested, not decided
