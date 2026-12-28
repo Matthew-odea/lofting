@@ -89,7 +89,7 @@ export const findIcons = (pattern) => {
       const data = familyName && new RegExp(pattern).test(familyName) && /url\("?data:[^,]*;base64,([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
       if (data) embedded.push({ familyName, data });
       const src = familyName && /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
-      if (src && !src.startsWith('data:')) files[familyName] = new URL(src, rule.parentStyleSheet.href ?? location.href).href;
+      if (src && !src.startsWith('data:')) files[familyName] = new URL(src, rule.parentStyleSheet.href ?? document.baseURI).href;
     }
   }
   return { wanted: [...keys], embedded, files };
@@ -419,13 +419,14 @@ export const prepare = async ([fontNames, locale]) => {
 
   // SVG the converter misreads, rewritten into what it reads the same way:
   // - It doesn't follow <use href="#id">, so the shapes it points at never arrived. Copy them in. The id can be in a
-  //   sprite sheet in another file (Jobright's /icons/sprite.svg#nav-jobs), which querySelector threw on.
+  //   sprite sheet in another file (Jobright's /icons/sprite.svg#nav-jobs), which querySelector threw on. Its address is
+  //   from the page's <base>, as the browser reads it: CoreUI's inner pages lost every icon, looked for a folder down.
   const sprites = {};
   for (const use of document.querySelectorAll('svg use')) {
     const [file, id] = (use.getAttribute('href') ?? use.getAttribute('xlink:href') ?? '').split('#');
     let ref = null;
     try {
-      const doc = file ? await (sprites[file] ??= fetchFile(new URL(file, location.href)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : document;
+      const doc = file ? await (sprites[file] ??= fetchFile(new URL(file, document.baseURI)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : document;
       ref = id && doc.getElementById(id);
     } catch {} // a sprite sheet on another site that won't let the page fetch it
     if (!ref) continue;
