@@ -1,0 +1,9 @@
+{
+ "card": "Hugoplate, a Hugo starter built with Tailwind CSS: the blog's grid of posts beside its categories and tags, and the contact form, in Heebo with Signika headings.",
+ "figures": [
+  {
+   "page": "blog",
+   "y": 0
+  }
+ ]
+}

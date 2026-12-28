@@ -1,0 +1,7 @@
+The demo of Hugoplate, a starter for the Hugo site builder made with Tailwind CSS, copied from hugoplate.netlify.app into Figma with Lofting, a free browser extension: the blog and the contact page. A thin banner across the top asks for a star on GitHub, with a red heart and a yellow star in colour, over a header with the logo, the menu, search, a dark mode switch and a GitHub button. The blog is a grid of post cards, each with the theme's own placeholder picture, an author, categories, a summary and a Read More button, beside boxes listing the categories with their counts and the tags. The contact page is a form of three fields in grey boxes and a black Submit button. Headings are in Signika and the text in Heebo.
+
+Hugoplate is MIT licensed (https://github.com/zeon-studio/hugoplate). This file isn't affiliated with Hugoplate, Zeon Studio or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
