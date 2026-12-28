@@ -163,6 +163,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 
 <span>..</span> note::
    It is two</pre>
+  <style>.endsli{list-style:none;margin:0;padding:0 0 0 20px;line-height:20px}.endsli li::before{content:"";position:absolute;margin:8px 0 0 -12px;width:5px;height:5px;background:#333}.endsli p{margin:0 0 12px}.endsli li>p:first-child{margin:4px 0}</style>
+  <ul class="endsli"><li id="ends1"><p>One</p></li><li id="ends2"><p>Two</p></li></ul>
   <div style="display:flex;flex-direction:column;width:400px;padding:0 8px"><div id="centred" style="max-width:300px;width:100%;margin:0 auto">Centred</div></div>
   <div id="lifts" style="display:flex;flex-direction:column"><div style="position:relative;z-index:5;height:30px;background:#eee">Raised bar</div><div>Under the raised bar</div></div>
   <div id="pinned" style="width:200px;height:100px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='red'/%3E%3C/svg%3E&quot;) 0% 0% / cover"></div>
@@ -623,6 +625,8 @@ function checkSnapshot(html) {
     if (!/first[\s\u00a0]+Apple/.test(all)) fail(`the space before a link, in a text node of its own that the line broke at, went missing ("firstApple Macintosh" on Radix Themes): ${JSON.stringify(all)}`);
   }
   if (!/one\n[ \u00a0]*\n\.\. note::\n {3}It is two/.test(plain(textOf(byId('floatpre') ?? {})))) fail(`a code block on a page with a float lost its blank lines or indents (Furo): ${JSON.stringify(textOf(byId('floatpre') ?? {}))}`);
+  if (byId('ends2')?.rect.y - byId('ends1')?.rect.y !== 24) fail(`a ::before copied into a list item stopped its paragraph matching :first-child, so the list's items moved apart (Furo): ${byId('ends2')?.rect.y - byId('ends1')?.rect.y}px apart, not 24`);
+  if (!byId('ends1')?.childNodes.some((c) => c.tag === 'FIGMA-PSEUDO')) fail("a list item's ::before bullet wasn't copied");
   if (byId('bareoutline')?.styles.borderTopWidth !== '2px') fail(`an outline round a box with nothing in or behind it is a shadow, which Figma draws from the box's fill, so not at all (Radix Themes' chosen options): ${JSON.stringify(byId('bareoutline')?.styles)}`);
   if (byId('wkgrad')?.styles.backgroundImage !== 'linear-gradient(-30deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255))') fail(`a -webkit- gradient goes in as it is, which Figma's import doesn't read (VitePress's gradient heading): ${byId('wkgrad')?.styles.backgroundImage}`);
   {

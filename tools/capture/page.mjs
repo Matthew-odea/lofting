@@ -944,6 +944,25 @@ export const prepare = async ([fontNames, locale]) => {
     } catch {} // drawn from another site, so it can't be read
   }
 
+  // A copy added as a child stops the page's :first-child and :last-child rules matching the children either side of it
+  // (Furo's `li > p:first-child { margin-bottom: .25rem }`), which moved the rest of a list down. When an insert moves
+  // the element, its children, its parent or what follows, the end children get back each property that changed.
+  const ends = (el) => [...new Set([el.firstElementChild, el.lastElementChild])].filter((e) => e && e.tagName !== 'FIGMA-PSEUDO');
+  const styleOf = (e) => { const s = getComputedStyle(e); return new Map([...s].map((p) => [p, s.getPropertyValue(p)])); };
+  const rects = (els) => els.flatMap((e) => { const { x, y, width, height } = e.getBoundingClientRect(); return [x, y, width, height]; });
+  const same = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 0.5); // copied sizes are rounded
+  const keepEnds = (outer, insert, remove) => {
+    const [kids, near] = [ends(outer), [outer.parentElement, outer.nextElementSibling].filter(Boolean)];
+    const watched = [outer, ...outer.children, ...near].filter((e) => e.tagName !== 'FIGMA-PSEUDO');
+    const was = rects(watched);
+    insert();
+    if (!kids.length || same(rects(watched), was)) return;
+    remove();
+    const before = kids.map(styleOf);
+    insert();
+    kids.forEach((e, i) => { const s = getComputedStyle(e); for (const [p, v] of before[i]) if (s.getPropertyValue(p) !== v) e.style.setProperty(p, v, 'important'); });
+  };
+
   // List markers (1. / a. / •) are ::marker boxes, which the converter doesn't draw. Add each as a copy, ending
   // at the item's left edge, where Chrome draws an outside marker, or at the start of its first line for an inside
   // one (oral-instructor 4-csv-error). An item holding something positioned is left alone, as making the item its
@@ -985,7 +1004,7 @@ export const prepare = async ([fontNames, locale]) => {
     }
     copy.dataset.pseudo = '::marker';
     if (s.position === 'static') li.style.position = 'relative';
-    li.prepend(copy);
+    keepEnds(li, () => li.prepend(copy), () => copy.remove());
   }
 
   // Both of an element's copies go in together: the copied sizes are what the browser worked out
@@ -1021,14 +1040,11 @@ export const prepare = async ([fontNames, locale]) => {
   hide.textContent = '[data-no-before]::before, [data-no-after]::after { content: none !important; }';
   document.head.append(hide);
   for (const root of new Set([...copies.keys()].map((el) => el.getRootNode()))) if (root instanceof ShadowRoot) root.append(hide.cloneNode(true));
-  // Copied sizes are rounded, so allow half a pixel.
-  const boxes = (el) =>
-    [el, ...el.children].filter((e) => e.tagName !== 'FIGMA-PSEUDO').flatMap((e) => {
-      const { x, y, width, height } = e.getBoundingClientRect();
-      return [x, y, width, height];
-    });
   const reverted = [];
   for (const [el, pair] of copies) {
+    // Its parent and what follows too: a child's margin can move them and not it (Furo's lists).
+    const near = [el.parentElement, el.nextElementSibling].filter(Boolean);
+    const boxes = (e) => rects([e, ...[...e.children].filter((c) => c.tagName !== 'FIGMA-PSEUDO'), ...near]);
     const was = boxes(el);
     // What's inside an <input> isn't drawn, so a ::before copied there went nowhere: daisyUI's ticks and its toggles'
     // knobs, so its checkboxes came out unticked and its toggles off. A box with the input's styles stands in for it.
@@ -1040,13 +1056,16 @@ export const prepare = async ([fontNames, locale]) => {
       el.before(host); // not after: the page's styles may show what follows a checked input (daisyUI's tabs)
       el.style.setProperty('display', 'none', 'important');
     }
-    for (const { which, copy } of pair) {
-      el.setAttribute(`data-no-${which}`, '');
-      if (which === 'before') host.prepend(copy);
-      else host.append(copy);
-    }
-    const now = boxes(host);
-    if (now.length === was.length && now.every((v, i) => Math.abs(v - was[i]) < 0.5)) {
+    const insert = () => {
+      for (const { which, copy } of pair) {
+        el.setAttribute(`data-no-${which}`, '');
+        if (which === 'before') host.prepend(copy);
+        else host.append(copy);
+      }
+    };
+    if (host === el) keepEnds(el, insert, () => pair.forEach(({ which, copy }) => (copy.remove(), el.removeAttribute(`data-no-${which}`))));
+    else insert();
+    if (same(boxes(host), was)) {
       for (const { copy } of pair) if (copy.style.maskImage !== 'none') await maskIcon(copy);
       continue;
     }

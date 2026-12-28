@@ -14,6 +14,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Buttons whose border is drawn as an inset ring keep it when they have no padding, or more than one ring (Radix Themes).
 - SVG pictures and backgrounds with only a viewBox, or with a mask or gradient named inside their address, come out as drawn, no longer blank.
 - A canvas with nothing drawn on it is left out, no longer a clear picture over the page that takes every click in Figma.
+- Lists whose items' bullets are drawn by the page keep their spacing, no longer spread apart (Furo).
 
 ## 0.1.10 - 2026-12-28
 ### Changed
