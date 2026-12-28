@@ -1491,7 +1491,8 @@
   },
   "hide": [
    "div.top-rice",
-   "div.slick-slider"
+   "div.slick-slider",
+   "a.pireel-card"
   ]
  },
  {
