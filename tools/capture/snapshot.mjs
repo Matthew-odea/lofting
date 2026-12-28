@@ -391,6 +391,11 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // spaces round its highlighted "not". A centred line's own edge spaces stay as they are.
     if (!/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(/^\s+|\s+$/g, (m, at) => (!keeps && (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0' : m));
     else value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? (breakable && at ? ((broken = true), '\n') : ' ') : ''));
+    // Preserved white space ending a block in a newline draws no line for it in the browser, but Figma gives it one:
+    // Nextra's headline, "websites" and a newline as one flex item, then a <br>, pushed its second line over the text below.
+    // shortcut: only text right in a flex or grid box, where each run is a block of its own; a newline before more
+    // inline content (Furo's blank lines) is a real break. Widen it if a code block comes out a line too tall.
+    if (keeps && value.length > 1 && value.endsWith('\n') && /flex|grid/.test(getComputedStyle(nodes.at(-1).parentElement).display)) value = value.slice(0, -1);
     let rect = range.getBoundingClientRect();
     // Text the page cuts short with an ellipsis (text-overflow) went in whole, and Figma clipped it mid-letter with no
     // "…" (shadcn-admin's task titles). Cut it where the browser drew the ellipsis.
