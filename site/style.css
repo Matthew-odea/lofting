@@ -81,7 +81,7 @@ td:first-child { color: var(--fg); }
 .props > dt { font-weight: 600; font-size: 16px; color: #9747ff; margin-bottom: 6px; }
 .props div { display: flex; justify-content: space-between; line-height: 28px; } .props div dt { color: #555b66; } .props dd { margin: 0; color: #14161a; }
 .props .from { margin-top: 8px; padding-top: 8px; border-top: 1px solid #e6e8ec; font-size: 13px; color: #555b66; }
-@media (max-width: 760px) { .feature, .feature:nth-of-type(odd) { grid-template-columns: 1fr; gap: 24px; } .feature .pane { order: 0 !important; } }
+@media (max-width: 1000px) { .feature, .feature:nth-of-type(odd) { grid-template-columns: 1fr; gap: 24px; } .feature .pane { order: 0 !important; width: 520px; max-width: none; } }
 
 .scroll { overflow-x: auto; }
 .note { font-size: 14px; }
@@ -155,11 +155,10 @@ a.button span { display: inline-block; margin-left: 6px; transition: transform .
 
 /* Phone width. The feature panes are laid out in fixed pixels for a 520px box, so below that they are shrunk whole. */
 @media (max-width: 760px) {
-  .feature .pane { width: 520px; max-width: none; margin: 0 auto; }
   .scroll::before { content: "Swipe sideways to see the other tools \2192"; display: block; position: sticky; left: 0; margin-bottom: 24px; font-size: 14px; color: var(--soft); }
   .flow { flex-direction: column; align-items: flex-start; gap: 6px; } .flow i { margin-left: 20px; transform: rotate(90deg); } .flow .none { margin-top: 10px; }
 }
-@media (max-width: 560px) { .feature .pane { zoom: .8; } }
+@media (max-width: 560px) { .feature .pane { zoom: .8; margin: 0 auto; } }
 @media (max-width: 456px) { .feature .pane { zoom: .67; } }
 @media (max-width: 388px) { .feature .pane { zoom: .58; } }
 @media (max-width: 342px) { .feature .pane { zoom: .5; } }
@@ -170,7 +169,7 @@ pre { margin: 16px 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-mo
 /* Questions as boxes you open, in the site's hard-edged style; the first starts open. */
 .faq details { margin-top: 14px; background: #fff; border: 2px solid var(--edge); border-radius: 10px; box-shadow: 0 4px 0 var(--edge); }
 .faq details[open] { box-shadow: 0 4px 0 var(--edge), inset 6px 0 0 var(--button); }
-@media (min-width: 1000px) { main:has(> .hero) .faq { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 840px); column-gap: 48px; align-items: start; } main:has(> .hero) .faq > * { grid-column: 2; } main:has(> .hero) .faq > h2 { grid-area: 1 / 1 / 99 / 2; margin-top: 14px; } main:has(> .hero) > .faq { margin-top: 96px; } }
+@media (min-width: 1000px) { main:has(> .hero) :is(.faq, .beside) { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 840px); column-gap: 48px; align-items: start; } main:has(> .hero) :is(.faq, .beside) > * { grid-column: 2; } main:has(> .hero) :is(.faq, .beside) > h2 { grid-area: 1 / 1 / 99 / 2; } main:has(> .hero) .faq > h2 { margin-top: 14px; } main:has(> .hero) > .faq { margin-top: 96px; } }
 .faq summary { display: flex; align-items: center; gap: 16px; padding: 16px 18px 16px 20px; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary h3 { margin: 0; font-size: 20px; flex: 1; }
@@ -262,21 +261,54 @@ footer .links:not(:has(nav:nth-child(3))) { justify-content: start; column-gap: 
   .proof li:last-child { grid-column: 1 / -1; margin-top: 22px; padding-top: 22px; border-left: 0; border-top: 2px solid var(--faint); }
 }
 
-/* Home: more room between its sections, inside its bands and between the lines than on the other pages, and a slightly wider column. */
-body:has(.proof) { --gut: max(clamp(20px, 4vw, 48px), calc(50vw - 620px)); }
-body:where(:has(.proof)) { line-height: 1.6; } /* :where, so the Japanese and Korean pages keep their own */
-body:has(.proof) footer { padding-inline: var(--gut); }
-:where(.hero:has(.proof)) h1 { letter-spacing: -0.022em; word-spacing: .05em; line-height: 1.08; }
-main:has(.proof) .note { margin-top: 32px; }
-main:has(.proof) .faq details { margin-top: 20px; } main:has(.proof) .faq summary { padding-block: 20px; } main:has(.proof) .faq details > :not(summary) { padding-bottom: 28px; }
+/* The pages that open like the home page (home, Features and the comparisons): more room between their sections, inside their bands and between the lines than on the others, and a slightly wider column. */
+body:has(.hero) { --gut: max(clamp(20px, 4vw, 48px), calc(50vw - 620px)); }
+body:where(:has(.hero)) { line-height: 1.6; } /* :where, so the Japanese and Korean pages keep their own */
+body:has(.hero) footer { padding-inline: var(--gut); }
+:where(.hero) h1 { letter-spacing: -0.022em; word-spacing: .05em; line-height: 1.08; }
+main:has(.hero) .note { margin-top: 32px; }
+main:has(.hero) .faq details { margin-top: 20px; } main:has(.hero) .faq summary { padding-block: 20px; } main:has(.hero) .faq details > :not(summary) { padding-bottom: 28px; }
 @media (min-width: 761px) {
-  main:has(.proof) > :is(h2, .why, .faq, .band:not(.stage)) { margin-top: 128px; }
-  main:has(.proof) > .pair { margin-top: 96px; }
-  main:has(.proof) > .band:not(.stage) { padding-block: 96px 104px; }
-  main:has(.proof) > .stage.band { padding-block: 84px 104px; } .stage.band .arrow { top: 22px; }
-  main:has(.proof) > .four { margin-top: 48px; }
-  main:has(.proof) .compare :is(th, td) { padding-block: 20px; }
+  main:has(.hero) > :is(h2, .why, .faq, .beside, .feature, .band:not(.stage)) { margin-top: 128px; }
+  main:has(.hero) > :is(.pair, .where) { margin-top: 96px; }
+  main:has(.hero) > .band:not(.stage) { padding-block: 96px 104px; }
+  main:has(.hero) > .stage.band { padding-block: 84px 104px; } .stage.band .arrow { top: 22px; }
+  main:has(.hero) > .four { margin-top: 48px; }
+  main:has(.hero) .compare :is(th, td) { padding-block: 20px; }
 }
+main:has(.hero) > .hero + .feature { margin-top: 72px; }
+
+/* Features and the comparisons: a smaller opening than the home page's, and text with no picture beside its heading, as the questions are. */
+.hero:not(:has(.proof)) h1 { max-width: 1000px; margin-inline: auto; font-size: clamp(36px, 4.4vw, 64px); }
+.hero:not(:has(.proof)) p { max-width: 740px; font-size: clamp(18px, 1.6vw, 21px); }
+.beside > p { margin: 0 0 20px; } .beside > p:last-child { margin: 0; }
+@media (min-width: 1000px) { main .beside > h2 { margin: 0; } }
+main:has(> .hero) > .windows { margin-top: 40px; }
+main:has(> .hero) .pair-shots figure { transform: rotate(-1deg); } main:has(> .hero) .pair-shots figure + figure { transform: rotate(1deg); }
+main:has(> .hero) > h2 + :is(.pair, .where) { margin-top: 40px; }
+.block h3 { margin-bottom: 12px; } .block p + p { margin-top: 14px; }
+/* The way a page takes into Figma, one line for each tool. */
+.where { display: grid; gap: 16px; margin-top: 72px; } .where .flow { margin-top: 0; } .where h3 { margin: 0; } .where .flow + h3 { margin-top: 24px; }
+@media (max-width: 900px) { .where .flow { flex-direction: column; align-items: flex-start; gap: 6px; } .where .flow i { margin-left: 20px; transform: rotate(90deg); } }
+.where .flow .server { background: #ffb3c7; } .block.where .note { margin: 20px 0 0; color: #14161a; }
+
+/* Two tools: a comparison that fits any window. On a phone each row's name has its own line above the two answers, and the tools' names stay in view. */
+.scroll.fits::before { display: none; }
+.fits .compare { min-width: 0; font-size: 16px; }
+.fits .compare tr:first-child th:first-child { width: 24%; }
+@media (max-width: 760px) {
+  .scroll.fits:has(.compare) { overflow: visible; }
+  .fits .compare, .fits .compare tbody { display: block; }
+  .fits .compare tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .fits .compare tr > * { width: auto; border: 0; }
+  .fits .compare tr:first-child { position: sticky; top: 0; z-index: 2; padding: 16px 0 10px; background: var(--bg); }
+  .fits .compare tr:first-child th { padding: 12px; font-size: 18px; } .fits .compare tr:first-child th:first-child { display: none; }
+  .fits .compare tr:first-child .us { border: 2px solid #14161a; border-radius: 10px; }
+  .fits .compare th[scope] { grid-column: 1 / -1; padding: 24px 0 10px; font-size: 17px; }
+  .fits .compare td { padding: 12px; border: 2px solid var(--faint); border-radius: 10px; font-size: 15px; } .fits .compare td.us { border: 2px solid #14161a; border-radius: 10px; box-shadow: none; }
+  .fits .sticker { left: auto; right: 8px; }
+}
+@media (min-width: 561px) and (max-width: 760px) { .fits .compare tr:first-child { top: 64px; } } /* under the header, which sticks from 561px */
 
 /* Home: two pieces of pages Lofting copied, as they look selected in Figma, cut off by the window's edges and the band below. Only where there's room beside the text. */
 .home .hero:has(.sel) { position: relative; isolation: isolate; margin-inline: calc(-1 * var(--gut)); padding: 44px 20px 80px; }
@@ -299,7 +331,7 @@ main:has(.proof) .faq details { margin-top: 20px; } main:has(.proof) .faq summar
 main:has(> .cta:last-child) + footer { margin-top: 0; }
 .cta img { width: 72px; height: 72px; }
 .cta h2 { max-width: 640px; margin: 24px auto 0; }
-.cta small { display: block; margin-top: 16px; font-size: 15px; }
+:is(.hero, .cta) small { display: block; margin-top: 16px; font-size: 15px; }
 @media (max-width: 760px) { .windows.pair-shots { padding: 24px 16px 32px; } }
 
 /* Gallery cards lift a little under the pointer. */

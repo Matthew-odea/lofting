@@ -11,7 +11,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 export const sitemap = () => [...read('sitemap.xml').matchAll(/<loc>https:\/\/lofting\.dev([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 // Pages with no other date on them get an "Updated" line under the heading.
-const UNDATED = new Set(['/copy-to-figma-button/', '/features/', '/figma-files/', '/html-to-figma/', '/localhost-to-figma/']);
+const UNDATED = new Set(['/copy-to-figma-button/', '/figma-files/', '/html-to-figma/', '/localhost-to-figma/']);
 const LINE = /\n *<p class="note">Updated <time datetime="[\d-]+">[^<]*<\/time><\/p>/;
 
 // All that's between <main> and </main> but scripts, tags and spaces, so new markup around the same words isn't a change.
@@ -45,8 +45,8 @@ export function build() {
 
 // Self-check: markup and the line itself don't change the hash, words do, and a second run changes nothing.
 const page = '<main>\n  <h1>A</h1>\n  <p>B c</p>\n</main>';
-const dated = show(page, '/features/', '2026-12-08');
-if (!dated.includes('</h1>\n  <p class="note">Updated <time datetime="2026-12-08">8 December 2026</time></p>') || show(dated, '/features/', '2026-12-08') !== dated
+const dated = show(page, '/html-to-figma/', '2026-12-08');
+if (!dated.includes('</h1>\n  <p class="note">Updated <time datetime="2026-12-08">8 December 2026</time></p>') || show(dated, '/html-to-figma/', '2026-12-08') !== dated
   || hash(dated) !== hash(page) || hash(page.replace('B', '<b>B</b>')) !== hash(page) || hash(page.replace('B', 'D')) === hash(page)) throw new Error('lastmod.mjs self-check failed');
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
