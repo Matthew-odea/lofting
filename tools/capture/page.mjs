@@ -1186,15 +1186,25 @@ export const prepare = async ([fontNames, locale]) => {
   // A blurred box with nothing in it (the glow behind VitePress's, VuePress's and Rspress's logos) came out hard-edged,
   // as Figma's import takes no filter. Draw it, blur and all, into a picture over it, through an SVG of its background.
   const wide = document.documentElement.scrollWidth;
+  const LOOK = ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat', 'border-radius', 'clip-path'];
   for (const el of everyElement()) {
-    if (!(el instanceof HTMLElement) || el.children.length || el.textContent.trim()) continue;
+    // Boxes with nothing in them but other empty boxes: Vuetify's is a box of colour, cut by a clip-path, inside the blurred one.
+    if (!(el instanceof HTMLElement) || el.textContent.trim() || el.querySelector('img, svg, video, canvas, iframe, picture, input')) continue;
     const s = getComputedStyle(el);
     const blur = parseFloat(/^blur\(([\d.]+)px\)$/.exec(s.filter)?.[1]);
-    if (!blur || (s.backgroundImage === 'none' && !cssAlpha(s.backgroundColor)) || s.backgroundImage.includes('url(')) continue;
+    if (!blur) continue;
+    const parts = [el, ...el.querySelectorAll('*')].map((p) => [p, getComputedStyle(p)]).filter(([, ps]) => ps.display !== 'none' && ps.visibility !== 'hidden');
+    if (parts.length > 20 || parts.some(([, ps]) => ps.backgroundImage.includes('url(')) || !parts.some(([, ps]) => ps.backgroundImage !== 'none' || cssAlpha(ps.backgroundColor))) continue;
     const [w, h, pad] = [el.offsetWidth, el.offsetHeight, Math.ceil(3 * blur)];
     if (!w || !h) continue;
-    const look = ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat', 'border-radius'].map((p) => `${p}:${s.getPropertyValue(p)}`).join(';').replace(/"/g, "'");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;${look}"></div></foreignObject></svg>`;
+    const box = el.getBoundingClientRect();
+    // Each at its place in the blurred box, with the opacity it has inside it: the box's own stays on the box.
+    const opacity = (p) => (p === el ? 1 : parseFloat(getComputedStyle(p).opacity) * opacity(p.parentElement));
+    const divs = parts.map(([p, ps]) => {
+      const r = p.getBoundingClientRect();
+      return `<div style="position:absolute;left:${r.left - box.left}px;top:${r.top - box.top}px;width:${r.width}px;height:${r.height}px;opacity:${opacity(p)};${LOOK.map((k) => `${k}:${ps.getPropertyValue(k)}`).join(';').replace(/"/g, "'")}"></div>`;
+    });
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${w}px;height:${h}px">${divs.join('')}</div></foreignObject></svg>`;
     try {
       const drawn = new Image();
       drawn.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -1208,6 +1218,7 @@ export const prepare = async ([fontNames, locale]) => {
       if (s.position === 'static') el.style.position = 'relative';
       el.style.setProperty('background', 'none', 'important');
       el.style.setProperty('filter', 'none', 'important');
+      for (const [p] of parts.slice(1)) p.style.setProperty('visibility', 'hidden', 'important');
       el.append(picture);
       if (document.documentElement.scrollWidth > wide) el.style.overflow = 'hidden'; // its blur past the page's edge made the page wider (Rspress's hero)
       await picture.decode();

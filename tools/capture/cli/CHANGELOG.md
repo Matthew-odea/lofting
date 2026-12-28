@@ -28,7 +28,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Icon-font icons drawn in an `::after`, or in a `::before` beside text, come out in their place, no longer missing or in the middle of the text (PyData's breadcrumbs and notes).
 - A box a page pins to the window while it scrolls, such as Ant Design's Affix, comes out in its place, no longer pinned at the top over the header.
 - The page's background, when a page sets it on the body, no longer covers boxes the page puts behind the body's content (Rspress's hero gradient).
-- A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged (VitePress, VuePress, Rspress).
+- A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
 
 ## 0.1.10 - 2026-12-28
 ### Changed
