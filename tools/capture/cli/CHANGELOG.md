@@ -11,6 +11,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Text in a web component's slots keeps its place, no longer joined to the next slot's text.
 - A space before a link that starts a new line is kept.
 - Code blocks on a page with a floated box keep their blank lines.
+- Buttons whose border is drawn as an inset ring keep it when they have no padding, or more than one ring (Radix Themes).
 
 ## 0.1.10 - 2026-12-28
 ### Changed

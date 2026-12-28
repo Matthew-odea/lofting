@@ -502,10 +502,21 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Nor an inset ring (Element Plus draws its fields' borders as "<colour> 0 0 0 1px inset", and they came out bare). On a
     // box with no border, one ring with no offset or blur is a border of its width, taken out of the padding to keep
     // what's inside in place.
-    const inset = /^([a-z]+\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow); // any colour: Nuxt UI's are oklch()
+    // A box with less padding than the ring (Radix's buttons, padded only at the sides) moves what's inside by a pixel or
+    // so, rather than losing its border. Rings drawn over each other (Radix's high-contrast buttons) are one border of
+    // their colours blended, as the browser draws them.
+    const rings = cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map((r) => /^\s*([a-z]+\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(r)); // any colour: Nuxt UI's are oklch()
     const sides = ['Top', 'Right', 'Bottom', 'Left'];
-    if (inset && sides.every((d) => !parseFloat(cs[`border${d}Width`]) && parseFloat(cs[`padding${d}`]) >= +inset[2])) {
-      for (const d of sides) Object.assign(styles, { [`border${d}Width`]: `${inset[2]}px`, [`border${d}Style`]: 'solid', [`border${d}Color`]: inset[1], [`padding${d}`]: `${parseFloat(cs[`padding${d}`]) - inset[2]}px` });
+    if (rings.length && rings.every((r) => r?.[2] === rings[0][2]) && sides.every((d) => !parseFloat(cs[`border${d}Width`]))) {
+      const width = +rings[0][2];
+      let colour = rings[0][1];
+      if (rings.length > 1) {
+        const g = document.createElement('canvas').getContext('2d');
+        for (const r of [...rings].reverse()) { g.fillStyle = r[1]; g.fillRect(0, 0, 1, 1); }
+        const [r, gr, b, a] = g.getImageData(0, 0, 1, 1).data;
+        colour = `rgba(${r}, ${gr}, ${b}, ${+(a / 255).toFixed(3)})`;
+      }
+      for (const d of sides) Object.assign(styles, { [`border${d}Width`]: `${width}px`, [`border${d}Style`]: 'solid', [`border${d}Color`]: colour, [`padding${d}`]: `${Math.max(0, parseFloat(cs[`padding${d}`]) - width)}px` });
       delete styles.boxShadow;
     }
     // Browsers ignore max-width on a table cell, and Figma's import doesn't: Element Plus's API tables set 250px on every

@@ -225,6 +225,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="zflow" style="position:relative;z-index:10;display:flex;flex-direction:column"><header id="zhead" style="position:sticky;top:0;z-index:50;height:64px;background:#eee">Header</header><main id="zmain" style="height:100px">Page</main></div>
   <div id="inoutline" style="outline:2px solid rgb(28, 32, 36);outline-offset:-1px;width:100px;height:20px;background:#fff">x</div>
   <label style="position:relative;display:block;width:152px;height:32px"><input type="radio" id="bareoutline" style="appearance:none;position:absolute;inset:0;margin:0;outline:2px solid rgb(28, 32, 36);outline-offset:-1px"></label>
+  <button id="tightring" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:none;box-shadow:rgba(0, 52, 220, 0.447) 0px 0px 0px 1px inset">★</button><button id="tworings" style="width:32px;height:32px;padding:0;border:0;background:none;box-shadow:rgba(0, 0, 255, 0.5) 0px 0px 0px 1px inset, rgb(255, 0, 0) 0px 0px 0px 1px inset">★</button>
   <div id="okring" style="box-shadow:oklch(0.92 0.004 286.32) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Search...</div>
   <div id="bgwrap" style="position:relative;height:20px"><div id="pagebg" style="position:absolute;left:0;top:0;width:50px;height:20px;z-index:0;background:rgb(9, 9, 9)"></div><div><span style="position:relative">Over the background</span></div></div>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
@@ -624,6 +625,8 @@ function checkSnapshot(html) {
     if (head > main && byId('zhead')?.styles.position !== 'absolute') fail(`a sticky header with a z-index went below the page in the flow, moving the page up (shadcn/ui): ${kids.map((c) => c.attributes?.id ?? c.tag)}`);
   }
   if (byId('inoutline')?.styles.boxShadow !== 'rgb(28, 32, 36) 0px 0px 0px 1px') fail(`an outline pulled in over the box's edge isn't drawn, as Figma's import draws no outline (Radix Themes' chosen options): ${byId('inoutline')?.styles.boxShadow}`);
+  if (byId('tightring')?.styles.borderTopWidth !== '1px' || byId('tightring')?.styles.boxShadow) fail(`an inset ring on a box with no padding isn't a border, so Figma drops it (Radix's buttons): ${JSON.stringify(byId('tightring')?.styles)}`);
+  if (!/^rgba?\((12[78]), 0, (12[78])/.test(byId('tworings')?.styles.borderTopColor ?? '') || byId('tworings')?.styles.boxShadow) fail(`two inset rings over each other aren't one border of their colours blended (Radix's high-contrast buttons): ${JSON.stringify(byId('tworings')?.styles)}`);
   if (byId('okring')?.styles.borderTopWidth !== '1px' || byId('okring')?.styles.boxShadow) fail(`an inset ring in an oklch() colour isn't a border, so Figma drops it (Nuxt UI's buttons): ${JSON.stringify(byId('okring')?.styles)}`);
   const bgwrap = byId('bgwrap')?.childNodes.map((c) => c.attributes?.id ?? c.tag);
   if (bgwrap?.[0] !== 'pagebg') fail(`an absolute background went after a box in the flow holding positioned text, so it covered it (Ant Design Pro's whole page): ${JSON.stringify(bgwrap)}`);

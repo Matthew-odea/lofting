@@ -17,6 +17,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - Text in a web component's slots keeps its place, no longer joined to the next slot's text.
 - A space before a link that starts a new line is kept.
 - Code blocks on a page with a floated box keep their blank lines.
+- Buttons whose border is drawn as an inset ring keep it when they have no padding, or more than one ring (Radix Themes).
 
 ## 0.3.7 - 2026-12-28
 ### Changed
