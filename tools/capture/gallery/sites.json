@@ -1816,7 +1816,12 @@
   "doubt": "Home page shows tweets with real people's avatars and the blog shows real authors' photos: copy the docs pages, or check those two first.",
   "batch": 5,
   "kind": "docs",
-  "file": "lyzAiZdjqpDytBJUzyWGhO"
+  "file": "lyzAiZdjqpDytBJUzyWGhO",
+  "photos": [
+   "img[src*=\"/ideal-img/\"]",
+   "img[srcset*=\"/ideal-img/\"]",
+   "article[aria-label*=\"YouTube\"]"
+  ]
  },
  {
   "slug": "starlight",
