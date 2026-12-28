@@ -1295,7 +1295,8 @@ export const prepare = async ([fontNames, locale]) => {
       await drawn.decode();
       const canvas = Object.assign(document.createElement('canvas'), { width: W * 2, height: H * 2 });
       canvas.getContext('2d').drawImage(drawn, 0, 0);
-      const look = { 'background-image': `url("${canvas.toDataURL()}")`, 'background-size': '100% 100%', 'background-position': '0px 0px', 'background-repeat': 'no-repeat', 'background-origin': 'border-box', 'background-clip': 'border-box', 'background-color': 'transparent', 'border-color': 'transparent', 'border-radius': '0px' };
+      // At once: PaperCSS's buttons ease every change, so their square border was still there when copied.
+      const look = { transition: 'none', 'background-image': `url("${canvas.toDataURL()}")`, 'background-size': '100% 100%', 'background-position': '0px 0px', 'background-repeat': 'no-repeat', 'background-origin': 'border-box', 'background-clip': 'border-box', 'background-color': 'transparent', 'border-color': 'transparent', 'border-radius': '0px' };
       for (const [k, v] of Object.entries(look)) el.style.setProperty(k, v, 'important');
     } catch {}
   }
