@@ -2176,11 +2176,6 @@
     "url": "https://primevue.org/"
    },
    {
-    "slug": "datatable",
-    "name": "DataTable",
-    "url": "https://primevue.org/datatable/"
-   },
-   {
     "slug": "button",
     "name": "Button",
     "url": "https://primevue.org/button/"
@@ -2192,9 +2187,14 @@
    }
   ],
   "imagesNote": "Scanned page source: avatar.",
-  "doubt": "Avatar demos use photos of people on some pages; the pages listed are DataTable, Button and Menubar, check.",
   "batch": 5,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "hide": [
+   "div:has(> .whouses-track)"
+  ],
+  "photos": [
+   "img[src*=\"/avatar/\"]"
+  ]
  },
  {
   "slug": "semi-design",
