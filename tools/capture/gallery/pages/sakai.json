@@ -1,0 +1,34 @@
+{
+ "name": "Sakai",
+ "what": "six pages of the PrimeVue admin template",
+ "host": "sakai.primevue.org",
+ "owner": "PrimeTek",
+ "intro": "This Figma file has six pages of Sakai, PrimeTek's free admin template for PrimeVue, copied from sakai.primevue.org with Lofting. Every chart, table and form is made of layers you can edit.",
+ "date": "28 December 2026",
+ "how": "The first copy, on 19 December 2026, came through with every PrimeIcons icon blank, and we swapped all 195 for vectors by hand. Lofting draws icon fonts itself now, so this copy needed no fixes.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0,
+   "alt": "The dashboard: figure cards, recent sales, a revenue chart and notifications.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, icons included."
+  },
+  {
+   "page": "landing-page",
+   "y": 2150,
+   "alt": "The landing page's Powerful Everywhere section: a phone and a laptop, each beside a short feature.",
+   "figmaAlt": "The same part of the page in the Figma file. Both features' text sits at the top of its space, and the second's yellow icon box is a thin line."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.6%. The login page is the closest, at 0.2%, and Tables the furthest, at 1.3%. For Tables we compared the 2,917 pixels the Figma frame has, as our screenshot of it ran on past the page's foot.",
+  "On the landing page, the text beside the phone and the laptop sits at the top of its space instead of lower down, and the yellow box round the laptop feature's icon is a thin line.",
+  "On Tables, the sidebar stops after All Blocks, where the bottom of the window was when we copied the page, so its Pages, Hierarchy and Get Started groups are missing. The shorter pages show the whole menu."
+ ],
+ "licence": "Sakai is MIT licensed (<a href=\"https://github.com/primefaces/sakai-vue/blob/master/LICENSE.md\">licence</a>), and so is PrimeIcons 7.",
+ "faq": [],
+ "title": "Sakai Figma file: six pages of the PrimeVue admin template, free",
+ "description": "A free Figma file of six pages of Sakai, the PrimeVue admin template (dashboard, CRUD, form layout, tables, landing, login), copied as editable layers.",
+ "h1": "Sakai Figma file, free",
+ "photos": "The product photos and the people's photos in the tables are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
+}

@@ -1,6 +1,7 @@
 // Copies a gallery file's pages: for each page, a screenshot of the live page and Lofting's copy of it, then one paste
 // with a frame per page inside a frame named after the file.
 //   node gallery/copy.mjs <slug>[:<page>] ...    (from tools/capture; slugs from gallery/sites.json)
+//   node gallery/copy.mjs --merge <slug> ...     only the paste again, from the pages' copies already in out/gallery
 // Writes out/gallery/<slug>-<page>.png and .html, and out/gallery/<slug>-all.paste.html. Needs cli/dist (node cli/build.mjs).
 // One page at a time: the copy runs the command line's own Chrome, so a page is copied as `npx lofting` would copy it.
 import { execFileSync } from 'node:child_process';
@@ -33,7 +34,9 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
   const swap = () => {
     for (const img of document.images) {
       const src = img.currentSrc || img.src;
-      if (src.startsWith('data:image/svg+xml') || !(STOCK.test(src) || PEOPLE.test(src) || (chosen && img.matches(chosen)))) continue;
+      // img.src too: currentSrc keeps the photo's address until the grey one loads, and swapping it again set off the
+      // observer below, again and again (shadcn/ui's avatars hung the page).
+      if (img.src.startsWith('data:image/svg+xml') || src.startsWith('data:image/svg+xml') || !(STOCK.test(src) || PEOPLE.test(src) || (chosen && img.matches(chosen)))) continue;
       for (const s of img.closest('picture')?.querySelectorAll('source') ?? []) s.remove();
       if (img.complete && img.naturalWidth) { [img.srcset, img.src] = ['', grey(img.naturalWidth, img.naturalHeight)]; continue; } // the same size, so the layout stays
       // Not loaded yet (Arco's carousel photos take seconds): grey now, or a copy taken meanwhile keeps the photo's
@@ -80,10 +83,14 @@ async function shot(browser, url, file, extra) {
     // docs) shown in full, as page.mjs's overflow() measures it. Otherwise the screenshot stops at 900px.
     const height = await page.evaluate(() => {
       let most = 0;
-      for (const el of document.querySelectorAll('body *')) {
-        const s = getComputedStyle(el);
-        if (el.clientHeight && s.visibility !== 'hidden' && /auto|scroll/.test(s.overflowY)) most = Math.max(most, el.scrollHeight - el.clientHeight);
-      }
+      const walk = (root) => { // shadow roots too: Material Web's panel is inside one
+        for (const el of root.querySelectorAll('*')) {
+          const s = getComputedStyle(el);
+          if (el.clientHeight && s.visibility !== 'hidden' && /auto|scroll/.test(s.overflowY)) most = Math.max(most, el.scrollHeight - el.clientHeight);
+          if (el.shadowRoot) walk(el.shadowRoot);
+        }
+      };
+      walk(document.body);
       return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, innerHeight + most);
     });
     await page.setViewportSize({ width: 1440, height: Math.min(Math.max(height, 900), 16000) });
@@ -116,12 +123,13 @@ async function copyWith(extra, url, file) {
   }
 }
 
+const again = process.argv[2] === '--merge';
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
-  for (const arg of process.argv.slice(2)) {
+  for (const arg of process.argv.slice(again ? 3 : 2)) {
     const [slug, only] = arg.split(':');
     const site = sites.find((s) => s.slug === slug) ?? process.exit(console.error(`no site "${slug}" in sites.json`) ?? 1);
-    for (const p of site.pages.filter((p) => !only || p.slug === only)) {
+    for (const p of again ? [] : site.pages.filter((p) => !only || p.slug === only)) {
       while (pressure() >= 4) await wait(20000);
       const base = `${out}/${slug}-${p.slug}`;
       await shot(browser, p.url, `${base}.png`, own(site));

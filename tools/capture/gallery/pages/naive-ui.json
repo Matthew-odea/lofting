@@ -1,0 +1,34 @@
+{
+ "name": "Naive UI",
+ "what": "Button, Card, Input and Form pages",
+ "host": "www.naiveui.com",
+ "owner": "Naive UI",
+ "intro": "This Figma file has four of Naive UI's component pages, copied from naiveui.com with Lofting. Each has its demos and API tables.",
+ "date": "28 December 2026",
+ "how": "The first copy, on 19 December 2026, pasted blank: the site's page body is 0 pixels tall and hides what overflows it, so Figma hid every layer, and we set the body's height by hand. Lofting deals with that body itself now, and this copy needed no fixes.",
+ "figures": [
+  {
+   "page": "button",
+   "y": 0,
+   "alt": "The top of the Button page: the basic button demos.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "form",
+   "y": 0,
+   "alt": "The Form page's first demo, an inline form.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "The four frames differ from the live pages by about 0.6% each.",
+  "On the Input page, the textarea has lost its resize handle, and the placeholders in the large inputs (\"Large\", \"Large Input\") come out dark, so they look like typed text.",
+  "We left out the Data table page. Its table scrolls inside a box 140,000 pixels tall."
+ ],
+ "licence": "Naive UI, its documentation site included, is MIT licensed (<a href=\"https://github.com/tusen-ai/naive-ui/blob/main/LICENSE\">licence</a>).",
+ "faq": [],
+ "title": "Naive UI Figma file: Button, Card, Input and Form pages, free",
+ "description": "A free Figma file of four Naive UI component pages (Button, Card, Input, Form), with their demos and API tables, copied as editable layers.",
+ "h1": "Naive UI Figma file, free",
+ "photos": "The photo in the Card page's cover demo is a grey box in the file and in the pictures on this page, as it isn't ours to share."
+}

@@ -1,0 +1,7 @@
+Three pages of the Shoelace web components site (Home, Button and Card), copied from shoelace.style into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the component demos and code samples keep their own layers. The emoji come out smaller than on the site, and the kitten photos are grey boxes, as they aren't ours to share. Use it as a starting point, or to see what Lofting makes of a real page.
+
+Shoelace is MIT licensed (https://github.com/shoelace-style/shoelace). This file isn't affiliated with Shoelace or Web Awesome.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/shoelace/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

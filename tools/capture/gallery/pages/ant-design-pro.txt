@@ -1,0 +1,7 @@
+Five pages of Ant Design Pro's live preview (Analysis dashboard, Workplace, Table list, Advanced form and Advanced profile), copied from preview.pro.ant.design into Figma with Lofting, a free browser extension. Every frame is editable, and menus, cards, buttons and form fields are layers named after their Ant Design components. Much of the demo's sample data is in Chinese, as it is on the live preview. Figma doesn't have the site's font, Alibaba Sans, so the text is set in Noto Sans SC. The avatars and other companies' logos are grey boxes, as they aren't ours to share. Use it as a starting point for an Ant Design admin screen, or to see what Lofting makes of a real page.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/ant-design-pro/
+
+Ant Design Pro is MIT licensed (https://github.com/ant-design/ant-design-pro). This file isn't affiliated with Ant Design or Ant Group.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

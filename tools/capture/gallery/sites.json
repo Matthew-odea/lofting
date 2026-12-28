@@ -479,7 +479,11 @@
     "url": "https://material-web.dev/theming/material-theming/"
    }
   ],
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "fonts": {
+   "Google Sans": "Roboto",
+   "Google Sans Mono": "Roboto Mono"
+  }
  },
  {
   "slug": "mui-templates",
@@ -709,6 +713,10 @@
   "licenceUrl": "https://github.com/satnaing/shadcn-admin/blob/main/LICENSE",
   "file": "uvTdNAVlgGT9lqKRXJIX4m",
   "community": "1716049314344460704",
+  "kind": "dashboards",
+  "hide": [
+   "[data-sidebar=\"footer\"] > div:has(> span.text-xs)"
+  ],
   "pages": [
    {
     "slug": "dashboard",
@@ -740,8 +748,7 @@
     "name": "Sign in",
     "url": "https://shadcn-admin.netlify.app/sign-in"
    }
-  ],
-  "kind": "dashboards"
+  ]
  },
  {
   "slug": "shadcn-ui",
@@ -784,6 +791,10 @@
   "licenceUrl": "https://github.com/shoelace-style/shoelace/blob/next/LICENSE.md",
   "file": "a8w5eZz20u56Bozz52px9v",
   "community": "1716072031641278934",
+  "kind": "ui-kits",
+  "hide": [
+   "#wa-dialog"
+  ],
   "pages": [
    {
     "slug": "home",
@@ -800,8 +811,7 @@
     "name": "Card",
     "url": "https://shoelace.style/components/card"
    }
-  ],
-  "kind": "ui-kits"
+  ]
  },
  {
   "slug": "spectrum-web-components",
@@ -881,6 +891,16 @@
   "title": "VitePress docs",
   "licence": "MIT",
   "licenceUrl": "https://github.com/vuejs/vitepress/blob/main/LICENSE",
+  "owner": "VitePress contributors",
+  "repo": "https://github.com/vuejs/vitepress",
+  "batch": 3,
+  "kind": "docs",
+  "file": "kS3Etr49qyjwhrXY1KRTU1",
+  "hide": [
+   "#VPCarbonAds",
+   ".VPCarbonAds",
+   "#carbonads"
+  ],
   "pages": [
    {
     "slug": "home",
@@ -902,11 +922,7 @@
     "name": "Default theme config",
     "url": "https://vitepress.dev/reference/default-theme-config"
    }
-  ],
-  "owner": "VitePress contributors",
-  "repo": "https://github.com/vuejs/vitepress",
-  "batch": 3,
-  "kind": "docs"
+  ]
  },
  {
   "slug": "furo",
@@ -933,7 +949,8 @@
   "owner": "Pradyun Gedam",
   "repo": "https://github.com/pradyunsg/furo",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "s738qvMz42yOcMRj1wCTM8"
  },
  {
   "slug": "pydata-sphinx-theme",
@@ -965,7 +982,8 @@
   "owner": "PyData",
   "repo": "https://github.com/pydata/pydata-sphinx-theme",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "0asaNOCk7GSBb3FWWGQQnw"
  },
  {
   "slug": "sphinx-rtd-theme",
@@ -997,7 +1015,8 @@
   "owner": "Read the Docs",
   "repo": "https://github.com/readthedocs/sphinx_rtd_theme",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "PZgiN0Kt0DYqW3pTtCnZds"
  },
  {
   "slug": "docsify",
@@ -1029,7 +1048,8 @@
   "owner": "Docsify contributors",
   "repo": "https://github.com/docsifyjs/docsify",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "ixxifUfvgc7DplWamObkZ1"
  },
  {
   "slug": "rspress",

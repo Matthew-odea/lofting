@@ -1,0 +1,7 @@
+Four of Naive UI's component pages (Button, Card, Input and Form), copied from naiveui.com into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the demos and API tables keep their own layers. Use it as a starting point for a Naive UI design, or to see what Lofting makes of a real page.
+
+Naive UI is MIT licensed (https://github.com/tusen-ai/naive-ui). This file isn't affiliated with Naive UI.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/naive-ui/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

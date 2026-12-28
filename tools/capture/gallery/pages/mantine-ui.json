@@ -22,8 +22,8 @@
   }
  ],
  "faults": [
-  "On average the frames differ from the live pages by about 0.6%. Authentication is the closest, at 0.3%.",
-  "In \"PharmLand is not just for pharmacists\", the highlighted \"not\" loses the spaces either side of it.",
+  "On average the frames differ from the live pages by about 0.5%. Authentication is the closest, at 0.2%.",
+  "In \"PharmLand is not just for pharmacists\", the gap before the highlighted \"not\" is narrower than on the site.",
   "The second line of the first hero heading, \"components library\", starts a few pixels further right than on the site.",
   "On the Stats page, the Mantine logo in the header is black instead of blue."
  ],

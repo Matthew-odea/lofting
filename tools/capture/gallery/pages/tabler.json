@@ -23,8 +23,7 @@
  "faults": [
   "On average the frames differ from the live pages by about 0.7%. The sign-in page is the closest, at 0.2%.",
   "The round Customize button floats at the bottom right of the window. In Figma it sits beside the traffic chart, where the bottom of the window was when we copied the page.",
-  "The small sparkline charts draw random data on each visit, so their lines differ from the screenshot.",
-  "On the CRM dashboard, the small arrows after the top menu's items are missing."
+  "The small sparkline charts draw random data on each visit, so their lines differ from the screenshot."
  ],
  "licence": "Tabler is MIT licensed (<a href=\"https://github.com/tabler/tabler/blob/dev/LICENSE\">licence</a>), and the preview is built from that repository.",
  "related": [

@@ -1,0 +1,7 @@
+Six pages of Sakai, PrimeTek's free Vue admin template (Dashboard, CRUD, Form layout, Tables, Landing page and Login), copied from sakai.primevue.org into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the charts, tables and cards keep their own layers. On the landing page, the features' text sits higher than on the site. The product photos and people's photos are grey boxes, as they aren't ours to share. Use it as a starting point for an admin dashboard, or to see what Lofting makes of a real page.
+
+Sakai is MIT licensed (https://github.com/primefaces/sakai-vue), and so are PrimeIcons 7. This file isn't affiliated with PrimeTek.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/sakai/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

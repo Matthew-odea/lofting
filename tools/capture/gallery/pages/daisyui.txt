@@ -1,0 +1,7 @@
+Two of daisyUI's pages, the list of all components and the theme generator, copied from daisyui.com into Figma with Lofting, a free browser extension. The theme generator page shows a demo of cards, charts, forms and buttons in one theme. Every frame is editable: text is text, icons are vectors, and buttons, cards and badges are named after their components. Use it as a starting point for a daisyUI design, or to see what Lofting makes of a real page.
+
+daisyUI is MIT licensed (https://github.com/saadeghi/daisyui). This file isn't affiliated with daisyUI.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/daisyui/

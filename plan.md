@@ -19,6 +19,7 @@ Only open work belongs here, a line or two each. When something is done, move it
 
 Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 
+- **Converter, open (suggested):** a flex item moved with `translate` lands where it would be without it (`tools/capture/qa/2026-12-25-storybook-and-site-builders.md`). `cli/dist` and the extension need rebuilding for 0.3.8 to carry `pages.mjs`'s fix for transformed boxes on later pages (28 Dec).
 - **Figma gallery:** open-licence sites as free Figma Community files (Matt chose 200 on 25 Dec; on 28 Dec the lead set quality first: about 100 or fewer, skipping one-page minimal CSS demos). 25 are live, each with a page on lofting.dev. Next: re-publish the rest of the 25 with photos as grey boxes (`tools/capture/gallery/copy.mjs`), then batch 3 and the batch-4 sites that copy well, listed in `tools/capture/gallery/sites.json`. From batch 3 on a file gets a card on `/figma-files/` and no page, unless a site has about 250 words of its own to say (the lead decides).
 - **Figma plugin** (swaps a paste's layers for the reader's own library components): built in `tools/figma-plugin/`, and publishing waits on Matt, below.
 - **Product Hunt kit** for the plugin's launch as a new product (my suggestion): written, in `tools/figma-plugin/producthunt.md`. Matt posts it once the plugin is published.

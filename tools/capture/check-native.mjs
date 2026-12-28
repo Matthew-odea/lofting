@@ -190,9 +190,22 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.undef :not(:defined), .undef :not(:defined) * { opacity: 0 }</style><ul class="undef"><li id="dot">Dotted ✓</li></ul>
   <style>.pill input:checked + label { background: rgb(17, 34, 51); border-radius: 40px }</style>
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
-  <icon-host></icon-host><scroll-host></scroll-host>
+  <icon-host></icon-host><scroll-host></scroll-host><pill-host style="display:inline-flex;position:relative;padding:10px 24px"></pill-host>
+  <card-host>
+    <div slot="header" style="height:40px">Header Title</div>
+
+    Slotted body text
+  </card-host>
   <p style="font:medium serif"><code id="mono">bare monospace</code></p>
   <table style="border-collapse:collapse"><tr><td id="maxcell" style="max-width:50px;white-space:nowrap">a cell wider than its max-width</td></tr></table>
+  <p id="standinwrap" style="width:300px;font:22px system-ui"><a href="#">Buttons</a> help people initiate actions, from
+  sending an email, to sharing a document, to
+  liking a post.</p>
+  <div id="inputbuttons"><input type="submit" value="Send it" style="padding:6px 12px"><input type="file" style="width:300px"><input type="color" id="colourpick" value="#5856d6"><input id="fadeph" placeholder="name@example.com" style="transition:color 1s;color:#000"></div>
+  <style>#fadeph::placeholder { color: rgb(120, 120, 120) }</style>
+  <p id="clamp1" style="width:200px;font:14px system-ui;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden">Dear Team, I hope this email finds you well. Just a quick note.</p>
+  <p id="smallcode" style="width:600px;font:14px system-ui">Set heights using classes like <code style="font-size:0.875em">.form-control-lg</code> and more.</p>
+  <div id="spread" style="display:flex;justify-content:space-between;align-items:center;width:300px"><span></span><button>On</button></div>
   <h2 id="centregap" style="width:600px;text-align:center;font:700 28px Arial">PharmLand is <mark style="background:rgb(220, 235, 255);padding:0 4px">not</mark> just for pharmacists</h2>
   <p id="wrapcode" style="width:260px;font:16px/24px Arial">You can set <code style="background:rgb(238, 238, 238);padding:0 4px;font:14px monospace">one two three four five</code> of it.</p>
   <h3 id="standin2" style="font:600 26px &quot;Helvetica Neue&quot;, sans-serif;width:100px;margin:0">Build <b>fast</b></h3>
@@ -204,6 +217,11 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <input type="range" id="slide" value="50">
   <table style="border-collapse:collapse"><tr><td id="cell2" style="width:200px;border:1px solid #000;padding:4px">Short</td></tr></table>
   <div id="ring" style="box-shadow:rgb(220, 223, 230) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Activity name</div>
+  <div id="wkgrad" style="background:-webkit-linear-gradient(120deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255));-webkit-background-clip:text;background-clip:text;color:transparent;font:700 40px Arial">VitePress</div>
+  <div id="zflow" style="position:relative;z-index:10;display:flex;flex-direction:column"><header id="zhead" style="position:sticky;top:0;z-index:50;height:64px;background:#eee">Header</header><main id="zmain" style="height:100px">Page</main></div>
+  <div id="inoutline" style="outline:2px solid rgb(28, 32, 36);outline-offset:-1px;width:100px;height:20px;background:#fff">x</div>
+  <label style="position:relative;display:block;width:152px;height:32px"><input type="radio" id="bareoutline" style="appearance:none;position:absolute;inset:0;margin:0;outline:2px solid rgb(28, 32, 36);outline-offset:-1px"></label>
+  <div id="okring" style="box-shadow:oklch(0.92 0.004 286.32) 0px 0px 0px 1px inset;padding:4px 11px;width:100px">Search...</div>
   <div id="bgwrap" style="position:relative;height:20px"><div id="pagebg" style="position:absolute;left:0;top:0;width:50px;height:20px;z-index:0;background:rgb(9, 9, 9)"></div><div><span style="position:relative">Over the background</span></div></div>
   <form id="find" style="position:relative;width:200px"><span id="glass" style="position:absolute;left:4px;top:4px;width:10px;height:10px;background:rgb(1, 2, 3)"></span><input style="background:#fff;width:180px;padding-left:18px" placeholder="Find"></form>
   <div style="position:relative;height:60px;overflow:hidden;clip-path:inset(0)"><img id="parallax" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='blue'/%3E%3C/svg%3E" style="position:fixed;left:0;top:0;width:50%;height:100vh;object-fit:cover"></div>
@@ -228,6 +246,16 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <script>
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
 customElements.define('icon-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span style="font:24px \\'Material Symbols Outlined\\'">menu</span>'; } });
+{
+  const p = Object.assign(document.createElement('p'), { id: 'splitspace' });
+  p.style.cssText = 'width:230px;font:16px -apple-system, system-ui, sans-serif';
+  const a = Object.assign(document.createElement('a'), { href: '#', textContent: 'Apple Macintosh' });
+  a.style.whiteSpace = 'nowrap';
+  p.append(Object.assign(document.createElement('a'), { href: '#', textContent: 'typefaces' }), ' for the first', ' ', a, ' personal computer');
+  document.body.append(p);
+}
+customElements.define('card-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="display:flex;flex-direction:column;width:300px"><slot name="header" style="display:block"></slot><slot id="cardbody" style="display:block;padding:20px"></slot></div>'; } });
+customElements.define('pill-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="position:absolute;inset:0;background:rgb(127, 87, 0)"></div><button id="pilllabel" style="z-index:0;background:none;border:0;color:#fff">Filled</button>'; } });
 customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><p>Panel foot</p></div>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
 document.getElementById('typed').value = 'Typed after load'; document.getElementById('pass').value = 'secret';
@@ -555,11 +583,43 @@ function checkSnapshot(html) {
   if (byId('maxcell')?.styles.maxWidth) fail(`a table cell keeps its max-width, which browsers ignore and Figma doesn't, so it stops short of its column (Element Plus's tables)`);
   const gapTexts = []; const texts = (n) => (n.nodeType === 3 ? gapTexts.push(n.text) : (n.childNodes ?? []).forEach(texts)); texts(byId('centregap') ?? {});
   if (!/\u00a0$/.test(gapTexts[0] ?? '') || !/^\u00a0/.test(gapTexts[2] ?? '')) fail(`centred text loses the spaces round a highlighted word, which Figma trims (Mantine's "PharmLand is not just"): ${JSON.stringify(gapTexts)}`);
+  const sw = byId('standinwrap')?.childNodes ?? [];
+  const doubled = sw.filter((c, i) => c.tag === 'BR' && i && /\n$/.test(textOf(sw[i - 1])));
+  if (!sw.length || doubled.length) fail(`a line in a stand-in font ends with a newline and a line break too, so Figma double spaces it (Material Web's banner): ${JSON.stringify(sw.map((c) => c.tag ?? c.text))}`);
+  if (byId('spread')?.styles.justifyContent !== 'flex-end') fail(`a space-between row whose empty first box is left out puts the box left at its start (Arco's card switches): ${byId('spread')?.styles.justifyContent}`);
+  if (/\n/.test(textOf(byId('smallcode') ?? {})) || byId('smallcode')?.childNodes.some((c) => c.tag === 'BR')) fail(`smaller inline code on the same line starts a new line (CoreUI's ".form-control-lg"): ${JSON.stringify(textOf(byId('smallcode') ?? {}))}`);
+  const ib = textOf(byId('inputbuttons') ?? {});
+  if (!ib.includes('Send it') || !ib.includes('Choose file') || !ib.includes('No file chosen')) fail(`an input button or a file input came out without its label (CoreUI's Button tags and file inputs): ${JSON.stringify(ib)}`);
+  if (!/120|0\.47/.test(byId('fadeph')?.styles.color ?? '')) fail(`a field that animates its colour kept its text colour for the placeholder, not the placeholder's grey (shadcn/ui): ${byId('fadeph')?.styles.color}`);
+  const swatchOf = (n) => n?.styles?.backgroundColor === 'rgb(88, 86, 214)' || n?.childNodes?.some(swatchOf);
+  if (!swatchOf(byId('inputbuttons'))) fail("a colour input came out without its colour (CoreUI's colour picker)");
+  const clampText = textOf(byId('clamp1') ?? {});
+  if (!/…$/.test(clampText) || clampText.length > 40 || /\n/.test(clampText)) fail(`text clamped to one line goes in whole, so Figma shows the rest or cuts it with no "…" (Nuxt UI's inbox): ${JSON.stringify(clampText)}`);
+  const pillRow = all.find(([n]) => n.childNodes?.includes(byId('pilllabel')))?.[0]?.childNodes.map((c) => c.attributes?.id ?? c.styles?.position);
+  if (byId('pilllabel')?.styles.position !== 'relative' || pillRow?.at(-1) !== 'pilllabel') fail(`a flex item with z-index 0 isn't positioned and last, so Figma drew the button's absolute background over its label (Material Web's filled buttons): ${JSON.stringify([byId('pilllabel')?.styles.position, pillRow])}`);
   const wrapcode = byId('wrapcode');
   const codes = (wrapcode?.childNodes ?? []).flatMap((c) => (c.tag === 'CODE' ? [c] : (c.childNodes ?? []).filter((k) => k.tag === 'CODE')));
   if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);
   const ring = byId('ring')?.styles ?? {};
   if (ring.borderTopWidth !== '1px' || ring.borderLeftColor !== 'rgb(220, 223, 230)' || ring.paddingLeft !== '10px' || ring.boxShadow) fail(`a field's border drawn as an inset ring, which Figma drops, isn't a border (Element Plus's fields): ${JSON.stringify([ring.borderTopWidth, ring.borderLeftColor, ring.paddingLeft, ring.boxShadow])}`);
+  {
+    const body = all.find(([n]) => n.nodeType === 3 && n.text?.includes('Slotted body text'))?.[0];
+    const head = all.find(([n]) => n.nodeType === 3 && n.text?.includes('Header Title'))?.[0];
+    if (!body || !head || body.rect.y < head.rect.y + 40) fail(`a slot's text took in the box between its text nodes, which went to another slot, and sat over it (Shoelace's card): ${JSON.stringify(body?.rect)} ${JSON.stringify(head?.rect)}`);
+  }
+  {
+    const all = textOf(byId('splitspace') ?? {});
+    if (!/first[\s\u00a0]+Apple/.test(all)) fail(`the space before a link, in a text node of its own that the line broke at, went missing ("firstApple Macintosh" on Radix Themes): ${JSON.stringify(all)}`);
+  }
+  if (byId('bareoutline')?.styles.borderTopWidth !== '2px') fail(`an outline round a box with nothing in or behind it is a shadow, which Figma draws from the box's fill, so not at all (Radix Themes' chosen options): ${JSON.stringify(byId('bareoutline')?.styles)}`);
+  if (byId('wkgrad')?.styles.backgroundImage !== 'linear-gradient(-30deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255))') fail(`a -webkit- gradient goes in as it is, which Figma's import doesn't read (VitePress's gradient heading): ${byId('wkgrad')?.styles.backgroundImage}`);
+  {
+    const kids = byId('zflow')?.childNodes.filter((c) => c.nodeType === 1) ?? [];
+    const head = kids.findIndex((c) => c.attributes?.id === 'zhead'), main = kids.findIndex((c) => c.attributes?.id === 'zmain');
+    if (head > main && byId('zhead')?.styles.position !== 'absolute') fail(`a sticky header with a z-index went below the page in the flow, moving the page up (shadcn/ui): ${kids.map((c) => c.attributes?.id ?? c.tag)}`);
+  }
+  if (byId('inoutline')?.styles.boxShadow !== 'rgb(28, 32, 36) 0px 0px 0px 1px') fail(`an outline pulled in over the box's edge isn't drawn, as Figma's import draws no outline (Radix Themes' chosen options): ${byId('inoutline')?.styles.boxShadow}`);
+  if (byId('okring')?.styles.borderTopWidth !== '1px' || byId('okring')?.styles.boxShadow) fail(`an inset ring in an oklch() colour isn't a border, so Figma drops it (Nuxt UI's buttons): ${JSON.stringify(byId('okring')?.styles)}`);
   const bgwrap = byId('bgwrap')?.childNodes.map((c) => c.attributes?.id ?? c.tag);
   if (bgwrap?.[0] !== 'pagebg') fail(`an absolute background went after a box in the flow holding positioned text, so it covered it (Ant Design Pro's whole page): ${JSON.stringify(bgwrap)}`);
   if (find?.at(-1) !== 'glass') fail(`an absolute icon before a field in the flow paints under the field in Figma's layer order (Spectrum's search field): ${JSON.stringify(find)}`);

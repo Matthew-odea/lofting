@@ -1,0 +1,35 @@
+{
+ "name": "Nuxt UI",
+ "what": "five pages of the Nuxt UI templates",
+ "host": "dashboard-template.nuxt.dev",
+ "owner": "Nuxt",
+ "intro": "This Figma file has five pages from the official Nuxt UI templates, copied from their live demos with Lofting: four from the dashboard template and the pricing page from the SaaS template.",
+ "date": "28 December 2026",
+ "how": "This copy needed no fixes by hand.",
+ "figures": [
+  {
+   "page": "pricing",
+   "y": 400,
+   "alt": "The pricing page's three plans, with the Standard plan outlined in blue.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, outlines included."
+  },
+  {
+   "page": "customers",
+   "y": 0,
+   "alt": "The customers table, with status badges and row menus.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.9%. Customers is the closest, at 0.5%.",
+  "The dashboard makes up its figures, chart and orders on each visit, so they differ from the screenshot. That accounts for most of the dashboard's 2.1%.",
+  "On Pricing, the space between the questions and the footer is about 330 pixels shorter than on the page, so the frame is 2,577 pixels tall to the page's 2,911."
+ ],
+ "licence": "The Nuxt UI dashboard and SaaS templates are MIT licensed (<a href=\"https://github.com/nuxt-ui-templates/dashboard/blob/main/LICENSE\">dashboard licence</a>, <a href=\"https://github.com/nuxt-ui-templates/saas/blob/main/LICENSE\">SaaS licence</a>), and the demos are built from those repositories.",
+ "faq": [],
+ "components": "No. They're plain frames and groups. Lofting names them after Nuxt UI's inner parts, such as \"Root\" and \"Header\", rather than after the components.",
+ "title": "Nuxt UI Figma file: five pages of the Nuxt UI templates, free",
+ "description": "A free Figma file of five pages from the Nuxt UI dashboard and SaaS templates (home, inbox, customers, settings, pricing), copied as editable layers.",
+ "h1": "Nuxt UI Figma file, free",
+ "photos": "The customers' photos, from pravatar.cc, are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
+}

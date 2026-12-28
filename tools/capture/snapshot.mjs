@@ -242,7 +242,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
 
   // The top of a piece's first and last line, kept off the snapshot, for breaking lines where the browser did.
   const lined = (node, boxes) => {
-    if (boxes.length) Object.defineProperty(node, 'lines', { value: [boxes[0].top, boxes.at(-1).top] });
+    if (boxes.length) Object.defineProperty(node, 'lines', { value: [boxes[0].top, boxes.at(-1).top, boxes.at(-1).height ?? 0] });
     return node;
   };
   // An inline box that draws nothing of its own.
@@ -348,11 +348,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
       let other;
       while ((other = ahead ? walk.nextNode() : walk.previousNode()) && !other.data.trim());
       if (!other) return false;
-      edge.selectNodeContents(node);
-      const here = [...edge.getClientRects()].filter((r) => r.width > 0);
+      // The whole run's lines, not the edge node's: React puts the space before a link in a text node of its own, which
+      // the line broke at, so it has no box (Radix Themes' "firstApple Macintosh").
+      const here = [...range.getClientRects()].filter((r) => r.width > 0);
       edge.selectNodeContents(other);
       const there = [...edge.getClientRects()].filter((r) => r.width > 0);
-      return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + 2 : there.at(-1).top < here[0].top - 2);
+      // By half a line, as smaller text on the same line (CoreUI's inline code) sits a few pixels lower and started a new line.
+      return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + here.at(-1).height / 2 : there.at(-1).top + there.at(-1).height / 2 < here[0].top);
     };
     // Centred text too, where the space sits between inline pieces and so is drawn: Mantine's centred heading lost the
     // spaces round its highlighted "not". A centred line's own edge spaces stay as they are.
@@ -361,25 +363,30 @@ export async function snapshot(title = document.title, given = {}, library = nul
     let rect = range.getBoundingClientRect();
     // Text the page cuts short with an ellipsis (text-overflow) went in whole, and Figma clipped it mid-letter with no
     // "…" (shadcn-admin's task titles). Cut it where the browser drew the ellipsis.
+    // A clamp to one line (Nuxt UI's inbox previews) wraps the rest out of sight instead, with the "…" at the first
+    // line's end. shortcut: one line only; a clamp to more lines still goes in whole.
     const holder = nodes[0].parentElement;
-    if (cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && holder && lines.size === 1) {
+    const clamped = cs.webkitLineClamp === '1' && cs.overflowY !== 'visible' && lines.size > 1;
+    if (holder && ((cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && lines.size === 1) || clamped)) {
       const box = holder.getBoundingClientRect();
       const right = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
-      if (rect.right > right + 0.5) {
+      if (rect.right > right + 0.5 || clamped) {
         const measure = (ellipsisCanvas ??= document.createElement('canvas').getContext('2d'));
         measure.font = cs.font;
         const room = right - measure.measureText('…').width;
         const one = document.createRange();
         let kept = '';
+        const top = boxes[0].top;
         cut: for (const t of nodes) for (let i = 0; i < t.length; i++) {
           one.setStart(t, i);
           one.setEnd(t, i + 1);
           const r = [...one.getClientRects()].find((b) => b.width > 0);
-          if (r && r.right > room + 0.5) break cut;
+          if (r && (r.right > room + 0.5 || r.top > top + r.height / 2)) break cut;
           kept += t.data[i];
         }
         value = `${kept.replace(/\s+/g, ' ').trim()}…`;
-        rect = new DOMRect(rect.left, rect.top, Math.max(0, right - rect.left), rect.height);
+        rect = new DOMRect(rect.left, rect.top, Math.max(0, right - rect.left), clamped ? boxes[0].height : rect.height);
+        if (clamped) (lines.clear(), lines.add(0), boxes.splice(1)); // one line now
       }
     }
     const node = lined({ nodeType: 3, id: id(), text: value, rect: rectOf(rect), lineCount: Math.max(1, lines.size) }, boxes);
@@ -445,6 +452,12 @@ export async function snapshot(title = document.title, given = {}, library = nul
       up = outer;
     }
   };
+  const OPPOSITE = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  const unprefix = (v) => v
+    .replace(/-webkit-(repeating-)?linear-gradient\(\s*(-?[\d.]+)deg/g, (m, rep, a) => `${rep ?? ''}linear-gradient(${90 - a}deg`)
+    .replace(/-webkit-(repeating-)?linear-gradient\(\s*((?:top|bottom|left|right)(?:\s+(?:top|bottom|left|right))?)\s*,/g, (m, rep, sides) => `${rep ?? ''}linear-gradient(to ${sides.split(/\s+/).map((d) => OPPOSITE[d]).join(' ')},`)
+    .replace(/-webkit-((?:repeating-)?radial-gradient)\(\s*((?:center|top|bottom|left|right)(?:\s+(?:center|top|bottom|left|right))?)\s*,/g, '$1(at $2,')
+    .replace(/-webkit-((?:repeating-)?(?:linear|radial)-gradient)\(/g, '$1(');
   const build = (el) => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || el.dataset?.captureCover !== undefined) return null; // the extension's picture over the window
@@ -452,13 +465,20 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const styles = {};
     // A z-index only counts on a positioned box or a flex or grid item; Chrome reports it anyway, and Figma's import
     // obeys it, so a plain box's stray z-index: 1 (Stripe's hero) lifted its section's background over the header.
-    const zApplies = cs.position !== 'static' || /flex|grid/.test(el.parentElement ? getComputedStyle(el.parentElement).display : '');
+    const holder = el.parentElement ?? el.parentNode?.host; // a shadow root's top boxes are laid out in its host
+    const zApplies = cs.position !== 'static' || /flex|grid/.test(holder ? getComputedStyle(holder).display : '');
     for (const p of STYLES) {
       if (p === 'z-index' && !zApplies) continue;
       const v = cs.getPropertyValue(p);
       // A size is the box's own, never the plain <div>'s; an inline box has none (Figma's never gives one).
       if (p === 'width' || p === 'height' ? v !== 'auto' : v !== def[p]) styles[camel(p)] = v;
     }
+    // Figma's import reads no -webkit- gradient (VitePress's gradient "VitePress" heading was missing), so the standard
+    // one: the old syntax's angle runs anticlockwise from the right, and a side is where it starts, not where it goes.
+    if (styles.backgroundImage?.includes('-webkit-')) styles.backgroundImage = unprefix(styles.backgroundImage);
+    // A flex or grid item with a z-index paints with the positioned boxes, in the page's order, but Figma's import paints
+    // a plain box under them: Material Web's button labels (z-index 0) went under the button's absolute background.
+    if (cs.position === 'static' && zApplies && cs.zIndex !== 'auto') styles.position = 'relative';
     // Chrome can report an auto margin as 0px once prepare() has changed the page, though the box still sits centred
     // (shadcn's .container on its tasks page), and Figma's import then set it against the left edge. Measure it from
     // where the box sits in its parent's content box. shortcut: block and column-flex parents only; a row's auto
@@ -482,7 +502,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Nor an inset ring (Element Plus draws its fields' borders as "<colour> 0 0 0 1px inset", and they came out bare). On a
     // box with no border, one ring with no offset or blur is a border of its width, taken out of the padding to keep
     // what's inside in place.
-    const inset = /^(rgba?\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow);
+    const inset = /^([a-z]+\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow); // any colour: Nuxt UI's are oklch()
     const sides = ['Top', 'Right', 'Bottom', 'Left'];
     if (inset && sides.every((d) => !parseFloat(cs[`border${d}Width`]) && parseFloat(cs[`padding${d}`]) >= +inset[2])) {
       for (const d of sides) Object.assign(styles, { [`border${d}Width`]: `${inset[2]}px`, [`border${d}Style`]: 'solid', [`border${d}Color`]: inset[1], [`padding${d}`]: `${parseFloat(cs[`padding${d}`]) - inset[2]}px` });
@@ -493,10 +513,16 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (cs.display === 'table-cell') delete styles.maxWidth;
     // Figma's import draws no outline (Vite's "View on GitHub" lost its ring). One that hugs the box is a shadow with no
     // blur, spread as wide as the outline; one set off from it would fill the gap, so stays an outline.
-    const ring = parseFloat(cs.outlineWidth);
-    if (cs.outlineStyle !== 'none' && ring > 0 && !parseFloat(cs.outlineOffset) && cssAlphaOk(cs.outlineColor)) {
+    // One pulled in over the box's edge (Radix Themes' chosen options: 2px, offset -1px) is the part outside the edge.
+    const ring = parseFloat(cs.outlineWidth) + Math.min(0, parseFloat(cs.outlineOffset) || 0);
+    if (cs.outlineStyle !== 'none' && ring > 0 && !(parseFloat(cs.outlineOffset) > 0) && cssAlphaOk(cs.outlineColor)) {
       const shadow = `${cs.outlineColor} 0px 0px 0px ${ring}px`;
-      styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
+      // A shadow takes its shape from the box's fill, so round a box with none Figma drew nothing (Radix Themes' chosen
+      // options: radios with only an outline, over the option). An empty box has nothing for a border to push about,
+      // so there the outline is a border as wide, inside the box: shortcut, an outline set outside moves in by its width.
+      const bare = !cssAlphaOk(cs.backgroundColor) && cs.backgroundImage === 'none' && !el.children.length && !el.textContent.trim() && ['Top', 'Right', 'Bottom', 'Left'].every((k) => !parseFloat(cs[`border${k}Width`]));
+      if (bare) for (const k of ['Top', 'Right', 'Bottom', 'Left']) Object.assign(styles, { [`border${k}Width`]: cs.outlineWidth, [`border${k}Style`]: cs.outlineStyle, [`border${k}Color`]: cs.outlineColor });
+      else styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
       for (const k of ['outlineStyle', 'outlineWidth', 'outlineColor']) delete styles[k];
     }
     const wght = /"wght"\s+([\d.]+)/.exec(cs.fontVariationSettings)?.[1] ?? cs.fontWeight;
@@ -573,6 +599,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
     for (const child of shown) {
       if (summary !== false && child !== summary) continue;
       if (child.nodeType === Node.TEXT_NODE) {
+        // A slot's text nodes can have a box between them that went to another slot, which their range then took in:
+        // the text of Shoelace's card body sat over its header.
+        if (run.length && run.at(-1).nextSibling !== child) flush();
         run.push(child);
         continue;
       }
@@ -602,6 +631,17 @@ export async function snapshot(title = document.title, given = {}, library = nul
     }
     flush();
     if (node.childNodes.some((c) => c.broken)) styles.whiteSpace = 'pre'; // its lines broken above, and none more
+    // A row spread with space-between whose other boxes draw nothing, so were left out: Figma put the one left at the
+    // start (Arco's card switches sat at the left of their cards). Place it where the browser did.
+    const flow = node.childNodes.filter((c) => !/absolute|fixed/.test(c.styles?.position ?? ''));
+    if (/flex/.test(cs.display) && !/reverse/.test(cs.flexDirection) && /^space-/.test(cs.justifyContent) && flow.length === 1) {
+      const row = !/column/.test(cs.flexDirection);
+      const [at, size, from, to] = row ? ['x', 'width', 'Left', 'Right'] : ['y', 'height', 'Top', 'Bottom'];
+      const start = node.rect[at] + parseFloat(cs[`padding${from}`]) + parseFloat(cs[`border${from}Width`]);
+      const end = node.rect[at] + node.rect[size] - parseFloat(cs[`padding${to}`]) - parseFloat(cs[`border${to}Width`]);
+      const [before, after] = [flow[0].rect[at] - start, end - flow[0].rect[at] - flow[0].rect[size]];
+      styles.justifyContent = Math.abs(before - after) < 2 ? 'center' : after < before ? 'flex-end' : 'flex-start';
+    }
     if (!node.childNodes.length && !shows(box) && el !== document.documentElement) return null;
     // A run of text over several lines is one piece, so split it into a piece a line, where the browser broke it.
     function perLine(c) {
@@ -728,10 +768,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
       // which made the piece continuing its second line look like a new one.
       const starts = [];
       let last = null;
+      // A piece in a stand-in font already ends its line with a newline (text(), above): a line break after it as well
+      // made two, and Material Web's and CoreUI's banners came out double spaced, their last line over the next block.
+      const tail = (n) => (n?.nodeType === 3 ? n.text : n?.childNodes?.length ? tail(n.childNodes.at(-1)) : '');
       for (const [i, c] of node.childNodes.entries()) {
         if (!c.lines) continue;
-        if (last !== null && c.lines[0] > last + 2 && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR') starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
-        last = last === null ? c.lines[1] : Math.max(last, c.lines[1]);
+        if (last !== null && c.lines[0] > last && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR' && !tail(node.childNodes[i - 1]).endsWith('\n')) starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
+        // Below the middle of the line so far: smaller text on the same line (CoreUI's inline code) sits a few pixels lower.
+        const mid = c.lines[1] + Math.max(2, c.lines[2] / 2);
+        last = last === null ? mid : Math.max(last, mid);
       }
       // A line drops the space it starts with, which a no-break space (above) wouldn't, so take it off.
       const lead = (n) => (n.nodeType === 3 ? n : n.childNodes?.find((k) => k.nodeType === 3 || k.childNodes?.length));
@@ -768,6 +813,19 @@ export async function snapshot(title = document.title, given = {}, library = nul
   const stacking = (s) => s.zIndex !== 'auto' || s.opacity !== '1' || s.transform !== 'none' || s.filter !== 'none' || s.isolation === 'isolate' || s.mixBlendMode !== 'normal' || /fixed|sticky/.test(s.position) || s.maskImage !== 'none' || s.clipPath !== 'none';
   const SPACE = /^(width|height|min|max|margin|flex|align|justifySelf|grid(Row|Column)|boxSizing|order|float|clear)/; // what a box's room comes from
   const zOf = (n) => (n.nodeType === 1 && n.styles.zIndex ? +n.styles.zIndex : 0);
+  const inFlow = (c) => c.nodeType !== 1 || !c.el || !/absolute|fixed/.test(getComputedStyle(c.el).position);
+  // c, out of its parent's flow and into ctx's layers, drawn where it was. An empty box of its size keeps its place.
+  const unflow = (c, ctx) => {
+    const room = { nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] };
+    // Left in the flow of another parent, Webflow's "Contact us" became the last item of its navbar's row and pushed
+    // the logo past the frame's edge.
+    const at = ctx.el ? getComputedStyle(ctx.el) : { borderLeftWidth: '0', borderTopWidth: '0' };
+    // Only what places it among its old siblings: its own flex direction and alignment lay out what's inside it
+    // (shadcn/ui's page wrapper, a column, became a row and pushed the page body off the frame).
+    for (const k of Object.keys(c.styles)) if (/^(margin|flex(Grow|Shrink|Basis)?$|alignSelf|justifySelf|grid(Row|Column)|order|float|clear)/.test(k)) delete c.styles[k];
+    Object.assign(c.styles, { position: 'absolute', left: `${c.rect.x - ctx.rect.x - parseFloat(at.borderLeftWidth)}px`, top: `${c.rect.y - ctx.rect.y - parseFloat(at.borderTopWidth)}px`, right: 'auto', bottom: 'auto' });
+    return room;
+  };
   const lift = (ctx) => {
     const lifted = [];
     const visit = (n, clipped) => {
@@ -783,16 +841,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
           lift(c);
           // A box in the page's flow left a gap when lifted, which Figma's auto layout closed: everything under the
           // toolbar of mui.com's template pages moved up 53px. An empty box of its size keeps its place.
-          if (s && /absolute|fixed/.test(s.position)) return [];
-          const room = { nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] };
-          // And the box itself, now in another parent, sits where it was drawn, out of that parent's flow: left in it,
-          // Webflow's "Contact us" became the last item of its navbar's row and pushed the logo past the frame's edge.
-          const at = ctx.el ? getComputedStyle(ctx.el) : { borderLeftWidth: '0', borderTopWidth: '0' };
-          // Only what places it among its old siblings: its own flex direction and alignment lay out what's inside it
-          // (shadcn/ui's page wrapper, a column, became a row and pushed the page body off the frame).
-          for (const k of Object.keys(c.styles)) if (/^(margin|flex(Grow|Shrink|Basis)?$|alignSelf|justifySelf|grid(Row|Column)|order|float|clear)/.test(k)) delete c.styles[k];
-          Object.assign(c.styles, { position: 'absolute', left: `${c.rect.x - ctx.rect.x - parseFloat(at.borderLeftWidth)}px`, top: `${c.rect.y - ctx.rect.y - parseFloat(at.borderTopWidth)}px`, right: 'auto', bottom: 'auto' });
-          return [room];
+          return s && /absolute|fixed/.test(s.position) ? [] : [unflow(c, ctx)];
         }
         if (s && stacking(s)) lift(c);
         else visit(c, clipped || (s && s.overflow !== 'visible'));
@@ -803,7 +852,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Its own children with a z-index are in its layers already, but still in the page's order: Vite's "Get Started"
     // has a ::before at z-index -2 and an ::after at -1, which painted over its label.
     if (!lifted.length && !ctx.childNodes.some((c) => zOf(c))) return;
-    ctx.childNodes = [...ctx.childNodes, ...lifted].map((c, i) => [c, i]).sort(([a, i], [b, j]) => zOf(a) - zOf(b) || i - j).map(([c]) => c);
+    const byZ = (list) => list.map((c, i) => [c, i]).sort(([a, i], [b, j]) => zOf(a) - zOf(b) || i - j).map(([c]) => c);
+    // Moving a box in the flow moves where Figma's auto layout puts it: shadcn/ui's sticky header (z-index 50) went
+    // below the page under it, which moved up 64px. If the order in the flow would change, those with a z-index leave it.
+    const flow = ctx.childNodes.filter(inFlow);
+    const taken = [];
+    if (byZ(ctx.childNodes).filter(inFlow).some((c, i) => c !== flow[i])) ctx.childNodes = ctx.childNodes.map((c) => (zOf(c) && inFlow(c) ? (taken.push(c), unflow(c, ctx)) : c));
+    ctx.childNodes = byZ([...ctx.childNodes, ...taken, ...lifted]);
   };
 
   try {
@@ -828,9 +883,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       let any = false;
       for (const c of n.childNodes) {
         const s = c.el && getComputedStyle(c.el);
-        const positioned = s && s.position !== 'static' && /^(auto|0)$/.test(s.zIndex);
+        const placed = s && (s.position !== 'static' || c.styles.position === 'relative'); // a flex item with a z-index too (above)
+        const positioned = placed && /^(auto|0)$/.test(s.zIndex);
         const inside = paintOrder(c);
-        any ||= inside || (s && s.position !== 'static');
+        any ||= inside || placed;
         if (positioned && /absolute|fixed/.test(s.position)) held.push(c);
         else {
           if (positioned || inside) (out.push(...held), (held = []));

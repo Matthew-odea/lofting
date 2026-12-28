@@ -1,0 +1,7 @@
+Four pages of Carbon's React component docs (Data table, Button, Tile and Inline notification), copied from react.carbondesignsystem.com into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the demos, code samples and prop tables keep their own layers. Storybook's sidebar and docs panel come out in full, though the docs panel stops at the foot of the sidebar's list on three of the pages. Use it as a starting point for a Carbon design, or to see what Lofting makes of a real page.
+
+Carbon is Apache 2.0 licensed (https://github.com/carbon-design-system/carbon). This file isn't affiliated with IBM.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/carbon-react/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

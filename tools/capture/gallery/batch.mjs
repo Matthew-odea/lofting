@@ -27,7 +27,7 @@ const [step, ...slugs] = process.argv.slice(2);
 for (const slug of slugs) {
   const site = sites().find((s) => s.slug === slug) ?? process.exit(console.error(`no site "${slug}" in sites.json`) ?? 1);
   if (step === 'copy') {
-    run('node', ['gallery/copy.mjs', slug]);
+    run('node', ['gallery/copy.mjs', ...(process.env.REMERGE ? ['--merge'] : []), slug]); // REMERGE=1: the pages' copies as they are
     if (site.file) py('gallery/figma.py', 'open', site.file);
     else {
       const url = py('gallery/figma.py', 'new', `${site.title}, copied into Figma with Lofting`);
@@ -64,8 +64,9 @@ for (const slug of slugs) {
     if (site.community && !existsSync(desc)) await wait(3000);
     if (text && !text.includes('Lofting')) process.exit(console.error(`${slug}: the live description didn't come back: ${text.slice(0, 200)}`) ?? 1);
     if (text) {
-      const linked = text.replace(/https:\/\/lofting\.dev(\/figma-files\/[\w-]*\/?|\/)?(?![\w/.-])/g, own);
-      writeFileSync(desc, `${linked === text && !text.includes(own) ? `${text.trim()}\n\nMore about this copy: ${own}` : linked.trim()}\n`);
+      // Only a link to a gallery page: "Lofting is free for Chrome and Firefox" keeps the home page's.
+      const linked = text.replace(/https:\/\/lofting\.dev\/figma-files\/[\w-]*\/?(?![\w/.-])/g, own).replace(/(Lofting is free for Chrome and Firefox: )\S+/, '$1https://lofting.dev');
+      writeFileSync(desc, `${linked.includes(own) ? linked.trim() : `${linked.trim()}\n\nMore about this copy: ${own}`}\n`);
     }
     const out = site.community
       ? py('gallery/publish.py', 'update', ...(existsSync(desc) ? [desc] : []), ...pics)
@@ -78,7 +79,7 @@ for (const slug of slugs) {
     console.log(run('node', ['gallery/page.mjs', slug]).trim());
     // Pictures of figures the page no longer shows.
     const img = `${here}../../site/img/`;
-    const linked = ['figma-files/index.html', `figma-files/${slug}/index.html`].map((f) => readFileSync(`${here}../../site/${f}`, 'utf8')).join('');
+    const linked = ['figma-files/index.html', `figma-files/${slug}/index.html`].filter((f) => existsSync(`${here}../../site/${f}`)).map((f) => readFileSync(`${here}../../site/${f}`, 'utf8')).join(''); // a card has no page
     const longer = sites().map((s) => s.slug).filter((s) => s.startsWith(`${slug}-`)); // start-bootstrap-sb-admin-2's aren't sb-admin's
     for (const f of readdirSync(img)) if (f.startsWith(`figma-files-${slug}-`) && !longer.some((s) => f.startsWith(`figma-files-${s}-`)) && !linked.includes(f)) rmSync(img + f);
   } else process.exit(console.error('usage: node gallery/batch.mjs copy|publish <slug> ...') ?? 1);

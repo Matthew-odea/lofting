@@ -24,7 +24,7 @@
   "The two frames differ from the live pages by 0.4% (the components list) and 1% (the theme generator).",
   "daisyUI's class names, such as \"btn\" and \"card\", match Bootstrap's, so those layers are named \"Button\" and \"Card\".",
   "We left out the daisyUI home page. Its sections slide in as you scroll, so most of the copy was blank space.",
-  "On the theme generator, the ticked checkboxes in the Preview card come out unticked. The price range and border width sliders are missing.",
+  "On the theme generator, the price range and border width sliders are missing.",
   "The page score ring is gone too, and \"/100\" has dropped onto the line below the score.",
   "The stars under Nike Shoes are missing, and the clock in the menu bar is an empty black box.",
   "Beside the components list, a box advertises one of daisyUI's own products and changes on each visit, so the screenshot and the file show different ones."
