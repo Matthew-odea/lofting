@@ -1,0 +1,7 @@
+Three pages of the site of PrimeVue, the Vue component library from PrimeTek, copied from primevue.org into Figma with Lofting, a free browser extension. The home page puts a whole dashboard under its headline, "Portfolio command", with four figures, a stacked bar chart by month, a table of recent activity and a wallet mix. Below that come sections on installing, the four layers of the library, theming (an edit-profile form next to its preset code), keyboard access (an on-screen keyboard), four cards for developers and a community block with weekly downloads and Discord members. The Button and Menubar pages share the docs layout: a sidebar of every component in groups, a contents list on the right, and each example in a bordered box above its code. Text is set in Inter and code in Menlo, which the file swaps for Roboto Mono. The row of customer logos under the home headline is left out, and avatar photos are grey boxes. In the headline, the space before the highlighted word "Suite" is lost, and the floating "Ask AI" button sits at the foot of the first screen.
+
+PrimeVue is MIT licensed (https://github.com/primefaces/primevue). This file isn't affiliated with PrimeVue or PrimeTek.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
