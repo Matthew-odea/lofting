@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cursor to Figma MCP: copy what Cursor built into Figma, free</title>
 <link rel="canonical" href="https://lofting.dev/cursor-to-figma/">
-<meta name="description" content="Add Lofting's free MCP server to Cursor (now Grok Build) with one mcp.json entry, then ask the agent to copy any page it built into Figma as editable layers, at any screen width.">
+<meta name="description" content="Add Lofting's free MCP server to Cursor with one mcp.json entry, then ask the agent to copy any page it built into Figma as editable layers, at any width.">
 <meta property="og:title" content="Cursor to Figma, free">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,26 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Can Cursor export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not on its own. Add an MCP server that can: Lofting's copies a running page to your clipboard for you to paste into Figma, and Figma's own server has a capture tool called code to canvas."}},
- {"@type": "Question", "name": "Cursor is now Grok Build. Does this still work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cursor became the Grok Build desktop app on 30 November 2026, and its docs still read MCP servers from .cursor/mcp.json and ~/.cursor/mcp.json. Install links still start with cursor://."}},
- {"@type": "Question", "name": "Can I copy a page at phone width?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask for a width, such as 390 for a phone, and copy_page opens the page in a window that wide."}},
- {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no limit and no account, and it's open source under the MIT licence. You paste into any Figma file you can edit, on any Figma plan."}},
- {"@type": "Question", "name": "Can it copy a page I have to sign in to?", "acceptedAnswer": {"@type": "Answer", "text": "No. The server opens pages in its own Chrome, which isn't signed in to anything. The Lofting extension for Chrome and Firefox copies pages behind a sign-in, from the browser you're signed in with."}}
-]}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "HowTo", "name": "How to copy a page from Cursor into Figma",
- "description": "Add Lofting's MCP server to Cursor's mcp.json, ask the agent to copy a running page, and paste it into Figma.",
- "tool": [{"@type": "HowToTool", "name": "Cursor (Grok Build)"}, {"@type": "HowToTool", "name": "Node.js 20 or later and Google Chrome"}, {"@type": "HowToTool", "name": "Figma, in the browser or the desktop app"}],
- "step": [
-  {"@type": "HowToStep", "position": 1, "name": "Add the server to mcp.json", "text": "Add a lofting entry that runs npx -y lofting mcp to .cursor/mcp.json in your project, or to ~/.cursor/mcp.json for every project.", "url": "https://lofting.dev/cursor-to-figma/#setup"},
-  {"@type": "HowToStep", "position": 2, "name": "Check it's on", "text": "Open Customize in the sidebar and make sure lofting is switched on.", "url": "https://lofting.dev/cursor-to-figma/#setup"},
-  {"@type": "HowToStep", "position": 3, "name": "Ask the agent to copy the page", "text": "Ask in chat, giving the page's address, such as http://localhost:5173/tasks, and a width if you want a phone layout.", "url": "https://lofting.dev/cursor-to-figma/#ask"},
-  {"@type": "HowToStep", "position": 4, "name": "Paste into Figma", "text": "Open a Figma file you can edit and press Cmd+V, or Ctrl+V on Windows.", "url": "https://lofting.dev/cursor-to-figma/#ask", "image": "https://lofting.dev/img/cursor-to-figma-tasks-figma.jpg"}
- ]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Cursor to Figma","item":"https://lofting.dev/cursor-to-figma/"}]}</script>
 <style>
   .stage.green { background-color: #b5e48c; }
   .stage .windows.phones { max-width: 560px; margin: 0 auto; }

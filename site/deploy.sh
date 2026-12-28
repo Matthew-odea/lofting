@@ -27,6 +27,7 @@ copy=$(mktemp -d)
 trap 'rm -rf "$copy"' EXIT
 git archive HEAD site | tar -x -C "$copy"
 cp site/button.js site/button-converter.js site/button-licenses.txt site/llms-full.txt "$copy/site/"
+node site/lastmod.mjs "$copy/site/sitemap.xml"
 npx wrangler@4 deploy -c "$copy/site/wrangler.jsonc" $dry
 
 # The commit last deployed is a ref of its own, so it isn't pushed and doesn't show among the tags. With none, every page counts as changed.

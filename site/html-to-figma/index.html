@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML to Figma converter: turn a web page into editable layers, free</title>
+<title>HTML to Figma converter: web page to editable layers, free</title>
 <link rel="canonical" href="https://lofting.dev/html-to-figma/">
-<meta name="description" content="Convert HTML to Figma for free: from a browser extension for Chrome and Firefox, from the command line with npx lofting, or from an AI assistant through its MCP server.">
+<meta name="description" content="Convert HTML to Figma free: with a Chrome or Firefox extension, from the command line with npx lofting, or from an AI assistant through an MCP server.">
 <meta property="og:title" content="HTML to Figma, free">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,22 +15,16 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Is there a free HTML to Figma converter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lofting is free, with no limit on pages and no account, and it works on Figma's free plan. It runs as a Chrome or Firefox extension, as npx lofting in a terminal, or as an MCP server for AI assistants."}},
- {"@type": "Question", "name": "Is Lofting a Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "No. It copies the page to your clipboard, and you paste it into Figma's desktop app or Figma in the browser with Cmd+V. You don't install anything in Figma."}},
- {"@type": "Question", "name": "Does it read my HTML and CSS code?", "acceptedAnswer": {"@type": "Answer", "text": "It reads the page your browser has drawn, after the CSS and scripts have run, rather than the source files. So a page built with React, Vue or any other framework comes out as it looks on screen."}},
- {"@type": "Question", "name": "Can I copy an HTML file saved on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run npx serve in the folder the file is in, open the address it prints and copy the page as usual. That needs Node.js. In Chrome you can also open the file itself, but only after you turn on \"Allow access to file URLs\" for Lofting in chrome://extensions. When we tried that on 28 December 2026, the text and layout came through, and pictures saved in a folder beside the file were left out. Through npx serve they came through as well."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"HTML to Figma","item":"https://lofting.dev/html-to-figma/"}]}</script>
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>HTML to Figma</h1>
+  <p class="note">Updated <time datetime="2026-12-28">28 December 2026</time></p>
   <p>Lofting is a free HTML to Figma converter, <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence. It turns a web page into Figma layers you can edit, for designers and developers who want a built page in their Figma file, and it works on Figma's free plan. It reads the page as your browser draws it, after the CSS and scripts have run, so pages built with React, Vue or any other framework come out looking as they do on screen. You can run it three ways.</p>
 
   <h2>From your browser</h2>
-  <p>The extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Chrome</a> and <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Firefox</a> copies the page you're on. Click its button, wait for the tick, then paste into Figma with Cmd+V. Pages behind a login work, because it reads what your browser already has open. So do apps made with <a href="/lovable-to-figma/">Lovable</a>, <a href="/v0-to-figma/">v0</a> or <a href="/bolt-to-figma/">Bolt</a>, previews included. For a whole site, right-click the button and choose "Copy the whole site". You pick pages from a grid of previews, and they paste side by side, a frame each. The <a href="/copy-website-to-figma/">step-by-step guide</a> has pictures.</p>
+  <p>The extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Chrome</a> and <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=html-to-figma">Firefox</a> copies the page you're on. Click its button, wait for the tick, then paste into Figma with Cmd+V. Pages behind a login work, because it reads what your browser already has open. So do apps made with <a href="/lovable-to-figma/">Lovable</a>, <a href="/v0-to-figma/">v0</a> or <a href="/bolt-to-figma/">Bolt</a>, previews included, and sites made with <a href="/framer-to-figma/">Framer</a>, <a href="/webflow-to-figma/">Webflow</a> or <a href="/wordpress-to-figma/">WordPress</a>. For a whole site, right-click the button and choose "Copy the whole site". You pick pages from a grid of previews, and they paste side by side, a frame each. The <a href="/copy-website-to-figma/">step-by-step guide</a> has pictures.</p>
 
   <h2>From a terminal</h2>
   <p><code>npx lofting &lt;url&gt;</code> makes the same copy from a Chrome window you don't see and puts it on your clipboard. Add <code>--site</code> to copy the whole site. It needs Node.js and Google Chrome. Its Chrome isn't signed in to anything, so use the extension for pages behind a login.</p>
