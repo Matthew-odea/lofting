@@ -25,12 +25,15 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
   for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
   if (hide.length) addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: `${hide.join(',')}{display:none!important}` })));
   const STOCK = /unsplash\.com|picsum\.photos|pexels\.com|pravatar\.cc|randomuser\.me|gravatar\.com|avatars\.githubusercontent\.com|github\.com\/[^/]+\.png/i;
+  // Pictures a demo names as people's (avatars, users, team): photos as a rule. Drawings come as SVG, and stay.
+  const PEOPLE = /\/(avatars?|users?|people|profiles?|team|faces?|authors?)\/[^?#]*\.(jpe?g|png|webp|avif)/i;
   const chosen = photos.join(',');
   const GREY = 'rgb(217, 217, 217)';
   const grey = (w, h) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${GREY}"/></svg>`)}`;
   const swap = () => {
     for (const img of document.images) {
-      if (img.src.startsWith('data:image/svg+xml') || !(STOCK.test(img.currentSrc || img.src) || (chosen && img.matches(chosen)))) continue;
+      const src = img.currentSrc || img.src;
+      if (src.startsWith('data:image/svg+xml') || !(STOCK.test(src) || PEOPLE.test(src) || (chosen && img.matches(chosen)))) continue;
       if (!img.complete || !img.naturalWidth) { img.addEventListener('load', swap, { once: true }); continue; }
       for (const s of img.closest('picture')?.querySelectorAll('source') ?? []) s.remove();
       [img.srcset, img.src] = ['', grey(img.naturalWidth, img.naturalHeight)]; // the same size, so the layout stays
@@ -41,7 +44,7 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
     for (const el of document.querySelectorAll('body *')) {
       if (el instanceof HTMLImageElement) continue;
       const bg = getComputedStyle(el).backgroundImage;
-      if (bg !== 'none' && (STOCK.test(bg) || (chosen && el.matches(chosen)))) for (const [k, v] of [['background-image', 'none'], ['background-color', GREY]]) el.style.setProperty(k, v, 'important');
+      if (bg !== 'none' && (STOCK.test(bg) || PEOPLE.test(bg) || (chosen && el.matches(chosen)))) for (const [k, v] of [['background-image', 'none'], ['background-color', GREY]]) el.style.setProperty(k, v, 'important');
     }
   };
   addEventListener('DOMContentLoaded', () => {
