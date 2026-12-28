@@ -1142,7 +1142,7 @@ export const prepare = async ([fontNames, locale]) => {
     }
     copy.dataset.pseudo = '::marker';
     if (s.position === 'static') li.style.position = 'relative';
-    keepEnds(li, () => li.prepend(copy), () => copy.remove());
+    keepEnds(li, () => Element.prototype.prepend.call(li, copy), () => copy.remove());
   }
 
   counted = undefined;
@@ -1198,8 +1198,9 @@ export const prepare = async ([fontNames, locale]) => {
     const insert = () => {
       for (const { which, copy } of pair) {
         el.setAttribute(`data-no-${which}`, '');
-        if (which === 'before') host.prepend(copy);
-        else host.append(copy);
+        // Element's own methods: Vue sets a prop of the same name on the element (Vuestic's inputs pass "append" down).
+        if (which === 'before') Element.prototype.prepend.call(host, copy);
+        else Element.prototype.append.call(host, copy);
       }
     };
     if (host === el) keepEnds(el, insert, () => pair.forEach(({ which, copy }) => (copy.remove(), el.removeAttribute(`data-no-${which}`))));

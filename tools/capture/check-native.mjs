@@ -192,6 +192,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p id="note" class="note">Warning</p>
   <div id="cell" style="width:160px">September 27, 2016<span><span>;</span><span> </span><span>10</span> <span>years ago</span></span></div>
   <style>.alt::before{content:"[" / ""}.alt::after{content:"]" / ""}</style><span id="alt" class="alt">edit</span>
+  <span id="ownappend" class="alt">own</span>
   <input id="typed" placeholder="Name"><input id="hint" placeholder="Search"><input id="pass" type="password">
   <style>.tick{position:relative;display:inline-block;width:18px;height:18px;background:#1976d2}.tick::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}</style>
   <span id="tick" class="tick"></span><span id="spun" style="display:inline-block;transform:rotate(90deg)"><svg id="chevron" width="24" height="12"><rect width="24" height="12"/></svg></span>
@@ -299,6 +300,8 @@ second line</code></pre>
 #upper button:focus-visible{outline:2px solid #36c;outline-offset:2px}</style>
 <dialog id="upper" style="width:200px;height:100px;border:0">Upper modal <button>Close</button></dialog>
 <script>
+// Vue sets a prop on the element when the element has a property of that name: Vuestic's inputs pass "append" down.
+Object.assign(document.getElementById('ownappend'), { append: 'icon', prepend: 'icon' });
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
 customElements.define('icon-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span style="font:24px \\'Material Symbols Outlined\\'">menu</span>'; } });
 {
@@ -637,6 +640,7 @@ function checkSnapshot(html) {
   if (doc.root.childNodes.find((c) => c.tag === 'BODY')?.styles.overflow !== 'hidden') fail("the page's body doesn't clip, so Figma's frame grows to fit what hangs past the window");
   const cell = byId('cell');
   if (!cell || !/2016; ?10 ?years ago/.test(plain(textOf(cell))) || cell.childNodes.some((c) => c.tag === 'SPAN' && !c.childNodes.length) || cell.childNodes.some((c) => c.tag === 'SPAN' && c.rect.height > 30)) fail(`a plain span over two lines is still one box, which Figma starts at the left: ${JSON.stringify(cell?.childNodes.map((c) => [c.tag, Math.round(c.rect.height), textOf(c)]))}`);
+  if (plain(textOf(byId('ownappend') ?? {})) !== '[own]') fail(`::before and ::after on an element whose append and prepend the page set to a string (Vuestic's inputs, through Vue) came out "${plain(textOf(byId('ownappend') ?? {}))}", not "[own]"`);
   if (plain(textOf(byId('alt') ?? {})) !== '[edit]') fail(`a ::before with alt text came out "${plain(textOf(byId('alt') ?? {}))}", not "[edit]"`);
   if (textOf(byId('trail') ?? {}) !== 'About') fail(`a link's collapsed edge spaces came out as spaces: "${textOf(byId('trail') ?? {})}"`);
   // Fixes from copying 12 open-source sites (qa/2026-12-19-twelve-open-source-sites.md).

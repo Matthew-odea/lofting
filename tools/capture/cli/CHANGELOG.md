@@ -54,6 +54,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - A frame a page draws inside its sticky header down to near the window's foot, such as Fumadocs' panel outline, runs to the page's foot, where it cut across the page.
 - An SVG logo shown in a box of another shape keeps its own shape, as the browser draws it, where Figma cut off its sides (Evergreen).
 - A fixed header and sidebar above where the page's body starts are drawn in full, where the body cut off their tops (React Spectrum).
+- A page whose code sets an element's `append` or `prepend` to something else copies, where the copy stopped with an error (Vuestic Admin, through Vue).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
