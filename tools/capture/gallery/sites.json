@@ -2049,11 +2049,6 @@
     "slug": "button",
     "name": "Button",
     "url": "https://quasar.dev/vue-components/button"
-   },
-   {
-    "slug": "input",
-    "name": "Input",
-    "url": "https://quasar.dev/vue-components/input/"
    }
   ],
   "imagesNote": "Scanned page source: avatar, sponsor.",
