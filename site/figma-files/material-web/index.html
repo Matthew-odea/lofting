@@ -17,7 +17,6 @@
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Free Figma files","item":"https://lofting.dev/figma-files/"},{"@type":"ListItem","position":3,"name":"Material Web Figma file, free","item":"https://lofting.dev/figma-files/material-web/"}]}</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -25,61 +24,42 @@
 <header><img src="../../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>Material Web Figma file, free</h1>
-  <p>This Figma file has three pages of Material Web, Google's Material 3 web components, copied from material-web.dev with Lofting. The Buttons and Text fields pages show every variant with its property table, and Theming lists the design tokens.</p>
+  <p>This Figma file has three pages of Material Web, Google's Material 3 web components, copied from material-web.dev with Lofting. The Buttons and Text fields pages show every variant with its property table, and Theming explains the design tokens.</p>
   <p><a class="button" href="https://www.figma.com/community/file/1716069521208225232">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has 3 frames, side by side inside one frame named "Material Web examples". Each is 1,440 pixels wide, the width the pages were copied at.</p>
+  <p>Three frames side by side in a frame named "Material Web examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://material-web.dev/components/button/">Buttons</a>, 11,402 pixels tall</li>
-    <li><a href="https://material-web.dev/components/text-field/">Text fields</a>, 16,399 pixels tall</li>
-    <li><a href="https://material-web.dev/theming/material-theming/">Theming</a>, 3,767 pixels tall</li>
+    <li><a href="https://material-web.dev/components/text-field/">Text fields</a>, 16,847 pixels tall</li>
+    <li><a href="https://material-web.dev/theming/material-theming/">Theming</a>, 3,905 pixels tall</li>
   </ul>
+  <p>Lofting named 51 layers after the component they came from, all of them "Icon". The layers are plain frames, not Figma components, but you can search for these names in the layers panel.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-material-web-button-page.jpg" width="960" height="800" loading="lazy" alt="The top of the Buttons page, with an example card and the five button types."></figure>
-    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-material-web-button-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-material-web-buttons-page.jpg" width="960" height="800" loading="lazy" alt="The top of the Buttons page: the hero picture, the five button types and the start of the usage section."></figure>
+    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-material-web-buttons-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page, labels included."></figure>
   </div>
   <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-material-web-theming-page.jpg" width="960" height="800" loading="lazy" alt="The Theming page, with Material 3 example screens and its contents list."></figure>
-    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-material-web-theming-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. The menu, GitHub and palette icons in the top bar are missing."></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-material-web-theming-page.jpg" width="960" height="800" loading="lazy" alt="The top of the Theming page, with Material 3 example screens and its contents list."></figure>
+    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-material-web-theming-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 19 December 2026, in a window 1,440 pixels wide. We used Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a new Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. The percentages below are that comparison: the average difference per pixel, where 0% means identical.</p>
+  <p>We copied these pages on 28 December 2026. The first copy, on 19 December 2026, needed three fixes by hand: closed code samples came through open over the text below them, the Material Symbols icons came through as cut-off words, and the top bar's icons were missing. Lofting handles all three itself now. The site scrolls its content inside a panel, so we still copy it in a window as tall as the panel's content.</p>
 
   <h2>What came out differently</h2>
-  <p>The site scrolls its content inside a panel, so Lofting copied only the first 900 pixels. We made the window as tall as the panel's content before copying.</p>
-  <p>Closed code samples came through open, drawn over the text below them, so we emptied them in the copy before pasting. That comes from a bug in Lofting.</p>
-  <p>Material Symbols, the icon font, came through as words cut short ("nt" for the copy button). We swapped each of the 41 symbols for its vector by hand.</p>
-  <p>After those fixes the frames differ from the live pages by under 2%.</p>
-  <p>The menu, GitHub and palette icons in the top bar are still missing, and some table borders stop short of the cell's edge.</p>
-  <p>We left out the home page.</p>
+  <p>The frames differ from the live pages by 1.4% (Buttons), 1.8% (Text fields, over its top 16,000 pixels) and 1.1% (Theming).</p>
+  <p>Figma on the web doesn't have Google Sans, the site's font, so its text is set in Roboto, and Google Sans Mono in Roboto Mono.</p>
+  <p>The Buttons and Theming frames run on past the end of the page, with about 780 and 210 pixels of empty panel at the bottom.</p>
+  <p>The round outline of the arrow beside "View interactive demo inline" is missing.</p>
 
   <h2>Licence</h2>
-  <p>Material Web, its catalogue site included, is Apache 2.0 licensed (<a href="https://github.com/material-components/material-web/blob/main/LICENSE">licence</a>), and so is Material Symbols. Figma Community shares the file under CC BY 4.0.</p>
+  <p>Material Web, its catalogue site and the pictures in it included, is Apache 2.0 licensed (<a href="https://github.com/material-components/material-web/blob/main/LICENSE">licence</a>), and so is Material Symbols. Google had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Material Web Figma file?</h3></summary>
-      <p>No. We copied Material Web's public pages with Lofting, and Google had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Material Web pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No. They're plain frames and groups, and Lofting didn't recognise Material Web's components, so the layers are named after the page's HTML elements.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716069521208225232">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-material-web">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-material-web">Add Lofting to Firefox</a></p>
   <p class="related">More UI kits in the gallery: <a href="/figma-files/naive-ui/">Naive UI examples</a>, <a href="/figma-files/primer-react/">Primer React stories</a> and <a href="/figma-files/radix-themes/">Radix Themes examples</a>.</p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has the rest, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-material-web">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-material-web">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to Google. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
