@@ -36,16 +36,21 @@ export const overflow = (within) => {
   return Math.max(within ? 0 : document.documentElement.scrollHeight - innerHeight, panelOverflow(root));
 };
 
-// The most any panel inside `root` scrolls, leaving out the page's own scroll.
+// The most any panel inside `root` scrolls, leaving out the page's own scroll. Each caller grows the window by that and
+// gives up when it doesn't help. So once a panel has grown with the window, panels that didn't are left out: a list in a
+// fixed 600px box that scrolls 130,000px (Angular Material's virtual scroll) undid growing the page's own panel.
+const panelHeights = new WeakMap();
 export const panelOverflow = (root = document.documentElement) => {
-  let most = 0;
+  const panels = [];
   for (const el of [root, ...everyElement(root)]) { // panels inside web components too
     if (el === document.documentElement || el === document.scrollingElement) continue;
     const style = getComputedStyle(el);
     // A closed menu can be a 0px, hidden box that still reports its contents' scrollHeight.
-    if (el.clientHeight && style.visibility !== 'hidden' && /auto|scroll/.test(style.overflowY)) most = Math.max(most, el.scrollHeight - el.clientHeight);
+    if (el.clientHeight && style.visibility !== 'hidden' && /auto|scroll/.test(style.overflowY)) panels.push(el);
   }
-  return most;
+  const grown = new Set(panels.filter((el) => panelHeights.has(el) && panelHeights.get(el) !== el.clientHeight));
+  for (const el of panels) panelHeights.set(el, el.clientHeight);
+  return Math.max(0, ...panels.filter((el) => !grown.size || grown.has(el)).map((el) => el.scrollHeight - el.clientHeight));
 };
 
 // Material icons are words ("add_circle") that the icon font draws as a picture. Figma doesn't have the font, so it would

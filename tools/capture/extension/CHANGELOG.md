@@ -21,6 +21,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - SVG pictures and backgrounds with only a viewBox, or with a mask or gradient named inside their address, come out as drawn, no longer blank.
 - A canvas with nothing drawn on it is left out, no longer a clear picture over the page that takes every click in Figma.
 - Lists whose items' bullets are drawn by the page keep their spacing, no longer spread apart (Furo).
+- Pages whose own panel scrolls come out whole when a box inside it holds a long list that scrolls on its own (Angular Material's virtual scroll), no longer cut off at the window's height.
 
 ## 0.3.7 - 2026-12-28
 ### Changed
