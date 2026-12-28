@@ -750,7 +750,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // puts each line of a run in one when the run shares a line with its neighbours (Wikipedia's text before its
     // references ran under its infobox).
     const runsOnly = [...el.children].every((c) => /^(inline|none|contents)/.test(getComputedStyle(c).display));
-    if (!/^inline/.test(cs.display) && runsOnly && /^(start|left|justify)$/.test(cs.textAlign) && hasFloat() && [...el.childNodes].some((c) => (c.nodeType === Node.TEXT_NODE || (c.tagName === 'SPAN' && [...c.attributes].every((a) => a.name === 'style'))) && c.textContent.trim())) {
+    // Not text whose lines the page breaks itself (white-space: pre): Furo's code blocks lost their blank lines.
+    if (!/^inline/.test(cs.display) && runsOnly && /^(start|left|justify)$/.test(cs.textAlign) && !/^(pre|break-spaces)/.test(cs.whiteSpace) && hasFloat() && [...el.childNodes].some((c) => (c.nodeType === Node.TEXT_NODE || (c.tagName === 'SPAN' && [...c.attributes].every((a) => a.name === 'style'))) && c.textContent.trim())) {
       const range = document.createRange();
       range.selectNodeContents(el);
       const right = Math.max(...[...range.getClientRects()].map((r) => r.right));
