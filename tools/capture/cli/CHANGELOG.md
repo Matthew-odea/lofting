@@ -1,6 +1,8 @@
 # Changelog
 What changed in each version of the `lofting` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
 ## 0.1.9 - 2026-12-28
 ### Fixed
 - Form fields whose border is drawn as an inset ring keep it (Element Plus).
