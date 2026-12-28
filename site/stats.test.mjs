@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { daysBefore, todayIs } from './daily.mjs';
-import { figure, load, path } from './stats.mjs';
+import { figure, load, path, weeks } from './stats.mjs';
 import { database, madeUp } from './test-db.mjs';
 import worker from './worker.js';
 
@@ -49,7 +49,7 @@ const page = async () => { const r = await open(env, '/stats', { cookie }); asse
 
 // The page works before there is anything to show, and isn't kept or indexed.
 const empty = await page();
-assert.match(empty.html, /No visits counted yet/);
+assert.match(empty.html, /Waiting for a first full week: times shown in search, visits/);
 assert.equal(empty.headers.get('cache-control'), 'no-store');
 assert.match(empty.headers.get('x-robots-tag'), /noindex/);
 assert.match(empty.headers.get('content-security-policy'), /default-src 'none'/);
@@ -83,7 +83,7 @@ assert.deepEqual(await step('Made a first copy'), [1, null]); // counting began 
 assert.deepEqual(await step('Came back'), [2, null]);
 const { sources, copies } = await load(env, today);
 assert.deepEqual(sources.map((s) => [s.source, s.month]).sort(), [['chatgpt.com', 1], ['www.google.com', 1], [null, 4]].sort());
-assert.deepEqual(copies.find((c) => c.day === ago(3)), Object.assign(Object.create(null), { day: ago(3), worked: 0, failed: 1, broke: 1, first: 0, again: 0, unsaid: 0 }));
+assert.deepEqual(copies.find((c) => c.day === ago(3)), Object.assign(Object.create(null), { day: ago(3), worked: 0, failed: 1, broke: 1, first: 0, again: 0 }));
 
 // Numbers from elsewhere: a count is summed over its last seven days, a standing number is its last, a position is weighed by how often it was shown.
 const days = (values) => Object.fromEntries(values.map((v, i) => [ago(values.length - i), v]));
@@ -101,12 +101,20 @@ const full = (await page()).html;
 assert.ok(!/NaN|undefined|Infinity|null/.test(full), full.match(/.{60}(NaN|undefined|Infinity|null).{20}/)?.[0]);
 assert.match(full, /Firefox Add-ons failed on/);
 // The search count names the engines that are in it (the made-up rows have only Google).
-const listed = async () => /Times (.*?) listed/.exec((await page()).html)?.[1];
-assert.equal(await listed(), 'Google');
+const listed = async () => /<p>(Google|Bing)( and Bing| only)?[^<]*<\/p><\/section>/.exec((await page()).html)?.slice(1).join('');
+assert.equal(await listed(), 'Google only');
 await add('metrics', { day: ago(2), source: 'bing', name: 'impressions', value: 1 });
-assert.equal(await listed(), 'Google or Bing');
-DB.exec("delete from metrics where source = 'google'");
-assert.equal(await listed(), 'Bing');
+assert.equal(await listed(), 'Google and Bing');
+
+// The bars: whole weeks only, ending on the last day known. A standing number is the last one known by the week's end.
+const lengths = (all) => all.map((w) => w.n);
+const ones = days(Array(17).fill(1));
+assert.deepEqual(lengths(weeks(ones)), [7, 7]);
+assert.deepEqual(weeks(ones).at(-1), { from: ago(7), to: ago(1), n: 7 });
+assert.deepEqual(lengths(weeks(ones, { since: ago(6) })), []); // counting began less than a week ago
+assert.deepEqual(lengths(weeks({})), []);
+assert.equal(weeks(days(Array(90).fill(1))).length, 8);
+assert.deepEqual(lengths(weeks({ [ago(23)]: 4, [ago(9)]: 12, [ago(1)]: 27 }, { each: false })), [4, 4, 12, 27]);
 
 // None of the scripts in this folder is served.
 const kept = new Set(readFileSync(new URL('.assetsignore', import.meta.url), 'utf8').split('\n'));
