@@ -2,6 +2,8 @@
 What changed in each version of the `lofting-storybook` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Fixed
+- Form field borders, wrapped inline code, table cells and highlighted words: the converter fixes in the `lofting` package's 0.1.9.
 
 ## 0.1.1 - 2026-12-28
 ### Fixed

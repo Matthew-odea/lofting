@@ -30,7 +30,8 @@ jobs:
 
   browser:
     name: ${{ matrix.check }}
-    runs-on: ubuntu-latest
+    # native's page is in a Mac's own fonts (Helvetica Neue), and checks what the converter does about them.
+    runs-on: ${{ matrix.check == 'native' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -55,7 +56,9 @@ jobs:
       - if: contains(fromJSON('["native", "states", "anonymise", "dashes"]'), matrix.check)
         uses: actions/cache@v6
         with:
-          path: ~/.cache/ms-playwright
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('tools/capture/package-lock.json') }}
       - if: contains(fromJSON('["native", "states", "anonymise", "dashes"]'), matrix.check)
         run: npx playwright install chromium

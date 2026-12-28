@@ -19,10 +19,11 @@ const llms = staged || !existsSync(`${root}site/llms-full.txt`) ? [['site/llms-f
 const quick = {
   privacy: { run: [['tools/capture/extension/privacy.test.mjs']], on: /^tools\/capture\/(extension\/|[^/]+\.mjs$|package)/, needs: ['tools/capture'] },
   count: { run: [['site/count.test.mjs']], on: /^site\/count/ },
+  stats: { run: [['site/daily.test.mjs'], ['site/google.test.mjs'], ['site/bing.test.mjs'], ['site/stats.test.mjs'], ['site/mail.test.mjs']], on: /^site\/(daily|google|bing|stats|mail|test-db|worker|schema)/ },
   'figma-plugin': { run: [['tools/figma-plugin/test.mjs']], on: /^tools\/(figma-plugin\/|capture\/components\.mjs)/ },
   pages: { run: [['tools/capture/check-site.mjs']], on: /^tools\/capture\/(pages|check-site)\.mjs/, alone: true }, // it times itself, so nothing else runs meanwhile
   site: { run: [...llms, ['site/check.mjs']], on: /^site\// },
-  'vscode-quick': { run: [['--test', '--test-force-exit', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped copy lofting.dev: vscode, below
+  'vscode-quick': { run: [['--test', '--test-force-exit', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped drive a browser: vscode, below
   release: { run: [['tools/release.test.mjs']], on: /^tools\/release|\.rtk\.json$|CHANGELOG\.md$/ },
   hooks: { run: [['.githooks/hooks.test.mjs']], on: /^\.githooks\// },
 };

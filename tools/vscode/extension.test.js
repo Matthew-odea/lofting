@@ -1,4 +1,4 @@
-// node --test: the extension's own code, with a stand-in for the vscode module. Copies lofting.dev for real.
+// node --test: the extension's own code, with a stand-in for the vscode module. Copies two pages served here, not lofting.dev, whose visits it would add to.
 const test = require('node:test');
 const assert = require('node:assert');
 const Module = require('node:module');
@@ -35,6 +35,16 @@ const folder = (scripts) => {
   return dir;
 };
 
+// A home page linking to a second one, to copy.
+const pages = http.createServer((req, res) => {
+  const two = req.url === '/two';
+  res.writeHead(two || req.url === '/' ? 200 : 404, { 'content-type': 'text/html' });
+  res.end(`<!doctype html><title>${two ? 'Two' : 'One'}</title><h1>${two ? 'The second page' : 'The first page'}</h1><a href="/">One</a> <a href="/two">Two</a>`);
+});
+let site;
+test.before(() => new Promise((r) => pages.listen(0, '127.0.0.1', () => ((site = `http://127.0.0.1:${pages.address().port}/`), r()))));
+test.after(() => pages.close());
+
 test('ports from package.json scripts', async () => {
   const dir = folder({ dev: 'vite', start: 'next start -p 4000', api: 'PORT=8081 node server.js', lint: 'eslint .' });
   assert.deepStrictEqual(await scriptPorts([dir, '/nowhere']), [5173, 4000, 8081]);
@@ -63,7 +73,7 @@ test('errors and addresses', () => {
 const CODE = '/Applications/Visual Studio Code.app/Contents/MacOS/Code';
 test('copies a page with the editor binary', { skip: !require('node:fs').existsSync(CODE) && 'no VS Code here' }, async () => {
   const out = join(mkdtempSync(join(tmpdir(), 'lofting-vscode-')), 'copy.html');
-  const r = await runLofting(['https://lofting.dev', '--no-count', '--out', out], { nodePath: CODE });
+  const r = await runLofting([site, '--no-count', '--out', out], { nodePath: CODE });
   assert.strictEqual(r.code, 0, r.err);
   assert.match(require('node:fs').readFileSync(out, 'utf8'), /data-h2d=/);
 });
@@ -74,7 +84,7 @@ test('the command asks, runs and reports', async () => {
   process.env.LOFTING_CLIPBOARD = process.env.REAL_CLIPBOARD ? '' : 'off';
   const state = new Map();
   ext.activate({ subscriptions: [], globalState: { get: (k) => state.get(k), update: async (k, v) => state.set(k, v) } });
-  fake.inputs = ['https://lofting.dev/', '2'];
+  fake.inputs = [site, '2'];
   await fake.registered['lofting.copySite']();
   const [kind, message] = shown.pop();
   if (process.env.REAL_CLIPBOARD) assert.match(message, /^Copied\. Paste into Figma\. Copied 2 pages/);
@@ -84,9 +94,9 @@ test('the command asks, runs and reports', async () => {
     assert.ok(saved && require('node:fs').existsSync(saved), message);
     require('node:fs').rmSync(saved);
   }
-  assert.strictEqual(state.get('lastUrl'), 'https://lofting.dev/');
+  assert.strictEqual(state.get('lastUrl'), site);
   fake.inputs = [undefined]; // Escape at the address
   await fake.registered['lofting.copyUrl']();
-  assert.strictEqual(fake.offered.at(-1), 'https://lofting.dev/');
+  assert.strictEqual(fake.offered.at(-1), site);
   assert.strictEqual(shown.length, 0);
 });

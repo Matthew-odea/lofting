@@ -2,6 +2,7 @@
 // privacy policy says it in words). It sets no cookie and keeps nothing in the browser. site/build.mjs puts it on every page.
 (() => {
   if (location.hostname !== 'lofting.dev') return; // not on localhost, a preview or a saved copy
+  if (navigator.webdriver) return; // a browser run by a script, such as our own checks and the lofting command, which hide that they're headless
   const host = (address) => { try { return new URL(address).hostname; } catch { return ''; } };
   const from = new URLSearchParams(location.search);
   const send = (kind, detail) => navigator.sendBeacon('/e', JSON.stringify({ kind, page: location.pathname, source: from.get('utm_source') || host(document.referrer), campaign: from.get('utm_campaign'), detail }));

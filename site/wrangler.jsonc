@@ -15,6 +15,10 @@
     { "name": "EVENT_LIMIT", "namespace_id": "4002", "simple": { "limit": 60, "period": 60 } }
   ],
   "d1_databases": [{ "binding": "DB", "database_name": "lofting-counts", "database_id": "d0ba99eb-95f4-4e18-9b86-1a340e6b885f" }],
+  // The daily collecting (daily.mjs) at 6:00 UTC, and the owner's email (mail.mjs) at 6:10: worker.js tells them apart by the first number.
+  // Cloudflare delivers for free to an address verified under Email Routing.
+  "triggers": { "crons": ["0 6 * * *", "10 6 * * *"] },
+  "send_email": [{ "name": "EMAIL" }],
   // wrangler dev serves over http; this has the Worker see https, as visitors use, so it doesn't redirect every page.
   "dev": { "upstream_protocol": "https" },
   "routes": [
