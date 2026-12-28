@@ -178,22 +178,22 @@
    {
     "slug": "data-table",
     "name": "Data table",
-    "url": "https://react.carbondesignsystem.com/?path=/docs/components-datatable-sorting--overview"
+    "url": "https://react.carbondesignsystem.com/iframe.html?viewMode=docs&id=components-datatable-sorting--overview"
    },
    {
     "slug": "button",
     "name": "Button",
-    "url": "https://react.carbondesignsystem.com/?path=/docs/components-button--overview"
+    "url": "https://react.carbondesignsystem.com/iframe.html?viewMode=docs&id=components-button--overview"
    },
    {
     "slug": "tile",
     "name": "Tile",
-    "url": "https://react.carbondesignsystem.com/?path=/docs/components-tile--overview"
+    "url": "https://react.carbondesignsystem.com/iframe.html?viewMode=docs&id=components-tile--overview"
    },
    {
     "slug": "inline-notification",
     "name": "Inline notification",
-    "url": "https://react.carbondesignsystem.com/?path=/docs/components-notifications-inline--overview"
+    "url": "https://react.carbondesignsystem.com/iframe.html?viewMode=docs&id=components-notifications-inline--overview"
    }
   ],
   "kind": "ui-kits"
