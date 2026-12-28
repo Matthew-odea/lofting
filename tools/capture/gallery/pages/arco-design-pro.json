@@ -5,7 +5,7 @@
  "owner": "ByteDance",
  "intro": "This Figma file has five pages of Arco Design Pro, the admin template built on Arco Design, copied in English from its Vue demo with Lofting. The charts and tables are layers you can edit.",
  "date": "28 December 2026",
- "how": "The demo opens on a sign-in form that comes filled in, so we signed in and switched the site to English before copying. The first copy was on 19 December 2026.",
+ "how": "The demo opens on a sign-in form that comes filled in, so we signed in and switched the site to English before copying. We first copied it on 19 December 2026 and copied it again on 28 December with a newer converter.",
  "figures": [
   {
    "page": "workplace",
@@ -17,7 +17,7 @@
    "page": "card-list",
    "y": 0,
    "alt": "The card list: content queues, services and rules, each with buttons or a switch.",
-   "figmaAlt": "The same part of the page in the Figma file. The switches show their knob on the wrong side."
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
   }
  ],
  "faults": [
