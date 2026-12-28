@@ -2506,5 +2506,223 @@
   "batch": 5,
   "kind": "dashboards",
   "file": "MGBNW5LCssstQIl8mayiGT"
+ },
+ {
+  "slug": "bootswatch",
+  "title": "Bootswatch themes",
+  "owner": "Bootswatch",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/thomaspark/bootswatch/blob/v5/LICENSE",
+  "repo": "https://github.com/thomaspark/bootswatch",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://bootswatch.com/"
+   },
+   {
+    "slug": "flatly",
+    "name": "Flatly",
+    "url": "https://bootswatch.com/flatly/"
+   },
+   {
+    "slug": "darkly",
+    "name": "Darkly",
+    "url": "https://bootswatch.com/darkly/"
+   },
+   {
+    "slug": "sketchy",
+    "name": "Sketchy",
+    "url": "https://bootswatch.com/sketchy/"
+   }
+  ]
+ },
+ {
+  "slug": "bulma",
+  "title": "Bulma docs",
+  "owner": "Bulma",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jgthms/bulma/blob/main/LICENSE",
+  "repo": "https://github.com/jgthms/bulma",
+  "pages": [
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://bulma.io/documentation/components/card/"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://bulma.io/documentation/form/general/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://bulma.io/documentation/elements/table/"
+   }
+  ]
+ },
+ {
+  "slug": "patternfly",
+  "title": "PatternFly",
+  "owner": "Red Hat",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/patternfly/patternfly-org/blob/main/LICENSE",
+  "repo": "https://github.com/patternfly/patternfly-org",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.patternfly.org/"
+   },
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://www.patternfly.org/components/card"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://www.patternfly.org/components/table"
+   }
+  ]
+ },
+ {
+  "slug": "uswds",
+  "title": "U.S. Web Design System",
+  "owner": "GSA",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/uswds/uswds-site/blob/main/LICENSE.md",
+  "repo": "https://github.com/uswds/uswds-site",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://designsystem.digital.gov/"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://designsystem.digital.gov/components/overview/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://designsystem.digital.gov/components/table/"
+   }
+  ]
+ },
+ {
+  "slug": "rsuite",
+  "title": "React Suite docs",
+  "owner": "React Suite",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/rsuite/rsuite/blob/main/LICENSE",
+  "repo": "https://github.com/rsuite/rsuite",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://rsuitejs.com/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://rsuitejs.com/components/table/"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://rsuitejs.com/components/form/"
+   }
+  ]
+ },
+ {
+  "slug": "taiga-ui",
+  "title": "Taiga UI",
+  "owner": "Tinkoff",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/taiga-family/taiga-ui/blob/main/LICENSE",
+  "repo": "https://github.com/taiga-family/taiga-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://taiga-ui.dev/"
+   },
+   {
+    "slug": "button",
+    "name": "Button",
+    "url": "https://taiga-ui.dev/components/button"
+   },
+   {
+    "slug": "input",
+    "name": "Input",
+    "url": "https://taiga-ui.dev/components/input"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://taiga-ui.dev/components/table"
+   }
+  ]
+ },
+ {
+  "slug": "black-dashboard",
+  "title": "Black Dashboard",
+  "owner": "Creative Tim",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/creativetimofficial/black-dashboard/blob/master/LICENSE.md",
+  "repo": "https://github.com/creativetimofficial/black-dashboard",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://demos.creative-tim.com/black-dashboard/examples/dashboard.html"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://demos.creative-tim.com/black-dashboard/examples/tables.html"
+   },
+   {
+    "slug": "icons",
+    "name": "Icons",
+    "url": "https://demos.creative-tim.com/black-dashboard/examples/icons.html"
+   },
+   {
+    "slug": "typography",
+    "name": "Typography",
+    "url": "https://demos.creative-tim.com/black-dashboard/examples/typography.html"
+   }
+  ],
+  "photos": [
+   "img[src*=\"assets/img/\"]:not([src*=\"logo\"]):not([src*=\"icon\"])"
+  ]
+ },
+ {
+  "slug": "lit-dev",
+  "title": "Lit site",
+  "owner": "Lit",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/lit/lit.dev/blob/main/LICENSE",
+  "repo": "https://github.com/lit/lit.dev",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://lit.dev/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://lit.dev/docs/"
+   },
+   {
+    "slug": "tutorials",
+    "name": "Tutorials",
+    "url": "https://lit.dev/tutorials/"
+   }
+  ]
  }
 ]
