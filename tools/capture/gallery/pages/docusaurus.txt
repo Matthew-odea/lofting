@@ -1,0 +1,7 @@
+The site of Docusaurus, Meta's open-source documentation site builder, copied from docusaurus.io into Figma with Lofting, a free browser extension. There are three pages. The home page has the striped release banner, the dark hero with the green dinosaur, Get Started and Try a Demo buttons, five feature illustrations and the intro video. The docs' Introduction page has the sidebar, the table of contents, code blocks, a green tip and a comparison with Gatsby, Next.js, VitePress and other tools. The blog lists the release posts from 3.10 back, each with its social card picture. The text is set in the reader's system font, and the file uses Inter in its place. Photos of people are grey boxes: the blog authors' avatars and the video's preview, which shows the presenter. The tweets and quotes about Docusaurus on the home page are left out, as they belong to the people who wrote them. In the docs the sidebar's collapse button sits where the bottom of the window was when the page was copied, not at the foot of the sidebar.
+
+Docusaurus is MIT licensed (https://github.com/meta/docusaurus), and its site's text is CC BY 4.0. This file isn't affiliated with Docusaurus or Meta.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
