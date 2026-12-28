@@ -242,7 +242,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
 
   // The top of a piece's first and last line, kept off the snapshot, for breaking lines where the browser did.
   const lined = (node, boxes) => {
-    if (boxes.length) Object.defineProperty(node, 'lines', { value: [boxes[0].top, boxes.at(-1).top] });
+    if (boxes.length) Object.defineProperty(node, 'lines', { value: [boxes[0].top, boxes.at(-1).top, boxes.at(-1).height ?? 0] });
     return node;
   };
   // An inline box that draws nothing of its own.
@@ -352,7 +352,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
       const here = [...edge.getClientRects()].filter((r) => r.width > 0);
       edge.selectNodeContents(other);
       const there = [...edge.getClientRects()].filter((r) => r.width > 0);
-      return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + 2 : there.at(-1).top < here[0].top - 2);
+      // By half a line, as smaller text on the same line (CoreUI's inline code) sits a few pixels lower and started a new line.
+      return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + here.at(-1).height / 2 : there.at(-1).top + there.at(-1).height / 2 < here[0].top);
     };
     // Centred text too, where the space sits between inline pieces and so is drawn: Mantine's centred heading lost the
     // spaces round its highlighted "not". A centred line's own edge spaces stay as they are.
@@ -748,8 +749,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       const tail = (n) => (n?.nodeType === 3 ? n.text : n?.childNodes?.length ? tail(n.childNodes.at(-1)) : '');
       for (const [i, c] of node.childNodes.entries()) {
         if (!c.lines) continue;
-        if (last !== null && c.lines[0] > last + 2 && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR' && !tail(node.childNodes[i - 1]).endsWith('\n')) starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
-        last = last === null ? c.lines[1] : Math.max(last, c.lines[1]);
+        if (last !== null && c.lines[0] > last && !node.childNodes[i - 1]?.ends && node.childNodes[i - 1]?.tag !== 'BR' && !tail(node.childNodes[i - 1]).endsWith('\n')) starts.push(c); // the rest of a box's line ends its line itself, as does the page's own line break
+        // Below the middle of the line so far: smaller text on the same line (CoreUI's inline code) sits a few pixels lower.
+        const mid = c.lines[1] + Math.max(2, c.lines[2] / 2);
+        last = last === null ? mid : Math.max(last, mid);
       }
       // A line drops the space it starts with, which a no-break space (above) wouldn't, so take it off.
       const lead = (n) => (n.nodeType === 3 ? n : n.childNodes?.find((k) => k.nodeType === 3 || k.childNodes?.length));
