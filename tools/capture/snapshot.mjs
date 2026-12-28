@@ -986,6 +986,23 @@ export async function snapshot(title = document.title, given = {}, library = nul
     };
     paintOrder(root);
     lift(root);
+    // A flex item laid over the one before it by a negative margin as big as itself takes no room, and Figma's auto
+    // layout, which has no negative margins, put it after its sibling, out of the box: Vuetify's images hold their
+    // content that way, and the title over every card's photo was gone. Place it where it is.
+    const overlays = (n) => {
+      if (n.nodeType !== 1) return;
+      if (/flex/.test(n.styles.display ?? '')) {
+        const column = /^column/.test(n.styles.flexDirection ?? '');
+        for (const c of n.childNodes) {
+          if (c.nodeType !== 1 || /absolute|fixed/.test(c.styles.position ?? '')) continue;
+          const [a, b, size] = column ? ['marginTop', 'marginBottom', c.rect.height] : ['marginLeft', 'marginRight', c.rect.width];
+          const margin = (parseFloat(c.styles[a]) || 0) + (parseFloat(c.styles[b]) || 0);
+          if (margin < 0 && size + margin <= 0.5) (unflow(c, n), (n.styles.position ??= 'relative'));
+        }
+      }
+      n.childNodes.forEach(overlays);
+    };
+    overlays(root);
     // The page ends at the window's edges; Figma's frame grew to fit what hangs past them (IKEA's drawers: 1816px wide).
     // Figma's import makes the frame clip only when the body clips too.
     const body = root.childNodes.find((c) => c.tag === 'BODY');

@@ -1185,6 +1185,12 @@ export const prepare = async ([fontNames, locale]) => {
   }
   // A blurred box with nothing in it (the glow behind VitePress's, VuePress's and Rspress's logos) came out hard-edged,
   // as Figma's import takes no filter. Draw it, blur and all, into a picture over it, through an SVG of its background.
+  // Figma's import puts a raised or lowered run (<sup>, <sub>) into its paragraph's text, where a range can't be raised:
+  // PaperMod's tag counts sat on the line. As an inline block it's a layer of its own, at its place.
+  for (const el of everyElement()) {
+    const s = getComputedStyle(el);
+    if (s.display === 'inline' && /^(super|sub|-?[\d.]+(px|%|em))$/.test(s.verticalAlign) && s.verticalAlign !== '0px' && el.textContent.trim() && ![...el.querySelectorAll('*')].some((c) => getComputedStyle(c).display !== 'inline')) el.style.display = 'inline-block';
+  }
   const wide = document.documentElement.scrollWidth;
   const LOOK = ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat', 'border-radius', 'clip-path'];
   for (const el of everyElement()) {

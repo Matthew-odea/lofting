@@ -247,6 +247,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="glow" style="width:40px;height:40px;border-radius:50%;background-image:linear-gradient(red, blue);filter:blur(4px)"></div>
   <div id="underbody" style="position:absolute;z-index:-1;left:0;top:0;width:10px;height:10px;background:rgb(7, 8, 9)"></div>
   <div id="glowbox" style="position:relative;width:40px;height:40px;filter:blur(4px)"><div style="height:40px;background:rgb(0, 0, 255);opacity:0.5;clip-path:polygon(0% 0%, 100% 0%, 100% 40%, 0% 40%)"></div></div>
+  <p>Tags <sup id="supcount">3</sup></p>
+  <div style="position:relative;display:flex;align-items:flex-end;width:60px;height:20px;overflow:hidden"><div style="flex:1 0 0;padding-bottom:30px"></div><div id="overlay" style="flex:1 0 0;margin-left:-100%">Over</div></div>
   <span id="caret" style="display:inline-block;width:0;height:0;border-top:6px solid rgb(10, 20, 30);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0"></span>
   <div id="inverted" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;) 50% / 32px 32px;filter:invert(1)"></div>
   <div id="invertedimg" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;);filter:invert(1)"></div>
@@ -558,6 +560,8 @@ function checkSnapshot(html) {
   if (textOf(byId('outline') ?? {}).includes('figma-pseudo')) fail(`a page that copies a heading's HTML into its outline as text (Rspress) copied the ::before's copy as markup: ${textOf(byId('outline')).slice(0, 80)}`);
   const pageBody = doc.root.childNodes.find((c) => c.tag === 'BODY');
   if (doc.root.styles.backgroundColor !== 'rgb(254, 254, 254)' || pageBody?.styles.backgroundColor) fail(`the body's background is the body's own fill, not the page's, so it covers a box under the body (Rspress's hero, z-index -1): ${doc.root.styles.backgroundColor}, ${pageBody?.styles.backgroundColor}`);
+  if (byId('supcount')?.styles.display !== 'inline-block') fail("a <sup> stays in its paragraph's text, where Figma can't raise it, so it sits on the line (PaperMod's tag counts)");
+  if (byId('overlay')?.styles.position !== 'absolute') fail("a flex item laid over its sibling by a negative margin stays in the flow, where Figma's auto layout puts it after the sibling, out of the box (Vuetify's card titles)");
   const glowbox = byId('glowbox');
   if (!glowbox?.childNodes?.some((c) => c.tag === 'IMG' && c.attributes.currentSrc?.startsWith('data:image/png')) || glowbox.childNodes.some((c) => c.tag === 'DIV' && c.styles.visibility !== 'hidden')) fail("a blurred box of empty boxes isn't drawn, blur, clip-path and all, into a picture, so Figma fills its whole box with flat colour (Vuetify's hero)");
   const glow = byId('glow')?.childNodes?.find((c) => c.tag === 'IMG');
