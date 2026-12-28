@@ -1724,6 +1724,11 @@
     "slug": "posts",
     "name": "Posts",
     "url": "https://hugo-coder.netlify.app/posts/"
+   },
+   {
+    "slug": "post",
+    "name": "Markdown syntax post",
+    "url": "https://hugo-coder.netlify.app/posts/markdown-syntax/"
    }
   ],
   "owner": "Luiz de Prá",
@@ -1744,9 +1749,9 @@
     "url": "https://panr.github.io/hugo-theme-terminal-demo/"
    },
    {
-    "slug": "posts",
-    "name": "Posts",
-    "url": "https://panr.github.io/hugo-theme-terminal-demo/posts/"
+    "slug": "showcase",
+    "name": "Showcase post",
+    "url": "https://panr.github.io/hugo-theme-terminal-demo/posts/showcase/"
    }
   ],
   "owner": "panr",
