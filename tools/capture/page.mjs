@@ -1254,6 +1254,29 @@ export const prepare = async ([fontNames, locale]) => {
     const s = getComputedStyle(el);
     if (s.display === 'inline' && /^(super|sub|-?[\d.]+(px|%|em))$/.test(s.verticalAlign) && s.verticalAlign !== '0px' && el.textContent.trim() && el.getClientRects().length === 1 && ![...el.querySelectorAll('*')].some((c) => getComputedStyle(c).display !== 'inline')) el.style.display = 'inline-block';
   }
+  // Figma fills a box with each gradient whatever size and place the page gives it, and repeats none: Docsify's sidebar
+  // chevrons, two 6px gradients at the right, filled every link with grey stripes. Draw such backgrounds into a picture
+  // of the box (its padding box, as backgrounds are placed from there).
+  for (const el of everyElement()) {
+    if (!(el instanceof HTMLElement)) continue;
+    const s = getComputedStyle(el);
+    // Not a scroll cue (backgrounds attached to the scrolling content), which the converter draws as fades and shadows.
+    if (!s.backgroundImage.includes('gradient(') || s.backgroundImage.includes('url(') || s.backgroundAttachment.includes('local')) continue;
+    if (s.backgroundSize.split(/,\s*/).every((size) => /^(auto|auto auto|100% 100%|cover)$/.test(size)) && !s.backgroundImage.includes('repeating-')) continue;
+    const [w, h] = [el.clientWidth, el.clientHeight];
+    if (!w || !h || w * h > 4e6) continue;
+    const look = ['background-image', 'background-size', 'background-position', 'background-repeat', 'background-origin', 'padding'].map((k) => `${k}:${s.getPropertyValue(k)}`).join(';').replace(/"/g, "'");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:${w}px;height:${h}px;${look}"></div></foreignObject></svg>`;
+    try {
+      const drawn = new Image();
+      drawn.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      await drawn.decode();
+      const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+      canvas.getContext('2d').drawImage(drawn, 0, 0);
+      const png = canvas.toDataURL();
+      for (const [k, v] of Object.entries({ 'background-image': `url("${png}")`, 'background-size': '100% 100%', 'background-position': '0px 0px', 'background-repeat': 'no-repeat', 'background-origin': 'padding-box', 'background-clip': 'padding-box' })) el.style.setProperty(k, v, 'important');
+    } catch {}
+  }
   const wide = document.documentElement.scrollWidth;
   const LOOK = ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat', 'border-radius', 'clip-path'];
   for (const el of everyElement()) {

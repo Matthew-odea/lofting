@@ -969,6 +969,16 @@ export async function snapshot(title = document.title, given = {}, library = nul
       else n.childNodes.forEach(unwrap);
     };
     unwrap(root);
+    // CSS clips no inline box and draws no underline in a transparent colour. Figma did both: Docsify's heading links,
+    // which say overflow: clip, were cut at the width the page gave their text, a hair narrow in Figma's letters ("Quick
+    // star"), and every sidebar link was underlined.
+    const inline = (n) => {
+      if (n.nodeType !== 1) return;
+      if (n.el && getComputedStyle(n.el).display === 'inline') for (const k of ['overflow', 'overflowX', 'overflowY', 'textOverflow']) delete n.styles[k];
+      if (n.styles.textDecorationLine && /^(transparent|rgba\(.*,\s*0\)|color\(.*\/\s*0\))$/.test(n.styles.textDecorationColor ?? '')) delete n.styles.textDecorationLine;
+      n.childNodes.forEach(inline);
+    };
+    inline(root);
     // A positioned box paints over the boxes in the flow after it, and Figma paints in layer order: Spectrum's search
     // field drew over its magnifying glass (absolute, before the <input>). Move an absolute box up to the next positioned
     // sibling, past the ones in the flow, which it doesn't push about. z-indexed boxes are lift()'s.

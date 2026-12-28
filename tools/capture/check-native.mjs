@@ -254,6 +254,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <ol class="steps"><li>One</li><li id="step2">Two</li></ol>
   <div class="nest"><div>A</div><div id="sec2">B<div class="nest"><div id="sec21">C</div></div></div></div>
   <dl style="display:grid;grid-template-columns:fit-content(30%) auto"><dt id="fieldlabel" style="display:grid;grid-template-columns:max-content auto;font-weight:bold">Author<span>:</span></dt><dd>Someone</dd></dl>
+  <a id="gradchevron" href="#" style="display:block;width:100px;height:20px;background:linear-gradient(45deg, transparent 2px, rgb(200, 0, 0) 2px) no-repeat calc(100% - 4px) 50% / 6px 5px">Link</a>
+  <h3><a id="cliplink" href="#" style="overflow:clip;text-overflow:ellipsis;text-decoration:underline transparent">Clipped heading</a></h3>
   <span id="caret" style="display:inline-block;width:0;height:0;border-top:6px solid rgb(10, 20, 30);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0"></span>
   <div id="inverted" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;) 50% / 32px 32px;filter:invert(1)"></div>
   <div id="invertedimg" style="width:16px;height:16px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='black'/%3E%3C/svg%3E&quot;);filter:invert(1)"></div>
@@ -571,6 +573,8 @@ function checkSnapshot(html) {
   if (counter('step2') !== 'II. ' || counter('sec2') !== '2 ' || counter('sec21') !== '2.1 ') fail(`numbers a page writes with CSS counters are missing or wrong (Just the Docs' lists): ${JSON.stringify([counter('step2'), counter('sec2'), counter('sec21')])}`);
   if (byId('fieldlabel')?.styles.whiteSpace !== 'nowrap') fail("a grid's one-line label can wrap in Figma, whose letters come out a hair wider (Read the Docs' field lists)");
   if (!/^"?Fira Code/.test(byId('drawnfont')?.styles.fontFamily ?? '')) fail(`text names first a font the page hasn't got, so Figma, which may have it, draws it in that (Read the Docs' headings): ${byId('drawnfont')?.styles.fontFamily}`);
+  if (!byId('gradchevron')?.styles.backgroundImage?.startsWith('url("data:image/png')) fail(`a small gradient the page places in a box isn't drawn into a picture, so Figma fills the whole box with it (Docsify's sidebar chevrons): ${byId('gradchevron')?.styles.backgroundImage?.slice(0, 60)}`);
+  if (byId('cliplink')?.styles.overflowX || byId('cliplink')?.styles.textDecorationLine) fail("an inline link keeps overflow: clip, which CSS ignores and Figma doesn't, or an underline in a transparent colour (Docsify's headings)");
   const glowbox = byId('glowbox');
   if (!glowbox?.childNodes?.some((c) => c.tag === 'IMG' && c.attributes.currentSrc?.startsWith('data:image/png')) || glowbox.childNodes.some((c) => c.tag === 'DIV' && c.styles.visibility !== 'hidden')) fail("a blurred box of empty boxes isn't drawn, blur, clip-path and all, into a picture, so Figma fills its whole box with flat colour (Vuetify's hero)");
   const glow = byId('glow')?.childNodes?.find((c) => c.tag === 'IMG');
