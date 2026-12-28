@@ -1510,5 +1510,475 @@
   "owner": "11ty",
   "repo": "https://github.com/11ty/eleventy-base-blog",
   "batch": 3
+ },
+ {
+  "slug": "purecss",
+  "title": "Pure.css docs",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/pure-css/pure/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pure-css.github.io/"
+   },
+   {
+    "slug": "forms",
+    "name": "Forms",
+    "url": "https://pure-css.github.io/forms/"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://pure-css.github.io/tables/"
+   },
+   {
+    "slug": "layouts",
+    "name": "Layouts",
+    "url": "https://pure-css.github.io/layouts/"
+   }
+  ],
+  "owner": "Pure",
+  "repo": "https://github.com/pure-css/pure",
+  "batch": 4
+ },
+ {
+  "slug": "skeleton-css",
+  "title": "Skeleton CSS",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/dhg/Skeleton/blob/master/LICENSE.md",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "http://getskeleton.com/"
+   }
+  ],
+  "owner": "Dave Gamache",
+  "repo": "https://github.com/dhg/Skeleton",
+  "batch": 4
+ },
+ {
+  "slug": "picnic",
+  "title": "Picnic CSS",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/franciscop/picnic/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://picnicss.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://picnicss.com/documentation"
+   }
+  ],
+  "owner": "Picnic",
+  "repo": "https://github.com/franciscop/picnic",
+  "batch": 4
+ },
+ {
+  "slug": "chota",
+  "title": "Chota docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jenil/chota/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://jenil.github.io/chota/"
+   }
+  ],
+  "owner": "Chota",
+  "repo": "https://github.com/jenil/chota",
+  "batch": 4
+ },
+ {
+  "slug": "simple-css",
+  "title": "Simple.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/kevquirk/simple.css/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://simplecss.org/"
+   },
+   {
+    "slug": "demo",
+    "name": "Demo",
+    "url": "https://simplecss.org/demo"
+   }
+  ],
+  "owner": "Simple.css",
+  "repo": "https://github.com/kevquirk/simple.css",
+  "batch": 4
+ },
+ {
+  "slug": "new-css",
+  "title": "new.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/xz/new.css/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://newcss.net/"
+   }
+  ],
+  "owner": "new.css",
+  "repo": "https://github.com/xz/new.css",
+  "batch": 4
+ },
+ {
+  "slug": "sakura",
+  "title": "sakura.css demo",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/oxalorg/sakura/blob/master/LICENSE.txt",
+  "pages": [
+   {
+    "slug": "demo",
+    "name": "Demo",
+    "url": "https://oxal.org/projects/sakura/demo/"
+   }
+  ],
+  "owner": "sakura",
+  "repo": "https://github.com/oxalorg/sakura",
+  "batch": 4
+ },
+ {
+  "slug": "concrete-css",
+  "title": "Concrete.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/louismerlin/concrete.css/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://concrete.style/"
+   }
+  ],
+  "owner": "Concrete.css",
+  "repo": "https://github.com/louismerlin/concrete.css",
+  "batch": 4
+ },
+ {
+  "slug": "98-css",
+  "title": "98.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jdan/98.css/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://jdan.github.io/98.css/"
+   }
+  ],
+  "owner": "98.css",
+  "repo": "https://github.com/jdan/98.css",
+  "batch": 4
+ },
+ {
+  "slug": "xp-css",
+  "title": "XP.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/botoxparty/XP.css/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://botoxparty.github.io/XP.css/"
+   }
+  ],
+  "owner": "XP.css",
+  "repo": "https://github.com/botoxparty/XP.css",
+  "batch": 4
+ },
+ {
+  "slug": "7-css",
+  "title": "7.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/khang-nd/7.css/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://khang-nd.github.io/7.css/"
+   }
+  ],
+  "owner": "7.css",
+  "repo": "https://github.com/khang-nd/7.css",
+  "batch": 4
+ },
+ {
+  "slug": "papercss",
+  "title": "PaperCSS",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/papercss/papercss/blob/master/LICENSE.md",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.getpapercss.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://www.getpapercss.com/docs/"
+   }
+  ],
+  "owner": "PaperCSS",
+  "repo": "https://github.com/papercss/papercss",
+  "batch": 4
+ },
+ {
+  "slug": "hugo-coder",
+  "title": "Hugo Coder theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/luizdepra/hugo-coder/blob/main/LICENSE.md",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hugo-coder.netlify.app/"
+   },
+   {
+    "slug": "posts",
+    "name": "Posts",
+    "url": "https://hugo-coder.netlify.app/posts/"
+   }
+  ],
+  "owner": "Luiz de Pr\u00e1",
+  "repo": "https://github.com/luizdepra/hugo-coder",
+  "batch": 4
+ },
+ {
+  "slug": "hugo-terminal",
+  "title": "Hugo Terminal theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/panr/hugo-theme-terminal/blob/master/LICENSE.md",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://panr.github.io/hugo-theme-terminal-demo/"
+   }
+  ],
+  "owner": "panr",
+  "repo": "https://github.com/panr/hugo-theme-terminal",
+  "batch": 4
+ },
+ {
+  "slug": "hugo-relearn",
+  "title": "Hugo Relearn theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/McShelby/hugo-theme-relearn/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://mcshelby.github.io/hugo-theme-relearn/"
+   },
+   {
+    "slug": "shortcodes",
+    "name": "Shortcodes",
+    "url": "https://mcshelby.github.io/hugo-theme-relearn/shortcodes/index.html"
+   }
+  ],
+  "owner": "S\u00f6ren Weber",
+  "repo": "https://github.com/McShelby/hugo-theme-relearn",
+  "batch": 4
+ },
+ {
+  "slug": "loveit",
+  "title": "LoveIt Hugo theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/dillonzq/LoveIt/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hugoloveit.com/"
+   },
+   {
+    "slug": "posts",
+    "name": "Posts",
+    "url": "https://hugoloveit.com/posts/"
+   }
+  ],
+  "owner": "Dillon",
+  "repo": "https://github.com/dillonzq/LoveIt",
+  "batch": 4
+ },
+ {
+  "slug": "doit",
+  "title": "DoIt Hugo theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/HEIGE-PCloud/DoIt/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hugodoit.pages.dev/"
+   }
+  ],
+  "owner": "HEIGE-PCloud",
+  "repo": "https://github.com/HEIGE-PCloud/DoIt",
+  "batch": 4
+ },
+ {
+  "slug": "fixit",
+  "title": "FixIt Hugo theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/hugo-fixit/FixIt/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://fixit.lruihao.cn/"
+   }
+  ],
+  "owner": "Lruihao",
+  "repo": "https://github.com/hugo-fixit/FixIt",
+  "batch": 4
+ },
+ {
+  "slug": "hugo-bearblog",
+  "title": "Hugo Bear Blog",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/janraasch/hugo-bearblog/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://janraasch.github.io/hugo-bearblog/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://janraasch.github.io/hugo-bearblog/blog/"
+   }
+  ],
+  "owner": "Jan Raasch",
+  "repo": "https://github.com/janraasch/hugo-bearblog",
+  "batch": 4
+ },
+ {
+  "slug": "lotus-docs",
+  "title": "Lotus Docs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/colinwilson/lotusdocs/blob/release/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://lotusdocs.dev/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://lotusdocs.dev/docs/"
+   }
+  ],
+  "owner": "Colin Wilson",
+  "repo": "https://github.com/colinwilson/lotusdocs",
+  "batch": 4
+ },
+ {
+  "slug": "geekdoc",
+  "title": "Hugo Geekdoc",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/thegeeklab/hugo-geekdoc/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://geekdocs.de/"
+   },
+   {
+    "slug": "shortcodes",
+    "name": "Shortcodes",
+    "url": "https://geekdocs.de/shortcodes/buttons/"
+   }
+  ],
+  "owner": "thegeeklab",
+  "repo": "https://github.com/thegeeklab/hugo-geekdoc",
+  "batch": 4
+ },
+ {
+  "slug": "hugoplate",
+  "title": "Hugoplate",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/zeon-studio/hugoplate/blob/main/LICENSE",
+  "pages": [
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://hugoplate.netlify.app/blog/"
+   },
+   {
+    "slug": "contact",
+    "name": "Contact",
+    "url": "https://hugoplate.netlify.app/contact/"
+   }
+  ],
+  "owner": "Zeon Studio",
+  "repo": "https://github.com/zeon-studio/hugoplate",
+  "batch": 4
+ },
+ {
+  "slug": "minimal-mistakes",
+  "title": "Minimal Mistakes",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://mmistakes.github.io/minimal-mistakes/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/"
+   }
+  ],
+  "owner": "Michael Rose",
+  "repo": "https://github.com/mmistakes/minimal-mistakes",
+  "batch": 4
+ },
+ {
+  "slug": "so-simple",
+  "title": "So Simple theme",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mmistakes/so-simple-theme/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://mmistakes.github.io/so-simple-theme/"
+   }
+  ],
+  "owner": "Michael Rose",
+  "repo": "https://github.com/mmistakes/so-simple-theme",
+  "batch": 4
+ },
+ {
+  "slug": "cayman",
+  "title": "Cayman theme",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/cayman/blob/master/LICENSE",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/cayman/"
+   }
+  ],
+  "owner": "GitHub Pages",
+  "repo": "https://github.com/pages-themes/cayman",
+  "batch": 4
  }
 ]
