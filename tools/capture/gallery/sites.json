@@ -1814,7 +1814,8 @@
   "imagesNote": "Scanned page source: avatar, sponsor.",
   "doubt": "Home page shows tweets with real people's avatars and the blog shows real authors' photos: copy the docs pages, or check those two first.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "lyzAiZdjqpDytBJUzyWGhO"
  },
  {
   "slug": "starlight",
@@ -1843,7 +1844,8 @@
   "imagesNote": "Scanned page source: avatar, testimonial.",
   "doubt": "Home page may show testimonials with real people's avatars; check before copying.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "BzoLmcunzWQdla8A3Pq6Ah"
  },
  {
   "slug": "nextra",
@@ -1872,7 +1874,8 @@
   "imagesNote": "Scanned page source: sponsor.",
   "doubt": "Home page mentions sponsors; check for a logo grid.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "0OqYLzE9abj2dob1fWcgbU"
  },
  {
   "slug": "mkdocs-material",
@@ -1906,7 +1909,8 @@
   "imagesNote": "Scanned page source: avatar, sponsor, testimonial.",
   "doubt": "Home page has a grid of sponsor logos (real brands); copy the reference pages instead, or check.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "yy8XzoggSOKpCsLFQ9615h"
  },
  {
   "slug": "docsy",
@@ -1940,7 +1944,8 @@
   "imagesNote": "Scanned page source: pexels.",
   "doubt": "The site's home banner photo comes from Pexels; check what it shows.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "NLNfRAr04QeDgKdJS0II3b"
  },
  {
   "slug": "just-the-docs",
@@ -1974,7 +1979,8 @@
   "imagesNote": "Scanned page source: avatar.",
   "doubt": "Avatar hit in page source, probably a component name; check.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "gYX4ZTrjfgQwMKo7kfSMXF"
  },
  {
   "slug": "fumadocs",
@@ -2003,7 +2009,8 @@
   "imagesNote": "Scanned page source: avatar, sponsor.",
   "doubt": "Home page mentions sponsors and avatars; check for logos or people.",
   "batch": 5,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "sb37CdMzdSAR2wmKoUbZrl"
  },
  {
   "slug": "hyperui",
