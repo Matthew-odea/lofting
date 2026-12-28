@@ -1,0 +1,7 @@
+Rspress's own documentation, copied from rspress.rs into Figma with Lofting, a free browser extension: the home page, the guide's Introduction, the API overview and the plugin system's introduction. Rspress is a static site generator built on Rsbuild, from ByteDance's web infra team. The home page keeps its soft peach-to-blue background and the glow behind the mascot, both drawn into pictures with their blur, and the feature cards below. The doc pages have the sidebar, the "On this page" outline and the Copy Markdown button. The site's Inter Variable is set in Inter.
+
+Rspress is MIT licensed (https://github.com/web-infra-dev/rspress). This file isn't affiliated with ByteDance or the Rspress team.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

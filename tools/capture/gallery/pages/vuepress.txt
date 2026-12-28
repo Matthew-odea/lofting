@@ -1,0 +1,7 @@
+VuePress's own documentation, copied from vuepress.vuejs.org into Figma with Lofting, a free browser extension: the home page, the Introduction guide and the Config reference. VuePress is the Vue-powered static site generator, and this is its default theme. The home page keeps the soft green glow behind the logo, drawn into a picture with its blur, and the six feature cards. The Config reference is a single frame nearly 19,000 pixels tall, with its Warning boxes and their icons, and code blocks that keep their syntax colours.
+
+The VuePress docs are MIT licensed (https://github.com/vuepress/docs). This file isn't affiliated with VuePress or the Vue team.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
