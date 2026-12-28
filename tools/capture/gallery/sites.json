@@ -2136,7 +2136,8 @@
   "kind": "ui-kits",
   "file": "HrgbKyw8l5E56GSJEUHuQJ",
   "photos": [
-   "img[src*=\"/react-card/stories/src/assets/\"]"
+   "img[src*=\"/react-card/stories/src/assets/\"]",
+   ".fui-Avatar__image"
   ]
  },
  {
