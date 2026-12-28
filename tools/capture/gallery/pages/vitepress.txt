@@ -1,4 +1,4 @@
-VitePress's own docs, copied from vitepress.dev into Figma with Lofting, a free browser extension: the home page, Getting started, and the two config references, Site config and Default theme config. Site config is a single frame over 22,000 pixels tall. The sidebar, the "On this page" outline and the code blocks are separate layers, and the code keeps its syntax colours. The soft glow behind the logo on the home page is drawn into a picture with its blur, as Figma has no blur for a shape like it.
+VitePress's own docs, copied from vitepress.dev into Figma with Lofting, a free browser extension: the home page, Getting started, and the two config references, Site config and Default theme config. Site config is a single frame over 22,000 pixels tall. The sidebar, the "On this page" outline and the code blocks are separate layers, and the code keeps its syntax colours. The soft glow behind the logo on the home page is drawn into a picture with its blur, which Figma's import would otherwise leave out.
 
 VitePress is MIT licensed (https://github.com/vuejs/vitepress). This file isn't affiliated with VitePress or the Vue team.
 
