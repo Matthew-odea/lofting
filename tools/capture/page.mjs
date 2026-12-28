@@ -50,7 +50,12 @@ export const panelOverflow = (root = document.documentElement) => {
   }
   const grown = new Set(panels.filter((el) => panelHeights.has(el) && panelHeights.get(el) !== el.clientHeight));
   for (const el of panels) panelHeights.set(el, el.clientHeight);
-  return Math.max(0, ...panels.filter((el) => !grown.size || grown.has(el)).map((el) => el.scrollHeight - el.clientHeight));
+  // And a panel inside one that still scrolls is left out until that one is shown whole: counted from the start, the
+  // virtual list grew Angular Material's window to the 20,000px most, 3,700px past the page's end.
+  const over = new Set(panels.filter((el) => el.scrollHeight - el.clientHeight > 2));
+  const up = (el) => el.parentElement ?? el.parentNode?.host ?? null;
+  const inner = (el) => { for (let a = up(el); a; a = up(a)) if (over.has(a)) return true; return false; };
+  return Math.max(0, ...panels.filter((el) => (!grown.size || grown.has(el)) && !inner(el)).map((el) => el.scrollHeight - el.clientHeight));
 };
 
 // Material icons are words ("add_circle") that the icon font draws as a picture. Figma doesn't have the font, so it would
