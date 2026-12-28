@@ -22,7 +22,7 @@ const prepare = ({ storage = {}, hide = [] }) => {
   for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
   if (hide.length) addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: `${hide.join(',')}{display:none!important}` })));
 };
-const own = (site) => (site.storage || site.hide ? { storage: site.storage, hide: site.hide } : null);
+const own = (site) => (site.storage || site.hide || site.answers404 ? { storage: site.storage, hide: site.hide, answers404: site.answers404 } : null);
 async function shot(browser, url, file, extra) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   if (extra) await page.addInitScript(prepare, extra);
@@ -62,6 +62,13 @@ async function copyWith(extra, url, file) {
   try {
     const context = await newContext(browser);
     await context.addInitScript(prepare, extra);
+    // A single-page app whose host answers its deep links with 404 but still sends the app ("answers404": Naive UI's
+    // since December 2026), which the command line refuses: the page goes through as a 200.
+    if (extra.answers404) await context.route('**/*', async (route) => {
+      if (!route.request().isNavigationRequest()) return route.continue();
+      const response = await route.fetch();
+      return route.fulfill({ response, status: response.status() === 404 ? 200 : response.status() });
+    });
     const got = await capturePage(context, url);
     // Sometimes the demo still sends the page to its sign-in (Arco's, two pages in five): an error, so it's tried again.
     if (new URL(got.url).pathname !== new URL(url).pathname) throw new Error(`${url} went to ${got.url}`);

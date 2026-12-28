@@ -512,7 +512,8 @@
     "name": "Form",
     "url": "https://www.naiveui.com/en-US/os-theme/components/form"
    }
-  ]
+  ],
+  "answers404": true
  },
  {
   "slug": "nuxt-ui-templates",
