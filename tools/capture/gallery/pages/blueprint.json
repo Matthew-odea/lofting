@@ -1,0 +1,9 @@
+{
+ "card": "Blueprint's docs: the home page, Buttons, Table and Select, whose example comes with its panel of switches for each prop. The sidebar keeps each package's coloured icon and version number.",
+ "figures": [
+  {
+   "page": "select",
+   "y": 0
+  }
+ ]
+}

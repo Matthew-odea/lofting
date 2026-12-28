@@ -1,0 +1,7 @@
+Blueprint's documentation, copied from blueprintjs.com into Figma with Lofting, a free browser extension: the home page and the Buttons, Table and Select pages. Blueprint is Palantir's React toolkit for complex, data-dense desktop apps. The sidebar lists the packages (Core, Datetime, Icons, Select, Table, Labs), each with its coloured icon and version number. Each example sits in a grey box with buttons to copy it or open it full size, and the Select page's example has a panel of switches beside it, one for each prop, from Filterable to Minimal popover style. The blue callouts keep their icons, drawn as shapes.
+
+Blueprint is Apache-2.0 licensed (https://github.com/palantir/blueprint). This file isn't affiliated with Palantir.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
