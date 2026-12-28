@@ -34,9 +34,15 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
     for (const img of document.images) {
       const src = img.currentSrc || img.src;
       if (src.startsWith('data:image/svg+xml') || !(STOCK.test(src) || PEOPLE.test(src) || (chosen && img.matches(chosen)))) continue;
-      if (!img.complete || !img.naturalWidth) { img.addEventListener('load', swap, { once: true }); continue; }
       for (const s of img.closest('picture')?.querySelectorAll('source') ?? []) s.remove();
-      [img.srcset, img.src] = ['', grey(img.naturalWidth, img.naturalHeight)]; // the same size, so the layout stays
+      if (img.complete && img.naturalWidth) { [img.srcset, img.src] = ['', grey(img.naturalWidth, img.naturalHeight)]; continue; } // the same size, so the layout stays
+      // Not loaded yet (Arco's carousel photos take seconds): grey now, or a copy taken meanwhile keeps the photo's
+      // address and Figma fetches it. The photo's own size follows when a separate load of it finishes.
+      const probe = new Image();
+      probe.onload = () => { if (img.src.startsWith('data:image/svg+xml')) img.src = grey(probe.naturalWidth, probe.naturalHeight); };
+      probe.src = src;
+      const r = img.getBoundingClientRect();
+      [img.srcset, img.src] = ['', grey(img.width || Math.round(r.width) || 16, img.height || Math.round(r.height) || 9)];
     }
   };
   // Backgrounds: every element's, now and then (Mantine's heroes set an Unsplash photo from a stylesheet).

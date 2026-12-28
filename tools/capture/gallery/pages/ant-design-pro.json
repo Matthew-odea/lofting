@@ -21,7 +21,7 @@
   }
  ],
  "faults": [
-  "On average the frames differ from the live pages by about 1.4%. The two Advanced pages are the closest, at 1.1%.",
+  "On average the frames differ from the live pages by about 1.4%. The advanced form is the closest, at 1%.",
   "The preview now opens in Chinese, menus included, so the file is in Chinese too.",
   "Figma doesn't have the site's font, Alibaba Sans, so after pasting we set its text in Noto Sans SC, which has every Chinese character the pages use, and its code font, SFMono-Regular, in Roboto Mono. The type looks close to the page's, not the same.",
   "The bar chart, the sparklines and the numbers in the search table are random: the demo makes them up on each visit, so they differ from the screenshots.",

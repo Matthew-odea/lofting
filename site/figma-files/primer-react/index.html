@@ -15,9 +15,7 @@
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official Primer Figma file?", "acceptedAnswer": {"@type": "Answer", "text": "No. We copied stories from Primer React's public Storybook with Lofting, and GitHub had no part in it. GitHub's own Figma library, Primer Web, is on Figma Community too."}}, {"@type": "Question", "name": "Is the file free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}}, {"@type": "Question", "name": "Can I copy other Primer stories into Figma myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add Lofting to Chrome or Firefox, open any story, click the Lofting button and paste into Figma. In your own Storybook, the lofting-storybook addon adds a Copy to Figma button. Both are free and work without an account."}}, {"@type": "Question", "name": "Are the layers real Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. They're plain frames and groups, and Lofting didn't recognise Primer's components, so the layers are named after the page's HTML elements."}}]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Free Figma files","item":"https://lofting.dev/figma-files/"},{"@type":"ListItem","position":3,"name":"Primer React Figma file, free","item":"https://lofting.dev/figma-files/primer-react/"}]}</script>
 <style>
   .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
@@ -31,7 +29,7 @@
   <p><a class="button" href="https://www.figma.com/community/file/1718270347838608327">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has 5 frames, side by side inside one frame named "Primer React stories". We cut each frame to the size of its story and left out the empty space Storybook puts around it.</p>
+  <p>Five frames side by side in a frame named "Primer React stories". We cut each to the size of its story and left out the empty space Storybook puts around it.</p>
   <ul class="pages">
     <li><a href="https://primer.style/react/storybook/?path=/story/experimental-components-datatable-features--with-pagination">Data table with pagination</a>, 1,440 by 540 pixels</li>
     <li><a href="https://primer.style/react/storybook/?path=/story/components-underlinenav-examples--profile-page">Underline nav on a profile page</a>, 1,440 by 520 pixels</li>
@@ -39,6 +37,7 @@
     <li><a href="https://primer.style/react/storybook/?path=/story/components-actionlist-examples--all-combinations">Action list, all combinations</a>, 860 by 1,344 pixels</li>
     <li><a href="https://primer.style/react/storybook/?path=/story/components-treeview--default">Tree view</a>, 448 by 168 pixels</li>
   </ul>
+  <p>Lofting didn't recognise Primer's components, so the layers carry the names of the page's HTML elements.</p>
 
   <h2>The live story and the paste, side by side</h2>
   <div class="windows">
@@ -49,10 +48,9 @@
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-primer-react-action-list-page.jpg" width="860" height="1000" loading="lazy" alt="The action list story: a heading, a line of monospace text and a list of items with icons and descriptions."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-primer-react-action-list-figma.jpg" width="860" height="1000" loading="lazy" alt="The same story in the Figma file. The monospace text under the heading is bigger than on the page and runs off the right edge."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live story and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We opened each story on its own page, without Storybook's sidebar, and copied it on 25 December 2026 in a window 1,440 pixels wide. We used Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension and the Storybook addon. We pasted the copies into a new Figma file, one frame per story. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live story, then looked at each place where the two differed. The percentages below are that comparison: the average difference per pixel, where 0% means identical.</p>
+  <p>We opened each story on its own page, without Storybook's sidebar, and copied it on 25 December 2026.</p>
 
   <h2>What came out differently</h2>
   <p>The frames differ from the live stories by 0.9% at most, and the action list differs most.</p>
@@ -61,26 +59,17 @@
   <p>Figma's paste linked some colours and sizes to variables from the UI kits it turns on in every file, such as Simple Design System and Material 3. We detached them on 26 December, so each layer keeps its own value.</p>
 
   <h2>Licence</h2>
-  <p>Primer React, its Storybook included, is MIT licensed (<a href="https://github.com/primer/react/blob/main/LICENSE">licence</a>). Figma Community shares the file under CC BY 4.0.</p>
+  <p>Primer React, its Storybook included, is MIT licensed (<a href="https://github.com/primer/react/blob/main/LICENSE">licence</a>). GitHub had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
   <section class="faq">
     <h2>Questions</h2>
     <details open><summary><h3>Is this the official Primer Figma file?</h3></summary>
       <p>No. We copied stories from Primer React's public Storybook with Lofting, and GitHub had no part in it. GitHub's own Figma library, <a href="https://primer.style/guides/figma">Primer Web</a>, is on Figma Community too.</p>
     </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Primer stories into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any story, click the Lofting button and paste into Figma. In your own Storybook, the <a href="/storybook-to-figma/">lofting-storybook addon</a> adds a Copy to Figma button. Both are free and work without an account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No. They're plain frames and groups, and Lofting didn't recognise Primer's components, so the layers are named after the page's HTML elements.</p>
-    </details>
   </section>
 
-  <p><a class="button" href="https://www.figma.com/community/file/1718270347838608327">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-primer-react">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-primer-react">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="related">More UI kits in the gallery: <a href="/figma-files/radix-themes/">Radix Themes examples</a>, <a href="/figma-files/shadcn-ui/">shadcn/ui examples</a> and <a href="/figma-files/shoelace/">Shoelace examples</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this, and says how we copy and check them. To copy stories yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-primer-react">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-primer-react">Firefox</a>, or the <a href="/storybook-to-figma/">lofting-storybook addon</a> to your own Storybook.</p>
 </main>
 <footer>The stories pictured belong to GitHub. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

@@ -1,12 +1,14 @@
 // node site/check.mjs: fails if sitemap.xml and the pages disagree, an internal link or anchor is broken, a page's
 // JSON-LD doesn't parse or carries ratings, canonicals or hreflang pairs are wrong, a page lacks a title, description
-// or social image, a page lacks the visits script or a store link its tags (finish.mjs), or a page in the sitemap is more
+// or social image, an English title is too wide for Google, a page isn't as the build leaves it (its breadcrumbs, tagged
+// store links and visits script: finish.mjs; the day its words last changed: lastmod.mjs), or a page in the sitemap is more
 // than two clicks from the home page. Run it before each deploy.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SCRIPT, campaign, counted, finish } from './finish.mjs';
-import { llmsFull } from './llms-full.mjs';
+import { dates, show } from './lastmod.mjs';
+import { decode, llmsFull } from './llms-full.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const site = 'https://lofting.dev';
@@ -61,15 +63,22 @@ for (const loc of locs) {
 const indexable = [...pages.keys()].filter((p) => !noindex(p) && !heldBack.has(p));
 for (const p of indexable) if (!listed.has(p)) fail(p, 'is missing from sitemap.xml');
 
+// A title's width in Google's results, 20px Arial, cut at about 580px on a desktop. Letters not listed are 0.556 of the size.
+const WIDTHS = Object.entries({ "ijl'|": .222, ' !,./:;I[]\\ft': .278, '()-r`"': .333, Jcksvxyz: .5, FTZ: .611, '&ABEKPSVXY': .667, CDHNRUw: .722, GOQ: .778, Mm: .833, '%W': .944 });
+const width = (title) => [...title].reduce((sum, c) => sum + 20 * (WIDTHS.find(([letters]) => letters.includes(c))?.[1] ?? .556), 0);
+
 const campaigns = new Map();
 for (const [path, page] of pages) {
   const { html } = page;
   if (!counted(path) && html.includes('visits.js')) fail(path, 'has the visits script, but says it sends nothing by itself');
   else if (counted(path) && !html.includes(SCRIPT)) fail(path, `has no ${SCRIPT}, so its visits aren't counted: run node site/build.mjs, which adds it after the style.css link`);
-  else if (finish(html, path) !== html) fail(path, 'has a store link without its tags: run node site/build.mjs');
+  else if (finish(html, path) !== html) fail(path, 'has FAQPage markup, old breadcrumbs or a store link without its tags: run node site/build.mjs');
   if (campaigns.has(campaign(path))) fail(path, `has the same utm_campaign as ${campaigns.get(campaign(path))}`);
   campaigns.set(campaign(path), path);
-  if (!/<title>[^<]+<\/title>/.test(html)) fail(path, 'has no title');
+  const title = decode((html.match(/<title>([^<]+)<\/title>/) || ['', ''])[1]);
+  if (!title) fail(path, 'has no title');
+  // The translations' titles are left to whoever writes them.
+  if (/<html lang="en">/.test(html) && width(title) > 580) fail(path, `has a title ${Math.round(width(title))}px wide, which Google cuts at about 580`);
   if (noindex(path)) continue; // no search result or share card to fill in
   if (!/<meta name="description" content="[^"]{50,}">/.test(html)) fail(path, 'has no meta description of 50 characters or more');
   if (page.canonical !== site + path) fail(path, `canonical is ${page.canonical}, not ${site + path}`);
@@ -85,7 +94,7 @@ for (const [path, page] of pages) {
     for (const item of [data].flat().flatMap((d) => d['@graph'] || [d])) {
       if (!String(item['@context'] || data['@context'] || '').includes('schema.org')) fail(path, 'JSON-LD has no schema.org @context');
       if (!item['@type']) fail(path, 'JSON-LD item has no @type');
-      if (item['@type'] === 'FAQPage' && !(item.mainEntity || []).every((q) => q.name && q.acceptedAnswer?.text)) fail(path, 'FAQPage has a question without a name or answer');
+      if (/^(FAQPage|HowTo)$/.test(item['@type'])) fail(path, `has ${item['@type']} markup, which Google no longer uses`);
       if (item['@type'] === 'SoftwareApplication' && !(item.offers || item.aggregateRating || item.review)) fail(path, 'SoftwareApplication needs offers for Google');
     }
     if (/"(aggregateRating|review|ratingValue)"/.test(json)) fail(path, 'JSON-LD has a rating or review');
@@ -102,6 +111,12 @@ for (const [path, page] of pages) {
       if (JSON.stringify(other.alternates) !== JSON.stringify(alt)) fail(path, `hreflang set differs on ${href}`);
     }
   }
+}
+
+// lastmod.json, which the sitemap's dates come from, knows each page's words, and the pages that show its date show the right one.
+for (const [path, [date]] of Object.entries(dates('new'))) {
+  if (date === 'new') fail(path, 'has words lastmod.json has no date for: run node site/build.mjs');
+  else if (show(pages.get(path).html, path, date) !== pages.get(path).html) fail(path, `doesn't say it was updated on ${date}: run node site/build.mjs`);
 }
 
 // Internal links and anchors resolve.

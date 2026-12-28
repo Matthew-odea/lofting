@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webflow to Figma: export a Webflow site or template to Figma, free</title>
+<title>Webflow to Figma: export a site or template to Figma, free</title>
 <link rel="canonical" href="https://lofting.dev/webflow-to-figma/">
-<meta name="description" content="Webflow's Figma app only syncs from Figma to Webflow. Export a Webflow site or template to Figma as editable layers with Lofting, a free Chrome and Firefox extension. No plugin.">
+<meta name="description" content="Copy a Webflow site or template into Figma as editable layers with Lofting, a free Chrome and Firefox extension. Webflow itself only imports from Figma.">
 <meta property="og:title" content="Webflow to Figma, free">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,14 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "Can you export from Webflow to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Webflow's own tools. The Figma to Webflow plugin and app sync Figma components, variables and styles into Webflow, and Webflow's help describes nothing that goes back. Lofting copies the published Webflow site into Figma instead."}},
- {"@type": "Question", "name": "Is there a Webflow to Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Webflow's plugin goes from Figma to Webflow. Lofting is a browser extension, not a Figma plugin: it puts the copy on your clipboard and you paste it into Figma with Cmd+V."}},
- {"@type": "Question", "name": "Can I copy a Webflow template to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the template's preview or your published site and copy it. You get the pages as they look, as Figma layers, not the template's Webflow project."}},
- {"@type": "Question", "name": "Will Webflow classes become Figma styles?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lofting copies what the page draws: frames, text, images and vectors, with colours and spacing. Webflow's classes, components and variables stay in Webflow."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Webflow to Figma","item":"https://lofting.dev/webflow-to-figma/"}]}</script>
 <style>
   .stage.coral { background: #ff8f80; }
   .caption { margin: 18px 0 0; font-size: 15px; }
@@ -32,7 +25,7 @@
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>Webflow to Figma</h1>
-  <p>Webflow's Figma app syncs designs from Figma into Webflow. It has no way back, so once a site has been built and changed in Webflow, its Figma file falls behind. Lofting copies the published site into Figma as layers you can edit. It's a free extension for Chrome and Firefox: open the site, click the Lofting button and paste into Figma.</p>
+  <p>You can export a Webflow site to Figma by copying it with Lofting, a free extension for Chrome and Firefox. Open the published site, click the Lofting button and paste into Figma, where the page lands as layers you can edit. Webflow can't do this itself. Its Figma app only syncs designs from Figma into Webflow, so once a site has been changed in Webflow, its Figma file falls behind.</p>
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=webflow-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=webflow-to-figma">Add to Firefox</a></p>
 
   <div class="stage coral">
@@ -41,27 +34,32 @@
       <figure><figcaption>Pasted in Figma</figcaption><img src="../img/webflow-to-figma-business-figma.jpg" width="1000" height="625" alt="The same Business Starter page after Lofting pasted it into Figma, rendered at the same size. The logo has moved to the right edge and the Contact us button is missing."></figure>
     </div>
   </div>
-  <p class="caption">This is <a href="https://webflow.com/templates/html/business-starter-website-template">Business Starter</a>, one of Webflow's free templates. We made a site from it on a free Webflow account, published it to <a href="https://business-starter-demo-b5780e.webflow.io/">its webflow.io address</a> and copied it on 25 December 2026, then rendered the pasted frame at the page's size. Below the menu it matched closely, in the template's Montserrat. The menu didn't: the logo moved to the far right, past the edge of the frame, and the Contact us button went with it.</p>
+  <p class="caption">This is <a href="https://webflow.com/templates/html/business-starter-website-template">Business Starter</a>, one of Webflow's free templates, <a href="https://business-starter-demo-b5780e.webflow.io/">published from a free Webflow account</a>. We copied it on 25 December 2026. Below the menu it matched closely, in the template's Montserrat. The menu didn't: the logo moved to the far right, past the edge of the frame, and the Contact us button went with it.</p>
 
   <h2>Copy a Webflow site to Figma</h2>
   <ol>
     <li>Add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=webflow-to-figma">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=webflow-to-figma">Firefox</a>.</li>
-    <li>Publish the site and open it: <code>your-site.webflow.io</code>, your own domain, or a template's preview.</li>
+    <li>Publish the site in Webflow, then open its webflow.io address or your own domain. For a template you haven't bought, open its preview.</li>
     <li>Click the Lofting button and wait for the tick.</li>
     <li>Press Cmd+V in Figma, or Ctrl+V on Windows.</li>
   </ol>
-  <p>You get the whole page, down to the footer, with animations stopped where they are. Right-click the button for more. "Copy part of the page" takes one section. "Copy the whole site" finds the site's pages, keeps one of each kind (one blog post, not fifty) and pastes each as its own frame. In Chrome the same menu copies a page at phone, tablet or desktop width, so you get the site's other layouts too.</p>
+  <p>Animations stop where they were when you clicked. If you only want the pricing table, right-click the button and choose "Copy part of the page". "Copy the whole site" in the same menu takes one page of each kind, so a CMS collection of fifty posts comes in as one post.</p>
+
+  <h2>Webflow's tablet and phone layouts</h2>
+  <p>Webflow's <a href="https://help.webflow.com/hc/en-us/articles/33961300305811-Breakpoints-overview">breakpoints</a> change the design at 991, 767 and 479 pixels. In Chrome, "Copy at another width" in the button's menu covers two of the smaller layouts: Tablet, at 768 pixels, and Phone, at 390, which is Webflow's mobile portrait. Mobile landscape runs from 480 to 767 and isn't in the menu. Copy that one from a terminal:</p>
+  <p><code>npx lofting https://your-site.webflow.io --width 600</code></p>
 
   <h2>What Webflow offers for Figma</h2>
   <p>Webflow's help page on the <a href="https://help.webflow.com/hc/en-us/articles/33961260854675">Figma to Webflow plugin and app</a> says they "let you seamlessly sync Figma components, variables, and styles into Webflow". Everything on that page goes from Figma into Webflow. We searched Webflow's help centre for Figma and for export, and found no way to send a site, its components or its styles back to Figma.</p>
-  <p>A free Webflow site publishes to a webflow.io address. Webflow's help says <a href="https://help.webflow.com/hc/en-us/articles/33961298873235">password protection</a> isn't available for free sites, so the address is public, and both the extension and the command line can copy it.</p>
+  <p>What Webflow can export is code. On a paid Workspace plan you can <a href="https://help.webflow.com/hc/en-us/articles/33961386739347-How-do-I-export-my-Webflow-site-code">download the site's HTML, CSS, JavaScript and images</a>, but CMS content is left out, so its Collection lists come out empty. A copy of the published page has whatever the page shows, CMS items included.</p>
+  <p>A free Webflow site publishes to a webflow.io address. Webflow's help says <a href="https://help.webflow.com/hc/en-us/articles/33961298873235">password protection</a> isn't available for free sites, so anyone can open yours, and so can the <code>npx lofting</code> command. For a password-protected site, enter the password in your browser and use the extension.</p>
 
-  <h2>What comes across, and what doesn't</h2>
-  <p>Text comes in as text you can retype, in the site's fonts. Boxes become frames with auto layout, and pictures and icons come in as images and vectors. Webflow's classes, components, variables and interactions don't come across as Figma styles, components or prototypes, because Figma gets what the page draws.</p>
-  <p>On Business Starter the menu bar was the one thing out of place, as in the picture above. Webflow places the logo and button there in a way Lofting doesn't yet copy correctly, so check the top of your page after pasting. Everything below it matched. The <a href="/features/">features page</a> lists the rest. To compare Lofting with html.to.design, Export to Figma and Figma's own capture, see the <a href="/#compare">comparison</a>.</p>
+  <h2>What to check after pasting</h2>
+  <p>On Business Starter the menu bar was the one thing out of place, as in the picture above. Webflow places the logo and button there in a way Lofting doesn't yet copy correctly, so look at the top of your page first. Everything below it matched, and the headings are Montserrat text you can type over.</p>
+  <p>Webflow's classes, components, variables and interactions stay behind. Figma gets what the page draws, so a class doesn't become a Figma style. The <a href="/features/">features page</a> says what a copy holds, and our <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> shows how close Lofting and four other tools came on eight other pages.</p>
 
-  <h2>From a terminal</h2>
-  <p><code>npx lofting https://your-site.webflow.io --site</code> copies the site from a Chrome window you don't see and puts it on your clipboard. Add <code>--out copy.html</code> to save it to a file.</p>
+  <h2>Copy a whole Webflow site from a terminal</h2>
+  <p><code>npx lofting https://your-site.webflow.io --site</code> opens the site in a Chrome window you don't see and copies up to ten kinds of page. Then paste as usual. It needs Node.js.</p>
 
   <section class="faq">
     <h2>Questions</h2>
@@ -69,22 +67,21 @@
       <p>Not with Webflow's own tools. The Figma to Webflow plugin and app sync Figma components, variables and styles into Webflow, and Webflow's help describes nothing that goes back.</p>
     </details>
     <details><summary><h3>Is there a Webflow to Figma plugin?</h3></summary>
-      <p>Webflow's plugin goes from Figma to Webflow. Lofting is a browser extension, not a Figma plugin. It puts the copy on your clipboard and you paste it with Cmd+V.</p>
+      <p>Webflow has a Figma plugin, but it only goes from Figma to Webflow. Lofting works from the browser instead, so there's nothing to add to Figma.</p>
     </details>
     <details><summary><h3>Can I copy a Webflow template to Figma?</h3></summary>
-      <p>Yes. Open the template's preview or your published site and copy it. You get the pages as they look, as Figma layers, not the template's Webflow project.</p>
+      <p>Yes. Open the template's preview, or a site you've made from it, and copy that. You get the pages as they look. The template's Webflow project doesn't come with them.</p>
     </details>
     <details><summary><h3>Will Webflow classes become Figma styles?</h3></summary>
-      <p>No. Lofting copies what the page draws: frames, text, images and vectors, with their colours and spacing. Classes, components and variables stay in Webflow.</p>
+      <p>No. The colours, fonts and spacing come across on each layer, but Webflow's classes, components and variables stay in Webflow.</p>
     </details>
     <details><summary><h3>Is it free?</h3></summary>
-      <p>Yes, with no limit and no account. Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> under the MIT licence.</p>
+      <p>Lofting is, with no limit and no account, and it's <a href="https://github.com/Matthew-odea/lofting">open source</a>. The Webflow side can be free too: the site pictured here runs on a free plan.</p>
     </details>
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=webflow-to-figma">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=webflow-to-figma">Add to Firefox</a></p>
-  <p class="note">Built with something else? See <a href="/framer-to-figma/">Framer</a>, <a href="/wix-to-figma/">Wix</a>, <a href="/wordpress-to-figma/">WordPress</a>, <a href="/shopify-to-figma/">Shopify</a> and <a href="/nextjs-to-figma/">Next.js</a>. Lofting isn't affiliated with Webflow or Figma.</p>
-  <p class="note">Related: <a href="/framer-to-figma/">Framer to Figma</a> · <a href="/wix-to-figma/">Wix to Figma</a> · <a href="/wordpress-to-figma/">WordPress to Figma</a> · <a href="/copy-website-to-figma/">Copy a website to Figma</a></p>
+  <p class="note">Lofting isn't affiliated with Webflow or Figma. Other builders: <a href="/framer-to-figma/">Framer to Figma</a> · <a href="/wix-to-figma/">Wix to Figma</a> · <a href="/wordpress-to-figma/">WordPress to Figma</a> · <a href="/shopify-to-figma/">Shopify to Figma</a> · <a href="/bolt-to-figma/">Bolt to Figma</a>. For any site: <a href="/copy-website-to-figma/">Copy a website to Figma</a></p>
 </main>
 <footer>The site pictured is Webflow's Business Starter template. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>URL to Figma: turn a website URL into editable Figma layers, free</title>
+<title>URL to Figma: turn a website URL into Figma layers, free</title>
 <link rel="canonical" href="https://lofting.dev/url-to-figma/">
-<meta name="description" content="Give Lofting a web address and paste the page into Figma as editable layers. npx lofting &lt;url&gt; copies one page or a whole site, free, with no account and no Figma plugin.">
+<meta name="description" content="Give Lofting a web address and paste the page into Figma as editable layers. Copies one page or a whole site, free, with no account and no Figma plugin.">
 <meta property="og:title" content="URL to Figma, free">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lofting">
@@ -15,25 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
- {"@type": "Question", "name": "How do I turn a URL into a Figma design?", "acceptedAnswer": {"@type": "Answer", "text": "Run npx lofting followed by the address in a terminal. It opens the page in Chrome on your computer, copies it as Figma layers and puts them on your clipboard. Then press Cmd+V in Figma. You need Node.js and Google Chrome."}},
- {"@type": "Question", "name": "Is there a free URL to Figma converter?", "acceptedAnswer": {"@type": "Answer", "text": "Lofting is free with no limit and no account, and it's open source under the MIT licence. html.to.design's Figma plugin gives 10 imports without an account and then 10 a month."}},
- {"@type": "Question", "name": "Do I need a Figma plugin?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lofting puts the copy on your clipboard, and Figma turns it into layers when you paste, in the desktop app or the browser."}},
- {"@type": "Question", "name": "Does it work with localhost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Chrome it opens runs on your computer, so it can reach localhost and anything else your computer can, such as a preview build on your network."}},
- {"@type": "Question", "name": "Can I import a whole website from its URL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add --site and Lofting finds the site's pages from its sitemap or its links, keeps one page of each kind, and copies them as one paste, a frame for each page. It copies 10 unless you set --pages."}},
- {"@type": "Question", "name": "What about pages behind a login?", "acceptedAnswer": {"@type": "Answer", "text": "The command line can't copy those, because its Chrome isn't signed in. Open the page in your own Chrome or Firefox and use the Lofting extension instead."}}
-]}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "HowTo", "name": "How to turn a URL into editable Figma layers",
- "description": "Copy a web page from its address with npx lofting, then paste it into Figma.",
- "tool": [{"@type": "HowToTool", "name": "Node.js 20 or later"}, {"@type": "HowToTool", "name": "Google Chrome"}, {"@type": "HowToTool", "name": "Figma, in the browser or the desktop app"}],
- "step": [
-  {"@type": "HowToStep", "position": 1, "name": "Copy the page from its address", "text": "In a terminal, run npx lofting followed by the page's address. Add --site to copy the whole site.", "url": "https://lofting.dev/url-to-figma/#steps"},
-  {"@type": "HowToStep", "position": 2, "name": "Paste into Figma", "text": "Open a Figma file you can edit and press Cmd+V, or Ctrl+V on Windows.", "url": "https://lofting.dev/url-to-figma/#steps", "image": "https://lofting.dev/img/url-to-figma-tasks-figma.jpg"}
- ]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"URL to Figma","item":"https://lofting.dev/url-to-figma/"}]}</script>
 <style>
   figure.wide { margin-top: 24px; }
   .caption { margin: 18px 0 0; font-size: 15px; }
@@ -68,7 +50,7 @@
   <pre>$ npx lofting https://shadcn-admin.netlify.app/tasks --out tasks.html
 Copied "Shadcn Admin" in 5.4 s: 554 layers.
 Components found (shadcn/ui): SidebarWrapper, Sidebar, SidebarGap, SidebarContainer, SidebarInner, SidebarHeader, SidebarMenu, SidebarMenuItem and 24 more. Their layers are named after them.</pre>
-  <p>Add <code>--width 390</code> for a phone layout; the window is 1440 pixels wide unless you say. The address can be anything your computer can open, <code>localhost</code> included, which covers the app you're building.</p>
+  <p>Add <code>--width 390</code> for a phone layout; the window is 1440 pixels wide unless you say. Any width works, which helps with sites whose tablet layout starts at an odd size, such as <a href="/framer-to-figma/">Framer's at 810</a>. The address can be anything your computer can open, <code>localhost</code> included, which covers the app you're building.</p>
 
   <h2>A whole site from one address</h2>
   <p>Add <code>--site</code> and Lofting finds the site's pages from its sitemap, or by following its links. It keeps one page of each kind, so a shop's product pages count once, and copies 10 unless you set <code>--pages</code>. They paste as one frame per page, side by side.</p>
