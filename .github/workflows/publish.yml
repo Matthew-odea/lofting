@@ -1,6 +1,6 @@
 # Publishes lofting, lofting-storybook or lofting-button to npm from its release tag, with npm's trusted publishing: npm
 # trusts this repo and this file's name, so there is no token (https://docs.npmjs.com/trusted-publishers). Each package's
-# settings on npmjs.com have to name it first. tools/release.mjs --ci starts it, or by hand: gh workflow run publish.yml --ref <tag>
+# settings on npmjs.com have to name it first. tools/release.mjs starts it, or by hand: gh workflow run publish.yml --ref <tag>
 name: Publish
 run-name: Publish ${{ github.ref_name }}
 on:
