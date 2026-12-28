@@ -9,7 +9,7 @@
 #   python3 gallery/figma.py detach                   detach every variable the paste linked (Figma links colours to its UI kits)
 #   python3 gallery/figma.py font <from> <to>         swap a font family Figma lacks for one it has, style for style
 # Then `python3 diff.py out/gallery/<slug>` (diff.py pairs <x>.png with <x>.figma.png) compares them.
-import base64, json, os, sys, time
+import base64, json, os, re, sys, time
 sys.path.insert(0, os.path.expanduser('~/.claude/scripts')); import cdp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +42,11 @@ with cdp.Tab(TAB, timeout=900) as t:  # detaching a big file (Docsify, 30,000px)
             time.sleep(1)
             if t.js("typeof figma === 'object' && !!figma.currentPage"): break
         if cmd == 'new':
+            # The plugin API comes up before the file exists: its address keeps /design/new and the title bar has no
+            # name to edit for a few seconds more (geekdoc, 28 Dec 2026).
+            for _ in range(60):
+                if re.search(r'/design/[A-Za-z0-9]{10,}', t.js("location.href")) and t.js("!![...document.querySelectorAll('button')].find(b=>/, file name$/.test(b.getAttribute('aria-label')||''))"): break
+                time.sleep(1)
             rename(t, args[0])
         print(t.js("location.href"))
     elif cmd == 'rename':
