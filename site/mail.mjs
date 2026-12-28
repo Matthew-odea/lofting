@@ -75,7 +75,7 @@ export function weekly(data) {
     text: [
       `Lofting from ${week}.`,
       part('FOUND', [
-        line('Shown in search', 'time shown in Google or Bing', 'times shown in Google or Bing'),
+        line('Shown in search', `time shown in ${steps['Shown in search'].in}`, `times shown in ${steps['Shown in search'].in}`),
         line('Read by an AI tool', 'page opened by an AI tool to answer someone', 'pages opened by an AI tool to answer someone'),
       ]),
       part('VISITED', [line('Visited', 'visit to lofting.dev', 'visits to lofting.dev'), visited.length && `Most came from ${list(visited)}.`]),

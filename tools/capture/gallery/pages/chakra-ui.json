@@ -20,7 +20,6 @@
   "The Figma frame is 44 pixels shorter than the page (7,859 against 7,903). The difference is in the blank space below the Previous and Next links at the bottom."
  ],
  "licence": "Chakra UI is MIT licensed (<a href=\"https://github.com/chakra-ui/chakra-ui/blob/main/LICENSE\">licence</a>), and the website is in the same repository.",
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "mantine-ui",
   "heroui",

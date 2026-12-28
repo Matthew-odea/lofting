@@ -31,7 +31,6 @@
  ],
  "licence": "daisyUI is MIT licensed (<a href=\"https://github.com/saadeghi/daisyui/blob/master/LICENSE\">licence</a>), and the website is in the same repository.",
  "faq": [],
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "flowbite-admin",
   "tailwind",
@@ -39,5 +38,6 @@
  ],
  "title": "daisyUI Figma file: components and theme demo, free",
  "description": "A free Figma file of two daisyUI pages, the list of components and the theme generator's demo, copied from daisyui.com as editable layers.",
- "h1": "daisyUI Figma file, free"
+ "h1": "daisyUI Figma file, free",
+ "photos": "The theme generator's product photo and the profile pictures in its chat are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
 }

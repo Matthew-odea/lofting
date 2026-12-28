@@ -13,8 +13,6 @@ const root = new URL('..', import.meta.url).pathname;
 const args = process.argv.slice(2);
 const staged = args.includes('--staged');
 
-// check.mjs reads llms-full.txt, which is built and not in git: a fresh checkout has none, and a commit can't hold a stale one.
-const llms = staged || !existsSync(`${root}site/llms-full.txt`) ? [['site/llms-full.mjs']] : [];
 // --test-force-exit: vscode's tests leave a server open when one fails, and would never end.
 const quick = {
   privacy: { run: [['tools/capture/extension/privacy.test.mjs']], on: /^tools\/capture\/(extension\/|[^/]+\.mjs$|package)/, needs: ['tools/capture'] },
@@ -22,7 +20,8 @@ const quick = {
   stats: { run: [['site/daily.test.mjs'], ['site/google.test.mjs'], ['site/bing.test.mjs'], ['site/stats.test.mjs'], ['site/mail.test.mjs']], on: /^site\/(daily|google|bing|stats|mail|test-db|worker|schema)/ },
   'figma-plugin': { run: [['tools/figma-plugin/test.mjs']], on: /^tools\/(figma-plugin\/|capture\/components\.mjs)/ },
   pages: { run: [['tools/capture/check-site.mjs']], on: /^tools\/capture\/(pages|check-site)\.mjs/, alone: true }, // it times itself, so nothing else runs meanwhile
-  site: { run: [...llms, ['site/check.mjs']], on: /^site\// },
+  // llms-full.txt is built and not in git, so it's made first: a checkout may have none, or one from before a pull.
+  site: { run: [['site/llms-full.mjs'], ['site/check.mjs']], on: /^site\// },
   'vscode-quick': { run: [['--test', '--test-force-exit', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped drive a browser: vscode, below
   release: { run: [['tools/release.test.mjs']], on: /^tools\/release|\.rtk\.json$|CHANGELOG\.md$/ },
   hooks: { run: [['.githooks/hooks.test.mjs']], on: /^\.githooks\// },

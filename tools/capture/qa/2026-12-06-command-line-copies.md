@@ -1,0 +1,6 @@
+# Command-line copies: serif chart labels and cookie banners (6 Dec 2026)
+
+Moved word for word from `tools/capture/QA.md` on 28 Dec 2026; "above" and "below" are as they stood there, and its other sections are the files beside this one.
+
+- **Serif chart labels (6 Dec 2026, fixed).** MUI's dashboard, copied by `npx lofting` and pasted into the desktop app, had its chart text in a serif: text inside an SVG takes its font from the page's CSS, which the copied SVG markup doesn't carry. `snapshot.mjs` now writes each SVG text's font onto it, with family names in single quotes, because Figma's SVG import drops a name in double quotes (`"IBM Plex Sans"` came out Inter; `'IBM Plex Sans'` came out IBM Plex Sans, tried with `createNodeFromSvg`). Weight 600 imports as IBM Plex Sans Bold. `check-native.mjs` checks the font is written. Not yet pasted into the desktop app since the fix.
+- **A cookie banner in command-line copies (6 Dec 2026, fixed for the command line).** `npx lofting` opens every page as a first visit, so a site's cookie banner was copied with it. It now leaves out a fixed or sticky box that mentions cookies or consent and has a button. The extension still copies what the reader sees. `cli/check.mjs` checks it.

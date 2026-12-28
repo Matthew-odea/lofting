@@ -1,0 +1,7 @@
+# An Expo web app pasted in stand-in fonts with blank icons (15 Nov 2026, fixed)
+
+Moved word for word from `tools/capture/QA.md` on 28 Dec 2026; "above" and "below" are as they stood there, and its other sections are the files beside this one.
+
+A phone app's Expo web build (18 screens) pasted with 907 of 933 text layers in missing fonts: headings in a thin, spaced-out stand-in for Mochiy Pop One, and every Ionicons and MaterialCommunityIcons icon blank. Expo loads fonts under private names (`Inter_700Bold`, `MochiyPopOne_400Regular`, `ionicons`), and its dev server puts the file name in the query (`/assets/?unstable_path=…/Inter_700Bold.ttf`). `capture.mjs` keyed each font by its URL's path, which is just `/assets/`, so every file landed under "" and `prepare()` (which keys a `@font-face` by its src's last segment) found none. It now keys each font both ways. `ICON_FONT` also lacked the lower-case names Expo web gives the icon sets on the page (`ionicons`, `material-community`, `material`, `feather`, `entypo`, `evilicons`, `foundation`); they're added. Recaptured, every icon is a vector and no text misses a font.
+
+Left as they are: text React Native Web draws in the system font (inactive tab labels) arrives as `-apple-system`, which Figma lacks; those were set to SF Pro by hand after the paste. Long screens drift a few pixels per section against the page as Inter's line heights round differently, so diff.py means run 4 to 12 on the tallest (a settings screen) with nothing out of place in the strips.

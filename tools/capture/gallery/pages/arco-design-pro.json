@@ -4,7 +4,7 @@
  "host": "vue-pro.arco.design",
  "owner": "ByteDance",
  "intro": "This Figma file has five pages of Arco Design Pro, the admin template built on Arco Design, copied in English from its Vue demo with Lofting. The charts and tables are layers you can edit.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "The demo opens on a sign-in form that comes filled in, so we signed in and switched the site to English before copying. The first copy was on 19 December 2026.",
  "figures": [
   {
@@ -37,5 +37,6 @@
  ],
  "title": "Arco Design Figma file: five Arco Design Pro pages, free",
  "description": "A free Figma file of five Arco Design Pro pages (workplace, search table, card list, step form, profile), copied from the Vue demo as editable layers.",
- "h1": "Arco Design Figma file, free"
+ "h1": "Arco Design Figma file, free",
+ "photos": "The picture in the user menu and the photos in the workplace's carousel are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
 }

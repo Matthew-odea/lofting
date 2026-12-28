@@ -27,9 +27,9 @@ async function scriptPorts(folders) {
 }
 
 // The URL to offer: a dev server of this workspace that answers now, else the last one copied, else where one would run.
-async function suggestUrl(folders, lastUsed) {
+async function suggestUrl(folders, lastUsed, wait = 500) {
   const ports = await scriptPorts(folders);
-  const answers = await Promise.all(ports.map((p) => fetch(`http://localhost:${p}/`, { signal: AbortSignal.timeout(500) }).then(() => true, () => false)));
+  const answers = await Promise.all(ports.map((p) => fetch(`http://localhost:${p}/`, { signal: AbortSignal.timeout(wait) }).then(() => true, () => false)));
   const running = ports.find((_, i) => answers[i]);
   if (running) return `http://localhost:${running}/`;
   return lastUsed ?? (ports.length ? `http://localhost:${ports[0]}/` : '');

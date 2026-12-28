@@ -29,7 +29,6 @@
   "On the Dashboard page the table has lost the grey stripes on every other row, and the This week button has lost its small arrow."
  ],
  "licence": "Bootstrap's code is MIT licensed and its docs are CC BY 3.0 (<a href=\"https://github.com/twbs/bootstrap/blob/main/LICENSE\">licence</a>). The examples are part of the Bootstrap repository, in <code>site/src/assets/examples</code>.",
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "coreui",
   "adminlte",

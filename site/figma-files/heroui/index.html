@@ -15,11 +15,7 @@
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official HeroUI Figma file?", "acceptedAnswer": {"@type": "Answer", "text": "No. We copied HeroUI's public pages with Lofting, and HeroUI had no part in it."}}, {"@type": "Question", "name": "Is the file free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}}, {"@type": "Question", "name": "Can I copy other HeroUI pages into Figma myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account."}}, {"@type": "Question", "name": "Are the layers real Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one."}}]}
-</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -31,10 +27,11 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716018460000757082">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has one frame, inside a frame named "HeroUI examples". It is 1,440 pixels wide, the width the page was copied at.</p>
+  <p>One frame in a frame named "HeroUI examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://heroui.com/en/docs/react/components">All components</a>, 15,942 pixels tall</li>
   </ul>
+  <p>Lofting named 62 layers after the component they came from, 13 components in all, most often "Chip", "Button", "TabsTab", "Tabs", "TabsListContainer" and "ScrollShadow". A variant follows a slash, as in "Tabs / horizontal". The layers are plain frames, not Figma components, but you can search for these names in the layers panel.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
@@ -42,40 +39,22 @@
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-heroui-components-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
   </div>
   <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-heroui-components-lower-page.jpg" width="960" height="800" loading="lazy" alt="Further down: date pickers and navigation components, with HeroUI&#x27;s Pro card in the right-hand column."></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-heroui-components-lower-page.jpg" width="960" height="800" loading="lazy" alt="Further down: the toast, collection, control and feedback previews."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-heroui-components-lower-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 19 December 2026, in a window 1,440 pixels wide. We used Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a new Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. The percentages below are that comparison: the average difference per pixel, where 0% means identical.</p>
+  <p>We copied this page on 28 December 2026. The first copy, on 19 December 2026, caught a pop-up advertising HeroUI Pro open over the page, and we deleted it from the file. This time the pop-up wasn't open when Lofting copied the page.</p>
 
   <h2>What came out differently</h2>
   <p>The frame differs from the live page by 0.3%.</p>
   <p>We left out the HeroUI home page, because its hero icons change as you watch.</p>
-  <p>A pop-up advertising HeroUI Pro opened over the page while we copied it. We deleted it from the file.</p>
+  <p>The Pro pop-up does show in our screenshot of the live page, bottom right, so that corner differs from the Figma frame.</p>
 
   <h2>Licence</h2>
-  <p>HeroUI is Apache 2.0 licensed (<a href="https://github.com/heroui-inc/heroui/blob/v3/LICENSE">licence</a>), and the docs site is in the same repository. Figma Community shares the file under CC BY 4.0.</p>
+  <p>HeroUI is Apache 2.0 licensed (<a href="https://github.com/heroui-inc/heroui/blob/v3/LICENSE">licence</a>), and the docs site is in the same repository. HeroUI had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official HeroUI Figma file?</h3></summary>
-      <p>No. We copied HeroUI's public pages with Lofting, and HeroUI had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other HeroUI pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No, they're plain frames without variants or properties. Each is named after the component it came from, such as "Button", so you can search the layers panel for one.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716018460000757082">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-heroui">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-heroui">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this, such as <a href="/figma-files/shadcn-ui/">shadcn/ui examples</a>, <a href="/figma-files/radix-themes/">Radix Themes examples</a> and <a href="/figma-files/mantine-ui/">Mantine examples</a>, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-heroui">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-heroui">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to HeroUI. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

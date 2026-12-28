@@ -15,11 +15,7 @@
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the official Chakra UI Figma file?","acceptedAnswer":{"@type":"Answer","text":"No. We copied Chakra UI's public pages with Lofting, and Chakra UI had no part in it."}},{"@type":"Question","name":"Is the file free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}},{"@type":"Question","name":"Can I copy other Chakra UI pages into Figma myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account."}},{"@type":"Question","name":"Are the layers real Figma components?","acceptedAnswer":{"@type":"Answer","text":"No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one."}}]}
-</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -31,20 +27,20 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716023472036080996">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has one frame inside one frame named "Chakra UI examples". It is 1,440 pixels wide, the width we copied them at.</p>
+  <p>One frame in a frame named "Chakra UI examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://chakra-ui.com/docs/components/concepts/overview">Components</a>, 7,859 pixels tall</li>
   </ul>
+  <p>Lofting named 426 layers after the component they came from, 10 components in all, most often "Stack", "Button", "Container", "Badge", "Heading" and "Link". A variant follows a slash, as in "Button / closed". The layers are plain frames, not Figma components, but you can search for these names in the layers panel.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-chakra-ui-components-page.jpg" width="960" height="800" loading="lazy" alt="The top of the components page: the docs sidebar, the page heading and the first three rows of component cards."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-chakra-ui-components-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page, except that card descriptions cut short after two lines have no ellipsis."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 26 December 2026, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. We first copied this page on 19 December 2026 and copied it again on 26 December with a newer converter.</p>
+  <p>We copied this page on 26 December 2026. We first copied this page on 19 December 2026 and copied it again on 26 December with a newer converter.</p>
 
   <h2>What came out differently</h2>
   <p>The frame differs from the live page by about 0.6%.</p>
@@ -52,26 +48,9 @@
   <p>The Figma frame is 44 pixels shorter than the page (7,859 against 7,903). The difference is in the blank space below the Previous and Next links at the bottom.</p>
 
   <h2>Licence</h2>
-  <p>Chakra UI is MIT licensed (<a href="https://github.com/chakra-ui/chakra-ui/blob/main/LICENSE">licence</a>), and the website is in the same repository. Figma Community shares the file under CC BY 4.0.</p>
+  <p>Chakra UI is MIT licensed (<a href="https://github.com/chakra-ui/chakra-ui/blob/main/LICENSE">licence</a>), and the website is in the same repository. Chakra UI had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Chakra UI Figma file?</h3></summary>
-      <p>No. We copied Chakra UI's public pages with Lofting, and Chakra UI had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Chakra UI pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No, they're plain frames without variants or properties. Each is named after the component it came from, such as "Button", so you can search the layers panel for one.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716023472036080996">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-chakra-ui">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-chakra-ui">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>, such as <a href="/figma-files/mantine-ui/">Mantine examples</a>, <a href="/figma-files/heroui/">HeroUI examples</a> and <a href="/figma-files/radix-themes/">Radix Themes examples</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this, such as <a href="/figma-files/mantine-ui/">Mantine examples</a>, <a href="/figma-files/heroui/">HeroUI examples</a> and <a href="/figma-files/radix-themes/">Radix Themes examples</a>, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-chakra-ui">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-chakra-ui">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to Chakra UI. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

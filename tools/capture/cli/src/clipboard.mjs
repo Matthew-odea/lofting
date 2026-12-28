@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // macOS: straight onto the pasteboard as HTML, as copy.mjs does. Unlike a copy made in Chrome, it carries no page address,
-// which Figma's desktop app can refuse a paste for (QA.md, "The Chrome extension").
+// which Figma's desktop app can refuse a paste for (../../qa/2026-11-11-chrome-extension.md).
 const MAC = `ObjC.import('AppKit');
 function run([file]) {
   const html = $.NSString.stringWithContentsOfFileEncodingError(file, $.NSUTF8StringEncoding, null);
