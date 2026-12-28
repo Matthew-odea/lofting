@@ -224,7 +224,7 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
       "Raycast and VS Code users get the new version with those extensions' own next releases",
     ],
     storybook: [],
-    button: ['Deploy the site, so lofting.dev has the new converter file: node site/build.mjs && npx wrangler@4 deploy -c site/wrangler.jsonc'],
+    button: ['Deploy the site, so lofting.dev has the new converter file: site/deploy.sh'],
   }[name];
   return { list, then };
 }
