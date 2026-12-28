@@ -1807,29 +1807,6 @@
   "file": "CmgN5xbNWDIfx8S8BprVDf"
  },
  {
-  "slug": "hugo-bearblog",
-  "title": "Hugo Bear Blog",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/janraasch/hugo-bearblog/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://janraasch.github.io/hugo-bearblog/"
-   },
-   {
-    "slug": "blog",
-    "name": "Blog",
-    "url": "https://janraasch.github.io/hugo-bearblog/blog/"
-   }
-  ],
-  "owner": "Jan Raasch",
-  "repo": "https://github.com/janraasch/hugo-bearblog",
-  "batch": 4,
-  "kind": "sites",
-  "file": "sTA459A7nepbTjpUUOoy6O"
- },
- {
   "slug": "lotus-docs",
   "title": "Lotus Docs",
   "licence": "MIT",
@@ -1915,23 +1892,6 @@
   ],
   "owner": "Michael Rose",
   "repo": "https://github.com/mmistakes/minimal-mistakes",
-  "batch": 4,
-  "kind": "sites"
- },
- {
-  "slug": "cayman",
-  "title": "Cayman theme",
-  "licence": "CC0-1.0",
-  "licenceUrl": "https://github.com/pages-themes/cayman/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://pages-themes.github.io/cayman/"
-   }
-  ],
-  "owner": "GitHub Pages",
-  "repo": "https://github.com/pages-themes/cayman",
   "batch": 4,
   "kind": "sites"
  },
