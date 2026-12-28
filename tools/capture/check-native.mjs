@@ -198,6 +198,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <svg width="40" height="10"><path id="nodash" d="M0 5H40" stroke="#000" stroke-dasharray="0" style="stroke: color(srgb 0.0227556 0.435319 0.819751)"/></svg>
   <p id="wrapped" style="width:150px"><b>Bold</b> words that wrap over a few short lines</p>
   <i id="bi" class="bi bi-gear"></i>
+  <style>#quotedsvg{width:26px;height:26px;background:rgb(139, 92, 246) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="white"><rect width="16" height="16"/></svg>') no-repeat 50% 50%}</style><div id="quotedsvg"></div>
   <h2 id="gradline" style="width:600px;text-align:center;font:700 32px sans-serif">Light components<br>for <span style="background:linear-gradient(90deg, red, blue);-webkit-background-clip:text;background-clip:text;color:transparent">Vue 3</span></h2>
   <style>.halfsvg svg{width:50%;height:50%}</style><span class="halfsvg" style="display:inline-flex"><i id="bihalf" class="bi bi-gear" style="font-size:20px"></i></span>
   <style>.ext::after{font-family:bootstrap-icons;content:"\\F1C5";padding-left:4px}.crumb::before{font-family:bootstrap-icons;content:"\\F285";padding-right:4px}</style>
@@ -258,6 +259,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <ol class="steps"><li>One</li><li id="step2">Two</li></ol>
   <div class="nest"><div>A</div><div id="sec2">B<div class="nest"><div id="sec21">C</div></div></div></div>
   <dl style="display:grid;grid-template-columns:fit-content(30%) auto"><dt id="fieldlabel" style="display:grid;grid-template-columns:max-content auto;font-weight:bold">Author<span>:</span></dt><dd>Someone</dd></dl>
+  <style>.wavy{background:linear-gradient(5deg, transparent 65%, rgb(0, 113, 222) 80%, transparent 90%) repeat-x 0 90% / 4px 3px}</style><p style="width:140px"><a id="wavyone" class="wavy" href="#">One line</a> and <a id="wavytwo" class="wavy" href="#">a link that runs over two lines</a></p>
   <a id="gradchevron" href="#" style="display:block;width:100px;height:20px;background:linear-gradient(45deg, transparent 2px, rgb(200, 0, 0) 2px) no-repeat calc(100% - 4px) 50% / 6px 5px">Link</a>
   <h3><a id="cliplink" href="#" style="overflow:clip;text-overflow:ellipsis;text-decoration:underline transparent">Clipped heading</a></h3>
   <span id="caret" style="display:inline-block;width:0;height:0;border-top:6px solid rgb(10, 20, 30);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0"></span>
@@ -575,9 +577,11 @@ function checkSnapshot(html) {
   if (byId('overlay')?.styles.position !== 'absolute') fail("a flex item laid over its sibling by a negative margin stays in the flow, where Figma's auto layout puts it after the sibling, out of the box (Vuetify's card titles)");
   const counter = (id) => plain(textOf(byId(id)?.childNodes?.find((c) => c.tag === 'FIGMA-PSEUDO') ?? { childNodes: [] }));
   if (counter('step2') !== 'II. ' || counter('sec2') !== '2 ' || counter('sec21') !== '2.1 ') fail(`numbers a page writes with CSS counters are missing or wrong (Just the Docs' lists): ${JSON.stringify([counter('step2'), counter('sec2'), counter('sec21')])}`);
-  if (byId('fieldlabel')?.styles.whiteSpace !== 'nowrap') fail("a grid's one-line label can wrap in Figma, whose letters come out a hair wider (Read the Docs' field lists)");
+  if (byId('fieldlabel')?.styles.display !== 'flex' || byId('fieldlabel')?.styles.gridTemplateColumns) fail(`a grid of one row keeps columns as wide as its label, which wraps in Figma, whose letters come out a hair wider (Read the Docs' field lists): ${byId('fieldlabel')?.styles.display} ${byId('fieldlabel')?.styles.gridTemplateColumns}`);
   if (!/^"?Bold700/.test(byId('boldonly')?.styles.fontFamily ?? '')) fail(`a web font the page loaded only in bold isn't taken as the font it's drawn in, so another is put first (Read the Docs' Roboto Slab headings came out in Gelasio): ${byId('boldonly')?.styles.fontFamily}`);
   if (!/^"?Fira Code/.test(byId('drawnfont')?.styles.fontFamily ?? '')) fail(`text names first a font the page hasn't got, so Figma, which may have it, draws it in that : ${byId('drawnfont')?.styles.fontFamily}`);
+  const wavy = all.filter(([n]) => n.attributes?.id === 'wavytwo').map(([n]) => n.styles.backgroundImage ?? '');
+  if (!byId('wavyone')?.styles.backgroundImage?.startsWith('url("data:image/png') || wavy.length < 2 || !wavy.every((b) => b.startsWith('url("data:image/png'))) fail(`an inline link's small repeated gradients (a wavy underline) aren't drawn into a picture of each line, where Figma fills the link with them (PaperCSS's links came out as blue boxes): ${byId('wavyone')?.styles.backgroundImage?.slice(0, 40)} / ${wavy.map((b) => b.slice(0, 30))}`);
   if (!byId('gradchevron')?.styles.backgroundImage?.startsWith('url("data:image/png')) fail(`a small gradient the page places in a box isn't drawn into a picture, so Figma fills the whole box with it (Docsify's sidebar chevrons): ${byId('gradchevron')?.styles.backgroundImage?.slice(0, 60)}`);
   if (byId('cliplink')?.styles.overflowX || byId('cliplink')?.styles.textDecorationLine) fail("an inline link keeps overflow: clip, which CSS ignores and Figma doesn't, or an underline in a transparent colour (Docsify's headings)");
   const glowbox = byId('glowbox');
@@ -635,8 +639,10 @@ function checkSnapshot(html) {
   const iconIn = (id) => byId(id)?.childNodes?.find((c) => c.tag === 'FIGMA-PSEUDO')?.childNodes?.some((c) => c.tag === 'SVG');
   if (!iconIn('ext') || !iconIn('crumb')) fail("an icon font's glyph in an ::after, or in a ::before beside text, isn't drawn in the pseudo-element's copy (PyData's external links and breadcrumbs)");
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / bi-gear' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Bootstrap Icons icon (a ::before in an icon font Figma lacks) isn't drawn as an SVG (AdminLTE)");
+  const quoted = byId('quotedsvg')?.styles.backgroundImage?.match(/url\("((?:[^"\\]|\\.)*)"\)/)?.[1];
+  if (!quoted || quoted.includes('\\') || !doc.assets[quoted]?.blob) fail(`a background picture whose address holds quotes keeps them escaped, which Figma's import can't find in the assets (Docsify's callout star): ${quoted?.slice(0, 60)}`);
   const gradline = byId('gradline');
-  if (!gradline?.childNodes?.some((c) => c.tag === 'SPAN' && c.childNodes?.[0]?.text?.trim() === 'for')) fail(`a line's text beside gradient text isn't a layer of its own, so Figma lays it out without the gradient text (Buefy's "for" landed over "Vue 3"): ${JSON.stringify(gradline?.childNodes?.map((c) => c.tag ?? c.text))}`);
+  if (!gradline?.childNodes?.some((c) => c.tag === 'SPAN' && c.styles.display === 'inline-block' && c.childNodes?.[0]?.text?.trim() === 'for')) fail(`a line's text beside gradient text isn't a layer of its own, so Figma lays it out without the gradient text (Buefy's "for" landed over "Vue 3"): ${JSON.stringify(gradline?.childNodes?.map((c) => c.tag ?? c.text))}`);
   const halfSvg = byId('bihalf')?.childNodes?.find((c) => c.tag === 'SVG');
   if (!(halfSvg?.rect.width >= 16)) fail(`an icon font's glyph is shrunk by the page's own rules for an <svg> where it's drawn (Buefy's theme switcher): ${halfSvg?.rect.width}px wide, not 20`);
   const sym = all.find(([n]) => n.content?.includes('id="usesym"'))?.[0]?.content ?? '';

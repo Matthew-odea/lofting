@@ -635,7 +635,11 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (el instanceof HTMLInputElement && el.type === 'password') delete attributes.value;
     else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) attributes.value = el.value;
     // The whole quoted address: an SVG's own url(#mask) inside one cut it short (VitePress's feature icon came out blank).
-    for (const [, quoted, bare] of cs.backgroundImage.matchAll(/url\("((?:[^"\\]|\\.)*)"\)|url\(([^)"]*)\)/g)) asset(new URL((quoted ?? bare).replace(/\\(.)/g, '$1'), location.href).href);
+    // A quote inside one comes back escaped (\"), and Figma's import took the backslashes as part of the address, so it
+    // never found the picture: Docsify's callout star, an SVG written out with double quotes. Spelt %22, it's the same.
+    const address = (quoted) => new URL(quoted.replace(/\\(.)/g, '$1'), location.href).href.replace(/"/g, '%22');
+    for (const [, quoted, bare] of cs.backgroundImage.matchAll(/url\("((?:[^"\\]|\\.)*)"\)|url\(([^)"]*)\)/g)) asset(quoted === undefined ? new URL(bare, location.href).href : address(quoted));
+    if (styles.backgroundImage?.includes('\\')) styles.backgroundImage = styles.backgroundImage.replace(/url\("((?:[^"\\]|\\.)*)"\)/g, (_, quoted) => `url("${address(quoted)}")`);
     let run = [];
     const inline = (n) => n?.nodeType === Node.ELEMENT_NODE && /^inline/.test(getComputedStyle(n).display);
     const flush = () => {
@@ -959,16 +963,21 @@ export async function snapshot(title = document.title, given = {}, library = nul
       for (const c of n.childNodes) own(c, n.styles.whiteSpace ? n.styles.whiteSpace === 'pre' : pre);
     };
     own(root, false);
-    // Figma sets a grid's or flex box's own text at the width the page gave it, and its letters can come out a hair wider,
-    // so a one-line label wrapped (Read the Docs' field lists). Where none of such a box's text wraps on the page, it
-    // doesn't wrap in Figma.
-    const oneLine = (n) => (n.nodeType === 3 ? n.lineCount <= 1 : n.childNodes.every(oneLine));
-    const unwrap = (n) => {
+    // Figma gives a grid's columns the widths the page did, and its letters can come out a hair wider, so a label in a
+    // column as wide as itself wrapped: Read the Docs' field lists put each label and its colon in a grid of one row
+    // ("Cont / act"). A grid of one row with text of its own is a row of boxes, so it becomes one, where text takes the
+    // width it needs.
+    const oneRow = (n) => {
       if (n.nodeType !== 1) return;
-      if (/grid|flex/.test(n.styles.display ?? '') && !n.styles.whiteSpace && n.childNodes.some((c) => c.nodeType === 3 && c.text.trim()) && oneLine(n)) n.styles.whiteSpace = 'nowrap';
-      else n.childNodes.forEach(unwrap);
+      const columns = n.styles.gridTemplateColumns?.split(' ') ?? [];
+      const items = n.childNodes.filter((c) => c.nodeType !== 3 || c.text.trim());
+      if (n.styles.display === 'grid' && items.some((c) => c.nodeType === 3 && c.lineCount <= 1) && items.length <= columns.length && items.every((c) => Math.abs(c.rect.y - items[0].rect.y) < 1)) {
+        n.styles.display = 'flex';
+        for (const k of ['gridTemplateColumns', 'gridTemplateRows', 'gridAutoFlow', 'gridAutoColumns', 'gridAutoRows']) delete n.styles[k];
+      }
+      n.childNodes.forEach(oneRow);
     };
-    unwrap(root);
+    oneRow(root);
     // CSS clips no inline box and draws no underline in a transparent colour. Figma did both: Docsify's heading links,
     // which say overflow: clip, were cut at the width the page gave their text, a hair narrow in Figma's letters ("Quick
     // star"), and every sidebar link was underlined.

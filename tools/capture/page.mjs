@@ -333,16 +333,22 @@ export const prepare = async ([fontNames, locale]) => {
       }
     }
     // A one-line run beside gradient text joined the block's other text in one layer, laid out without the gradient
-    // text, which the converter draws apart: Buefy's centred "for" landed over "Vue 3". A plain span keeps it apart too.
+    // text, which the converter draws apart: Buefy's centred "for" landed over "Vue 3". In an inline-block of its own,
+    // which Figma places where the page has it, it stays apart too. Undone if it moves.
     const drawnApart = (n) => n?.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).backgroundClip === 'text';
     for (const text of runs) {
       const parent = text.parentElement;
       if (!text.isConnected || !(parent instanceof HTMLElement) || /flex|grid/.test(getComputedStyle(parent).display)) continue;
       if (!drawnApart(neighbour(text, 'previousSibling')) && !drawnApart(neighbour(text, 'nextSibling'))) continue;
       if (new Set(rects(text).map((r) => Math.round(r.top))).size !== 1) continue;
+      const was = rects(text)[0];
       const wrap = document.createElement('span');
       text.before(wrap);
       wrap.append(text);
+      // As wide as the run was, space and all, which an inline-block drops at its end.
+      Object.assign(wrap.style, { display: 'inline-block', whiteSpace: 'nowrap', width: `${was.width}px`, textAlign: 'left', textIndent: '0' });
+      const now = wrap.getBoundingClientRect();
+      if (Math.abs(now.left - was.left) > 0.5 || Math.abs(now.top - was.top) > 2) wrap.replaceWith(text);
     }
   }
   // A mask whose gradients are opaque all the way hides nothing, e.g. MUI Skeleton's wave variant uses
@@ -1280,7 +1286,14 @@ export const prepare = async ([fontNames, locale]) => {
     // Not a scroll cue (backgrounds attached to the scrolling content), which the converter draws as fades and shadows.
     if (!s.backgroundImage.includes('gradient(') || s.backgroundImage.includes('url(') || s.backgroundAttachment.includes('local')) continue;
     if (s.backgroundSize.split(/,\s*/).every((size) => /^(auto|auto auto|100% 100%|cover)$/.test(size)) && !s.backgroundImage.includes('repeating-')) continue;
-    const [w, h] = [el.clientWidth, el.clientHeight];
+    // An inline box broken over lines paints each line's part apart, which one picture can't: Figma filled each part with
+    // the gradients (PaperCSS's wavy link underlines came out as blue boxes), so those go.
+    const parts = s.display === 'inline' ? el.getClientRects() : null;
+    if (parts && parts.length !== 1) {
+      el.style.setProperty('background-image', 'none', 'important');
+      continue;
+    }
+    const [w, h] = parts ? [Math.round(parts[0].width), Math.round(parts[0].height)] : [el.clientWidth, el.clientHeight];
     if (!w || !h || w * h > 4e6) continue;
     const look = ['background-image', 'background-size', 'background-position', 'background-repeat', 'background-origin', 'padding'].map((k) => `${k}:${s.getPropertyValue(k)}`).join(';').replace(/"/g, "'");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:${w}px;height:${h}px;${look}"></div></foreignObject></svg>`;

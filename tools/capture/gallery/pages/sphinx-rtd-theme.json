@@ -1,5 +1,5 @@
 {
- "card": "The Read the Docs Sphinx theme's own docs: the home page, Installation and two of its demo pages, which run through the reStructuredText elements it styles. In the demo's field lists the bold labels wrap inside a column too narrow for them.",
+ "card": "The Read the Docs Sphinx theme's own docs: the home page, Installation and two of its demo pages, which run through the reStructuredText elements it styles. Nested lists sit a few pixels further apart than on the page, so the demo pages run a little longer.",
  "figures": [
   {
    "page": "home",
