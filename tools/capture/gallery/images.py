@@ -1,6 +1,7 @@
 # Pictures for a gallery file, cut from the screenshots and Figma renders in out/gallery (gallery/copy.mjs, figma.py export):
 #   python3 gallery/images.py <slug>
-# For each figure in gallery/pages/<slug>.json (page, y): site/img/figma-files-<slug>-<page>-page.jpg and -figma.jpg,
+# For each figure in gallery/pages/<slug>.json (page, y, name): site/img/figma-files-<slug>-<name>-page.jpg and -figma.jpg
+# (name defaults to the page; give one when two figures cut the same page),
 # 1,440 x 1,200 from y down, at 960 x 800. The card, site/img/figma-files-<slug>-card.jpg: the first figure's Figma
 # render, 640 x 360. Community's pictures, out/gallery/community/<slug>/<page>.jpg: 1920 x 1080 from the top of each
 # page's render; the first figure's page is the cover.
@@ -27,7 +28,7 @@ site = next(s for s in json.load(open(os.environ.get('SITES') or os.path.join(HE
 notes = json.load(open(os.path.join(HERE, 'pages', f'{slug}.json')))
 for f in notes['figures']:
     for kind, src in (('page', f'{slug}-{f["page"]}.png'), ('figma', f'{slug}-{f["page"]}.figma.png')):
-        cut(os.path.join(OUT, src), f.get('y', 0), 1440, 1200, (960, 800), os.path.join(IMG, f'figma-files-{slug}-{f["page"]}-{kind}.jpg'))
+        cut(os.path.join(OUT, src), f.get('y', 0), 1440, 1200, (960, 800), os.path.join(IMG, f'figma-files-{slug}-{f.get("name", f["page"])}-{kind}.jpg'))
 first = notes['figures'][0]
 cut(os.path.join(OUT, f'{slug}-{first["page"]}.figma.png'), first.get('y', 0), 1440, 810, (640, 360), os.path.join(IMG, f'figma-files-{slug}-card.jpg'))
 os.makedirs(os.path.join(OUT, 'community', slug), exist_ok=True)

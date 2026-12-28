@@ -1,0 +1,41 @@
+{
+ "name": "HeroUI",
+ "what": "every component's preview",
+ "host": "heroui.com",
+ "owner": "HeroUI",
+ "intro": "This Figma file has HeroUI's page of all its React components, copied from heroui.com with Lofting. Each component has its own preview card, as on the site, including the cards marked PRO, which are HeroUI's paid components. Buttons, chips and tabs are layers named after their components.",
+ "date": "26 December 2026",
+ "how": "The first copy, on 19 December 2026, caught a pop-up advertising HeroUI Pro open over the page, and we deleted it from the file. This time the pop-up wasn't open when Lofting copied the page.",
+ "figures": [
+  {
+   "page": "all-components",
+   "y": 0,
+   "name": "components",
+   "alt": "The top of the page: the docs sidebar and the button previews.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "all-components",
+   "y": 6000,
+   "name": "components-lower",
+   "alt": "Further down: the toast, collection, control and feedback previews.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "The frame differs from the live page by 0.3%.",
+  "We left out the HeroUI home page, because its hero icons change as you watch.",
+  "The Pro pop-up does show in our screenshot of the live page, bottom right, so that corner differs from the Figma frame."
+ ],
+ "licence": "HeroUI is Apache 2.0 licensed (<a href=\"https://github.com/heroui-inc/heroui/blob/v3/LICENSE\">licence</a>), and the docs site is in the same repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "shadcn-ui",
+  "radix-themes",
+  "mantine-ui"
+ ],
+ "title": "HeroUI Figma file: every component's preview, free",
+ "description": "A free Figma file of HeroUI's all-components page, each React component's preview card copied from heroui.com as editable layers.",
+ "h1": "HeroUI Figma file, free"
+}

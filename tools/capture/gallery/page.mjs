@@ -3,7 +3,7 @@
 //   node gallery/page.mjs <slug> ...      (from tools/capture)
 // Reads gallery/sites.json (the file's pages, Community link and licence) and gallery/pages/<slug>.json, what to say
 // (gallery/pages/tabler.json is one): name, what (the title's "four Tabler dashboard pages"), host, owner (whose pages
-// they are), intro, date, figures [{page, y (where the cut starts), alt, figmaAlt}], faults (one paragraph each),
+// they are), intro, date, figures [{page, y (where the cut starts), name (its pictures' name, if not the page's), alt, figmaAlt}], faults (one paragraph each),
 // licence, and optionally title, description and h1 (to keep a page's own), how (after the method), faq [[question, answer]], components (that question's answer, when
 // Lofting named the layers after components) and related (other gallery slugs). And out/gallery/<slug>-<page>.figma.png
 // for each frame's height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
@@ -40,8 +40,8 @@ export function render(site, notes) {
   const strip = (h) => h.replace(/<[^>]+>/g, '');
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
   const figures = notes.figures.map((f) => `  <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-${site.slug}-${f.page}-page.jpg" width="960" height="800" loading="lazy" alt="${esc(f.alt)}"></figure>
-    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-${site.slug}-${f.page}-figma.jpg" width="960" height="800" loading="lazy" alt="${esc(f.figmaAlt)}"></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-${site.slug}-${f.name ?? f.page}-page.jpg" width="960" height="800" loading="lazy" alt="${esc(f.alt)}"></figure>
+    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-${site.slug}-${f.name ?? f.page}-figma.jpg" width="960" height="800" loading="lazy" alt="${esc(f.figmaAlt)}"></figure>
   </div>`).join('\n');
   return `<!doctype html>
 <html lang="en">
