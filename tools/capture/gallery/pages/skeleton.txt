@@ -1,0 +1,7 @@
+Three pages of the site of Skeleton, the design system for Tailwind CSS, copied from skeleton.dev and themes.skeleton.dev into Figma with Lofting, a free browser extension. The home page opens on a soft pink and lilac glow with the blue skull mascot in a crown, then a Live Demos strip with round framework badges, a Design System block with a blue panel of theme code, purple Tailwind and Framework Components tiles, six feature cards, an open source block and the project's download, star and Discord counts. The Introduction page has the docs layout: a long sidebar of every component, a contents list and cards for the project's philosophy and benefits. The Theme Generator shows a sample interface (avatars, an alert, a login card, badges, a toggle, buttons and a user card) beside panels for colour palette, brand, backgrounds, spacing, edges and typography. Contributors' avatars on the home page are grey circles, and the sponsor section, with GitHub's and Ko-fi's logos, is left out. The page's grain texture is left out too, as Figma can't tile it. In Figma the theme code panel's text is lighter than on the page, the generator's toggle comes out switched off and the chosen alignment button loses its icon.
+
+Skeleton is MIT licensed (https://github.com/skeletonlabs/skeleton). This file isn't affiliated with Skeleton Labs.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
