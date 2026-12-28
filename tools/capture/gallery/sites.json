@@ -1920,7 +1920,10 @@
   "doubt": "The site's home banner photo comes from Pexels; check what it shows.",
   "batch": 5,
   "kind": "docs",
-  "file": "NLNfRAr04QeDgKdJS0II3b"
+  "file": "NLNfRAr04QeDgKdJS0II3b",
+  "photos": [
+   ".td-cover-block"
+  ]
  },
  {
   "slug": "just-the-docs",
