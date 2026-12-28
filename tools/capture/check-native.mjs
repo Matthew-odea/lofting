@@ -246,6 +246,14 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <script>
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
 customElements.define('icon-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span style="font:24px \\'Material Symbols Outlined\\'">menu</span>'; } });
+{
+  const p = Object.assign(document.createElement('p'), { id: 'splitspace' });
+  p.style.cssText = 'width:230px;font:16px -apple-system, system-ui, sans-serif';
+  const a = Object.assign(document.createElement('a'), { href: '#', textContent: 'Apple Macintosh' });
+  a.style.whiteSpace = 'nowrap';
+  p.append(Object.assign(document.createElement('a'), { href: '#', textContent: 'typefaces' }), ' for the first', ' ', a, ' personal computer');
+  document.body.append(p);
+}
 customElements.define('card-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="display:flex;flex-direction:column;width:300px"><slot name="header" style="display:block"></slot><slot id="cardbody" style="display:block;padding:20px"></slot></div>'; } });
 customElements.define('pill-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="position:absolute;inset:0;background:rgb(127, 87, 0)"></div><button id="pilllabel" style="z-index:0;background:none;border:0;color:#fff">Filled</button>'; } });
 customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><p>Panel foot</p></div>'; } });
@@ -598,6 +606,10 @@ function checkSnapshot(html) {
     const body = all.find(([n]) => n.nodeType === 3 && n.text?.includes('Slotted body text'))?.[0];
     const head = all.find(([n]) => n.nodeType === 3 && n.text?.includes('Header Title'))?.[0];
     if (!body || !head || body.rect.y < head.rect.y + 40) fail(`a slot's text took in the box between its text nodes, which went to another slot, and sat over it (Shoelace's card): ${JSON.stringify(body?.rect)} ${JSON.stringify(head?.rect)}`);
+  }
+  {
+    const all = textOf(byId('splitspace') ?? {});
+    if (!/first[\s\u00a0]+Apple/.test(all)) fail(`the space before a link, in a text node of its own that the line broke at, went missing ("firstApple Macintosh" on Radix Themes): ${JSON.stringify(all)}`);
   }
   if (byId('bareoutline')?.styles.borderTopWidth !== '2px') fail(`an outline round a box with nothing in or behind it is a shadow, which Figma draws from the box's fill, so not at all (Radix Themes' chosen options): ${JSON.stringify(byId('bareoutline')?.styles)}`);
   if (byId('wkgrad')?.styles.backgroundImage !== 'linear-gradient(-30deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255))') fail(`a -webkit- gradient goes in as it is, which Figma's import doesn't read (VitePress's gradient heading): ${byId('wkgrad')?.styles.backgroundImage}`);

@@ -348,8 +348,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
       let other;
       while ((other = ahead ? walk.nextNode() : walk.previousNode()) && !other.data.trim());
       if (!other) return false;
-      edge.selectNodeContents(node);
-      const here = [...edge.getClientRects()].filter((r) => r.width > 0);
+      // The whole run's lines, not the edge node's: React puts the space before a link in a text node of its own, which
+      // the line broke at, so it has no box (Radix Themes' "firstApple Macintosh").
+      const here = [...range.getClientRects()].filter((r) => r.width > 0);
       edge.selectNodeContents(other);
       const there = [...edge.getClientRects()].filter((r) => r.width > 0);
       // By half a line, as smaller text on the same line (CoreUI's inline code) sits a few pixels lower and started a new line.
