@@ -4,7 +4,14 @@
     {
       "path": "tools/capture/cli/package.json",
       "type": "json",
-      "params": { "property": "version", "post_release_value": "0.1.9" }
+      "params": {
+        "property": "version",
+        "post_release_value": "0.1.9"
+      }
+    },
+    {
+      "path": "tools/capture/cli/CHANGELOG.md",
+      "type": "keep-a-changelog"
     }
   ]
 }
