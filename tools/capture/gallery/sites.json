@@ -1269,7 +1269,8 @@
   "repo": "https://github.com/palantir/blueprint",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "Q4680SOPBm2VXPnQghF9q2"
+  "file": "Q4680SOPBm2VXPnQghF9q2",
+  "community": "1719523397553795233"
  },
  {
   "slug": "base-web",
@@ -2226,7 +2227,8 @@
   "imagesNote": "Scanned page source: avatar, pravatar, sponsor.",
   "doubt": "Pages load avatar photos from pravatar.cc (photos of people); check where.",
   "batch": 5,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "EU34PtllS3knuwsfXHGAnL"
  },
  {
   "slug": "vuestic-admin",
@@ -2260,7 +2262,8 @@
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
   "doubt": "Users page may show avatar photos; not scanned (rendered by script).",
   "batch": 5,
-  "kind": "dashboards"
+  "kind": "dashboards",
+  "file": "t2sJYq14PG7fNbVS47qcxP"
  },
  {
   "slug": "berry",
@@ -2294,7 +2297,8 @@
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
   "doubt": "Not scanned (rendered by script); avatars look illustrated, check.",
   "batch": 5,
-  "kind": "dashboards"
+  "kind": "dashboards",
+  "file": "AHEhfPe5kxtVYiNE9vzrAz"
  },
  {
   "slug": "mantis",
@@ -2328,7 +2332,8 @@
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
   "doubt": "Not scanned (rendered by script); avatars look illustrated, check.",
   "batch": 5,
-  "kind": "dashboards"
+  "kind": "dashboards",
+  "file": "0mlQUwLtJA6fU8Z6zhLmhK"
  },
  {
   "slug": "start-bootstrap-sb-admin-2",
@@ -2362,7 +2367,8 @@
   "imagesNote": "Scanned page source: unsplash.",
   "doubt": "Messages dropdown loads photos from Unsplash (hidden until opened); check the copy leaves them out.",
   "batch": 5,
-  "kind": "dashboards"
+  "kind": "dashboards",
+  "file": "7sO3325JiZRKta0yH1Ty2v"
  },
  {
   "slug": "astro-paper",
@@ -2396,7 +2402,8 @@
   "imagesNote": "Scanned page source: sponsor.",
   "doubt": "A page mentions sponsors; check.",
   "batch": 5,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "Egw4mViBkGOHQcPteXeNaa"
  },
  {
   "slug": "start-bootstrap-creative",
@@ -2419,7 +2426,8 @@
   "photos": [
    "#portfolio img",
    "header.masthead"
-  ]
+  ],
+  "file": "yuQ7jzJUWcQPTTbuqBM1nG"
  },
  {
   "slug": "chirpy",
@@ -2453,7 +2461,8 @@
   "imagesNote": "Scanned page source: avatar.",
   "doubt": "Sidebar avatar is a generic image; check.",
   "batch": 5,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "t5GLJAERN2iTtcwDpTf3Y9"
  },
  {
   "slug": "congo",
