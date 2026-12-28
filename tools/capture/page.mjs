@@ -168,16 +168,6 @@ export const placeIcons = (glyphs) => {
   return [...missing];
 };
 
-// Rewrite what the converter can't read into what it can, without changing how the page looks:
-// - ::before and ::after become real elements with the same styles. If a copy moves anything, it's put back.
-// - The converter ignores masks. A mask made of one linear or conic gradient, such as a fade at the end of a
-//   table cell, is marked so it can be redrawn as a Figma mask layer. The gradient-border trick (a gradient
-//   masked down to its padding) becomes a stroke. Other masked decorations are skipped, since the converter
-//   would paint the whole box.
-// - Text fields show what's typed in them, or their placeholder in the placeholder's colour. A placeholder that
-//   types itself out is shown whole on purpose (see capture()).
-// - Fonts, SVG, list markers, canvases and more, each explained where it's done.
-// Returns the pseudo-elements left out because copying them moved something.
 // What a ::before or ::after built from CSS counters says ("2.1 ", "IV. "), which the page's styles don't tell: Chrome
 // gives back content as written, counter(step). Worked out once, for the whole page, as CSS does: a counter-reset starts
 // a counter for the element's siblings after it and what they hold; a nested one hides it inside (Just the Docs' and
@@ -235,6 +225,16 @@ const countersOf = (el, which) => {
   return counted.get(el)?.[which];
 };
 
+// Rewrite what the converter can't read into what it can, without changing how the page looks:
+// - ::before and ::after become real elements with the same styles. If a copy moves anything, it's put back.
+// - The converter ignores masks. A mask made of one linear or conic gradient, such as a fade at the end of a
+//   table cell, is marked so it can be redrawn as a Figma mask layer. The gradient-border trick (a gradient
+//   masked down to its padding) becomes a stroke. Other masked decorations are skipped, since the converter
+//   would paint the whole box.
+// - Text fields show what's typed in them, or their placeholder in the placeholder's colour. A placeholder that
+//   types itself out is shown whole on purpose (see capture()).
+// - Fonts, SVG, list markers, canvases and more, each explained where it's done.
+// Returns the pseudo-elements left out because copying them moved something.
 export const prepare = async ([fontNames, locale]) => {
   // Our own tags are custom-element names, which a page's ":not(:defined) { opacity: 0 }" hid, with what's in them:
   // Shoelace's list bullets and emoji. Defined, they show. The extension's world has no registry: its worker does this.
