@@ -1,13 +1,13 @@
 // Releases the extension or one of the npm packages, start to finish. Without --go it only says what it would do.
 //   node tools/release.mjs <extension|cli|storybook|button> <version> [--go]
-//     --ci       npm packages: publish.yml on GitHub publishes from the tag, instead of this Mac with a token
 //     --upload   extension: also send the zips to the Chrome Web Store and Firefox Add-ons (tools/stores.mjs)
 // Write what changed under "Unreleased" in the package's CHANGELOG.md first. If it stops partway, fix what it says and run
 // the same line again: each step looks at whether it's done first.
 //
 // rtk sets the versions, dates the changelog, commits and tags, from the package's .rtk.json with the versions filled in,
-// so nothing needs setting in there by hand. Afterwards the package's file holds the next patch version. Publishing is
-// from the tag, in a temporary worktree. Secrets come from the login keychain and are never printed.
+// so nothing needs setting in there by hand. Afterwards the package's file holds the next patch version. npm packages are
+// published from the tag by publish.yml on GitHub, which npm trusts without a token. Secrets come from the login keychain
+// and are never printed.
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -24,7 +24,6 @@ export const PACKAGES = { // where each one's .rtk.json is; npm: its name there
   storybook: { dir: 'tools/storybook-addon', npm: 'lofting-storybook' },
   button: { dir: 'tools/button', npm: 'lofting-button' },
 };
-const NPM_TOKEN = 'npm token: lofting publish (Lofting)';
 const MCP_KEY = 'MCP registry key: lofting.dev (Lofting)';
 const DEFAULT = /(\n  lofting-version:\n(?:    .*\n)*?    default: )(\d+\.\d+\.\d+)/; // in lofting-action's action.yml
 const at = (path) => `${root}${path}`;
@@ -94,7 +93,7 @@ function change(files, message, edit, cwd = root) {
 }
 
 // The steps in order: what each does, whether it's done already, and how to do it.
-export function steps(name, version, p, { ci = false, upload = false } = {}) {
+export function steps(name, version, p, { upload = false } = {}) {
   const { tag, next, bump, config, paths, versionIn } = p;
   const { dir, npm } = PACKAGES[name];
   const converter = `site/button-converter@${version}.js`;
@@ -171,16 +170,11 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
   });
   list.push(push);
   if (npm) list.push({
-    name: `Publish ${npm} ${version} to npm from the tag, ${ci ? 'by .github/workflows/publish.yml on GitHub' : 'from this Mac'}`,
+    name: `Publish ${npm} ${version} to npm from the tag, by .github/workflows/publish.yml on GitHub`,
     done: () => onNpm(npm, version),
     run: async () => {
-      if (ci) {
-        run('gh', ['workflow', 'run', 'publish.yml', '--repo', 'Matthew-odea/lofting', '--ref', tag]);
-        console.log('Its log: https://github.com/Matthew-odea/lofting/actions/workflows/publish.yml');
-      } else {
-        writeFileSync(`${checkout()}/.npmrc-release`, '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n'); // npm fills it in from its environment
-        run('npm', ['publish', '--userconfig', `${tree}/.npmrc-release`], { cwd: `${tree}/${dir}`, env: { ...process.env, NPM_TOKEN: secret(NPM_TOKEN) } });
-      }
+      run('gh', ['workflow', 'run', 'publish.yml', '--repo', 'Matthew-odea/lofting', '--ref', tag]);
+      console.log('Its log: https://github.com/Matthew-odea/lofting/actions/workflows/publish.yml');
       // Installs read npm's list of versions, which can be minutes behind the version's own address, and which npm keeps a copy of here.
       const listed = () => { try { return ask('npm', ['view', `${npm}@${version}`, 'version', '--prefer-online']) === version; } catch { return false; } };
       await until(`${npm} ${version} on npm`, async () => await onNpm(npm, version) && listed());
@@ -239,10 +233,9 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
 }
 
 // What would stop a real run, before anything is changed.
-function missing(name, { ci, upload }) {
+function missing(name, { upload }) {
   const wrong = [];
   if (git('branch', '--show-current') !== 'main') wrong.push('Releases are made from main, and this checkout is on another branch.');
-  if (PACKAGES[name].npm && !ci && !inKeychain(NPM_TOKEN)) wrong.push(`The login keychain has no "${NPM_TOKEN}". Make a token on npm's Access Tokens page and store it under that name, or use --ci.`);
   if (name === 'cli' && !inKeychain(MCP_KEY)) wrong.push(`The login keychain has no "${MCP_KEY}".`);
   const absent = upload ? Object.values(KEYS).filter(([entry]) => !inKeychain(entry)) : [];
   if (absent.length) wrong.push(`--upload needs these in the login keychain:\n${absent.map(([entry, what]) => `    "${entry}": ${what}`).join('\n')}\n  Add each with: security add-generic-password -a lofting -s "<name>" -w "<value>"  (for the key file, -w "$(base64 -i key.json)")`);
@@ -253,18 +246,17 @@ async function main() {
   const args = process.argv.slice(2);
   const [name, version] = args.filter((a) => !a.startsWith('--'));
   const flags = args.filter((a) => a.startsWith('--'));
-  if (!PACKAGES[name] || !version || flags.some((f) => !['--go', '--ci', '--upload'].includes(f))) throw new Error('Usage: node tools/release.mjs <extension|cli|storybook|button> <version> [--go] [--ci] [--upload]');
-  const [go, ci, upload] = ['--go', '--ci', '--upload'].map((f) => flags.includes(f));
-  if (ci && !PACKAGES[name].npm) throw new Error('--ci is for the npm packages: publish.yml publishes only those.');
+  if (!PACKAGES[name] || !version || flags.some((f) => !['--go', '--upload'].includes(f))) throw new Error('Usage: node tools/release.mjs <extension|cli|storybook|button> <version> [--go] [--upload]');
+  const [go, upload] = ['--go', '--upload'].map((f) => flags.includes(f));
   if (upload && name !== 'extension') throw new Error('--upload is for the extension.');
 
   const checkedIn = json(configOf(name));
   const holds = checkedIn.resources.find((r) => r.type === 'json');
   const current = json(holds.path)[holds.params.property];
   const p = plan(name, version, checkedIn, current);
-  const { list, then } = steps(name, version, p, { ci, upload });
+  const { list, then } = steps(name, version, p, { upload });
   if (behind(version, current) && !await list[0].done()) throw new Error(`${version} is behind ${holds.path}, which holds ${current}, and there is no tag ${p.tag}.`);
-  const wrong = missing(name, { ci, upload });
+  const wrong = missing(name, { upload });
   if (go && wrong.length) throw new Error(wrong.join('\n  '));
 
   if (!go && !await list[0].done()) {
