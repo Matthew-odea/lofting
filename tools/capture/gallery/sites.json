@@ -284,6 +284,10 @@
     "name": "Card",
     "url": "https://element-plus.org/en-US/component/card.html"
    }
+  ],
+  "hide": [
+   "aside div:has(> p.title)",
+   ".toc-content > :not(.toc-content__heading):not(.el-anchor)"
   ]
  },
  {
