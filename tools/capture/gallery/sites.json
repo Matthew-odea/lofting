@@ -479,7 +479,11 @@
     "url": "https://material-web.dev/theming/material-theming/"
    }
   ],
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "fonts": {
+   "Google Sans": "Roboto",
+   "Google Sans Mono": "Roboto Mono"
+  }
  },
  {
   "slug": "mui-templates",

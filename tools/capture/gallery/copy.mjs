@@ -80,10 +80,14 @@ async function shot(browser, url, file, extra) {
     // docs) shown in full, as page.mjs's overflow() measures it. Otherwise the screenshot stops at 900px.
     const height = await page.evaluate(() => {
       let most = 0;
-      for (const el of document.querySelectorAll('body *')) {
-        const s = getComputedStyle(el);
-        if (el.clientHeight && s.visibility !== 'hidden' && /auto|scroll/.test(s.overflowY)) most = Math.max(most, el.scrollHeight - el.clientHeight);
-      }
+      const walk = (root) => { // shadow roots too: Material Web's panel is inside one
+        for (const el of root.querySelectorAll('*')) {
+          const s = getComputedStyle(el);
+          if (el.clientHeight && s.visibility !== 'hidden' && /auto|scroll/.test(s.overflowY)) most = Math.max(most, el.scrollHeight - el.clientHeight);
+          if (el.shadowRoot) walk(el.shadowRoot);
+        }
+      };
+      walk(document.body);
       return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, innerHeight + most);
     });
     await page.setViewportSize({ width: 1440, height: Math.min(Math.max(height, 900), 16000) });
