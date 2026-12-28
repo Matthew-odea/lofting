@@ -1854,36 +1854,6 @@
   "file": "BzoLmcunzWQdla8A3Pq6Ah"
  },
  {
-  "slug": "nextra",
-  "title": "Nextra docs",
-  "owner": "The Guild",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/shuding/nextra/blob/main/LICENSE",
-  "repo": "https://github.com/shuding/nextra",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://nextra.site/"
-   },
-   {
-    "slug": "docs",
-    "name": "Docs",
-    "url": "https://nextra.site/docs"
-   },
-   {
-    "slug": "blog",
-    "name": "Blog theme",
-    "url": "https://nextra.site/docs/blog-theme/start"
-   }
-  ],
-  "imagesNote": "Scanned page source: sponsor.",
-  "doubt": "Home page mentions sponsors; check for a logo grid.",
-  "batch": 5,
-  "kind": "docs",
-  "file": "0OqYLzE9abj2dob1fWcgbU"
- },
- {
   "slug": "mkdocs-material",
   "title": "Material for MkDocs",
   "owner": "Martin Donath",
