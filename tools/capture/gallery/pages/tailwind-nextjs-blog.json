@@ -1,0 +1,9 @@
+{
+ "card": "The demo of the Tailwind Next.js Starter Blog: the latest posts, the post list with its tag sidebar, the projects cards and the tags page, all in Space Grotesk with pink tags.",
+ "figures": [
+  {
+   "page": "blog",
+   "y": 0
+  }
+ ]
+}

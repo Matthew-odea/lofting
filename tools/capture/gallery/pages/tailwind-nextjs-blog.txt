@@ -1,0 +1,7 @@
+The demo of the Tailwind Next.js Starter Blog, a blog template built with Next.js and Tailwind CSS, copied from tailwind-nextjs-starter-blog.vercel.app into Figma with Lofting, a free browser extension: the home page, the post list, the projects page and the tags page. The home page lists the latest posts, each with its date to the left, pink tags under the title and a short summary. The post list adds a grey sidebar of every tag with its count, and pages of five posts. Projects are cards with a picture, a title and a line of text, and the tags page sets the tags in rows beside a large heading. The logo is two slanted bars in a cyan gradient, and the text is in Space Grotesk. The projects' pictures are grey boxes.
+
+The Tailwind Next.js Starter Blog is MIT licensed (https://github.com/timlrx/tailwind-nextjs-starter-blog). This file isn't affiliated with it, Next.js or Tailwind CSS.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
