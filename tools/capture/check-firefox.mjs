@@ -1,7 +1,7 @@
 // Self-check for the Firefox package: packs it, loads it in a headless Firefox through WebDriver BiDi, captures a test
 // page with a link and a panel that scrolls, and checks the copy, the note about the panel and that the page is left
 // as it was; then copies just its heading through "Copy part of the page"; then, with the package's own permissions,
-// clicks the toolbar button twice on one tab. Needs Firefox in /Applications.
+// clicks the toolbar button twice on one tab. Needs Firefox in /Applications, or its path in FIREFOX.
 //   node check-firefox.mjs        FIREFOX_PORT=9334 node check-firefox.mjs when another browser holds port 9333
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -33,7 +33,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(`${tmpdir()}/ffprof-`);
 const PORT = process.env.FIREFOX_PORT || '9333';
 // System access lets the check click the toolbar button from Firefox's own window, as a reader's click does.
-const ff = spawn('/Applications/Firefox.app/Contents/MacOS/firefox', ['--headless', '--remote-debugging-port', PORT, '--profile', profile, '--no-remote'], { stdio: 'ignore', env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' } });
+const ff = spawn(process.env.FIREFOX ?? '/Applications/Firefox.app/Contents/MacOS/firefox', ['--headless', '--remote-debugging-port', PORT, '--profile', profile, '--no-remote'], { stdio: 'ignore', env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' } });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 40 && !ws; i++) {

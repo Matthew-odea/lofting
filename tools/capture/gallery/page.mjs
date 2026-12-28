@@ -9,6 +9,7 @@
 // for each frame's height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { faq } from '../../../site/faq.mjs';
+import { finish } from '../../../site/finish.mjs';
 
 const here = new URL('..', import.meta.url).pathname;
 const siteDir = new URL('../../../site/', import.meta.url).pathname;
@@ -141,7 +142,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     for (const f of ['name', 'what', 'host', 'owner', 'intro', 'date', 'figures', 'faults', 'licence']) if (!notes[f]) process.exit(console.error(`${slug}: notes need "${f}"`) ?? 1);
     if (!site.community) process.exit(console.error(`${slug}: no Community link in sites.json yet (publish first)`) ?? 1);
     mkdirSync(`${siteDir}figma-files/${slug}`, { recursive: true });
-    writeFileSync(`${siteDir}figma-files/${slug}/index.html`, faq(render(site, notes))); // questions as open/close boxes, as build.mjs makes them
+    writeFileSync(`${siteDir}figma-files/${slug}/index.html`, finish(faq(render(site, notes)), `/figma-files/${slug}/`)); // as build.mjs makes them: questions as open/close boxes, the visits script and store tags
     index(site);
     sitemap(slug);
     console.log(`wrote site/figma-files/${slug}/index.html`);

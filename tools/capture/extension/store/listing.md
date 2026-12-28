@@ -200,11 +200,14 @@ without `helper/` and without `nativeMessaging`. Each version needs a descriptio
 the source link for its tag and the build steps; "Copy metadata from version" on upload carries them over, so change
 the tag in both.
 
-Not yet given the 25 Dec 2026 text and pictures. Opera keeps the description and screenshots per version, and an
-edit to a version goes back to the moderators through "Submit changes"; 0.3.6 (and 0.3.4, 0.3.5) are awaiting
-moderation, and Opera's pages don't say whether an edit moves a version back in that queue. So give them to the next
-version instead: the Chrome description with "the browser" for "Chrome" (the side-by-side widths work there, since the
-Opera package keeps the debugger), and `screenshots/screenshot-1.png` to `screenshot-5.png`.
+Opera keeps the description and screenshots per version, and an edit to a version goes back to the moderators
+through "Submit changes". From 0.3.7 the English description is the Chrome one with "The browser shows" and "the
+browser's debugger" for Chrome's (the side-by-side widths work there, since the Opera package keeps the debugger).
+Opera takes at most three screenshots (its submit refuses more, with "Too many screenshots uploaded [max. 3]", and
+the page doesn't say so): `screenshots/screenshot-1.png`, `screenshot-2.png` and `screenshot-4.png`. Its store name
+stays "Lofting for Figma: copy any website": the General tab says the name can only change before the first
+publication, after that by writing to the moderators. Fields on the version page save one at a time with the tick
+beside each, and screenshots dropped in together land in the order they finish uploading, so add them one by one.
 
 ## Other languages
 
@@ -315,6 +318,15 @@ Lofting wasn't in the first ten results for any of the three searches; it was te
 
 ## Submitted versions
 
+- 0.3.7, 28 Dec 2026: the converter fixes from the gallery (text cut short with "…", SVG pictures drawn as images,
+  outlines and button borders, ::before and ::after layers over labels, fonts Figma lacks swapped, variable fonts named
+  after their family, 13 px bare monospace, range sliders, icons inside form fields, table cells, animations caught half
+  way, masked logos, parallax photos), and Chrome's new name and short description from `_locales/en/messages.json`.
+  Permissions and host access unchanged from 0.3.6. Chrome: pending review, publishing automatically once it passes;
+  the 25 Dec listing edit had already been published, so the upload replaced nothing waiting. Firefox: approved and
+  live the same day, with the source zip, release notes and notes to reviewers; the version's licence shows MIT.
+  Opera: submitted for moderation with source link tree/0.3.7, the new English description and three screenshots
+  (above), with 0.3.4 to 0.3.6 still waiting there and no reply from the moderators.
 - Listing only, 25 Dec 2026 (no new version): Chrome got the new description, five screenshots, small promo tile,
   marquee and lofting.dev as Official URL, and is pending review (0.3.6 was already published, so nothing waiting was
   cancelled); its name and short description follow with the next release. Firefox got the new name, summary,

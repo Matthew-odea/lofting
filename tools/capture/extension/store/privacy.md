@@ -1,6 +1,6 @@
 # Lofting: privacy policy
 
-Last updated 25 December 2026.
+Last updated 28 December 2026.
 
 Lofting is a browser extension, for Chrome and Firefox, that copies the page you're on to your clipboard as Figma layers.
 
@@ -80,8 +80,19 @@ own stylesheets, fonts and pictures again from the addresses it loaded them from
 Nothing from the example goes to Lofting or anywhere else, and the button sends no counts. The website's own privacy
 policy covers the rest of that website.
 
-**This website.** lofting.dev counts its visits with Cloudflare Web Analytics, which sets no cookies and doesn't follow
-you to other sites. Its home page, and the pages about Lovable, v0, Bolt and html.to.design, each have a short film from YouTube. A
+**This website.** lofting.dev counts its own visits. When you open a page, it writes down which page, where you came from
+(the name of the site you were on, or the source and campaign named in the link), your country, whether you're on a
+computer, a phone or a tablet, and the date, but not the time. It writes down the same, and which of these you did, when
+you follow a link to Lofting in Chrome's or Firefox's store, on npm or on GitHub, open a Figma Community file, copy a
+command or press the Copy to Figma button. It sets no cookies, saves nothing in your browser and gives you no ID, so two
+visits by one person look the same as visits by two people. Cloudflare, which hosts the site, works out the country from
+your IP address. lofting.dev also uses that address to refuse more than 60 of these counts a minute from one place, and
+doesn't store it. It keeps none of this if your browser sends Do Not Track or Global Privacy Control. When a search engine
+or an AI tool fetches a page, it writes down the tool's name, the page and the date. Links to the two stores say which
+page they're on, so the stores can tell us how many people came from each.
+
+**Other services on this website.** lofting.dev also counts visits with Cloudflare Web Analytics, which sets no cookies
+and doesn't follow you to other sites. Its home page, and the pages about Lovable, v0, Bolt and html.to.design, each have a short film from YouTube. A
 page loads nothing from YouTube until you press play; then the film plays from youtube-nocookie.com, YouTube's privacy-enhanced mode, and YouTube's own privacy policy
 applies to it.
 
