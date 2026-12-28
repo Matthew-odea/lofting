@@ -16,30 +16,30 @@
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"A Builder.io HTML to Figma alternative","item":"https://lofting.dev/builder-io-html-to-figma-alternative/"}]}</script>
-<style>
-  .route { display: grid; grid-template-columns: 150px 1fr; gap: 18px 20px; align-items: center; margin: 28px 0 0 max(0px, 50% - 360px); }
-  .route > b { font-weight: 600; color: var(--fg); }
-  .route .flow { margin-top: 0; }
-  .route .flow span { font-size: 16px; }
-  .route .us span { background: #ffc93c; border-color: #14161a; }
-  @media (max-width: 760px) { .route { grid-template-columns: 1fr; gap: 8px; } .route .flow + b { margin-top: 20px; } }
-</style>
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
-  <h1>A Builder.io HTML to Figma alternative</h1>
-  <p>Lofting is a free Chrome and Firefox extension that copies a web page into Figma as editable layers, with no Figma plugin. Builder.io's HTML to Figma import happens inside its Figma plugin. You give the plugin a URL, or you copy a section of a page with Builder.io's Chrome extension and paste it into the plugin. With Lofting you click its button on the page you want and press Cmd+V in Figma. Builder.io goes further once the design is in Figma, since it can turn it into code, and Lofting stops at the paste. We read Builder.io's pages on 15 December 2026 for this comparison.</p>
+  <section class="hero">
+    <h1>A Builder.io HTML to Figma alternative</h1>
+    <p>Lofting is a free Chrome and Firefox extension that copies a web page into Figma as editable layers, with no Figma plugin. Builder.io's import runs inside its Figma plugin, and can then turn the design into code.</p>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=builder-io-html-to-figma-alternative">Add to Chrome</a>
+    <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=builder-io-html-to-figma-alternative">Add to Firefox</a>
+    <small>Free, with no account.</small>
+  </section>
 
   <h2>How the page gets into Figma</h2>
-  <p class="narrow">Builder.io's route is taken from its <a href="https://www.builder.io/c/docs/chrome-extension">Chrome extension docs</a> and its <a href="https://www.builder.io/blog/html-to-design">HTML to design guide</a>. Sometimes the extension downloads a builder.json file instead, and you upload that to the plugin.</p>
-  <div class="route" role="img" aria-label="Lofting goes from the page to your clipboard to Figma. Builder.io goes from its Chrome extension's Copy Layout, or a URL, into its Figma plugin, then onto the canvas.">
-    <b>Lofting</b>
-    <div class="flow us"><span>The page</span><i>&rarr;</i><span>Your clipboard</span><i>&rarr;</i><span>Figma</span></div>
-    <b>Builder.io</b>
-    <div class="flow"><span>Copy Layout, or a URL</span><i>&rarr;</i><span>Builder.io's Figma plugin</span><i>&rarr;</i><span>Figma</span></div>
-  </div>
+  <section class="block green where" aria-label="How each tool gets the page into Figma">
+    <h3>Lofting</h3>
+    <p>You click its button on the page you want and press Cmd+V in Figma.</p>
+    <div class="flow" role="img" aria-label="Lofting: from the page, to your clipboard, to Figma."><span>The page</span><i>&rarr;</i><span>Your clipboard</span><i>&rarr;</i><span>Figma</span></div>
+    <h3>Builder.io</h3>
+    <p>You give its Figma plugin a URL, or you copy a section of a page with its Chrome extension and paste it into the plugin.</p>
+    <div class="flow" role="img" aria-label="Builder.io: from its Chrome extension's Copy Layout, or a URL, into its Figma plugin, then onto the canvas."><span>Copy Layout, or a URL</span><i>&rarr;</i><span class=server>Builder.io's Figma plugin</span><i>&rarr;</i><span>Figma</span></div>
+    <p class="note">Builder.io's route is taken from its <a href="https://www.builder.io/c/docs/chrome-extension">Chrome extension docs</a> and its <a href="https://www.builder.io/blog/html-to-design">HTML to design guide</a>. Sometimes the extension downloads a builder.json file instead, and you upload that to the plugin.</p>
+  </section>
 
-  <div class="scroll"><table class="compare" style="min-width:0">
+  <h2>Builder.io and Lofting compared</h2>
+  <div class="scroll fits"><table class="compare">
     <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>Builder.io</th></tr>
     <tr><th scope="row">Price</th><td class=us><span class="b yes"></span>Free, with no limit</td><td><span class="b yes"></span>Its guide lists website and section import among the free features, with no credit card</td></tr>
     <tr><th scope="row">Figma plugin</th><td class=us><span class="b yes"></span>None. It goes through your clipboard</td><td><span class="b no"></span>Needed. Both the URL and the extension's copy go into its plugin</td></tr>
@@ -61,9 +61,16 @@
     <figure><figcaption>Pasted in Figma</figcaption><img src="../img/builder-io-html-to-figma-alternative-checkout-figma.jpg" width="1000" height="629" loading="lazy" alt="The same checkout page after Lofting pasted it into Figma, rendered at the same size."></figure>
   </div>
 
-  <h2>Where Builder.io wins</h2>
-  <p>If the design is headed for code, Builder.io is built for it. Its plugin turns a selection into HTML, it has AI design, and its auto layout support is in beta. You can also set a viewport width for a URL import, where Lofting's other widths need Chrome.</p>
-  <p>Lofting is for getting the page into Figma and stopping there. There's nothing to install in Figma, it works in Firefox, and a whole site comes over in one paste. Its layers carry the page's component names, so a library with matching names pastes as instances. You can also run it from a terminal or an AI tool, as <a href="/html-to-figma/">HTML to Figma from the command line</a> explains.</p>
+  <div class="pair">
+    <section class="block green">
+      <h2>Where Builder.io wins</h2>
+      <p>If the design is headed for code, Builder.io is built for it. Its plugin turns a selection into HTML, it has AI design, and its auto layout support is in beta. You can also set a viewport width for a URL import, where Lofting's other widths need Chrome.</p>
+    </section>
+    <section class="block yellow">
+      <h2>Where Lofting wins</h2>
+      <p>Lofting is for getting the page into Figma and stopping there. There's nothing to install in Figma, it works in Firefox, and a whole site comes over in one paste. Its layers carry the page's component names, so a library with matching names pastes as instances. You can also run it from a terminal or an AI tool, as <a href="/html-to-figma/">HTML to Figma from the command line</a> explains.</p>
+    </section>
+  </div>
 
   <section class="faq">
     <h2>Questions</h2>
@@ -78,9 +85,15 @@
     </details>
   </section>
 
-  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=builder-io-html-to-figma-alternative">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=builder-io-html-to-figma-alternative">Add to Firefox</a></p>
-  <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT), and isn't affiliated with Builder.io or Figma. There's a longer list in <a href="/blog/best-html-to-figma-tools/">the best HTML to Figma tools</a>, and closer looks at the <a href="/html-to-design-alternative/">html.to.design alternative</a> and the <a href="/export-to-figma-alternative/">Export to Figma alternative</a>.</p>
-  <p class="note">Related: <a href="/html-to-design-alternative/">html.to.design alternative</a> · <a href="/figma-chrome-extension-alternative/">Figma's Chrome extension compared</a> · <a href="/anima-website-to-figma-alternative/">Anima alternative</a> · <a href="/codia-web2figma-alternative/">Codia Web2Figma alternative</a></p>
+  <p class="note">Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT), and isn't affiliated with Builder.io or Figma. Related: <a href="/blog/best-html-to-figma-tools/">Best HTML to Figma tools</a> · <a href="/html-to-design-alternative/">html.to.design alternative</a> · <a href="/export-to-figma-alternative/">Export to Figma alternative</a> · <a href="/figma-chrome-extension-alternative/">Figma's Chrome extension compared</a> · <a href="/anima-website-to-figma-alternative/">Anima alternative</a> · <a href="/codia-web2figma-alternative/">Codia Web2Figma alternative</a></p>
+
+  <section class="cta band blue">
+    <img src="/icon.png" alt="" width="72" height="72" loading="lazy">
+    <h2>Try Lofting on a page of your own</h2>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=builder-io-html-to-figma-alternative">Add to Chrome</a>
+    <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=builder-io-html-to-figma-alternative">Add to Firefox</a>
+    <small>Free, with no account.</small>
+  </section>
 </main>
 <footer>
   <div class="links">

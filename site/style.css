@@ -28,11 +28,11 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: v
 
 /* The opening: centred, and on the home page the full width of the window, for the pieces at its edges. */
 .hero { text-align: center; padding: 40px 0 24px; }
-.hero h1 { font-size: clamp(40px, 5.4vw, 84px); margin: 12px 0 22px; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 84px); margin: 12px 0 clamp(30px, 2.6vw, 38px); }
 .hero p { font-size: clamp(19px, 3vw, 22px); max-width: 620px; margin: 0 auto; text-wrap: balance; }
 .hero .note { font-size: 14px; margin-bottom: 14px; }
 .button { display: inline-block; margin-top: 28px; padding: 12px 22px; background: var(--button); color: var(--button-fg); font-weight: 600; border: 2px solid var(--button-fg); border-radius: 8px; box-shadow: 0 4px 0 var(--button-fg); }
-.hero .button, .cta .button { margin: 32px 8px 0; }
+.hero .button, .cta .button { margin: 38px 8px 0; }
 
 /* Screenshots sit in little windows. */
 .windows { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
@@ -43,8 +43,8 @@ figure img { width: 100%; height: auto; display: block; }
 
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
 .three p { margin: 0; font-size: 17px; }
-.three.four { grid-template-columns: repeat(2, 1fr); gap: 64px 48px; } .four h3 { margin-bottom: 10px; }
-@media (min-width: 1200px) { .four > div { display: grid; grid-template-columns: 290px 1fr; grid-template-rows: auto 1fr; column-gap: 28px; } .four .pane { grid-row: 1 / 3; } .four h3 { margin-top: 6px; } }
+.three.four { grid-template-columns: repeat(2, 1fr); gap: 72px 56px; } .four h3 { margin-bottom: 12px; }
+@media (min-width: 1200px) { .four > div { display: grid; grid-template-columns: minmax(0, 310px) minmax(244px, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; } .four .pane { grid-row: 1 / 3; } .four h3 { margin-top: 6px; } }
 .narrow { max-width: 640px; }
 table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 17px; }
 th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--faint); vertical-align: top; }
@@ -81,7 +81,7 @@ td:first-child { color: var(--fg); }
 .props > dt { font-weight: 600; font-size: 16px; color: #9747ff; margin-bottom: 6px; }
 .props div { display: flex; justify-content: space-between; line-height: 28px; } .props div dt { color: #555b66; } .props dd { margin: 0; color: #14161a; }
 .props .from { margin-top: 8px; padding-top: 8px; border-top: 1px solid #e6e8ec; font-size: 13px; color: #555b66; }
-@media (max-width: 760px) { .feature, .feature:nth-of-type(odd) { grid-template-columns: 1fr; gap: 24px; } .feature .pane { order: 0 !important; } }
+@media (max-width: 1000px) { .feature, .feature:nth-of-type(odd) { grid-template-columns: 1fr; gap: 24px; } .feature .pane { order: 0 !important; width: 520px; max-width: none; } }
 
 .scroll { overflow-x: auto; }
 .note { font-size: 14px; }
@@ -114,7 +114,7 @@ td:first-child { color: var(--fg); }
 .block { border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); color: #14161a; }
 .block a { color: #14161a; } /* blue was 3.1 to 3.5:1 on these colours; the text colour is 10.8:1 or more, and the underline marks the link */
 /* The comparison: our column is a raised yellow card, and each answer is a mark with a few words. */
-.scroll { padding: 28px 0 10px; }
+.scroll { padding: 40px 0 10px; }
 .scroll .compare { margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 860px; font-size: 15px; }
 .compare th, .compare td { padding: 16px 14px; border-bottom: 2px dashed var(--faint); vertical-align: top; color: var(--soft); }
 .compare tr:first-child th { font: 700 20px/1.1 "Bricolage Grotesque", sans-serif; color: var(--fg); vertical-align: bottom; border-bottom: 0; }
@@ -146,20 +146,19 @@ td:first-child { color: var(--fg); }
 .why h2 { margin-top: 28px; }
 .why .cols { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; margin-top: 20px; align-items: start; }
 .why .big { margin: 0; font: 700 clamp(30px, 5vw, 44px)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; color: var(--fg); }
-.why .cols div p { margin: 0 0 16px; }
+.why .cols div p { margin: 0 0 20px; }
 @media (max-width: 760px) { .why .cols { grid-template-columns: 1fr; gap: 20px; } }
 a.button { text-decoration: none; transition: transform .12s, box-shadow .12s; } a.button:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--button-fg); }
 a.button span { display: inline-block; margin-left: 6px; transition: transform .12s; } a.button:hover span { transform: translateX(4px); }
-.more { margin: 28px 0 0; text-align: center; }
-.why .cols { margin-top: 36px; }
+.more { margin: 44px 0 0; text-align: center; }
+.why .cols { margin-top: clamp(40px, 5vw, 64px); }
 
 /* Phone width. The feature panes are laid out in fixed pixels for a 520px box, so below that they are shrunk whole. */
 @media (max-width: 760px) {
-  .feature .pane { width: 520px; max-width: none; margin: 0 auto; }
   .scroll::before { content: "Swipe sideways to see the other tools \2192"; display: block; position: sticky; left: 0; margin-bottom: 24px; font-size: 14px; color: var(--soft); }
   .flow { flex-direction: column; align-items: flex-start; gap: 6px; } .flow i { margin-left: 20px; transform: rotate(90deg); } .flow .none { margin-top: 10px; }
 }
-@media (max-width: 560px) { .feature .pane { zoom: .8; } }
+@media (max-width: 560px) { .feature .pane { zoom: .8; margin: 0 auto; } }
 @media (max-width: 456px) { .feature .pane { zoom: .67; } }
 @media (max-width: 388px) { .feature .pane { zoom: .58; } }
 @media (max-width: 342px) { .feature .pane { zoom: .5; } }
@@ -170,7 +169,7 @@ pre { margin: 16px 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-mo
 /* Questions as boxes you open, in the site's hard-edged style; the first starts open. */
 .faq details { margin-top: 14px; background: #fff; border: 2px solid var(--edge); border-radius: 10px; box-shadow: 0 4px 0 var(--edge); }
 .faq details[open] { box-shadow: 0 4px 0 var(--edge), inset 6px 0 0 var(--button); }
-@media (min-width: 1000px) { main:has(> .hero) .faq { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 840px); column-gap: 48px; align-items: start; } main:has(> .hero) .faq > * { grid-column: 2; } main:has(> .hero) .faq > h2 { grid-area: 1 / 1 / 99 / 2; margin-top: 14px; } main:has(> .hero) > .faq { margin-top: 96px; } }
+@media (min-width: 1000px) { main:has(> .hero) :is(.faq, .beside) { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 840px); column-gap: 48px; align-items: start; } main:has(> .hero) :is(.faq, .beside) > * { grid-column: 2; } main:has(> .hero) :is(.faq, .beside) > h2 { grid-area: 1 / 1 / 99 / 2; } main:has(> .hero) .faq > h2 { margin-top: 14px; } main:has(> .hero) > .faq { margin-top: 96px; } }
 .faq summary { display: flex; align-items: center; gap: 16px; padding: 16px 18px 16px 20px; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary h3 { margin: 0; font-size: 20px; flex: 1; }
@@ -179,7 +178,7 @@ pre { margin: 16px 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-mo
 .faq summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
 .faq details > :not(summary) { margin: 0; padding: 0 20px 18px 26px; }
 .faq details > ul { padding-left: 46px; }
-.faq details li + li { margin-top: 10px; }
+.faq details li + li { margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
 /* Home: the demo film, a poster until it's played. */
 .film { display: block; position: relative; margin-top: 24px; border: 2px solid var(--edge); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 0 var(--edge); }
@@ -245,7 +244,7 @@ footer .links:not(:has(nav:nth-child(3))) { justify-content: start; column-gap: 
 }
 
 /* Home: three facts under the buttons, the last a review. */
-.proof { display: grid; grid-template-columns: 1fr 1fr 1.4fr; max-width: 860px; margin: 48px auto 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
+.proof { display: grid; grid-template-columns: 1fr 1fr 1.4fr; max-width: 860px; margin: 56px auto 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
 .proof li { padding: 0 20px; }
 .proof li + li { border-left: 2px solid var(--faint); }
 .proof b { display: block; margin-bottom: 8px; font: 700 26px/1.1 "Bricolage Grotesque", sans-serif; color: var(--fg); }
@@ -262,18 +261,57 @@ footer .links:not(:has(nav:nth-child(3))) { justify-content: start; column-gap: 
   .proof li:last-child { grid-column: 1 / -1; margin-top: 22px; padding-top: 22px; border-left: 0; border-top: 2px solid var(--faint); }
 }
 
-/* Home: more room between its sections and inside its bands than on the other pages. */
+/* The pages that open like the home page (home, Features and the comparisons): more room between their sections, inside their bands and between the lines than on the others, and a slightly wider column. */
+body:has(.hero) { --gut: max(clamp(20px, 4vw, 48px), calc(50vw - 620px)); }
+body:where(:has(.hero)) { line-height: 1.6; } /* :where, so the Japanese and Korean pages keep their own */
+body:has(.hero) footer { padding-inline: var(--gut); }
+:where(.hero) h1 { letter-spacing: -0.022em; word-spacing: .05em; line-height: 1.08; }
+main:has(.hero) .note { margin-top: 32px; }
+main:has(.hero) .faq details { margin-top: 20px; } main:has(.hero) .faq summary { padding-block: 20px; } main:has(.hero) .faq details > :not(summary) { padding-bottom: 28px; }
 @media (min-width: 761px) {
-  main:has(.proof) > :is(h2, .why, .faq, .band:not(.stage)) { margin-top: 128px; }
-  main:has(.proof) > .pair { margin-top: 96px; }
-  main:has(.proof) > .band:not(.stage) { padding-block: 96px 104px; }
-  main:has(.proof) > .stage.band { padding-block: 84px 104px; } .stage.band .arrow { top: 22px; }
-  main:has(.proof) > .four { margin-top: 40px; }
-  main:has(.proof) .compare :is(th, td) { padding-block: 20px; }
+  main:has(.hero) > :is(h2, .why, .faq, .beside, .feature, .band:not(.stage)) { margin-top: 128px; }
+  main:has(.hero) > :is(.pair, .where) { margin-top: 96px; }
+  main:has(.hero) > .band:not(.stage) { padding-block: 96px 104px; }
+  main:has(.hero) > .stage.band { padding-block: 84px 104px; } .stage.band .arrow { top: 22px; }
+  main:has(.hero) > .four { margin-top: 48px; }
+  main:has(.hero) .compare :is(th, td) { padding-block: 20px; }
 }
+main:has(.hero) > .hero + .feature { margin-top: 72px; }
+
+/* Features and the comparisons: a smaller opening than the home page's, and text with no picture beside its heading, as the questions are. */
+.hero:not(:has(.proof)) h1 { max-width: 1000px; margin-inline: auto; font-size: clamp(36px, 4.4vw, 64px); }
+.hero:not(:has(.proof)) p { max-width: 740px; font-size: clamp(18px, 1.6vw, 21px); }
+.beside > p { margin: 0 0 20px; } .beside > p:last-child { margin: 0; }
+@media (min-width: 1000px) { main .beside > h2 { margin: 0; } }
+main:has(> .hero) > .windows { margin-top: 40px; }
+main:has(> .hero) .pair-shots figure { transform: rotate(-1deg); } main:has(> .hero) .pair-shots figure + figure { transform: rotate(1deg); }
+main:has(> .hero) > h2 + :is(.pair, .where) { margin-top: 40px; }
+.block h3 { margin-bottom: 12px; } .block p + p { margin-top: 14px; }
+/* The way a page takes into Figma, one line for each tool. */
+.where { display: grid; gap: 16px; margin-top: 72px; } .where .flow { margin-top: 0; } .where h3 { margin: 0; } .where .flow + h3 { margin-top: 24px; }
+@media (max-width: 900px) { .where .flow { flex-direction: column; align-items: flex-start; gap: 6px; } .where .flow i { margin-left: 20px; transform: rotate(90deg); } }
+.where .flow .server { background: #ffb3c7; } .block.where .note { margin: 20px 0 0; color: #14161a; }
+
+/* Two tools: a comparison that fits any window. On a phone each row's name has its own line above the two answers, and the tools' names stay in view. */
+.scroll.fits::before { display: none; }
+.fits .compare { min-width: 0; font-size: 16px; }
+.fits .compare tr:first-child th:first-child { width: 24%; }
+@media (max-width: 760px) {
+  .scroll.fits:has(.compare) { overflow: visible; }
+  .fits .compare, .fits .compare tbody { display: block; }
+  .fits .compare tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .fits .compare tr > * { width: auto; border: 0; }
+  .fits .compare tr:first-child { position: sticky; top: 0; z-index: 2; padding: 16px 0 10px; background: var(--bg); }
+  .fits .compare tr:first-child th { padding: 12px; font-size: 18px; } .fits .compare tr:first-child th:first-child { display: none; }
+  .fits .compare tr:first-child .us { border: 2px solid #14161a; border-radius: 10px; }
+  .fits .compare th[scope] { grid-column: 1 / -1; padding: 24px 0 10px; font-size: 17px; }
+  .fits .compare td { padding: 12px; border: 2px solid var(--faint); border-radius: 10px; font-size: 15px; } .fits .compare td.us { border: 2px solid #14161a; border-radius: 10px; box-shadow: none; }
+  .fits .sticker { left: auto; right: 8px; }
+}
+@media (min-width: 561px) and (max-width: 760px) { .fits .compare tr:first-child { top: 64px; } } /* under the header, which sticks from 561px */
 
 /* Home: two pieces of pages Lofting copied, as they look selected in Figma, cut off by the window's edges and the band below. Only where there's room beside the text. */
-.home .hero:has(.sel) { position: relative; isolation: isolate; margin-inline: calc(-1 * var(--gut)); padding: 36px 20px 68px; }
+.home .hero:has(.sel) { position: relative; isolation: isolate; margin-inline: calc(-1 * var(--gut)); padding: 44px 20px 80px; }
 .sel { display: none; position: absolute; z-index: -1; }
 .sel img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .sel i { position: absolute; inset: -4px; border: 2px solid var(--accent); }
@@ -282,8 +320,8 @@ footer .links:not(:has(nav:nth-child(3))) { justify-content: start; column-gap: 
 .sel i + i { border: 0; } .sel i + i::before, .sel i + i::after { top: auto; bottom: -6px; }
 .sel b { position: absolute; bottom: calc(100% + 9px); font: 600 13px/1.4 "IBM Plex Sans", sans-serif; color: var(--accent); white-space: nowrap; }
 .sel em { position: absolute; top: calc(100% + 12px); left: 40%; font: 600 12px/1 "IBM Plex Sans", sans-serif; padding: 4px 6px; background: var(--accent); color: #fff; border-radius: 3px; white-space: nowrap; }
-.sel.left { left: -70px; top: 176px; width: clamp(230px, 21vw, 400px); } .sel.left b { right: -4px; }
-.sel.right { right: -76px; top: 178px; width: clamp(240px, 19.5vw, 330px); } .sel.right b { left: -4px; }
+.sel.left { left: -70px; top: 204px; width: clamp(230px, 21vw, 400px); } .sel.left b { right: -4px; }
+.sel.right { right: -76px; top: 206px; width: clamp(240px, 19.5vw, 330px); } .sel.right b { left: -4px; }
 @media (min-width: 1200px) { .sel { display: block; } }
 
 /* The shots on a coloured canvas at the top of comparison pages, and the home page's closing band. */
@@ -292,8 +330,8 @@ footer .links:not(:has(nav:nth-child(3))) { justify-content: start; column-gap: 
 .cta { text-align: center; color: #14161a; }
 main:has(> .cta:last-child) + footer { margin-top: 0; }
 .cta img { width: 72px; height: 72px; }
-.cta h2 { max-width: 640px; margin: 16px auto 0; }
-.cta small { display: block; margin-top: 16px; font-size: 15px; }
+.cta h2 { max-width: 640px; margin: 24px auto 0; }
+:is(.hero, .cta) small { display: block; margin-top: 16px; font-size: 15px; }
 @media (max-width: 760px) { .windows.pair-shots { padding: 24px 16px 32px; } }
 
 /* Gallery cards lift a little under the pointer. */

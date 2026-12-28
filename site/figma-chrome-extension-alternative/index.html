@@ -19,34 +19,52 @@
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
-  <h1>A free alternative to Figma's Chrome extension</h1>
-  <p>Lofting is a free alternative to Figma's Chrome extension for copying a web page into Figma as editable layers. It needs no account or paid plan, and it runs in Firefox as well as Chrome. Figma's own extension is a good choice if you use Chrome and your team is on a Professional, Education, Organization or Enterprise plan. Both copy a whole page or one part of it, and both paste with Cmd+V, with no plugin.</p>
+  <section class="hero">
+    <h1>A free alternative to Figma's Chrome extension</h1>
+    <p>Lofting is a free alternative to Figma's Chrome extension for copying a web page into Figma as editable layers. It needs no account or paid plan, and it runs in Firefox as well as Chrome. Figma's own needs Chrome and a Professional, Education, Organization or Enterprise plan.</p>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-chrome-extension-alternative">Add to Chrome</a>
+    <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-chrome-extension-alternative">Add to Firefox</a>
+    <small>Free, with no account.</small>
+  </section>
+
   <h2>Figma's extension and Lofting compared</h2>
-  <div class="scroll"><table class="compare" style="min-width:0">
+  <p>Both copy a whole page or one part of it, and both paste with Cmd+V, with no plugin.</p>
+  <div class="scroll fits"><table class="compare">
     <tr><th></th><th class="us"><b class="tag sticker">Ours</b>Lofting</th><th>Figma's extension</th></tr>
-    <tr><th scope="row">Browsers</th><td class=us>Chrome and Firefox</td><td>Chrome</td></tr>
-    <tr><th scope="row">Account</th><td class=us>None</td><td>You sign in with your Figma account</td></tr>
-    <tr><th scope="row">Plan</th><td class=us>Free, with no limit, and works on Figma's free plan</td><td>Professional, Education, Organization or Enterprise. The free Starter plan doesn't have it</td></tr>
-    <tr><th scope="row">Your library's components</th><td class=us>Layers are named after the page's components (MUI, shadcn/ui, Ant Design, Bootstrap, Mantine, Chakra), and can paste as instances of your library's components with the same names. That needs a small Mac helper</td><td>Not yet. Captures "are not automatically mapped to your library components or styles", and Figma says more support is planned</td></tr>
-    <tr><th scope="row">Your variables</th><td class=us>Not yet</td><td>Connects your colour, number and string variables, by matching the names in the page's CSS</td></tr>
-    <tr><th scope="row">Phone width, tablet width, dark mode</th><td class=us>Yes, in Chrome</td><td>The articles don't mention them</td></tr>
-    <tr><th scope="row">Keyboard shortcut</th><td class=us>Alt+Shift+L</td><td>None to begin with. You can set your own for opening it, capturing the page or capturing an element</td></tr>
-    <tr><th scope="row">Where it pastes</th><td class=us>Figma Design. We haven't tested FigJam</td><td>Figma Design and FigJam</td></tr>
-    <tr><th scope="row">A whole site</th><td class=us>Copies a site's pages, one of each kind, into one paste</td><td>A page or an element at a time. Each one goes into a tray, and the latest is on your clipboard</td></tr>
-    <tr><th scope="row">Command line and AI tools</th><td class=us><code>npx lofting &lt;url&gt;</code>, and an MCP server for Claude, Cursor and others</td><td>An AI tool connected to Figma's own MCP server can capture pages. That works from the free Starter plan, with plan and seat limits</td></tr>
-    <tr><th scope="row">Live code layers</th><td class=us>No</td><td>Yes, "Capture code" pastes a code layer</td></tr>
+    <tr><th scope="row">Browsers</th><td class=us><span class="b yes"></span>Chrome and Firefox</td><td><span class="b half"></span>Chrome</td></tr>
+    <tr><th scope="row">Account</th><td class=us><span class="b yes"></span>None</td><td><span class="b half"></span>You sign in with your Figma account</td></tr>
+    <tr><th scope="row">Plan</th><td class=us><span class="b yes"></span>Free, with no limit, and works on Figma's free plan</td><td><span class="b half"></span>Professional, Education, Organization or Enterprise. The free Starter plan doesn't have it</td></tr>
+    <tr><th scope="row">Your library's components</th><td class=us><span class="b yes"></span>Layers are named after the page's components (MUI, shadcn/ui, Ant Design, Bootstrap, Mantine, Chakra), and can paste as instances of your library's components with the same names. That needs a small Mac helper</td><td><span class="b no"></span>Not yet. Captures "are not automatically mapped to your library components or styles", and Figma says more support is planned</td></tr>
+    <tr><th scope="row">Your variables</th><td class=us><span class="b no"></span>Not yet</td><td><span class="b yes"></span>Connects your colour, number and string variables, by matching the names in the page's CSS</td></tr>
+    <tr><th scope="row">Phone width, tablet width, dark mode</th><td class=us><span class="b half"></span>Yes, in Chrome</td><td><span class="b ask"></span>The articles don't mention them</td></tr>
+    <tr><th scope="row">Keyboard shortcut</th><td class=us><span class="b yes"></span>Alt+Shift+L</td><td><span class="b half"></span>None to begin with. You can set your own for opening it, capturing the page or capturing an element</td></tr>
+    <tr><th scope="row">Where it pastes</th><td class=us><span class="b half"></span>Figma Design. We haven't tested FigJam</td><td><span class="b yes"></span>Figma Design and FigJam</td></tr>
+    <tr><th scope="row">A whole site</th><td class=us><span class="b yes"></span>Copies a site's pages, one of each kind, into one paste</td><td><span class="b no"></span>A page or an element at a time. Each one goes into a tray, and the latest is on your clipboard</td></tr>
+    <tr><th scope="row">Command line and AI tools</th><td class=us><span class="b yes"></span><code>npx lofting &lt;url&gt;</code>, and an MCP server for Claude, Cursor and others</td><td><span class="b yes"></span>An AI tool connected to Figma's own MCP server can capture pages. That works from the free Starter plan, with plan and seat limits</td></tr>
+    <tr><th scope="row">Live code layers</th><td class="us last"><span class="b no"></span>No</td><td><span class="b yes"></span>Yes, "Capture code" pastes a code layer</td></tr>
   </table></div>
   <p class="note">Figma's side is from its help articles on <a href="https://help.figma.com/hc/en-us/articles/9067379354135">its Chrome extension</a> and on <a href="https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers">turning web pages into layers</a>, both read on 28 December 2026. If we got something wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 
-  <h2>When to use which</h2>
-  <p>Use Figma's if your design system lives in Figma variables. Where the names match, it connects them as you paste, so a colour on the page can become your colour variable. Lofting can't do that yet. It's also the one to use for FigJam boards.</p>
-  <p>Use Lofting in Firefox, on Figma's free plan, or when you'd rather not sign in. It's also quicker for a whole site, because it pastes one page of each kind side by side. And you can <a href="/url-to-figma/">copy a web address from a terminal</a> without opening the page.</p>
+  <div class="pair">
+    <section class="block green">
+      <h2>When to use Figma's extension</h2>
+      <p>Use Figma's if your design system lives in Figma variables. Where the names match, it connects them as you paste, so a colour on the page can become your colour variable. Lofting can't do that yet. It's also the one to use for FigJam boards.</p>
+    </section>
+    <section class="block yellow">
+      <h2>When to use Lofting</h2>
+      <p>Use Lofting in Firefox, on Figma's free plan, or when you'd rather not sign in. It's also quicker for a whole site, because it pastes one page of each kind side by side. And you can <a href="/url-to-figma/">copy a web address from a terminal</a> without opening the page.</p>
+    </section>
+  </div>
 
-  <h2>Pages that move as you scroll</h2>
-  <p>Both have trouble here. Figma suggests scrolling to the bottom of an animated page before you capture it. It also says pages drawn on a canvas, or with long lists that load as you go, may not come out cleanly, and to try capturing one section instead. With Lofting, sections that fade in on scroll have come out faded, as our copies of <a href="/wix-to-figma/">a Wix site</a> and <a href="/shopify-to-figma/">a Shopify store</a> show.</p>
+  <section class="beside">
+    <h2>Pages that move as you scroll</h2>
+    <p>Both have trouble here. Figma suggests scrolling to the bottom of an animated page before you capture it. It also says pages drawn on a canvas, or with long lists that load as you go, may not come out cleanly, and to try capturing one section instead. With Lofting, sections that fade in on scroll have come out faded, as our copies of <a href="/wix-to-figma/">a Wix site</a> and <a href="/shopify-to-figma/">a Shopify store</a> show.</p>
+  </section>
 
-  <h2>Which copy is closer to the page?</h2>
-  <p>We don't know yet. Our <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> scores Lofting and four other tools against the live page, but our Figma account is on the free Starter plan, so we couldn't run Figma's extension. Lofting saves the page in Figma's own web capture format, and Figma builds the layers from it when you paste.</p>
+  <section class="beside">
+    <h2>Which copy is closer to the page?</h2>
+    <p>We don't know yet. Our <a href="/blog/website-to-figma-accuracy-2026/">accuracy test</a> scores Lofting and four other tools against the live page, but our Figma account is on the free Starter plan, so we couldn't run Figma's extension. Lofting saves the page in Figma's own web capture format, and Figma builds the layers from it when you paste.</p>
+  </section>
 
   <section class="faq">
     <h2>Questions</h2>
@@ -64,9 +82,15 @@
     </details>
   </section>
 
-  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-chrome-extension-alternative">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-chrome-extension-alternative">Add to Firefox</a></p>
-  <p class="note">It's free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT), and it's <a href="https://www.npmjs.com/package/lofting">on npm</a>.</p>
-  <p class="note">Lofting isn't affiliated with Figma. Related: <a href="/html-to-design-alternative/">html.to.design alternative</a> · <a href="/builder-io-html-to-figma-alternative/">Builder.io alternative</a> · <a href="/html-to-figma-firefox/">HTML to Figma in Firefox</a> · <a href="/blog/best-html-to-figma-tools/">Best HTML to Figma tools</a></p>
+  <p class="note">Lofting is <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT) and <a href="https://www.npmjs.com/package/lofting">on npm</a>, and isn't affiliated with Figma. Related: <a href="/html-to-design-alternative/">html.to.design alternative</a> · <a href="/builder-io-html-to-figma-alternative/">Builder.io alternative</a> · <a href="/html-to-figma-firefox/">HTML to Figma in Firefox</a> · <a href="/blog/best-html-to-figma-tools/">Best HTML to Figma tools</a></p>
+
+  <section class="cta band blue">
+    <img src="/icon.png" alt="" width="72" height="72" loading="lazy">
+    <h2>Try Lofting on a page of your own</h2>
+    <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-chrome-extension-alternative">Add to Chrome</a>
+    <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-chrome-extension-alternative">Add to Firefox</a>
+    <small>Free, with no account.</small>
+  </section>
 </main>
 <footer>
   <div class="links">
