@@ -1,0 +1,9 @@
+{
+ "card": "Three of Cloudscape's demos, the open-source design system behind AWS's consoles: a service dashboard with charts and alarms, a table of 40 distributions and a long create form.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0
+  }
+ ]
+}

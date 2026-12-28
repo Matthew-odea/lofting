@@ -1,0 +1,7 @@
+Three demos of Cloudscape, the open-source design system Amazon Web Services uses for its consoles, copied from cloudscape.design/examples into Figma with Lofting, a free browser extension. Each has the dark top bar with a demo picker, preferences and theme menus, a breadcrumb and the blue notice that the demo may not match AWS's own services. The dashboard has a side navigation with folding sections, a service overview of four big counts, a stacked bar chart of instance hours, a line chart of network traffic, alarms and instance limits, with an "Instance lifecycle policy" notice open in the corner. The table demo lists 40 made-up distributions with sortable columns, green "Activated" and red "Deactivated" states, a filter, paging and a green success banner. The form is a single long page for creating a distribution: radio cards, text fields, selects, a date and time, a file picker and more. The text is Open Sans. The black footer bar with Amazon's copyright, which the demos pin to the bottom of the window, isn't in the file.
+
+The Cloudscape demos are MIT-0 licensed (https://github.com/cloudscape-design/demos). This file isn't affiliated with Cloudscape or Amazon Web Services.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
