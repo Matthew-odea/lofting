@@ -256,4 +256,5 @@ if (process.argv[1] === new URL(import.meta.url).pathname && process.argv[2] ===
     sitemap(slug);
     console.log(`wrote site/figma-files/${slug}/index.html`);
   }
+  (await import(`${siteDir}lastmod.mjs`)).build(); // dates the pages whose words changed, as site/build.mjs does
 }
