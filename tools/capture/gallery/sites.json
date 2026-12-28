@@ -479,6 +479,9 @@
     "name": "Blog",
     "url": "https://mui.com/material-ui/getting-started/templates/blog/"
    }
+  ],
+  "hide": [
+   "[role=dialog]:has(#cookie-consent-dialog-title)"
   ]
  },
  {

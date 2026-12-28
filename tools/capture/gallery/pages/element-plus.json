@@ -1,0 +1,39 @@
+{
+ "name": "Element Plus",
+ "what": "Button, Form and Card pages",
+ "host": "element-plus.org",
+ "owner": "Element Plus",
+ "intro": "This Figma file has three of Element Plus's component pages, copied from element-plus.org with Lofting. Each page has its demos, code samples and API tables.",
+ "date": "26 December 2026",
+ "how": "The site has sponsor boxes in both side columns, which we hid before copying. In the first copy, on 19 December 2026, a closed block of type declarations on Form came through open, drawn over the text below it, and we emptied it by hand. Lofting now copies only a closed block's heading, so this copy needed no editing.",
+ "figures": [
+  {
+   "page": "button",
+   "y": 0,
+   "alt": "The top of the Button page: the basic button demos in each type and colour.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "form",
+   "y": 0,
+   "alt": "The Form page's first demo, a form with inputs, selects, switches and checkboxes.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.8%. Card is the closest, at 0.6%.",
+  "Our screenshots of the live pages have a blank stretch above the footer, which the Figma frames don't, so the frames are between 190 and 450 pixels shorter.",
+  "Figma on the web doesn't have Helvetica Neue, which 144 text layers asked for, so they're set in Inter.",
+  "The \"On this page\" list marks a heading partway down as current (Sizes on Button, Form Events on Form), where our screenshots mark none."
+ ],
+ "licence": "Element Plus, its documentation site included, is MIT licensed (<a href=\"https://github.com/element-plus/element-plus/blob/dev/LICENSE\">licence</a>).",
+ "faq": [],
+ "related": [
+  "naive-ui",
+  "ant-design-pro",
+  "arco-design-pro"
+ ],
+ "title": "Element Plus Figma file: Button, Form and Card pages, free",
+ "description": "A free Figma file of three Element Plus component pages (Button, Form, Card), with their demos, code and API tables, copied as editable layers.",
+ "h1": "Element Plus Figma file, free"
+}

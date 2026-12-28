@@ -38,7 +38,16 @@ async function shot(browser, url, file, extra) {
       scrollTo({ top: 0, behavior: 'instant' });
     });
     await page.waitForTimeout(1500);
-    const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+    // As tall as the copy's window: the page, or a panel that scrolls inside the window (MUI's templates, Material Web's
+    // docs) shown in full, as page.mjs's overflow() measures it. Otherwise the screenshot stops at 900px.
+    const height = await page.evaluate(() => {
+      let most = 0;
+      for (const el of document.querySelectorAll('body *')) {
+        const s = getComputedStyle(el);
+        if (el.clientHeight && s.visibility !== 'hidden' && /auto|scroll/.test(s.overflowY)) most = Math.max(most, el.scrollHeight - el.clientHeight);
+      }
+      return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, innerHeight + most);
+    });
     await page.setViewportSize({ width: 1440, height: Math.min(Math.max(height, 900), 16000) });
     await page.waitForTimeout(1000);
     await page.screenshot({ path: file, fullPage: true });
