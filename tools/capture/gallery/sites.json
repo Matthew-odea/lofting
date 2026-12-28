@@ -1708,6 +1708,16 @@
     "slug": "docs",
     "name": "Docs",
     "url": "https://www.getpapercss.com/docs/"
+   },
+   {
+    "slug": "buttons",
+    "name": "Buttons",
+    "url": "https://www.getpapercss.com/docs/components/buttons/"
+   },
+   {
+    "slug": "forms",
+    "name": "Forms",
+    "url": "https://www.getpapercss.com/docs/components/forms/"
    }
   ],
   "owner": "PaperCSS",
