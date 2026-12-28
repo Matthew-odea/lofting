@@ -1,6 +1,6 @@
 # Lofting: privacy policy
 
-Last updated 25 December 2026.
+Last updated 28 December 2026.
 
 Lofting is a browser extension, for Chrome and Firefox, that copies the page you're on to your clipboard as Figma layers.
 
