@@ -554,8 +554,10 @@ export const prepare = async ([fontNames, locale]) => {
     // A <symbol> with a viewBox is drawn scaled into the <use>'s box (by default its whole <svg>): unscaled, CoreUI's
     // 512-unit icons drew far larger than their 20px boxes, so they were missing, and its logo showed one chevron.
     // Figma ignores a nested <svg>'s viewBox, so the scale goes on the group. shortcut: centred and fitted
-    // (preserveAspectRatio's default); a symbol asking for another fit is drawn that way too.
-    const view = ref.tagName === 'symbol' && ref.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
+    // (preserveAspectRatio's default); a symbol asking for another fit is drawn that way too. An <svg> in the sprite
+    // sheet is drawn the same way (Geekdoc's icons, which came out huge and cut off).
+    const boxed = ref.tagName === 'symbol' || ref.tagName === 'svg';
+    const view = boxed && ref.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
     if (view?.length === 4 && view[2] && view[3]) {
       const own = use.ownerSVGElement;
       const vb = own.viewBox.baseVal;
@@ -563,7 +565,7 @@ export const prepare = async ([fontNames, locale]) => {
       const k = Math.min(w / view[2], h / view[3]);
       g.setAttribute('transform', `translate(${x + (w - view[2] * k) / 2 - view[0] * k} ${y + (h - view[3] * k) / 2 - view[1] * k}) scale(${k})`);
     } else if (x || y) g.setAttribute('transform', `translate(${x} ${y})`);
-    for (const n of ref.tagName === 'symbol' ? ref.childNodes : [ref]) g.append(n.cloneNode(true));
+    for (const n of boxed ? ref.childNodes : [ref]) g.append(n.cloneNode(true));
     for (const n of g.querySelectorAll('[id]')) n.removeAttribute('id');
     use.replaceWith(g);
   }

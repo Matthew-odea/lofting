@@ -41,6 +41,8 @@ What changed in each version of the `lofting` npm package. The format is based o
 - An SVG background picture at its own size keeps that size, where it took the size of the larger picture it's drawn to and showed only its middle (Docsify's callout icons).
 - Boxes whose corners have two radii, such as PaperCSS's hand-drawn borders, keep their shape, where Figma, whose corners are circles, squared them.
 - Material Symbols icons whose font a page names in lower case, as Lotus Docs does, are drawn, where they came out as their names ("rocket_launch").
+- Icons from a font whose name ends in "Icons", such as Geekdoc's, are drawn, where they came out as their names.
+- An icon that points into a sprite sheet holding `<svg>` elements, not `<symbol>`, is scaled to its box, where it came out huge and cut off (Geekdoc).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

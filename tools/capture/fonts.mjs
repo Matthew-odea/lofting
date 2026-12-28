@@ -4,7 +4,8 @@ import { create } from 'fontkit';
 
 // Icon fonts, by the family named inside the file. The second line is the phone app's icon sets (@expo/vector-icons);
 // an Expo web build names them in lower case on the page (ionicons, material-community), so those are there too.
-export const ICON_FONT = new RegExp(/Material (Icons|Symbols|Design Icons)|Google Symbols|Font ?Awesome/.source + // version 4 is "FontAwesome" (Loxo's profile)
+// Any family whose name ends in "Icons" too (Geekdoc's "GeekdocIcons", whose words came out as "gdoc_arrow_left_alt").
+export const ICON_FONT = new RegExp(/Material (Icons|Symbols|Design Icons)|Google Symbols|Font ?Awesome|Icons(?=["',]|$)/.source + // version 4 is "FontAwesome" (Loxo's profile)
   /|^"?(Feather|Ionicons|anticon|AntDesign|Entypo|EvilIcons|Fontisto|fontisto|fontcustom|octicons|Octicons|simple-line-icons|zocial|ionicons|material-community|material|feather|entypo|evilicons|foundation)( \d+)?"?$/.source); // "AntDesign 2": see app/server.mjs
 
 // The family a font file names itself, which Figma knows it by. Sites load fonts under private names (next/font calls

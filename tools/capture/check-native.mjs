@@ -205,6 +205,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.ext::after{font-family:bootstrap-icons;content:"\\F1C5";padding-left:4px}.crumb::before{font-family:bootstrap-icons;content:"\\F285";padding-right:4px}</style>
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
+  <svg style="display:none"><svg id="symsvg" viewBox="0 0 100 100"><rect width="100" height="100"/></svg></svg><svg id="usesvg" width="20" height="20"><use href="#symsvg"/></svg>
   <style>.dcheck{appearance:none;display:inline-grid;place-content:center;width:16px;height:16px;border:1px solid #000}.dcheck:checked::before{content:"";width:8px;height:8px;background:#000;clip-path:polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%)}#shown{display:none}.dcheck:checked + #shown{display:block}</style>
   <input type="checkbox" class="dcheck" checked><div id="shown">Shown after a checked box</div>
   <p id="lone" style="width:130px"><code>alpha</code> <code>betabeta</code> <a href="#">gamma</a></p>
@@ -654,6 +655,8 @@ function checkSnapshot(html) {
   if (!(halfSvg?.rect.width >= 16)) fail(`an icon font's glyph is shrunk by the page's own rules for an <svg> where it's drawn (Buefy's theme switcher): ${halfSvg?.rect.width}px wide, not 20`);
   const sym = all.find(([n]) => n.content?.includes('id="usesym"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);
+  const symSvg = all.find(([n]) => n.content?.includes('id="usesvg"'))?.[0]?.content ?? '';
+  if (!/scale\(0\.2\)/.test(symSvg) || /<svg[^>]*viewBox="0 0 100 100"/.test(symSvg)) fail(`a <use> of a 100-unit <svg> in a sprite sheet isn't scaled to fit, and Figma, which ignores a nested <svg>'s viewBox, draws it five times too big (Geekdoc's icons): ${symSvg}`);
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];
   if (!ticked?.childNodes.some((c) => c.childNodes?.some((d) => /<polygon/.test(d.content ?? '')))) fail(`a checkbox's ::before tick (cut by a clip-path polygon) isn't drawn, so daisyUI's checkboxes come out unticked: ${JSON.stringify(ticked)?.slice(0, 300)}`);
   if (!/Shown after a checked box/.test(words)) fail('what the page shows after a checked input went missing, so daisyUI\'s tab content was lost');
