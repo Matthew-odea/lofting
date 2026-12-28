@@ -27,7 +27,7 @@ const [step, ...slugs] = process.argv.slice(2);
 for (const slug of slugs) {
   const site = sites().find((s) => s.slug === slug) ?? process.exit(console.error(`no site "${slug}" in sites.json`) ?? 1);
   if (step === 'copy') {
-    run('node', ['gallery/copy.mjs', slug]);
+    run('node', ['gallery/copy.mjs', ...(process.env.REMERGE ? ['--merge'] : []), slug]); // REMERGE=1: the pages' copies as they are
     if (site.file) py('gallery/figma.py', 'open', site.file);
     else {
       const url = py('gallery/figma.py', 'new', `${site.title}, copied into Figma with Lofting`);

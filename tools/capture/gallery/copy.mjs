@@ -1,6 +1,7 @@
 // Copies a gallery file's pages: for each page, a screenshot of the live page and Lofting's copy of it, then one paste
 // with a frame per page inside a frame named after the file.
 //   node gallery/copy.mjs <slug>[:<page>] ...    (from tools/capture; slugs from gallery/sites.json)
+//   node gallery/copy.mjs --merge <slug> ...     only the paste again, from the pages' copies already in out/gallery
 // Writes out/gallery/<slug>-<page>.png and .html, and out/gallery/<slug>-all.paste.html. Needs cli/dist (node cli/build.mjs).
 // One page at a time: the copy runs the command line's own Chrome, so a page is copied as `npx lofting` would copy it.
 import { execFileSync } from 'node:child_process';
@@ -120,12 +121,13 @@ async function copyWith(extra, url, file) {
   }
 }
 
+const again = process.argv[2] === '--merge';
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
-  for (const arg of process.argv.slice(2)) {
+  for (const arg of process.argv.slice(again ? 3 : 2)) {
     const [slug, only] = arg.split(':');
     const site = sites.find((s) => s.slug === slug) ?? process.exit(console.error(`no site "${slug}" in sites.json`) ?? 1);
-    for (const p of site.pages.filter((p) => !only || p.slug === only)) {
+    for (const p of again ? [] : site.pages.filter((p) => !only || p.slug === only)) {
       while (pressure() >= 4) await wait(20000);
       const base = `${out}/${slug}-${p.slug}`;
       await shot(browser, p.url, `${base}.png`, own(site));
