@@ -49,9 +49,21 @@ function names(site, name) {
   return `Lofting named ${n(total)} layers after the component they came from, ${kinds.size === 1 ? 'all of them' : `${n(kinds.size)} components in all, most often`} ${list(top)}.${variant ? ` A variant follows a slash, as in "${esc(variant)}".` : ''} The layers are plain frames, not Figma components, but you can search for these names in the layers panel.`;
 }
 
+// Links to three other files of the same kind that have pages: the next three in sites.json's order, wrapping round,
+// so every page gets as many links as it gives. A kind with too few pages is topped up from the notes' "related".
+const NOUNS = { dashboards: 'admin dashboards', 'ui-kits': 'UI kits', sites: 'site templates', docs: 'docs themes', css: 'CSS frameworks' };
+const paged = (slug) => existsSync(`${siteDir}figma-files/${slug}/index.html`);
+export function more(site, notes = {}) {
+  const same = sites.filter((s) => s.kind === site.kind && (s.slug === site.slug || paged(s.slug)));
+  const at = same.findIndex((s) => s.slug === site.slug);
+  const picks = [...new Set([1, 2, 3].map((k) => same[(at + k) % same.length].slug))].filter((s) => s !== site.slug);
+  for (const r of notes.related ?? []) if (picks.length < 3 && r !== site.slug && !picks.includes(r) && paged(r)) picks.push(r);
+  if (!picks.length) return '';
+  const noun = picks.every((r) => sites.find((s) => s.slug === r)?.kind === site.kind) ? NOUNS[site.kind] : 'files';
+  return `  <p class="related">More ${noun} in the gallery: ${list(picks.map((r) => `<a href="/figma-files/${r}/">${esc(sites.find((s) => s.slug === r).title)}</a>`))}.</p>`;
+}
+
 export function render(site, notes) {
-  // Only pages already on the site: a related file from a batch not yet published would be a broken link.
-  notes = { ...notes, related: notes.related?.filter((r) => existsSync(`${siteDir}figma-files/${r}/index.html`)) };
   const url = `https://lofting.dev/figma-files/${site.slug}/`;
   const community = `https://www.figma.com/community/file/${site.community}`;
   const pages = site.pages.map((p) => ({ ...p, height: height(`${here}out/gallery/${site.slug}-${p.slug}.figma.png`) }));
@@ -59,8 +71,6 @@ export function render(site, notes) {
   const title = notes.title ?? `${notes.name} Figma file: ${notes.what}, free`;
   const description = notes.description ?? `A free Figma file of ${notes.what} (${list(pages.map((p) => p.name))}), copied from ${notes.host} as editable layers.`;
   const faq = notes.faq ?? [];
-  const strip = (h) => h.replace(/<[^>]+>/g, '');
-  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
   const layers = notes.components ?? names(site, notes.name);
   const figures = notes.figures.map((f) => `  <div class="windows">
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-${site.slug}-${f.name ?? f.page}-page.jpg" width="960" height="800" loading="lazy" alt="${esc(f.alt)}"></figure>
@@ -82,7 +92,7 @@ export function render(site, notes) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
-${faq.length ? `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>\n` : ''}<style>
+<style>
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -117,7 +127,8 @@ ${faq.length ? `
 ${faq.map(([q, a]) => `    <h3>${q}</h3>\n    <p>${a}</p>`).join('\n')}
   </section>
 ` : ''}
-  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this${notes.related?.length ? `, such as ${list(notes.related.map((r) => `<a href="/figma-files/${r}/">${esc(sites.find((s) => s.slug === r)?.title ?? r)}</a>`))}` : ''}, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</p>
+${more(site, notes)}
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has the rest, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to ${esc(notes.owner)}. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
@@ -214,7 +225,18 @@ function sitemap(slug) {
   writeFileSync(file, xml.slice(0, last.index + last[0].length) + loc + '\n' + xml.slice(last.index + last[0].length));
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] === new URL(import.meta.url).pathname && process.argv[2] === '--links') {
+  // node gallery/page.mjs --links: every file page's "More ... in the gallery" line, written again from sites.json
+  // (pages written before the line existed get it above their closing note), without touching the rest.
+  for (const site of sites.filter((s) => paged(s.slug))) {
+    const file = `${siteDir}figma-files/${site.slug}/index.html`;
+    const notesFile = `${here}gallery/pages/${site.slug}.json`;
+    const notes = existsSync(notesFile) ? JSON.parse(readFileSync(notesFile, 'utf8')) : {};
+    let html = readFileSync(file, 'utf8').replace(/<script type="application\/ld\+json">\n\{"@context": ?"https:\/\/schema\.org", ?"@type": ?"FAQPage"[^\n]*\n<\/script>\n/, '');
+    html = html.replace(/  <p class="(more|related)">[^\n]*\n/, '').replace(/(  <p class="note">)/, `${more(site, notes)}\n$1`);
+    writeFileSync(file, finish(html, `/figma-files/${site.slug}/`));
+  }
+} else if (process.argv[1] === new URL(import.meta.url).pathname) {
   for (const slug of process.argv.slice(2)) {
     const site = sites.find((s) => s.slug === slug) ?? process.exit(console.error(`no site "${slug}" in sites.json`) ?? 1);
     const notesFile = `${here}gallery/pages/${slug}.json`;

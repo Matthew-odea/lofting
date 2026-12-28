@@ -57,6 +57,16 @@ for (const slug of slugs) {
     py('gallery/figma.py', 'open', site.file);
     await wait(8000);
     const desc = `${here}gallery/pages/${slug}.txt`; // the Community description, if it's new or changed
+    // The description links to the file's own page on lofting.dev, or to the gallery's for a file with only a card:
+    // from its .txt, or else from the description now live, which links to the home page in the older files.
+    const own = notes.intro ? `https://lofting.dev/figma-files/${slug}/` : 'https://lofting.dev/figma-files/';
+    let text = existsSync(desc) ? readFileSync(desc, 'utf8') : site.community ? py('gallery/publish.py', 'show') : '';
+    if (site.community && !existsSync(desc)) await wait(3000);
+    if (text && !text.includes('Lofting')) process.exit(console.error(`${slug}: the live description didn't come back: ${text.slice(0, 200)}`) ?? 1);
+    if (text) {
+      const linked = text.replace(/https:\/\/lofting\.dev(\/figma-files\/[\w-]*\/?|\/)?(?![\w/.-])/g, own);
+      writeFileSync(desc, `${linked === text && !text.includes(own) ? `${text.trim()}\n\nMore about this copy: ${own}` : linked.trim()}\n`);
+    }
     const out = site.community
       ? py('gallery/publish.py', 'update', ...(existsSync(desc) ? [desc] : []), ...pics)
       : py('gallery/publish.py', 'new', desc, ...pics);
