@@ -206,6 +206,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
   <svg style="display:none"><svg id="symsvg" viewBox="0 0 100 100"><rect width="100" height="100"/></svg></svg><svg id="usesvg" width="20" height="20"><use href="#symsvg"/></svg>
+  <svg id="usefill" width="20" height="20"><defs><linearGradient id="ufg"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><path id="ufp" d="M0 0h20v20H0z"/></defs><use href="#ufp" fill="url(#ufg)"/></svg>
   <style>.dcheck{appearance:none;display:inline-grid;place-content:center;width:16px;height:16px;border:1px solid #000}.dcheck:checked::before{content:"";width:8px;height:8px;background:#000;clip-path:polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%)}#shown{display:none}.dcheck:checked + #shown{display:block}</style>
   <input type="checkbox" class="dcheck" checked><div id="shown">Shown after a checked box</div>
   <p id="lone" style="width:130px"><code>alpha</code> <code>betabeta</code> <a href="#">gamma</a></p>
@@ -657,6 +658,8 @@ function checkSnapshot(html) {
   if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);
   const symSvg = all.find(([n]) => n.content?.includes('id="usesvg"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(symSvg) || /<svg[^>]*viewBox="0 0 100 100"/.test(symSvg)) fail(`a <use> of a 100-unit <svg> in a sprite sheet isn't scaled to fit, and Figma, which ignores a nested <svg>'s viewBox, draws it five times too big (Geekdoc's icons): ${symSvg}`);
+  const useFill = all.find(([n]) => n.content?.includes('id="usefill"'))?.[0]?.content ?? '';
+  if (!/<g[^>]*>\s*<path[^>]* fill="(url\(#ufg\)|rgb\(6, 182, 212\))"/.test(useFill)) fail(`a <use fill="url(#…)"> lost its fill when brought out, so the shape came out black (the Tailwind Next.js blog's logo): ${useFill.slice(useFill.indexOf('</defs>')).replace(/ (fill-opacity|fill-rule|stroke-[a-z]+|opacity|color|visibility|stop-opacity)="[^"]*"/g, '').slice(0, 600)}`);
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];
   if (!ticked?.childNodes.some((c) => c.childNodes?.some((d) => /<polygon/.test(d.content ?? '')))) fail(`a checkbox's ::before tick (cut by a clip-path polygon) isn't drawn, so daisyUI's checkboxes come out unticked: ${JSON.stringify(ticked)?.slice(0, 300)}`);
   if (!/Shown after a checked box/.test(words)) fail('what the page shows after a checked input went missing, so daisyUI\'s tab content was lost');

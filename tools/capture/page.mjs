@@ -565,6 +565,10 @@ export const prepare = async ([fontNames, locale]) => {
       const k = Math.min(w / view[2], h / view[3]);
       g.setAttribute('transform', `translate(${x + (w - view[2] * k) / 2 - view[0] * k} ${y + (h - view[3] * k) / 2 - view[1] * k}) scale(${k})`);
     } else if (x || y) g.setAttribute('transform', `translate(${x} ${y})`);
+    // The <use>'s own paint and style go on the group, for the shapes to take as they took them from the <use>: the
+    // Tailwind Next.js blog's logo is two <use fill="url(#…)">, and came out black. Its transform goes before the place.
+    for (const { name, value } of use.attributes) if (!/^((xlink:)?href|x|y|width|height|transform)$/.test(name)) g.setAttribute(name, value);
+    if (use.hasAttribute('transform')) g.setAttribute('transform', `${use.getAttribute('transform')} ${g.getAttribute('transform') ?? ''}`.trim());
     for (const n of boxed ? ref.childNodes : [ref]) g.append(n.cloneNode(true));
     for (const n of g.querySelectorAll('[id]')) n.removeAttribute('id');
     use.replaceWith(g);

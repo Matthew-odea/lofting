@@ -49,6 +49,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - Material Symbols icons whose font a page names in lower case, as Lotus Docs does, are drawn, where they came out as their names ("rocket_launch").
 - Icons from a font whose name ends in "Icons", such as Geekdoc's, are drawn, where they came out as their names.
 - An icon that points into a sprite sheet holding `<svg>` elements, not `<symbol>`, is scaled to its box, where it came out huge and cut off (Geekdoc).
+- A shape drawn by `<use fill="url(#…)">` keeps the `<use>`'s fill, where it came out black (the Tailwind Next.js blog's logo).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
