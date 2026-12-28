@@ -1,0 +1,43 @@
+{
+ "name": "daisyUI",
+ "what": "components and theme demo",
+ "host": "daisyui.com",
+ "owner": "daisyUI",
+ "intro": "This Figma file has two pages from daisyUI, the Tailwind CSS component library, copied from daisyui.com with Lofting. The theme generator is the busier of the two: it lays out a whole demo app in one theme.",
+ "date": "28 December 2026",
+ "how": "The first copy, on 19 December 2026, picked up the ads beside the components list, and we deleted them by hand. This time Lofting hid them before copying.",
+ "figures": [
+  {
+   "page": "theme-generator",
+   "y": 0,
+   "alt": "The theme generator: the theme list and a demo of cards, charts and forms.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "all-components",
+   "y": 0,
+   "alt": "The components page: a preview card for each daisyUI component.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "The two frames differ from the live pages by 0.3% (the components list) and 1.1% (the theme generator).",
+  "daisyUI's class names, such as \"btn\" and \"card\", match Bootstrap's, so those layers are named \"Button\" and \"Card\".",
+  "We left out the daisyUI home page. Its sections slide in as you scroll, so most of the copy was blank space.",
+  "On the theme generator, the ticked checkboxes in the Preview card come out unticked. The price range and border width sliders are missing.",
+  "The page score ring is gone too, and \"/100\" has dropped onto the line below the score.",
+  "The stars under Nike Shoes are missing, and the clock in the menu bar is an empty black box.",
+  "The theme generator frame is 51 pixels taller than the page."
+ ],
+ "licence": "daisyUI is MIT licensed (<a href=\"https://github.com/saadeghi/daisyui/blob/master/LICENSE\">licence</a>), and the website is in the same repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "flowbite-admin",
+  "tailwind",
+  "shadcn-ui"
+ ],
+ "title": "daisyUI Figma file: components and theme demo, free",
+ "description": "A free Figma file of two daisyUI pages, the list of components and the theme generator's demo, copied from daisyui.com as editable layers.",
+ "h1": "daisyUI Figma file, free"
+}

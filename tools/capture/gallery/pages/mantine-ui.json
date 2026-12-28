@@ -1,0 +1,41 @@
+{
+ "name": "Mantine",
+ "what": "31 Mantine UI sections",
+ "host": "ui.mantine.dev",
+ "owner": "Mantine",
+ "intro": "This Figma file has five category pages from Mantine UI, the free collection of ready-made Mantine sections, copied from ui.mantine.dev with Lofting. There are 31 sections in all, each in its preview box as on the site. Buttons, inputs, cards and badges are layers named after their Mantine components.",
+ "date": "28 December 2026",
+ "how": "In the first copy, on 19 December 2026, a word ran into the next wherever a line of hero text wrapped, as in \"componentsand\". Lofting keeps those spaces now.",
+ "figures": [
+  {
+   "page": "hero-headers",
+   "y": 0,
+   "alt": "The hero headers page: a section with a bulleted list and an illustration.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page.",
+   "name": "hero"
+  },
+  {
+   "page": "stats",
+   "y": 0,
+   "alt": "Stats sections: progress cards and a card with a ring chart.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.6%. Authentication is the closest, at 0.3%.",
+  "In \"PharmLand is not just for pharmacists\", the highlighted \"not\" loses the spaces either side of it.",
+  "The second line of the first hero heading, \"components library\", starts a few pixels further right than on the site.",
+  "On the Stats page, the Mantine logo in the header is black instead of blue."
+ ],
+ "licence": "Mantine UI is MIT licensed (<a href=\"https://github.com/mantinedev/ui.mantine.dev/blob/master/LICENCE\">licence</a>). The photos in the hero sections are from Unsplash, as they are on the site.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "shadcn-ui",
+  "radix-themes",
+  "heroui"
+ ],
+ "title": "Mantine Figma file: 31 Mantine UI sections, free",
+ "description": "A free Figma file of five Mantine UI category pages (hero headers, features, stats, authentication, app cards): 31 sections copied as editable layers.",
+ "h1": "Mantine Figma file, free"
+}

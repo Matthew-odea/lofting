@@ -1,0 +1,40 @@
+{
+ "name": "Flowbite",
+ "what": "five Flowbite admin dashboard pages",
+ "host": "flowbite-admin-dashboard.vercel.app",
+ "owner": "Themesberg",
+ "intro": "This Figma file has five pages of the free Flowbite admin dashboard, built with Tailwind CSS and Flowbite, copied from its live demo with Lofting. The tables and forms are layers you can edit.",
+ "date": "28 December 2026",
+ "how": "In the first copy, on 19 December 2026, the dashboard's charts were empty, and we had to edit the copy before pasting to bring most of them back. Lofting has improved since: every chart in this copy pasted as it is, the \"Traffic by device\" ring too, and we edited nothing.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0,
+   "alt": "The dashboard: a sales chart, top products and two small bar charts.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "products",
+   "y": 0,
+   "alt": "The products table, with update and delete buttons on each row.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.8%. The sign-in page is the closest, at 0.2%.",
+  "The GitHub star button at the top right of each page is missing.",
+  "In the demo, the row of icons at the foot of the sidebar stays at the bottom of the window. In Figma it sits about 400 pixels down the frame.",
+  "On Settings, the language and time zone menus lose their arrow, and a \"V\" appears in front of the value instead.",
+  "The key under the dashboard's sales chart (Revenue, and Revenue for the previous period) is missing."
+ ],
+ "licence": "The Flowbite admin dashboard is MIT licensed (<a href=\"https://github.com/themesberg/flowbite-admin-dashboard/blob/main/LICENSE\">licence</a>), and the demo is built from that repository.",
+ "faq": [],
+ "related": [
+  "tabler",
+  "daisyui",
+  "shadcn-admin"
+ ],
+ "title": "Flowbite Figma file: five Flowbite admin dashboard pages, free",
+ "description": "A free Figma file of five pages of the Flowbite admin dashboard (dashboard, products, users, settings, sign in), copied as editable layers.",
+ "h1": "Flowbite Figma file, free"
+}

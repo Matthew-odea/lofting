@@ -1,0 +1,5 @@
+Five component pages from the Storybook of Adobe's Spectrum Web Components: Card, Table, Tabs, Menu and Accordion. They were copied into Figma as editable layers with Lofting, a free tool that copies web pages into Figma (https://lofting.dev).
+
+Each page is a frame 1,440 pixels wide, with the component's demo, its property table and its stories. The layers are plain frames and text, not Figma components. Figma doesn't have Spectrum's font, Adobe Clean, so the text is set in Source Sans 3, the open font Spectrum itself falls back to. 
+
+Spectrum Web Components is Apache 2.0 licensed: https://github.com/adobe/spectrum-web-components/blob/main/LICENSE. Adobe had no part in this file.
