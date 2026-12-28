@@ -1185,6 +1185,7 @@ export const prepare = async ([fontNames, locale]) => {
   }
   // A blurred box with nothing in it (the glow behind VitePress's, VuePress's and Rspress's logos) came out hard-edged,
   // as Figma's import takes no filter. Draw it, blur and all, into a picture over it, through an SVG of its background.
+  const wide = document.documentElement.scrollWidth;
   for (const el of everyElement()) {
     if (!(el instanceof HTMLElement) || el.children.length || el.textContent.trim()) continue;
     const s = getComputedStyle(el);
@@ -1208,6 +1209,7 @@ export const prepare = async ([fontNames, locale]) => {
       el.style.setProperty('background', 'none', 'important');
       el.style.setProperty('filter', 'none', 'important');
       el.append(picture);
+      if (document.documentElement.scrollWidth > wide) el.style.overflow = 'hidden'; // its blur past the page's edge made the page wider (Rspress's hero)
       await picture.decode();
     } catch {}
   }

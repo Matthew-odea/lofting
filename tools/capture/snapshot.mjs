@@ -990,6 +990,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Figma's import makes the frame clip only when the body clips too.
     const body = root.childNodes.find((c) => c.tag === 'BODY');
     for (const n of [root, body]) if (n) Object.assign(n.styles, { overflow: 'hidden', overflowX: 'hidden', overflowY: 'hidden' });
+    // The body's background paints the whole page, under everything, when the root has none of its own. As the body's
+    // fill it covered the boxes lift() put under the body (Rspress's hero gradient, z-index -1), so it goes on the root.
+    const background = (n) => Object.keys(n.styles).filter((k) => k.startsWith('background'));
+    if (body && !background(root).length) for (const k of background(body)) [root.styles[k]] = [body.styles[k], delete body.styles[k]];
     // A body as tall as the window (height: 100%), with the page running on past it, clipped everything below the
     // window's height (Ant Design Pro, Tabler), so it reaches the page's foot.
     if (body && body.rect.y + body.rect.height < page.height) {

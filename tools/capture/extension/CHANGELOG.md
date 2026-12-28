@@ -33,6 +33,8 @@ What changed in each version of the Lofting browser extension. The format is bas
 - Pictures inside a box with `z-index: 0` that the page puts behind its content come out, where they were missing (Vuetify's images).
 - Icon-font icons drawn in an `::after`, or in a `::before` beside text, come out in their place, no longer missing or in the middle of the text (PyData's breadcrumbs and notes).
 - A box a page pins to the window while it scrolls, such as Ant Design's Affix, comes out in its place, no longer pinned at the top over the header.
+- The page's background, when a page sets it on the body, no longer covers boxes the page puts behind the body's content (Rspress's hero gradient).
+- A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged (VitePress, VuePress, Rspress).
 
 ## 0.3.7 - 2026-12-28
 ### Changed
