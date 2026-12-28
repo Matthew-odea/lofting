@@ -30,6 +30,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - A select's arrow placed from its right edge, as Bootstrap 5 places it, stays at the right, no longer at the left.
 - A sidebar the height of the window comes out the page's full height together with the box inside it that holds its background (SB Admin).
 - An outline that a page writes from its headings no longer shows Lofting's own markup as text (Rspress's "On this page").
+- Pictures inside a box with `z-index: 0` that the page puts behind its content come out, where they were missing (Vuetify's images).
 
 ## 0.3.7 - 2026-12-28
 ### Changed

@@ -1196,6 +1196,15 @@
   "hide": [
    "a.vo-promotions-card-vuetify"
   ],
+  "photos": [
+   "img[src*=\"vuetifyjs.com/images/cards/\"]",
+   "img[src*=\"vuetifyjs.com/docs/images/cards/\"]",
+   "img[src*=\"/docs/images/graphics/\"]",
+   "img[src*=\"vuetifyjs.com/images/john\"]",
+   "img[src*=\"avataaars.io\"]",
+   "img[src*=\"/docs/images/affiliates/\"]",
+   "img[src*=\"cdn.cosmicjs.com\"]:not([src*=\"vuetify\"])"
+  ],
   "pages": [
    {
     "slug": "home",
