@@ -55,7 +55,7 @@ test('offers a running dev server, else the last URL, else the script port', asy
   await new Promise((r) => server.once('listening', r));
   const port = server.address().port;
   const dir = folder({ dev: `vite --port ${port + 1}`, preview: `vite preview --port ${port}` });
-  assert.strictEqual(await suggestUrl([dir], 'https://last.example/'), `http://localhost:${port}/`);
+  assert.strictEqual(await suggestUrl([dir], 'https://last.example/', 10000), `http://localhost:${port}/`);
   server.close();
   assert.strictEqual(await suggestUrl([dir], 'https://last.example/'), 'https://last.example/');
   assert.strictEqual(await suggestUrl([dir], undefined), `http://localhost:${port + 1}/`);
