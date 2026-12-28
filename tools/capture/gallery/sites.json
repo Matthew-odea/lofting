@@ -2226,10 +2226,12 @@
    }
   ],
   "imagesNote": "Scanned page source: avatar, pravatar, sponsor.",
-  "doubt": "Pages load avatar photos from pravatar.cc (photos of people); check where.",
   "batch": 5,
   "kind": "ui-kits",
-  "file": "EU34PtllS3knuwsfXHGAnL"
+  "file": "EU34PtllS3knuwsfXHGAnL",
+  "hide": [
+   "main > section:has(a[href*=\"ko-fi\"])"
+  ]
  },
  {
   "slug": "vuestic-admin",
