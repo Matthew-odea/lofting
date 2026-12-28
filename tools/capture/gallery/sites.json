@@ -2406,30 +2406,6 @@
   "file": "Egw4mViBkGOHQcPteXeNaa"
  },
  {
-  "slug": "start-bootstrap-creative",
-  "title": "Creative theme",
-  "owner": "Start Bootstrap",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-creative/blob/master/LICENSE",
-  "repo": "https://github.com/StartBootstrap/startbootstrap-creative",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://startbootstrap.github.io/startbootstrap-creative/"
-   }
-  ],
-  "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
-  "doubt": "Portfolio photos; check that none show people or brands.",
-  "batch": 5,
-  "kind": "sites",
-  "photos": [
-   "#portfolio img",
-   "header.masthead"
-  ],
-  "file": "yuQ7jzJUWcQPTTbuqBM1nG"
- },
- {
   "slug": "chirpy",
   "title": "Chirpy Jekyll theme",
   "owner": "Cotes Chung",
@@ -2491,7 +2467,8 @@
   "imagesNote": "Scanned page source: unsplash.",
   "doubt": "Sample pages use Unsplash photos; check that none show people.",
   "batch": 5,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "cyH8rp0UWAhxuUEwEKS90K"
  },
  {
   "slug": "sneat",
@@ -2526,6 +2503,7 @@
    "img[src*=\"/elements/\"]"
   ],
   "batch": 5,
-  "kind": "dashboards"
+  "kind": "dashboards",
+  "file": "MGBNW5LCssstQIl8mayiGT"
  }
 ]
