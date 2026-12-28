@@ -963,7 +963,20 @@ export async function snapshot(title = document.title, given = {}, library = nul
           // toolbar of mui.com's template pages moved up 53px. An empty box of its size keeps its place.
           return s && /absolute|fixed/.test(s.position) ? [] : [unflow(c, ctx)];
         }
-        if (s && stacking(s)) lift(c);
+        if (s && stacking(s)) {
+          // Its fixed children that its clip would cut leave it too, which only a transform would hold: Berry's sidebar is
+          // fixed in a box 0px high with overflow: hidden and z-index: 0.
+          const within = (g) => g.rect.x >= c.rect.x - 0.5 && g.rect.y >= c.rect.y - 0.5 && g.rect.x + g.rect.width <= c.rect.x + c.rect.width + 0.5 && g.rect.y + g.rect.height <= c.rect.y + c.rect.height + 0.5;
+          if (s.overflow !== 'visible' && s.transform === 'none') {
+            c.childNodes = c.childNodes.filter((g) => {
+              if (g.nodeType !== 1 || !g.el || getComputedStyle(g.el).position !== 'fixed' || within(g)) return true;
+              lifted.push(g);
+              lift(g);
+              return false;
+            });
+          }
+          lift(c);
+        }
         // The body's overflow goes to the window when the root's is visible, and clips nothing: Lotus Docs' body, with
         // overflow-x: hidden, kept its fixed header (z-index 999) under the hero.
         else visit(c, clipped || (s && s.overflow !== 'visible' && !(c.el === document.body && getComputedStyle(document.documentElement).overflow === 'visible')));
