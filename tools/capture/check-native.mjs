@@ -198,6 +198,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <svg width="40" height="10"><path id="nodash" d="M0 5H40" stroke="#000" stroke-dasharray="0" style="stroke: color(srgb 0.0227556 0.435319 0.819751)"/></svg>
   <p id="wrapped" style="width:150px"><b>Bold</b> words that wrap over a few short lines</p>
   <i id="bi" class="bi bi-gear"></i>
+  <h2 id="gradline" style="width:600px;text-align:center;font:700 32px sans-serif">Light components<br>for <span style="background:linear-gradient(90deg, red, blue);-webkit-background-clip:text;background-clip:text;color:transparent">Vue 3</span></h2>
+  <style>.halfsvg svg{width:50%;height:50%}</style><span class="halfsvg" style="display:inline-flex"><i id="bihalf" class="bi bi-gear" style="font-size:20px"></i></span>
   <style>.ext::after{font-family:bootstrap-icons;content:"\\F1C5";padding-left:4px}.crumb::before{font-family:bootstrap-icons;content:"\\F285";padding-right:4px}</style>
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
@@ -633,6 +635,10 @@ function checkSnapshot(html) {
   const iconIn = (id) => byId(id)?.childNodes?.find((c) => c.tag === 'FIGMA-PSEUDO')?.childNodes?.some((c) => c.tag === 'SVG');
   if (!iconIn('ext') || !iconIn('crumb')) fail("an icon font's glyph in an ::after, or in a ::before beside text, isn't drawn in the pseudo-element's copy (PyData's external links and breadcrumbs)");
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / bi-gear' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Bootstrap Icons icon (a ::before in an icon font Figma lacks) isn't drawn as an SVG (AdminLTE)");
+  const gradline = byId('gradline');
+  if (!gradline?.childNodes?.some((c) => c.tag === 'SPAN' && c.childNodes?.[0]?.text?.trim() === 'for')) fail(`a line's text beside gradient text isn't a layer of its own, so Figma lays it out without the gradient text (Buefy's "for" landed over "Vue 3"): ${JSON.stringify(gradline?.childNodes?.map((c) => c.tag ?? c.text))}`);
+  const halfSvg = byId('bihalf')?.childNodes?.find((c) => c.tag === 'SVG');
+  if (!(halfSvg?.rect.width >= 16)) fail(`an icon font's glyph is shrunk by the page's own rules for an <svg> where it's drawn (Buefy's theme switcher): ${halfSvg?.rect.width}px wide, not 20`);
   const sym = all.find(([n]) => n.content?.includes('id="usesym"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];

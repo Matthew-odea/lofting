@@ -40,6 +40,8 @@ What changed in each version of the Lofting browser extension. The format is bas
 - Text a page sets in a font it names first but hasn't got comes out in the font the page draws it in, not in that first font where Figma has it (Read the Docs' headings, named Gelasio, drawn in Roboto Slab).
 - One-line labels in grid and flex boxes no longer wrap in Figma, whose letters can come out a hair wider (Read the Docs' field lists).
 - Text in a web font the page loaded in only some weights keeps that font, where it was put in another (Read the Docs' headings came out in Gelasio).
+- Icons in an icon font keep their size where the page has its own rules for an `<svg>` (Buefy's theme switcher drew them at half size).
+- Text sharing a line with gradient text stays where it is, where Figma laid it out as if the gradient text weren't there (Buefy's hero title).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

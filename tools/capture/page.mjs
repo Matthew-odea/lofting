@@ -128,7 +128,7 @@ export const placeIcons = (glyphs) => {
       }
       const { fontSize, color } = getComputedStyle(el, `::${which}`);
       const [w, h] = [glyph.advance, glyph.ascent - glyph.descent].map((u) => (u * parseFloat(fontSize)) / glyph.em);
-      el.dataset[`icon${which === 'before' ? 'Before' : 'After'}Svg`] = `<svg viewBox="0 ${-glyph.ascent} ${glyph.advance} ${glyph.ascent - glyph.descent}" width="${w}" height="${h}" style="position:absolute;left:50%;top:50%;margin:${-h / 2}px 0 0 ${-w / 2}px">${glyph.paths.map((p) => `<path fill="${color}" d="${p.d}"/>`).join('')}</svg>`;
+      el.dataset[`icon${which === 'before' ? 'Before' : 'After'}Svg`] = `<svg viewBox="0 ${-glyph.ascent} ${glyph.advance} ${glyph.ascent - glyph.descent}" width="${w}" height="${h}" style="position:absolute;left:50%;top:50%;width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px">${glyph.paths.map((p) => `<path fill="${color}" d="${p.d}"/>`).join('')}</svg>`;
     }
   }
   for (const el of everyElement().filter((e) => e.dataset?.iconKey)) { // in shadow roots too (Material Web's top bar)
@@ -144,7 +144,8 @@ export const placeIcons = (glyphs) => {
       const box = el.getBoundingClientRect();
       const [w, h] = [glyph.advance, glyph.ascent - glyph.descent].map((u) => (u * parseFloat(fontSize)) / glyph.em);
       if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-      el.insertAdjacentHTML('beforeend', `<svg viewBox="0 ${-glyph.ascent} ${glyph.advance} ${glyph.ascent - glyph.descent}" width="${w}" height="${h}" style="position:absolute;left:${(box.width - w) / 2}px;top:${(box.height - h) / 2}px">${glyph.paths.map((p) => `<path fill="${color}" d="${p.d}"/>`).join('')}</svg>`);
+      // Its size in its style too, over the page's own rules for an <svg> there: Buefy's theme switcher drew each at half size.
+      el.insertAdjacentHTML('beforeend', `<svg viewBox="0 ${-glyph.ascent} ${glyph.advance} ${glyph.ascent - glyph.descent}" width="${w}" height="${h}" style="position:absolute;left:${(box.width - w) / 2}px;top:${(box.height - h) / 2}px;width:${w}px;height:${h}px">${glyph.paths.map((p) => `<path fill="${color}" d="${p.d}"/>`).join('')}</svg>`);
       continue;
     }
     if (el instanceof SVGElement) {
@@ -163,7 +164,7 @@ export const placeIcons = (glyphs) => {
     const clip = backgroundClip === 'text' && /^(linear|radial|conic)-gradient\(/.test(backgroundImage) ? backgroundImage.replace(/"/g, '&quot;') : '';
     // A colour's transparency is split out later, with every other SVG's (see prepare).
     const paths = glyph.paths.map((p) => (clip ? `<path fill="#000" data-text-gradient="${clip}" d="${p.d}"/>` : `<path fill="${p.color ?? color}" d="${p.d}"/>`)).join('');
-    el.innerHTML = `<svg viewBox="0 0 ${glyph.em} ${glyph.em}" width="${fontSize}" height="${fontSize}" style="display:block">${paths}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${glyph.em} ${glyph.em}" width="${fontSize}" height="${fontSize}" style="display:block;width:${fontSize};height:${fontSize}">${paths}</svg>`;
   }
   return [...missing];
 };
@@ -330,6 +331,18 @@ export const prepare = async ([fontNames, locale]) => {
         for (const piece of pieces.slice(1)) piece.remove();
         text.data = whole;
       }
+    }
+    // A one-line run beside gradient text joined the block's other text in one layer, laid out without the gradient
+    // text, which the converter draws apart: Buefy's centred "for" landed over "Vue 3". A plain span keeps it apart too.
+    const drawnApart = (n) => n?.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).backgroundClip === 'text';
+    for (const text of runs) {
+      const parent = text.parentElement;
+      if (!text.isConnected || !(parent instanceof HTMLElement) || /flex|grid/.test(getComputedStyle(parent).display)) continue;
+      if (!drawnApart(neighbour(text, 'previousSibling')) && !drawnApart(neighbour(text, 'nextSibling'))) continue;
+      if (new Set(rects(text).map((r) => Math.round(r.top))).size !== 1) continue;
+      const wrap = document.createElement('span');
+      text.before(wrap);
+      wrap.append(text);
     }
   }
   // A mask whose gradients are opaque all the way hides nothing, e.g. MUI Skeleton's wave variant uses

@@ -1587,7 +1587,12 @@
   "repo": "https://github.com/buefy/buefy",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "9cwWzn5xkUVKDnhxYSn3Ke"
+  "file": "9cwWzn5xkUVKDnhxYSn3Ke",
+  "photos": [
+   "img[alt=\"Leasy\"]",
+   "img[alt=\"Travelstop\"]",
+   "img[alt=\"Moonlight\"]"
+  ]
  },
  {
   "slug": "angular-material",
