@@ -441,7 +441,10 @@ export const prepare = async ([fontNames, locale]) => {
   // a family it doesn't have, so nothing moves. Only the symbol blocks: Wikipedia's Chinese is in neither. Not SVG or
   // icons. A character in neither keeps its own font, which Figma falls back from: "↵" in Symbols 2 drew nothing.
   const SYMBOLS = String.raw`\u2190-\u21ff\u2300-\u23ff\u2460-\u24ff\u25a0-\u27bf\u2900-\u297f\u2b00-\u2bff`;
-  const SYMBOL_RUN = new RegExp(`[${SYMBOLS}]+`, 'u');
+  // Not an emoji: one drawn as a picture (⭐, or ❤ followed by U+FE0F) keeps its font, as Figma draws emoji in colour
+  // from any font, and Noto Sans Symbols drew Hugoplate's red heart and yellow star as black outlines.
+  const SYMBOL = `(?:(?!\\p{Emoji_Presentation})[${SYMBOLS}](?!\\uFE0F))`;
+  const SYMBOL_RUN = new RegExp(`${SYMBOL}+`, 'u');
   const NOTO_SYMBOLS = String.raw`\u2190-\u2199\u2300-\u230f\u2311-\u2315\u2317\u231c-\u231f\u2322-\u2323\u2329-\u232a\u232c-\u2335\u237c\u2380-\u2394\u2396-\u239a\u23af\u23be-\u23cd\u23d0-\u23db\u23e2-\u23e8\u2460-\u24ff\u25cc\u260a-\u260d\u2613\u2624-\u262f\u2638-\u263b\u263d-\u2653\u2669-\u267e\u2690-\u269d\u26a2-\u26a9\u26ad-\u26bc\u26ce\u26e2-\u26ff\u271d-\u2721\u2776-\u2793\u2921-\u2922`;
   const NOTO_SYMBOLS_2 = String.raw`\u21af\u21e6-\u21f0\u21f3\u2316\u2318\u231a-\u231b\u2324-\u2328\u232b\u237b\u237d-\u237f\u2394\u23ce-\u23cf\u23e9-\u23ea\u23ed-\u23ef\u23f1-\u23ff\u25a0-\u2609\u260e-\u2612\u2614-\u2623\u2630-\u2637\u263c\u2654-\u2668\u267f-\u268f\u269e-\u26a1\u26aa-\u26ac\u26bd-\u26cd\u26cf-\u26e1\u2700-\u2704\u2706-\u2709\u270b-\u271c\u2722-\u2727\u2729-\u274b\u274d\u274f-\u2753\u2756-\u2775\u2794\u2798-\u27af\u27b1-\u27be\u2b00-\u2b0d\u2b12-\u2b2f\u2b4d-\u2b73\u2b76-\u2b95\u2b97-\u2bfd\u2bff`;
   const [IN_SYMBOLS, IN_SYMBOLS_2] = [NOTO_SYMBOLS, NOTO_SYMBOLS_2].map((set) => new RegExp(`[${set}]`, 'u'));
@@ -450,7 +453,7 @@ export const prepare = async ([fontNames, locale]) => {
   for (let t; (t = walker.nextNode()); ) if (SYMBOL_RUN.test(t.data) && !t.parentElement.closest('svg, [data-icon], [data-icon-pseudo]')) runs.push(t);
   for (const t of runs) {
     const { fontFamily } = getComputedStyle(t.parentElement);
-    const parts = t.data.split(new RegExp(`([${SYMBOLS}]+)`, 'u'));
+    const parts = t.data.split(new RegExp(`(${SYMBOL}+)`, 'u'));
     t.replaceWith(...parts.filter(Boolean).flatMap((part) => {
       if (!SYMBOL_RUN.test(part)) return [part];
       const runs = [];
