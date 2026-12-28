@@ -2244,23 +2244,22 @@
     "url": "https://admin-demo.vuestic.dev/dashboard"
    },
    {
-    "slug": "projects",
-    "name": "Projects",
-    "url": "https://admin-demo.vuestic.dev/projects"
-   },
-   {
-    "slug": "users",
-    "name": "Users",
-    "url": "https://admin-demo.vuestic.dev/users"
-   },
-   {
     "slug": "pricing",
     "name": "Pricing plans",
-    "url": "https://admin-demo.vuestic.dev/pricing-plans"
+    "url": "https://admin-demo.vuestic.dev/payments/pricing-plans"
+   },
+   {
+    "slug": "faq",
+    "name": "FAQ",
+    "url": "https://admin-demo.vuestic.dev/faq"
+   },
+   {
+    "slug": "login",
+    "name": "Login",
+    "url": "https://admin-demo.vuestic.dev/auth/login"
    }
   ],
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
-  "doubt": "Users page may show avatar photos; not scanned (rendered by script).",
   "batch": 5,
   "kind": "dashboards",
   "file": "t2sJYq14PG7fNbVS47qcxP"
