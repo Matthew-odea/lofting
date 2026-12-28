@@ -1,0 +1,9 @@
+{
+ "card": "Astro Nano's demo: the home page, the blog list, and the Work and Projects pages, set in Inter and Lora on an off-white page. Links have a faint underline on the page that turns dark in Figma, and link text comes out a weight heavier.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

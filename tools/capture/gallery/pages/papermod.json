@@ -1,0 +1,9 @@
+{
+ "card": "PaperMod's demo: the home page with its post cards, the list of posts, the archive and the tags page. The small counts raised beside each tag and month sit on the line in Figma, so the tag pills are too narrow and their names wrap.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}
