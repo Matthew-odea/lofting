@@ -119,7 +119,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>html, body { height: 100% }</style>
 <body style="margin:0;font:16px Inter, sans-serif;background:rgb(254, 254, 254)">
-<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside>
+<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside><header style="position:sticky;top:0;height:0"><div id="pinframe" style="position:absolute;left:4px;top:0;width:4px;height:calc(100vh - 8px);background:#666"></div></header>
 <header style="height:60px"><div style="position:relative"><div style="position:absolute;top:30px;left:20px;z-index:50;width:200px;height:80px;background:#fff">Raised menu</div></div></header>
 <main style="background:#eee;padding:20px">
   <div style="position:sticky;top:0;z-index:30;background:#fafafa">Top bar</div>
@@ -643,6 +643,7 @@ function checkSnapshot(html) {
   if (!(doc.documentRect.height > doc.viewportRect.height)) fail(`the page fits the window (${doc.documentRect.height}px), so the body and sidebar cases test nothing`);
   if (Math.round(body.rect.y + body.rect.height) !== doc.documentRect.height) fail(`a body of height: 100% is ${body.rect.height}px, cut off at the window's height, so Figma hides the page below it (Ant Design Pro, Tabler)`);
   if (Math.round(byId('side')?.rect.height) !== doc.documentRect.height) fail(`a sidebar of height: 100vh stops at ${byId('side')?.rect.height}px, not the page's foot (AdminLTE)`);
+  if (Math.round(byId('pinframe')?.rect.height) !== doc.documentRect.height - 8) fail(`a box in a sticky header, reaching to 8px short of the window's foot, stops at ${byId('pinframe')?.rect.height}px, not 8px short of the page's foot (Fumadocs' page frame)`);
   if (Math.round(byId('sidefill')?.rect.height) !== doc.documentRect.height) fail(`a box of height 100% in a sidebar of height: 100vh stops at ${byId('sidefill')?.rect.height}px, not the page's foot (SB Admin)`);
   if (byId('pickone')?.styles.backgroundPositionX !== '42px') fail(`a background placed with calc(100% - 12px), which Figma reads as 0, isn't in pixels (Bootstrap's select arrow): ${byId('pickone')?.styles.backgroundPositionX}`);
   if (byId('picktwo')?.styles.backgroundPositionX !== '42px' || /none/.test(byId('picktwo')?.styles.backgroundImage)) fail(`a background of a picture and none placed with calc(), as Bootstrap 5.3's select arrow is, isn't one picture in pixels, so Figma put it at the left: ${byId('picktwo')?.styles.backgroundPositionX} ${byId('picktwo')?.styles.backgroundImage?.slice(-20)}`);

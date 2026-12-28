@@ -872,9 +872,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // background) ends at the window's height, with the page going on below it: AdminLTE's dark sidebar stopped part
     // way down. A screenshot of the whole page lays it out at the page's height, so stretch it to the page's foot.
     // Not a picture: Dawn's banner photos, fixed to the window for a parallax, were stretched and so zoomed in.
-    if (/fixed|sticky/.test(cs.position) && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && Math.abs(box.bottom - innerHeight) < 2) {
+    // Or a box laid out inside a pinned one, to a margin short of the foot: Fumadocs frames its page in a shadow drawn
+    // by its sticky header's ::before, 8px short of the window's foot, and it cut across the page in Figma.
+    const pinned = /fixed|sticky/.test(cs.position) || (cs.position === 'absolute' && /fixed|sticky/.test(getComputedStyle(el.parentElement ?? el).position));
+    const short = innerHeight - box.bottom; // the margin it keeps from the window's foot
+    if (pinned && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && short > -2 && short < (cs.position === 'absolute' ? 17 : 2)) {
       const was = node.rect.height;
-      node.rect.height = page.height - box.top;
+      node.rect.height = page.height - box.top - Math.max(0, short);
       Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
       // And what fills it: SB Admin's dark sidebar is a box of height 100% inside the pinned one, and still stopped.
       const fill = (n) => {

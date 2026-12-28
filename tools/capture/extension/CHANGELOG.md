@@ -57,6 +57,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - A first child's top margin that collapses through its box goes on the box, as CSS lays it out, where Figma lost it and moved the content up (Lotus Docs' hero).
 - A two-line heading in preserved white space, laid out as a flex box, keeps its lines together, where its second line dropped onto the text below (Nextra).
 - Code in a block with a taller line height, such as Just the Docs' code blocks, keeps the block's line spacing, where Figma packed its lines tight.
+- A frame a page draws inside its sticky header down to near the window's foot, such as Fumadocs' panel outline, runs to the page's foot, where it cut across the page.
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
