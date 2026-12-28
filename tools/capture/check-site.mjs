@@ -66,7 +66,8 @@ console.log('pages.mjs follows redirects as expected');
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64');
 const snap = (text, source, width) => {
   const leaf = { nodeType: 3, id: 'h2d-node-2', text, rect: { x: 10, y: 10, width: 50, height: 20 } };
-  const chat = { nodeType: 1, id: 'h2d-node-3', tag: 'DIV', attributes: {}, styles: { position: 'fixed' }, rect: { x: 900, y: 80, width: 40, height: 20 }, childNodes: [] };
+  const quad = { p1: { x: 895, y: 75, z: 0 }, p2: { x: 945, y: 75, z: 0 }, p3: { x: 945, y: 105, z: 0 }, p4: { x: 895, y: 105, z: 0 } }; // scaled up 1.25
+  const chat = { nodeType: 1, id: 'h2d-node-3', tag: 'DIV', attributes: {}, styles: { position: 'fixed', scale: '1.25' }, rect: { x: 900, y: 80, width: 40, height: 20, quad }, childNodes: [] };
   const body = { nodeType: 1, id: 'h2d-node-1', tag: 'BODY', attributes: {}, styles: {}, rect: { x: 0, y: 0, width, height: 100 }, childNodes: [leaf, chat] };
   const root = { nodeType: 1, id: 'h2d-node-0', tag: 'HTML', attributes: {}, styles: {}, rect: { x: 0, y: 0, width, height: 100 }, childNodes: [body] };
   const doc = { documentTitle: text, root, documentRect: root.rect, viewportRect: root.rect, devicePixelRatio: 2, version: 2, assets: { [text]: {} }, fonts: { inter: { familyName: 'Inter', faces: [], usages: [text] } } };
@@ -83,6 +84,8 @@ assert.deepEqual(doc.root.rect, { x: 0, y: 0, width: 2640, height: 100 });
 assert.deepEqual(doc.root.childNodes.map((p) => [p.tag, p.rect.x, p.owningReactComponent, p.styles.zIndex, p.styles.overflow, p.styles.backgroundColor]), [['DIV', 0, '/', '0', 'hidden', 'rgb(255, 255, 255)'], ['DIV', 1640, '/two', '0', 'hidden', 'rgb(255, 255, 255)']]);
 assert.equal(doc.root.childNodes[1].childNodes[0].childNodes[1].styles.position, 'absolute'); // fixed to its own page
 assert.equal(doc.root.childNodes[1].childNodes[0].childNodes[0].rect.x, 1650);
+assert.deepEqual([doc.root.childNodes[1].childNodes[0].childNodes[1].rect.x, doc.root.childNodes[1].childNodes[0].childNodes[1].rect.quad.p1.x], [2540, 2535]); // a transformed box's corners move with it
+assert.equal(doc.root.childNodes[0].childNodes[0].childNodes[1].rect.quad.p1.x, 895);
 assert.equal(doc.root.childNodes[0].childNodes[0].childNodes[0].text, 'Café ✓');
 assert.deepEqual(Object.keys(doc.assets), ['Café ✓', 'Two']);
 assert.deepEqual(doc.fonts.inter.usages, ['Café ✓', 'Two']);

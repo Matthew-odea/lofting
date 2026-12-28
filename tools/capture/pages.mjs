@@ -147,6 +147,9 @@ export function merge(htmls, names, title) {
     (function walk(node) {
       node.id = `h2d-node-${next++}`; // unique across the pages
       if (node.rect) node.rect = { ...node.rect, x: node.rect.x + x };
+      // A transformed box's corners move with it, or Figma draws it a page or more to the left (Nuxt UI's scaled
+      // pricing card, the fifth page, landed 6,000 pixels outside its frame; 28 Dec 2026).
+      if (node.rect?.quad) node.rect.quad = Object.fromEntries(Object.entries(node.rect.quad).map(([k, p]) => [k, { ...p, x: p.x + x }]));
       // Fixed to the window (a floating chat button) means fixed to its own page here, not to the whole paste.
       if (node.styles?.position === 'fixed') node.styles.position = 'absolute';
       node.childNodes?.forEach(walk);
