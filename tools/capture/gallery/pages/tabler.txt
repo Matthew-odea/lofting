@@ -1,0 +1,7 @@
+Four pages of the Tabler dashboard demo (Dashboard, CRM dashboard, Pricing and Sign in), copied from preview.tabler.io into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and the charts, tables and cards keep their own layers. Use it as a starting point for an admin dashboard, or to see what Lofting makes of a real page.
+
+Tabler is MIT licensed (https://github.com/tabler/tabler). This file isn't affiliated with Tabler.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/tabler/
