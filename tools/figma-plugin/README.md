@@ -5,8 +5,8 @@ Swaps the layers in a Lofting paste that are named after a UI library's componen
 layer was, at its size, with the variant its name describes, the layer's text as its label, and its start or end icon
 switched on where the page had one. Anything without a match stays as it is. One undo puts a whole run back.
 
-Figma used to do this itself on paste (the `h2d_link_components` flag, see `../capture/QA.md`), until it switched that
-off on 14 Nov 2026.
+Figma used to do this itself on paste (the `h2d_link_components` flag, see
+`../capture/qa/2026-11-14-library-instances.md`), until it switched that off on 14 Nov 2026.
 
 ## Files
 

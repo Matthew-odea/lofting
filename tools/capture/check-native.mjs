@@ -1,4 +1,4 @@
-// Checks the fixes for what the converter drew wrong on the oral assessment screens (QA.md, "What changed").
+// Checks the fixes for what the converter drew wrong on the oral assessment screens (the "What changed" files in qa/, Oct and Nov 2026).
 //   node check-native.mjs
 // It captures a made-up page with one of each case, decodes the layers and fails on the first one that comes out wrong:
 // Heroicons circles and half circles, native controls, a textarea with a blank line, a dashed border, rings with a
@@ -501,7 +501,7 @@ function checkSnapshot(html) {
   if (!(maskedEdge < 64)) fail(`the masked picture's left edge, faded out by its mask, came out ${maskedEdge}/255 opaque: something was drawn over it`);
   if (!all.some(([n]) => n.owningReactComponent === 'Chip / filled')) fail('the MUI chip isn\'t named "Chip / filled"');
   if (!doc.fonts.inter?.usages.length) fail('Inter isn\'t among its fonts');
-  // Converter fixes from sampling complex pages (QA.md, 10 Dec 2026).
+  // Converter fixes from sampling complex pages (qa/2026-12-10-complex-pages.md).
   if (!all.some(([n]) => n.tag === 'IMG' && Math.round(n.rect.width) === 50 && Math.round(n.rect.height) === 30 && n.attributes.currentSrc?.startsWith('data:image/png'))) fail('the WebGL canvas, which the page can\'t read, isn\'t its screenshot');
   if (!all.some(([n]) => n.tag === 'IMG' && Math.round(n.rect.width) === 70 && Math.round(n.rect.height) === 44 && n.attributes.currentSrc?.startsWith('data:image/png'))) fail('the frame isn\'t its screenshot, so Figma draws a grey box');
   if (byId('stray')?.styles.zIndex) fail('a z-index on a box it doesn\'t apply to is in it, which Figma obeys (Stripe\'s hero over its header)');
@@ -517,7 +517,7 @@ function checkSnapshot(html) {
   if (!cell || !/2016; ?10 ?years ago/.test(plain(textOf(cell))) || cell.childNodes.some((c) => c.tag === 'SPAN' && !c.childNodes.length) || cell.childNodes.some((c) => c.tag === 'SPAN' && c.rect.height > 30)) fail(`a plain span over two lines is still one box, which Figma starts at the left: ${JSON.stringify(cell?.childNodes.map((c) => [c.tag, Math.round(c.rect.height), textOf(c)]))}`);
   if (plain(textOf(byId('alt') ?? {})) !== '[edit]') fail(`a ::before with alt text came out "${plain(textOf(byId('alt') ?? {}))}", not "[edit]"`);
   if (textOf(byId('trail') ?? {}) !== 'About') fail(`a link's collapsed edge spaces came out as spaces: "${textOf(byId('trail') ?? {})}"`);
-  // Fixes from copying 12 open-source sites (QA.md, 19 Dec 2026).
+  // Fixes from copying 12 open-source sites (qa/2026-12-19-twelve-open-source-sites.md).
   const body = doc.root.childNodes.find((c) => c.tag === 'BODY');
   if (!(doc.documentRect.height > doc.viewportRect.height)) fail(`the page fits the window (${doc.documentRect.height}px), so the body and sidebar cases test nothing`);
   if (Math.round(body.rect.y + body.rect.height) !== doc.documentRect.height) fail(`a body of height: 100% is ${body.rect.height}px, cut off at the window's height, so Figma hides the page below it (Ant Design Pro, Tabler)`);
@@ -535,7 +535,7 @@ function checkSnapshot(html) {
   const ticked = all.find(([n]) => n.tag === 'FIGMA-INPUT')?.[0];
   if (!ticked?.childNodes.some((c) => c.childNodes?.some((d) => /<polygon/.test(d.content ?? '')))) fail(`a checkbox's ::before tick (cut by a clip-path polygon) isn't drawn, so daisyUI's checkboxes come out unticked: ${JSON.stringify(ticked)?.slice(0, 300)}`);
   if (!/Shown after a checked box/.test(words)) fail('what the page shows after a checked input went missing, so daisyUI\'s tab content was lost');
-  // Fixes from the gallery's second batch (QA.md, 25 Dec 2026).
+  // Fixes from the gallery's second batch (qa/2026-12-25-gallery-batch-2.md).
   if (plain(textOf(byId('lone') ?? {})) !== 'alpha betabeta gamma') fail(`a space alone between two inline boxes, where the line broke, was lost, so Figma joins their words (Naive UI, Shoelace): "${plain(textOf(byId('lone') ?? {}))}"`);
   if (/Hidden/.test(textOf(byId('det') ?? {}))) fail('a closed <details> copied what it hides, which Figma draws over the text below (Element Plus, Material Web)');
   const dot = byId('dot');

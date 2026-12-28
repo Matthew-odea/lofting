@@ -11,7 +11,7 @@ Only open work belongs here, a line or two each. When something is done, move it
 ## 1. Extension and packages
 
 - **Extension 0.3.7 in the stores** (Matt approved it, 28 Dec): live on Firefox. Chrome still showed 0.3.6 on 28 Dec and publishes 0.3.7 once reviewed. Opera's moderators have had 0.3.4 to 0.3.7 waiting since 19 Dec (`tools/capture/extension/store/listing.md`).
-- **npm releases without a token** (suggested, 26 Dec): the workflow is in the repo (`.github/workflows/publish.yml`) but no release had used it by 28 Dec, and each package's settings on npmjs.com have to name it first. The current token expires on 4 Jan 2027, and npm stops that kind in January.
+- **npm releases without a token** (suggested, 26 Dec): the workflow is in the repo (`.github/workflows/publish.yml`) but no release had used it by 28 Dec, and each package's settings on npmjs.com have to name it first. Changelogs are written for the next releases, `lofting` 0.1.9 and the button and Storybook addon with it. The current token expires on 4 Jan 2027, and npm stops that kind in January.
 - **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Also watch for Figma's desktop app refusing our own layers again, as it did that morning for no known reason (`tools/capture/qa/2026-11-14-library-instances.md`).
 - **Windows and Linux:** `npx lofting`'s clipboard has never been tried for real on either.
 
@@ -53,7 +53,7 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 
 ## Suggested, not decided
 
-- **Measuring** (28 Dec): store links are tagged, and visits and install clicks counted, since 28 Dec. Left: the extension saying whether a copy is a reader's first (`/count` already takes it), daily snapshots, and one private page of it all with a weekly summary.
+- **Measuring** (28 Dec): most of it was built that day (`CLAUDE.md`, `site/`). Left: the extension saying whether a copy is a reader's first, which `/count` already takes.
 - **More search pages** (25 Dec): whole site to Figma, logged-in page to Figma, UI audit in Figma; comparisons with Figma's code-to-canvas capture, Wireframeit and Weblify.
 - **A 9:16 cut of the launch film** (28 Nov), if Shorts or Reels are wanted.
 

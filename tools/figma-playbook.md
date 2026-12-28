@@ -49,7 +49,7 @@ A capture can look right in the browser and still come out wrong in Figma, so ch
 2. `python3 diff.py out/<set> ...` (from `tools/capture`) prints each frame's mean difference and the 200px bands over 12. Around 1 to 3 is a close match; double figures mean something big moved.
 3. `python3 strips.py <folder> out/<set> ...` makes side-by-side strips. Read the strips for the bands it flagged, then the rest; some faults, such as a wrong font or a missing space, barely move the number.
 4. To see why a layer is wrong before pasting again, `node payload.mjs out/<set>/<screen>.html '<text>'` lists the layers around it, in paint order, with positions and sizes.
-5. Fix the cause in `capture.mjs` or the set, capture again, paste, swap, and render again. `QA.md` records each fix and what's still different.
+5. Fix the cause in `capture.mjs` or the set, capture again, paste, swap, and render again. Record each fix and what's still different in a dated file in `tools/capture/qa/`, with a row in `tools/capture/QA.md`.
 
 ## Building screens
 

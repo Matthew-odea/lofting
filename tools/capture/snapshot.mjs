@@ -1,6 +1,6 @@
 // The page as Figma's own web-capture format ("h2d", version 2): a snapshot of the DOM that Figma's editor turns into
 // layers itself. Figma's desktop app takes this from a Chrome copy; it drops our finished layers (convert()) when Chrome
-// has tagged the clipboard with the page they came from, which every Chrome copy is (QA.md, "The Chrome extension").
+// has tagged the clipboard with the page they came from, which every Chrome copy is (qa/2026-11-11-chrome-extension.md).
 // Run it after page.mjs's fixes (icons drawn as SVG, dashes, masks, lifted dialogs), so Figma's import gets them too.
 // Each element names its layer through owningReactComponent, which Figma's import uses before anything else.
 import { fetchFile, muiName } from './page.mjs';
