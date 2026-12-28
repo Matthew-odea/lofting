@@ -3,7 +3,7 @@ What changed in each version of the `lofting-storybook` npm package. The format 
 
 ## Unreleased
 ### Fixed
-- Input buttons, file and colour inputs, outlines, older gradients, inset-ring borders, SVG icons, blank canvases, sticky headers, placeholders, slotted text, code blocks, list spacing, panels holding a scrolling list and font weights a page doesn't load: the converter fixes in the `lofting` package's next version.
+- Input buttons, file and colour inputs, outlines, older gradients, inset-ring borders, SVG icons, blank canvases, sticky headers, placeholders, slotted text, code blocks, list spacing, panels holding a scrolling list font weights a page doesn't load and turned SVG shapes: the converter fixes in the `lofting` package's next version.
 
 ## 0.1.3 - 2026-12-28
 ### Changed

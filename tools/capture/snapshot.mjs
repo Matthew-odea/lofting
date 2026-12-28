@@ -454,6 +454,22 @@ export async function snapshot(title = document.title, given = {}, library = nul
         for (const p of SVG_FONT) to[i].setAttribute(p, cs.getPropertyValue(p).replace(/"/g, "'"));
         font(cs);
       }
+      // A shape turned by CSS (`rotate: 90deg`, a transform) as an SVG transform, which Figma's import reads: the arrow of
+      // an open section in Hextra's sidebar pointed right, not down. About its transform-origin, which Chrome gives in
+      // the SVG's own units. One from the transform attribute alone is there already; a translate in % is left out.
+      const moved = [cs.rotate, cs.translate, cs.scale].some((v) => v && v !== 'none');
+      if (src !== el && (moved || (cs.transform !== 'none' && !src.hasAttribute('transform'))) && !/%/.test(cs.translate)) {
+        const [ox, oy] = cs.transformOrigin.split(' ').map(parseFloat);
+        const turn = /^(-?[\d.]+)(deg|turn|rad|grad)$/.exec(cs.rotate);
+        const deg = turn ? +(+turn[1] * { deg: 1, turn: 360, rad: 180 / Math.PI, grad: 0.9 }[turn[2]]).toFixed(4) : 0;
+        if (cs.rotate === 'none' || turn) {
+          const steps = [cs.translate !== 'none' && `translate(${cs.translate.split(' ').map(parseFloat).join(' ')})`, deg && `rotate(${deg})`,
+            cs.scale !== 'none' && `scale(${cs.scale})`, cs.transform !== 'none' && cs.transform].filter(Boolean);
+          const only = steps.length === 1 && deg;
+          to[i].setAttribute('transform', only ? `rotate(${deg} ${ox} ${oy})` : `translate(${ox} ${oy}) ${steps.join(' ')} translate(${-ox} ${-oy})`);
+          for (const p of ['transform', 'rotate', 'translate', 'scale', 'transform-origin']) to[i].style?.removeProperty(p);
+        }
+      }
       // Figma's SVG import ignores filters, and MUI's charts brighten every area with filter: brightness(120%), so
       // put the brightness into the paint itself.
       const bright = /^brightness\(([\d.]+)(%?)\)$/.exec(cs.filter);

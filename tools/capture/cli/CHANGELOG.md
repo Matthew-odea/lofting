@@ -17,6 +17,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Lists whose items' bullets are drawn by the page keep their spacing, no longer spread apart (Furo).
 - Pages whose own panel scrolls come out whole when a box inside it holds a long list that scrolls on its own (Angular Material's virtual scroll), no longer cut off at the window's height.
 - Text set in a weight the page has no font file for keeps the weight the browser draws, no longer thinner or bolder in Figma (Lato on Start Bootstrap's themes).
+- Shapes inside an SVG that the page turns with CSS keep their turn, such as the arrow of an open menu section (Hextra).
 
 ## 0.1.10 - 2026-12-28
 ### Changed

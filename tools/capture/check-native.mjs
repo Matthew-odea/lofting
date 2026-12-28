@@ -171,6 +171,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="lifts" style="display:flex;flex-direction:column"><div style="position:relative;z-index:5;height:30px;background:#eee">Raised bar</div><div>Under the raised bar</div></div>
   <div id="pinned" style="width:200px;height:100px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='red'/%3E%3C/svg%3E&quot;) 0% 0% / cover"></div>
   <svg width="60" height="20" style="font:12px 'Helvetica Neue', Arial"><text id="label" x="0" y="15">Jan</text></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24"><path id="turned" style="rotate:90deg;transform-origin:center" d="M9 5l7 7-7 7" stroke="black" fill="none"/></svg>
   <svg width="20" height="20"><rect id="bright" width="20" height="20" fill="rgb(0, 100, 200)" style="filter:brightness(150%)"/></svg>
   <div class="MuiChip-root MuiChip-filled" style="display:inline-block">Chip</div>
   <canvas id="gl" width="50" height="30"></canvas><canvas id="blankgl" width="60" height="40"></canvas>
@@ -487,6 +488,8 @@ function checkSnapshot(html) {
   if (!photo || Math.round(photo.rect.y) !== Math.round(pinned.rect.y) || Math.round(photo.rect.height) !== 200 || pinned.styles.overflow !== 'hidden') fail(`a background photo pinned to the top left came out ${JSON.stringify(photo?.rect)} in ${JSON.stringify(pinned?.rect)}, not 200px tall at its top in a box that clips it, so Figma centres it (MUI's marketing template)`);
   const spanned = byId('spanned');
   if (!spanned || !(parseFloat(spanned.styles.width) < 300) || spanned.childNodes.filter((c) => c.tag === 'BR').length < 2) fail(`the paragraph beside the float whose lines are in spans is ${spanned?.styles.width} wide, with ${spanned?.childNodes.filter((c) => c.tag === 'BR').length} line breaks`);
+  const turned = all.find(([n]) => n.content?.includes('id="turned"'))?.[0]?.content ?? '';
+  if (!/<path[^>]*transform="rotate\(90 12 12\)"/.test(turned)) fail(`a shape inside an SVG turned by CSS (rotate: 90deg) lost its turn (Hextra's sidebar arrows): ${turned.slice(0, 300)}`);
   const bright = all.find(([n]) => n.content?.includes('id="bright"'))?.[0]?.content ?? '';
   if (!/fill="rgba\(0, 150, 255, 1\)"/.test(bright) || /filter=/.test(bright)) fail('the SVG\'s brightness filter wasn\'t put into its fill');
   const label = all.find(([n]) => n.content?.includes('id="label"'))?.[0]?.content ?? '';
