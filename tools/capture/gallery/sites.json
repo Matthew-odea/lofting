@@ -1652,34 +1652,6 @@
   "file": "CAxjjUqkh2uCBhOG24l83r"
  },
  {
-  "slug": "eleventy-base-blog",
-  "title": "Eleventy base blog",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/11ty/eleventy-base-blog/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://eleventy-base-blog.netlify.app/"
-   },
-   {
-    "slug": "blog",
-    "name": "Archive",
-    "url": "https://eleventy-base-blog.netlify.app/blog/"
-   },
-   {
-    "slug": "about",
-    "name": "About",
-    "url": "https://eleventy-base-blog.netlify.app/about/"
-   }
-  ],
-  "owner": "11ty",
-  "repo": "https://github.com/11ty/eleventy-base-blog",
-  "batch": 3,
-  "kind": "sites",
-  "file": "9KsYlRzivyuiL2RH5Rutvr"
- },
- {
   "slug": "purecss",
   "title": "Pure.css docs",
   "licence": "BSD-3-Clause",

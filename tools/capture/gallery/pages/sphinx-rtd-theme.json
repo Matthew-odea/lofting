@@ -1,0 +1,9 @@
+{
+ "card": "The Read the Docs Sphinx theme's own docs: the home page, Installation and two of its demo pages, which run through the reStructuredText elements it styles. In the demo's field lists the bold labels wrap inside a column too narrow for them.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

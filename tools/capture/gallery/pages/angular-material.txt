@@ -1,0 +1,7 @@
+Angular Material's own documentation, copied from material.angular.dev into Figma with Lofting, a free browser extension: the home page, the components overview and the Table page. The overview has a card for each component with a small illustration of it. The Table page is one frame over 16,000 pixels tall and holds every example on it: sorting, pagination, sticky rows and the rest. We left out the Button page: in Figma its buttons' shapes slid away from their labels.
+
+Angular Material is MIT licensed (https://github.com/angular/components). This file isn't affiliated with Angular, Google or the Angular team.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

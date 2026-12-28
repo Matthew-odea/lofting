@@ -1,0 +1,7 @@
+The Read the Docs Sphinx theme's own documentation, copied from sphinx-rtd-theme.readthedocs.io into Figma with Lofting, a free browser extension: the home page, Installation, and two of the theme's demo pages, Structural Elements and Lists & Tables, which run through the reStructuredText elements the theme styles: nested lists, tables, field lists, footnotes and images. In the demo's field lists (author, date, status and so on) the bold labels wrap inside a column too narrow for them, so "copyright" breaks in two.
+
+The theme is MIT licensed (https://github.com/readthedocs/sphinx_rtd_theme). This file isn't affiliated with Read the Docs.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

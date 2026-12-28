@@ -1,0 +1,9 @@
+{
+ "card": "Angular Material's own docs: the home page, the components overview with a small illustration for each component, and the Table page, one frame over 16,000 pixels tall with every table example. The Button page is left out, as its buttons' shapes and labels come apart in Figma.",
+ "figures": [
+  {
+   "page": "components",
+   "y": 0
+  }
+ ]
+}
