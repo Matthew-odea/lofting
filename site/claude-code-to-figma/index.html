@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code to Figma: copy the app Claude built into Figma, free</title>
+<link rel="canonical" href="https://lofting.dev/claude-code-to-figma/">
+<meta name="description" content="Ask Claude Code to copy the page it just built into Figma as editable layers, with Lofting's free MCP server and plugin. Setup, a real run, and how it compares with Figma's code to canvas.">
+<meta property="og:title" content="Claude Code to Figma, free">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lofting">
+<meta property="og:description" content="Ask Claude Code to copy the page it just built into Figma as editable layers.">
+<meta property="og:image" content="https://lofting.dev/img/claude-code-to-figma-dashboard-figma.jpg">
+<meta property="og:url" content="https://lofting.dev/claude-code-to-figma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Can Claude Code export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself, but it can through an MCP server. Lofting's server copies a running page and puts it on your clipboard for you to paste into Figma. Figma's own MCP server has a capture tool too, which it calls code to canvas."}},
+ {"@type": "Question", "name": "Do I need a paid Figma plan?", "acceptedAnswer": {"@type": "Answer", "text": "Not for Lofting. Copying needs no Figma account at all, and you paste into any Figma file you can edit. We took the pictures on this page in a draft on Figma's free plan."}},
+ {"@type": "Question", "name": "Does it change my code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lofting opens the page in its own Chrome window, out of sight, and reads what it draws. Nothing is added to your app."}},
+ {"@type": "Question", "name": "Can it copy a page I have to sign in to?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Claude Code. The MCP server's Chrome isn't signed in to anything. For those pages, use the Lofting extension in Chrome or Firefox, which copies the page in the browser you're signed in with."}},
+ {"@type": "Question", "name": "What's the difference between the plugin and claude mcp add?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing in what they do. The plugin is the same MCP server, packaged so it installs in one step. claude mcp add sets the server up by hand, and you choose its scope."}},
+ {"@type": "Question", "name": "Can Claude change the design in Figma afterwards?", "acceptedAnswer": {"@type": "Answer", "text": "Not through Lofting, which only copies into Figma. Figma's own MCP server can edit a file, so you can paste with Lofting and then ask Claude to restyle the paste through Figma's server."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to copy a page from Claude Code into Figma",
+ "description": "Add Lofting's MCP server to Claude Code, ask Claude to copy a running page, and paste it into Figma as editable layers.",
+ "tool": [{"@type": "HowToTool", "name": "Claude Code"}, {"@type": "HowToTool", "name": "Node.js 20 or later and Google Chrome"}, {"@type": "HowToTool", "name": "Figma, in the browser or the desktop app"}],
+ "step": [
+  {"@type": "HowToStep", "position": 1, "name": "Install the plugin", "text": "In Claude Code, run /plugin install lofting --marketplace Matthew-odea/lofting, or add the server on its own with claude mcp add lofting -- npx -y lofting mcp.", "url": "https://lofting.dev/claude-code-to-figma/#setup"},
+  {"@type": "HowToStep", "position": 2, "name": "Ask Claude to copy the page", "text": "With your dev server running, ask Claude to copy the page into Figma, giving its address, such as http://localhost:5173/.", "url": "https://lofting.dev/claude-code-to-figma/#ask"},
+  {"@type": "HowToStep", "position": 3, "name": "Paste into Figma", "text": "Open a Figma file you can edit and press Cmd+V, or Ctrl+V on Windows.", "url": "https://lofting.dev/claude-code-to-figma/#ask", "image": "https://lofting.dev/img/claude-code-to-figma-layers.jpg"}
+ ]}
+</script>
+<style>
+  .stage.peach { background-color: #ffb48f; }
+  figure.wide { margin-top: 24px; }
+  .caption { margin: 18px 0 0; font-size: 15px; }
+  main code { white-space: normal; overflow-wrap: anywhere; } /* long commands would widen the page on a phone */
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .scroll.fits::before { display: none; }
+  .vs th[scope] { width: 22%; }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Claude Code to Figma</h1>
+  <p>Once Claude Code has built a screen, you can ask it to put that screen in Figma. Lofting adds an MCP server to Claude Code that opens the page in a Chrome window you don't see, copies it as Figma layers and puts it on your clipboard. You paste it into Figma with Cmd+V, and the text stays text you can edit. It's free and open source, and copying needs no Figma account.</p>
+  <pre>/plugin install lofting --marketplace Matthew-odea/lofting</pre>
+
+  <div class="stage peach">
+    <div class="windows">
+      <figure><figcaption>localhost:5173 in Chrome</figcaption><img src="../img/claude-code-to-figma-dashboard-page.jpg" width="1000" height="625" alt="shadcn-admin's dashboard on a Vite dev server: a sidebar, four cards with revenue, subscriptions, sales and active users, a bar chart and a list of recent sales."></figure>
+      <figure><figcaption>Pasted in Figma</figcaption><img src="../img/claude-code-to-figma-dashboard-figma.jpg" width="1000" height="625" alt="The same dashboard after Claude Code copied it with Lofting and it was pasted into Figma, rendered at the same size."></figure>
+    </div>
+  </div>
+  <p class="caption">This is <a href="https://github.com/satnaing/shadcn-admin">shadcn-admin</a>, an MIT-licensed dashboard built with Vite, React and shadcn/ui, running on its dev server. Claude Code copied it on 26 December 2026, and we rendered the Figma frame at the page's size. The chart's bars differ because the app makes up new numbers each time the page loads. The rest matched the page.</p>
+
+  <h2 id="setup">Set it up</h2>
+  <p>You need Node.js 20 or later and Google Chrome on the computer Claude Code runs on.</p>
+  <ol>
+    <li>To install the plugin, type <code>/plugin install lofting --marketplace Matthew-odea/lofting</code>. That form needs Claude Code 2.1.275 or later. On an older version, add the marketplace first with <code>/plugin marketplace add Matthew-odea/lofting</code>, then <code>/plugin install lofting@lofting</code>.</li>
+    <li>To add only the server, run this in a terminal: <code>claude mcp add lofting -- npx -y lofting mcp</code>. It's then on for the folder you ran it in. Add <code>--scope user</code> to have it in every project, or <code>--scope project</code> to write it to the project's <code>.mcp.json</code> so everyone working on it gets it too.</li>
+  </ol>
+  <p>Type <code>/mcp</code> in Claude Code to check that lofting is connected. The commands are from Claude Code's docs on <a href="https://code.claude.com/docs/en/discover-plugins">installing plugins</a> and <a href="https://code.claude.com/docs/en/mcp">MCP servers</a>, which we read on 26 December 2026.</p>
+
+  <h2 id="ask">Ask for a copy</h2>
+  <p>With your dev server running, ask in plain words. We ran this on 26 December 2026:</p>
+  <pre>&gt; Copy the dashboard running at http://localhost:5173/ into Figma.
+
+lofting: copy_page (url: "http://localhost:5173/")
+Copied "Shadcn Admin" in 11.2 s: 687 layers.
+Components found (shadcn/ui): SidebarWrapper, Sidebar, SidebarGap, SidebarContainer, SidebarInner, SidebarHeader, SidebarMenu, SidebarMenuItem and 20 more. Their layers are named after them.</pre>
+  <p>Claude then tells you to paste. Click into a Figma file and press Cmd+V, or Ctrl+V on Windows. We ran this test with the clipboard switched off, so the copy went to the file Lofting also saves, and we pasted that.</p>
+  <p>The server has three tools, and you don't need to name them:</p>
+  <ul>
+    <li><code>copy_page</code> copies one page. Ask for a width to get the phone or tablet layout: "Copy localhost:5173/settings at 390 wide."</li>
+    <li><code>copy_site</code> copies a whole site in one paste, a frame for each kind of page, five unless you ask for more.</li>
+    <li><code>list_site_pages</code> lists the pages <code>copy_site</code> would pick, without copying anything.</li>
+  </ul>
+
+  <figure class="wide"><figcaption>The pasted dashboard in Figma</figcaption><img src="../img/claude-code-to-figma-layers.jpg" width="1000" height="656" loading="lazy" alt="Figma with the pasted dashboard. The layers panel lists SidebarWrapper, SidebarInset, Tabs, Tab Panel and four layers named Card, and the first card, Total Revenue, is selected at 274 by 150."></figure>
+  <p class="caption">Layers are named after the shadcn/ui components they came from, such as Card, CardHeader and SidebarInset, and boxes are frames with auto layout.</p>
+
+  <h2>Lofting or Figma's code to canvas</h2>
+  <p>Figma's own MCP server can capture a running app too. Figma calls this <a href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/">code to canvas</a>, and it's the top Google result for "claude code to figma".</p>
+  <div class="scroll fits"><table class="vs" style="margin:0">
+    <tr><th></th><th>Lofting</th><th>Figma's code to canvas</th></tr>
+    <tr><th scope="row">Where the copy goes</th><td>Your clipboard. You paste it</td><td>A new file in your drafts, a file you name, or your clipboard</td></tr>
+    <tr><th scope="row">Figma account</th><td>Not needed to copy</td><td>Claude Code signs in to Figma's remote MCP server</td></tr>
+    <tr><th scope="row">Your app</th><td>Left alone. Lofting opens the page in its own Chrome, out of sight</td><td>Claude adds Figma's capture script to it and opens a browser window</td></tr>
+    <tr><th scope="row">More than one screen</th><td><code>copy_site</code> takes one page of each kind from the sitemap or the links</td><td>A toolbar in that window captures more screens and states as you click through</td></tr>
+    <tr><th scope="row">Live sites</th><td>Any public address</td><td>Figma suggests asking Claude to add the script with a tool like Playwright</td></tr>
+    <tr><th scope="row">Layers</th><td>Named after shadcn/ui, MUI and other components</td><td>"Flat layers", with matching colour, number and string variables bound when the file has a library</td></tr>
+    <tr><th scope="row">Price</th><td>Free and open source (MIT)</td><td>Free Starter plan and up, with "plan and seat limits"</td></tr>
+    <tr><th scope="row">Which tools</th><td>Any MCP client</td><td>Clients in Figma's list, including Claude Code, Cursor, Codex and VS Code</td></tr>
+  </table></div>
+  <p class="note">From Figma's <a href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/">developer docs</a> and <a href="https://help.figma.com/hc/en-us/articles/42495237955095-Code-to-canvas">help centre</a>, read on 26 December 2026. If we got something wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
+  <p>Figma's is the better choice when you want the capture to land in a Figma file without a paste, or want to click through a flow and capture each state. If your file has a library, it binds the library's variables to the layers, which Lofting doesn't. And if you already use Figma's server to turn designs into code, it's one less thing to install. To set it up, run <code>claude mcp add --transport http figma https://mcp.figma.com/mcp</code> and sign in when Claude Code asks.</p>
+  <p>Lofting suits you if you'd rather not connect a Figma account or add a script to your app. It copies without opening a window, and it takes public sites and whole sites from their address. You can have both installed.</p>
+
+  <h2>What it can't do</h2>
+  <ul>
+    <li>It can't reach pages behind a sign-in, because its Chrome isn't signed in to anything. The <a href="/localhost-to-figma/">browser extension</a> can copy those.</li>
+    <li>It doesn't put the frame in a Figma file. You paste it.</li>
+    <li>The copy goes to the clipboard of the computer Claude Code runs on, so a server you reach over SSH is no use.</li>
+    <li>Where the page uses a font Figma doesn't have, Figma swaps in one it has, and a heading can wrap onto a different line.</li>
+    <li>Layers are named after components, but they're plain layers, not Figma components with variants. With the browser extension they paste as your library's components when the names match.</li>
+    <li>It copies one moment, with animations stopped.</li>
+  </ul>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details open><summary><h3>Can Claude Code export to Figma?</h3></summary>
+      <p>Not by itself, but it can through an MCP server. Lofting's server copies a running page and puts it on your clipboard for you to paste into Figma. Figma's own MCP server has a capture tool too, which it calls code to canvas.</p>
+    </details>
+    <details><summary><h3>Do I need a paid Figma plan?</h3></summary>
+      <p>Not for Lofting. Copying needs no Figma account at all, and you paste into any Figma file you can edit. We took the pictures on this page in a draft on Figma's free plan.</p>
+    </details>
+    <details><summary><h3>Does it change my code?</h3></summary>
+      <p>No. Lofting opens the page in its own Chrome window, out of sight, and reads what it draws. Nothing is added to your app.</p>
+    </details>
+    <details><summary><h3>Can it copy a page I have to sign in to?</h3></summary>
+      <p>Not from Claude Code. The MCP server's Chrome isn't signed in to anything. For those pages, use the Lofting extension in <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>, which copies the page in the browser you're signed in with.</p>
+    </details>
+    <details><summary><h3>What's the difference between the plugin and <code>claude mcp add</code>?</h3></summary>
+      <p>Nothing in what they do. The plugin is the same MCP server, packaged so it installs in one step. <code>claude mcp add</code> sets the server up by hand, and you choose its scope.</p>
+    </details>
+    <details><summary><h3>Can Claude change the design in Figma afterwards?</h3></summary>
+      <p>Not through Lofting, which only copies into Figma. Figma's own MCP server can edit a file, so you can paste with Lofting and then ask Claude to restyle the paste. <a href="/blog/redesign-a-website-in-figma-with-claude/">Redesign a website in Figma with Claude</a> walks through it.</p>
+    </details>
+  </section>
+
+  <p><a class="button" href="https://github.com/Matthew-odea/lofting">Lofting on GitHub</a> <a class="button" href="https://www.npmjs.com/package/lofting">Lofting on npm</a></p>
+  <p class="note">Using Cursor? See <a href="/cursor-to-figma/">Cursor to Figma</a>. Lofting isn't affiliated with Anthropic or Figma.</p>
+  <p class="note">Related: <a href="/cursor-to-figma/">Cursor to Figma</a> · <a href="/url-to-figma/">URL to Figma</a> · <a href="/localhost-to-figma/">Localhost to Figma</a> · <a href="/lovable-to-figma/">Lovable to Figma</a> · <a href="/html-to-figma/">HTML to Figma</a></p>
+</main>
+<footer>The app pictured is shadcn-admin by Sat Naing (MIT licence). · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>

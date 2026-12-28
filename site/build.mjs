@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 await import('../tools/button/build.mjs');
 const here = new URL('.', import.meta.url);
+(await import('./faq.mjs')).faqAll(new URL('.', import.meta.url).pathname); // FAQ questions as <details> boxes
 writeFileSync(new URL('llms-full.txt', here), (await import('./llms-full.mjs')).llmsFull());
 const md = readFileSync(new URL('../tools/capture/extension/store/privacy.md', here), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

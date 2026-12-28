@@ -92,23 +92,27 @@
   <p class="note">We read all four on 19 December 2026. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 
   <h2>From Claude Code or Cursor</h2>
-  <p>If you took the code out of Lovable and carry on in a coding tool, <code>npx lofting mcp</code> lets Claude Code, Cursor or another AI tool copy a page itself and put it on your clipboard, ready to paste. In Claude Code: <code>claude mcp add lofting -- npx -y lofting mcp</code>. It opens the page in a Chrome window you don't see, without your logins, so point it at the published app or at <code>localhost</code>. The <a href="/localhost-to-figma/">localhost to Figma</a> page has more on that.</p>
+  <p>If you took the code out of Lovable and carry on in a coding tool, <code>npx lofting mcp</code> lets Claude Code, Cursor or another AI tool copy a page itself and put it on your clipboard, ready to paste. In Claude Code: <code>claude mcp add lofting -- npx -y lofting mcp</code>. It opens the page in a Chrome window you don't see, without your logins, so point it at the published app or at <code>localhost</code>. The <a href="/localhost-to-figma/">localhost to Figma</a> page has more on that, and <a href="/claude-code-to-figma/">Claude Code to Figma</a> and <a href="/cursor-to-figma/">Cursor to Figma</a> have the setup for each.</p>
 
   <section class="faq">
     <h2>Questions</h2>
-    <h3>Can Lovable export to Figma?</h3>
-    <p>Not by itself. Lovable's Figma docs cover bringing Figma designs into Lovable, through its Figma plugin, Figma's MCP server or a .fig file. To go the other way you need a tool that copies the running app.</p>
-    <h3>Can I copy a Lovable preview that needs me to log in?</h3>
-    <p>Yes, with the browser extension. Open the preview in the browser where you're signed in to Lovable and click the button. The command line and the MCP server open a browser without your logins, so give them the published lovable.app address instead.</p>
-    <h3>Is there a free way to export Lovable to Figma?</h3>
-    <p>Lofting is free with no limit and no account, and it's <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). html.to.design gives 10 imports without an account and then 10 a month, Export to Figma gives 10 captures a month, and Figma's own extension needs a paid Figma plan.</p>
-    <h3>Will the layers be editable?</h3>
-    <p>Yes. Text comes in as text you can retype, boxes as frames with auto layout, and pictures and icons as images and vectors. They are what the page draws, not Lovable's project, so changes in Figma don't go back to Lovable. If the app uses shadcn/ui, Lofting names the layers after its components, and they paste as your library's components when the names match.</p>
+    <details open><summary><h3>Can Lovable export to Figma?</h3></summary>
+      <p>Not by itself. Lovable's Figma docs cover bringing Figma designs into Lovable, through its Figma plugin, Figma's MCP server or a .fig file. To go the other way you need a tool that copies the running app.</p>
+    </details>
+    <details><summary><h3>Can I copy a Lovable preview that needs me to log in?</h3></summary>
+      <p>Yes, with the browser extension. Open the preview in the browser where you're signed in to Lovable and click the button. The command line and the MCP server open a browser without your logins, so give them the published lovable.app address instead.</p>
+    </details>
+    <details><summary><h3>Is there a free way to export Lovable to Figma?</h3></summary>
+      <p>Lofting is free with no limit and no account, and it's <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). html.to.design gives 10 imports without an account and then 10 a month, Export to Figma gives 10 captures a month, and Figma's own extension needs a paid Figma plan.</p>
+    </details>
+    <details><summary><h3>Will the layers be editable?</h3></summary>
+      <p>Yes. Text comes in as text you can retype, boxes as frames with auto layout, and pictures and icons as images and vectors. They are what the page draws, not Lovable's project, so changes in Figma don't go back to Lovable. If the app uses shadcn/ui, Lofting names the layers after its components, and they paste as your library's components when the names match.</p>
+    </details>
   </section>
 
   <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
   <p class="note">Built with v0 or Bolt instead? See <a href="/v0-to-figma/">v0 to Figma</a> and <a href="/bolt-to-figma/">Bolt to Figma</a>. Lofting isn't affiliated with Lovable or Figma.</p>
-  <p class="note">Related: <a href="/v0-to-figma/">v0 to Figma</a> · <a href="/bolt-to-figma/">Bolt to Figma</a> · <a href="/nextjs-to-figma/">Next.js to Figma</a> · <a href="/localhost-to-figma/">Localhost to Figma</a></p>
+  <p class="note">Related: <a href="/v0-to-figma/">v0 to Figma</a> · <a href="/bolt-to-figma/">Bolt to Figma</a> · <a href="/nextjs-to-figma/">Next.js to Figma</a> · <a href="/localhost-to-figma/">Localhost to Figma</a> · <a href="/claude-code-to-figma/">Claude Code to Figma</a></p>
 </main>
 <footer>The app pictured is Lovable's Taskly template. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
