@@ -80,6 +80,19 @@ async function until(what, done) {
 }
 const install = (dir) => run('npm', ['ci', '--prefer-offline', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: dir });
 
+// Edits files nobody else is part way through changing and commits them, or puts them back.
+function change(files, message, edit, cwd = root) {
+  const here = (...args) => ask('git', [...args, '--', ...files], { cwd });
+  if (here('status', '--porcelain')) throw new Error(`${files.join(' or ')} in ${cwd} has changes that aren't committed.`);
+  try {
+    edit();
+    here('commit', '-m', message);
+  } catch (e) {
+    here('checkout', 'HEAD');
+    throw e;
+  }
+}
+
 // The steps in order: what each does, whether it's done already, and how to do it.
 export function steps(name, version, p, { ci = false, upload = false } = {}) {
   const { tag, next, bump, config, paths, versionIn } = p;
@@ -166,11 +179,9 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
   if (name === 'cli') list.push({
     name: `Pin lofting ${version} in VS Code's extension and commit it`,
     done: () => !behind(JSON.parse(committed(vscode[0])).dependencies.lofting, version),
-    run: () => {
-      if (git('status', '--porcelain', '--', ...vscode)) throw new Error('tools/vscode/package.json or its lock file has changes that aren\'t committed.');
+    run: () => change(vscode, `Pin lofting ${version} in the VS Code extension`, () => {
       run('npm', ['install', `lofting@${version}`, '--save-exact', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: at('tools/vscode') });
-      git('commit', '-m', `Pin lofting ${version} in the VS Code extension`, '--', ...vscode);
-    },
+    }),
   }, push, {
     name: `List lofting ${version} in the MCP registry`,
     done: () => answers(`https://registry.modelcontextprotocol.io/v0/servers/dev.lofting%2Flofting/versions/${version}`),
@@ -182,9 +193,7 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
   if (name === 'cli' && existsSync(`${action}/action.yml`)) list.push({
     name: `Pin lofting ${version} in lofting-action's action.yml and README, and commit it there (${action})`,
     done: () => !behind(ask('git', ['show', 'HEAD:action.yml'], { cwd: action }).match(DEFAULT)[2], version),
-    run: () => {
-      const files = ['action.yml', 'README.md'];
-      if (ask('git', ['status', '--porcelain', '--', ...files], { cwd: action })) throw new Error(`${action} has changes to action.yml or README.md that aren't committed.`);
+    run: () => change(['action.yml', 'README.md'], `Capture with lofting ${version} by default`, () => {
       const swap = (file, from) => {
         const text = readFileSync(`${action}/${file}`, 'utf8');
         if (!from.test(text)) throw new Error(`Couldn't find lofting-version's default in ${action}/${file}.`);
@@ -192,8 +201,7 @@ export function steps(name, version, p, { ci = false, upload = false } = {}) {
       };
       swap('action.yml', DEFAULT);
       swap('README.md', /(\| `lofting-version` \| `)(\d+\.\d+\.\d+)/);
-      ask('git', ['commit', '-m', `Capture with lofting ${version} by default`, '--', ...files], { cwd: action });
-    },
+    }, action),
   });
   if (name === 'extension' && upload) {
     const keys = () => Object.fromEntries(Object.entries(KEYS).map(([k, [entry]]) => [k, secret(entry)]));
@@ -262,7 +270,8 @@ async function main() {
     console.log(`${String(i + 1).padStart(3)}. ${done ? 'done already: ' : ''}${s.name}`);
     if (go && !done) await s.run();
   }
-  if (then.length) console.log(`${go ? 'Released. ' : ''}By hand after that:\n${then.map((t) => `  - ${t}`).join('\n')}`);
+  if (go) console.log('Released.');
+  if (then.length) console.log(`By hand after that:\n${then.map((t) => `  - ${t}`).join('\n')}`);
   if (wrong.length) console.log(`--go would stop first, because:\n  ${wrong.join('\n  ')}`);
 }
 
