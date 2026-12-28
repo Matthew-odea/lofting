@@ -1585,42 +1585,6 @@
   "community": "1719494255964856430"
  },
  {
-  "slug": "purecss",
-  "title": "Pure.css docs",
-  "licence": "BSD-3-Clause",
-  "licenceUrl": "https://github.com/pure-css/pure/blob/main/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://pure-css.github.io/"
-   },
-   {
-    "slug": "forms",
-    "name": "Forms",
-    "url": "https://pure-css.github.io/forms/"
-   },
-   {
-    "slug": "tables",
-    "name": "Tables",
-    "url": "https://pure-css.github.io/tables/"
-   },
-   {
-    "slug": "layouts",
-    "name": "Layouts",
-    "url": "https://pure-css.github.io/layouts/"
-   }
-  ],
-  "owner": "Pure",
-  "repo": "https://github.com/pure-css/pure",
-  "batch": 4,
-  "kind": "css",
-  "file": "ucH3O9xl3Z6s27IIjJlzFL",
-  "photos": [
-   "img[src*=\"gallery@2x\"]"
-  ]
- },
- {
   "slug": "papercss",
   "title": "PaperCSS",
   "licence": "ISC",
