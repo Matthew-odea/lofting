@@ -1460,7 +1460,8 @@
   "owner": "Ant Design Vue team",
   "repo": "https://github.com/vueComponent/ant-design-vue",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "G9mBSA0pP7kCPH2sECRJ04"
  },
  {
   "slug": "vuepress",
@@ -1487,7 +1488,8 @@
   "owner": "VuePress",
   "repo": "https://github.com/vuepress/docs",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "J05HloeV8yLxk6uBa3pCYh"
  },
  {
   "slug": "react-bootstrap",
@@ -1519,7 +1521,8 @@
   "owner": "React Bootstrap",
   "repo": "https://github.com/react-bootstrap/react-bootstrap",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "OboVQ4AMQNHypYn1pBAivl"
  },
  {
   "slug": "buefy",
@@ -1551,7 +1554,8 @@
   "owner": "Buefy",
   "repo": "https://github.com/buefy/buefy",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "9cwWzn5xkUVKDnhxYSn3Ke"
  },
  {
   "slug": "angular-material",
