@@ -1,0 +1,7 @@
+The site of Evergreen, the React design system made by Segment, copied from evergreen.segment.com into Figma with Lofting, a free browser extension. There are four pages. The home page has a pale hero, three core values with round blue icons, two cards for installing and what's new, and the design language in three rows (foundations, components, patterns), each with three small grey-and-lilac sketches. The components index is a searchable grid of 35 cards, each a sketch of the component in the same soft greys, beside the full list in the sidebar. The Button page shows the default, primary and minimal appearances, the success and danger intents, disabled and loading states, three sizes and buttons with icons, each above its code. The Table page documents the table parts and has a full example with a filter, sortable columns and rows of made-up people and amounts. The text is set in the reader's system font, and the file uses Inter. The frames are 1448 pixels wide, as the site runs 8 pixels wider than a 1440 window.
+
+Evergreen is MIT licensed (https://github.com/segmentio/evergreen). This file isn't affiliated with Evergreen or Segment.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
