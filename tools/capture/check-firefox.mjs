@@ -59,12 +59,13 @@ const PORT = process.env.FIREFOX_PORT || '9333';
 const ff = spawn(process.env.FIREFOX ?? '/Applications/Firefox.app/Contents/MacOS/firefox', ['--headless', '--remote-debugging-port', PORT, '--profile', profile, '--no-remote'], { stdio: 'ignore', env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' } });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
-for (let i = 0; i < 40 && !ws; i++) {
+for (let i = 0; i < 120 && !ws; i++) { // a busy GitHub machine has taken over 20 seconds
   await sleep(500);
   try {
     ws = await new Promise((ok, no) => { const s = new WebSocket(`ws://127.0.0.1:${PORT}/session`); s.onopen = () => ok(s); s.onerror = no; });
   } catch {}
 }
+if (!ws) throw new Error('Firefox didn\'t answer within a minute of starting');
 let n = 0;
 const waiting = new Map();
 ws.onmessage = (e) => { const d = JSON.parse(e.data); if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); } };
