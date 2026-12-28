@@ -2100,11 +2100,6 @@
   "repo": "https://github.com/cloudscape-design/demos",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://cloudscape.design/"
-   },
-   {
     "slug": "dashboard",
     "name": "Service dashboard demo",
     "url": "https://cloudscape.design/examples/react/dashboard.html"
@@ -2121,7 +2116,6 @@
    }
   ],
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
-  "doubt": "Brand is AWS (the demos say \"Service\"); check the pages for AWS logos.",
   "batch": 5,
   "kind": "ui-kits",
   "file": "0c32r4Am0DqfMD7F3eBdSl"
