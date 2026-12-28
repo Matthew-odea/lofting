@@ -2199,30 +2199,6 @@
   "file": "TIar5rXzSmjbwxxwLbSzPR"
  },
  {
-  "slug": "semi-design",
-  "title": "Semi Design",
-  "owner": "Douyin (ByteDance)",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/DouyinFE/semi-design/blob/main/LICENSE",
-  "repo": "https://github.com/DouyinFE/semi-design",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://semi.design/en-US/"
-   },
-   {
-    "slug": "button",
-    "name": "Button",
-    "url": "https://semi.design/en-US/input/button"
-   }
-  ],
-  "imagesNote": "Scanned page source: avatar, testimonial.",
-  "doubt": "Docs show testimonials and avatar demos; check for real people's photos.",
-  "batch": 5,
-  "kind": "ui-kits"
- },
- {
   "slug": "skeleton",
   "title": "Skeleton",
   "owner": "Skeleton Labs",
