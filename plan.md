@@ -10,7 +10,8 @@ Only open work belongs here, a line or two each. When something is done, move it
 
 ## 1. Extension and packages
 
-- **Extension 0.3.7 in the stores** (Matt approved it, 28 Dec): live on Firefox. Chrome still showed 0.3.6 on 28 Dec and publishes 0.3.7 once reviewed. Opera's moderators have had 0.3.4 to 0.3.7 waiting since 19 Dec (`tools/capture/extension/store/listing.md`).
+- **Extension 0.3.7 in the stores** (Matt approved it, 28 Dec): live on Firefox. Chrome still showed 0.3.6 on 28 Dec and publishes 0.3.7 once reviewed. Opera's moderators have had 0.3.4 to 0.3.7 waiting since 19 Dec (`tools/capture/extension/store/listing.md`). 0.3.8 is written and waits for Chrome to approve 0.3.7.
+- **Store uploads from the release command** (`--upload`): Chrome's keys are stored and checked with a read-only call. Firefox's wait on Matt, below. No real upload has been made with it yet.
 - **npm releases without a token** (suggested, 26 Dec): the workflow is ready (`.github/workflows/publish.yml`, `node tools/release.mjs <package> <version> --go --ci`). npm won't accept it until the `lofting` account has two-step sign-in, which waits on Matt, below. Then, on each package's Settings page: GitHub Actions, owner `Matthew-odea`, repository `lofting`, workflow `publish.yml`, no environment, "Allow npm publish" ticked, and a release within 2 days or it lapses. The current token works until 4 Jan 2027, and npm stops that kind in January.
 - **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Also watch for Figma's desktop app refusing our own layers again, as it did that morning for no known reason (`tools/capture/qa/2026-11-14-library-instances.md`).
 - **Windows and Linux:** `npx lofting`'s clipboard has never been tried for real on either.
@@ -22,7 +23,7 @@ Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 - **Figma gallery:** grow to 200 open-licence sites (Matt, 25 Dec), each a free Figma Community file with a page on lofting.dev. 25 are live. Next: finish re-copying the first 22 with 0.3.7's converter, then batches 3 and 4, listed in `tools/capture/gallery/sites.json`.
 - **Figma plugin** (swaps a paste's layers for the reader's own library components): built in `tools/figma-plugin/`, and publishing waits on Matt, below.
 - **Product Hunt kit** for the plugin's launch as a new product (my suggestion): written, in `tools/figma-plugin/producthunt.md`. Matt posts it once the plugin is published.
-- **GitHub Action** (Matthew-odea/lofting-action): release the drift report, which is merged, and move its default `lofting` from 0.1.7 to 0.1.8. Reading a real published Figma library is untested, as that needs a paid plan. Whether the Action stays free is Matt's call later.
+- **GitHub Action** (Matthew-odea/lofting-action): 1.1.0 with the drift report is out (28 Dec). Reading a real published Figma library is untested, as that needs a paid plan. Whether the Action stays free is Matt's call later.
 - **"Copy to Figma" buttons on docs sites** (Matt, 25 Dec): discussions are open, and a pull request follows only if a maintainer says yes. No replies by 28 Dec on shadcn-ui/ui #13367, mantinedev/mantine #9702, chakra-ui/chakra-ui #11158 and heroui-inc/heroui #7139. daisyUI's creator asked whether it works and was answered on 28 Dec (saadeghi/daisyui #4930); the fix its tabs needed is out in `lofting-button` 0.1.2.
 
 ## 3. Site and search
@@ -35,6 +36,7 @@ Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma plugin, Show HN and Reddit), so they wait until he picks them up.
 
 - **Two-step sign-in on the `lofting` npm account** (found 28 Dec): npm offers only a security key or fingerprint, so he has to be at his Mac. Needed before the token expires on 4 Jan 2027.
+- **Firefox upload keys** (found 28 Dec): Mozilla emailed a "Confirmation for developer API keys" link to hello@lofting.dev, which forwards to his Gmail, signed out in the debug Chrome. An agent can do the rest once it can open that mail.
 - **Is the site's current look the brand?** He chose the icon on 15 Nov 2026; the look was left undecided (`notes/2026-11.md`, "Brand").
 - **Cloudflare dashboard** (his personal account): look at the setting that blocks AI crawlers.
 - **Publish the Figma plugin:** two-factor sign-in on the Figma account hello@lofting.dev (he approved it on 19 Dec), then Figma's desktop app signed in to it. Steps in `tools/figma-plugin/store.md`.
