@@ -1189,27 +1189,6 @@
   ]
  },
  {
-  "slug": "tailblocks",
-  "title": "Tailblocks",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/mertJF/tailblocks/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Blocks",
-    "url": "https://tailblocks.cc/"
-   }
-  ],
-  "owner": "Mert Cukuren",
-  "repo": "https://github.com/mertJF/tailblocks",
-  "batch": 3,
-  "kind": "ui-kits",
-  "file": "meXCMRmwjpx94VtQ8DbEp8",
-  "fonts": {
-   "Google Sans Text": "Roboto"
-  }
- },
- {
   "slug": "vuetify",
   "title": "Vuetify docs",
   "licence": "MIT",
@@ -1283,6 +1262,9 @@
   "title": "Base Web",
   "licence": "MIT",
   "licenceUrl": "https://github.com/uber/baseweb/blob/main/LICENSE",
+  "photos": [
+   "img[src*=\"/images/\"][src$=\"-logo.png\"]"
+  ],
   "pages": [
    {
     "slug": "home",
