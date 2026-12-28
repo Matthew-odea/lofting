@@ -1,0 +1,7 @@
+Berry, the free admin template from CodedThemes built with React and MUI, copied from its demo at berrydashboard.com into Figma with Lofting, a free browser extension. The pages share a white sidebar with a storage card at its foot and a header with search, a filter button, a bell and a drawn avatar. The dashboard has a deep purple earnings card and a blue order card with a sparkline, both with large soft circles in their corners, two income tiles, a stacked bar chart of total growth by month and a list of popular stocks over a lilac area chart. The Typography page shows MUI's heading, subtitle, body and caption styles in four cards, and the Color page has the primary, secondary, success, orange, error, warning and grey palettes as labelled swatches with their hex values. The login page is a white card with email and password fields, a "Keep me logged in" tick and a purple button on a pale grey page. In Figma the round settings button sits against the right edge, where the page leaves a gap.
+
+Berry is MIT licensed (https://github.com/codedthemes/berry-free-react-admin-template). This file isn't affiliated with Berry or CodedThemes.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
