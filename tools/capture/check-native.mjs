@@ -196,6 +196,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p id="standinwrap" style="width:300px;font:22px system-ui"><a href="#">Buttons</a> help people initiate actions, from
   sending an email, to sharing a document, to
   liking a post.</p>
+  <p id="clamp1" style="width:200px;font:14px system-ui;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden">Dear Team, I hope this email finds you well. Just a quick note.</p>
   <p id="smallcode" style="width:600px;font:14px system-ui">Set heights using classes like <code style="font-size:0.875em">.form-control-lg</code> and more.</p>
   <div id="spread" style="display:flex;justify-content:space-between;align-items:center;width:300px"><span></span><button>On</button></div>
   <h2 id="centregap" style="width:600px;text-align:center;font:700 28px Arial">PharmLand is <mark style="background:rgb(220, 235, 255);padding:0 4px">not</mark> just for pharmacists</h2>
@@ -567,6 +568,8 @@ function checkSnapshot(html) {
   if (!sw.length || doubled.length) fail(`a line in a stand-in font ends with a newline and a line break too, so Figma double spaces it (Material Web's banner): ${JSON.stringify(sw.map((c) => c.tag ?? c.text))}`);
   if (byId('spread')?.styles.justifyContent !== 'flex-end') fail(`a space-between row whose empty first box is left out puts the box left at its start (Arco's card switches): ${byId('spread')?.styles.justifyContent}`);
   if (/\n/.test(textOf(byId('smallcode') ?? {})) || byId('smallcode')?.childNodes.some((c) => c.tag === 'BR')) fail(`smaller inline code on the same line starts a new line (CoreUI's ".form-control-lg"): ${JSON.stringify(textOf(byId('smallcode') ?? {}))}`);
+  const clampText = textOf(byId('clamp1') ?? {});
+  if (!/…$/.test(clampText) || clampText.length > 40 || /\n/.test(clampText)) fail(`text clamped to one line goes in whole, so Figma shows the rest or cuts it with no "…" (Nuxt UI's inbox): ${JSON.stringify(clampText)}`);
   const pillRow = all.find(([n]) => n.childNodes?.includes(byId('pilllabel')))?.[0]?.childNodes.map((c) => c.attributes?.id ?? c.styles?.position);
   if (byId('pilllabel')?.styles.position !== 'relative' || pillRow?.at(-1) !== 'pilllabel') fail(`a flex item with z-index 0 isn't positioned and last, so Figma drew the button's absolute background over its label (Material Web's filled buttons): ${JSON.stringify([byId('pilllabel')?.styles.position, pillRow])}`);
   const wrapcode = byId('wrapcode');

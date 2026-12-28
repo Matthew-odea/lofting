@@ -362,25 +362,30 @@ export async function snapshot(title = document.title, given = {}, library = nul
     let rect = range.getBoundingClientRect();
     // Text the page cuts short with an ellipsis (text-overflow) went in whole, and Figma clipped it mid-letter with no
     // "…" (shadcn-admin's task titles). Cut it where the browser drew the ellipsis.
+    // A clamp to one line (Nuxt UI's inbox previews) wraps the rest out of sight instead, with the "…" at the first
+    // line's end. shortcut: one line only; a clamp to more lines still goes in whole.
     const holder = nodes[0].parentElement;
-    if (cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && holder && lines.size === 1) {
+    const clamped = cs.webkitLineClamp === '1' && cs.overflowY !== 'visible' && lines.size > 1;
+    if (holder && ((cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && lines.size === 1) || clamped)) {
       const box = holder.getBoundingClientRect();
       const right = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
-      if (rect.right > right + 0.5) {
+      if (rect.right > right + 0.5 || clamped) {
         const measure = (ellipsisCanvas ??= document.createElement('canvas').getContext('2d'));
         measure.font = cs.font;
         const room = right - measure.measureText('…').width;
         const one = document.createRange();
         let kept = '';
+        const top = boxes[0].top;
         cut: for (const t of nodes) for (let i = 0; i < t.length; i++) {
           one.setStart(t, i);
           one.setEnd(t, i + 1);
           const r = [...one.getClientRects()].find((b) => b.width > 0);
-          if (r && r.right > room + 0.5) break cut;
+          if (r && (r.right > room + 0.5 || r.top > top + r.height / 2)) break cut;
           kept += t.data[i];
         }
         value = `${kept.replace(/\s+/g, ' ').trim()}…`;
-        rect = new DOMRect(rect.left, rect.top, Math.max(0, right - rect.left), rect.height);
+        rect = new DOMRect(rect.left, rect.top, Math.max(0, right - rect.left), clamped ? boxes[0].height : rect.height);
+        if (clamped) (lines.clear(), lines.add(0), boxes.splice(1)); // one line now
       }
     }
     const node = lined({ nodeType: 3, id: id(), text: value, rect: rectOf(rect), lineCount: Math.max(1, lines.size) }, boxes);
