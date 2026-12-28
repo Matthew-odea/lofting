@@ -5,7 +5,7 @@
  "owner": "HeroUI",
  "intro": "This Figma file has HeroUI's page of all its React components, copied from heroui.com with Lofting. Each component has its own preview card, as on the site, including the cards marked PRO, which are HeroUI's paid components. Buttons, chips and tabs are layers named after their components.",
  "date": "28 December 2026",
- "how": "The first copy, on 19 December 2026, caught a pop-up advertising HeroUI Pro open over the page, and we deleted it from the file. This time the pop-up wasn't open when Lofting copied the page.",
+ "how": "The first copy, on 19 December 2026, caught a pop-up advertising HeroUI Pro open over the page, and we deleted it from the file. This copy hides the pop-up before Lofting copies the page, so it isn't in the file or in our screenshot of the live page.",
  "figures": [
   {
    "page": "all-components",
@@ -23,9 +23,8 @@
   }
  ],
  "faults": [
-  "The frame differs from the live page by 0.3%.",
-  "We left out the HeroUI home page, because its hero icons change as you watch.",
-  "The Pro pop-up does show in our screenshot of the live page, bottom right, so that corner differs from the Figma frame."
+  "The frame differs from the live page by 0.4%.",
+  "We left out the HeroUI home page, because its hero icons change as you watch."
  ],
  "licence": "HeroUI is Apache 2.0 licensed (<a href=\"https://github.com/heroui-inc/heroui/blob/v3/LICENSE\">licence</a>), and the docs site is in the same repository.",
  "faq": [],
