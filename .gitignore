@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
+__pycache__/
 tools/capture/.profile*/
 tools/capture/out/
 tools/capture/extension/capture.js

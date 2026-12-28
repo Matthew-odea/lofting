@@ -1,8 +1,9 @@
 // Put captures on the macOS clipboard as HTML, which is what Figma reads on paste.
 //   node copy.mjs out/<name>.html | out/<set> ...   one capture, or several (a set folder is every .html in it), as one paste
 //   node copy.mjs --paste out/<set> ...             the same, then paste it onto the paste page (figma.pastePage in
-//                                                   tools/workspace.json) once you approve
-//                                                   it in a pop-up. This is how agents paste.
+//                                                   tools/workspace.json) in Figma's desktop app, once you approve
+//                                                   it in a pop-up. To paste in the background, use paste-check.py.
+//   node copy.mjs --out <file> out/<set> ...        write the paste to a file and leave the clipboard alone
 //   node copy.mjs --paste --clipboard               paste what's already on the clipboard, such as the extension's copy
 //   node copy.mjs --paste --each a.html b.html ...  each file as a paste of its own, byte for byte, one after another
 //                                                   under one approval: for trying several copies in a row. Name each
@@ -164,6 +165,8 @@ function merge(files) {
   return { html: composeClipboardHtml(encodeFigmaData(merged).base64), names };
 }
 
+const at = process.argv.indexOf('--out');
+const out = at > 0 ? process.argv.splice(at, 2)[1] : null;
 const paste = process.argv.includes('--paste');
 if (paste && !(fileKey && FILE && pastePage)) {
   console.error('Set figma.fileKey, fileName and pastePage in tools/workspace.json before pasting.');
@@ -172,14 +175,19 @@ if (paste && !(fileKey && FILE && pastePage)) {
 const asCopied = process.argv.includes('--clipboard');
 const each = process.argv.includes('--each');
 const targets = process.argv.slice(2).filter((a) => !['--paste', '--clipboard', '--each'].includes(a));
-if ((asCopied ? !paste || targets.length : !targets.length) || (each && (!paste || asCopied))) {
-  console.error('Usage: node copy.mjs [--paste [--each]] out/<name>.html | out/<set> ...  or  node copy.mjs --paste --clipboard');
+if ((asCopied ? !paste || targets.length : !targets.length) || (each && (!paste || asCopied)) || (at > 0 && (!out || paste))) {
+  console.error('Usage: node copy.mjs [--paste [--each] | --out <file>] out/<name>.html | out/<set> ...  or  node copy.mjs --paste --clipboard');
   process.exit(1);
 }
 const files = targets.flatMap((t) =>
   statSync(t).isDirectory() ? readdirSync(t).filter((f) => f.endsWith('.html')).sort().map((f) => `${t}/${f}`) : [t],
 );
 const { html, names } = asCopied ? { html: '', names: ['what is on the clipboard'] } : each ? { html: '', names: files } : merge(files);
+if (out) {
+  writeFileSync(out, html);
+  console.log(`Wrote ${names.length} capture${names.length > 1 ? 's' : ''} to ${out}`);
+  process.exit();
+}
 const merged = asCopied || each ? '' : `${tmpdir()}/figma-capture-${process.pid}.html`; // ours to delete afterwards
 const file = each ? files.join('\n') : merged;
 if (merged) writeFileSync(merged, html);
