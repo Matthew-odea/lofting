@@ -4,7 +4,7 @@
  "host": "ui.mantine.dev",
  "owner": "Mantine",
  "intro": "This Figma file has five category pages from Mantine UI, the free collection of ready-made Mantine sections, copied from ui.mantine.dev with Lofting. There are 31 sections in all, each in its preview box as on the site. Buttons, inputs, cards and badges are layers named after their Mantine components.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "In the first copy, on 19 December 2026, a word ran into the next wherever a line of hero text wrapped, as in \"componentsand\". Lofting keeps those spaces now.",
  "figures": [
   {

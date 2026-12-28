@@ -4,7 +4,7 @@
  "host": "heroui.com",
  "owner": "HeroUI",
  "intro": "This Figma file has HeroUI's page of all its React components, copied from heroui.com with Lofting. Each component has its own preview card, as on the site, including the cards marked PRO, which are HeroUI's paid components. Buttons, chips and tabs are layers named after their components.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "The first copy, on 19 December 2026, caught a pop-up advertising HeroUI Pro open over the page, and we deleted it from the file. This time the pop-up wasn't open when Lofting copied the page.",
  "figures": [
   {

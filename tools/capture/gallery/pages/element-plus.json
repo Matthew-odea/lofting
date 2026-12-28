@@ -4,7 +4,7 @@
  "host": "element-plus.org",
  "owner": "Element Plus",
  "intro": "This Figma file has three of Element Plus's component pages, copied from element-plus.org with Lofting. Each page has its demos, code samples and API tables.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "The site has sponsor boxes in both side columns, which we hid before copying. In the first copy, on 19 December 2026, a closed block of type declarations on Form came through open, drawn over the text below it, and we emptied it by hand. Lofting now copies only a closed block's heading, so this copy needed no editing.",
  "figures": [
   {

@@ -4,7 +4,7 @@
  "host": "daisyui.com",
  "owner": "daisyUI",
  "intro": "This Figma file has two pages from daisyUI, the Tailwind CSS component library, copied from daisyui.com with Lofting. The theme generator is the busier of the two: it lays out a whole demo app in one theme.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "The first copy, on 19 December 2026, picked up the ads beside the components list, and we deleted them by hand. This time Lofting hid them before copying.",
  "figures": [
   {

@@ -4,7 +4,7 @@
  "host": "flowbite-admin-dashboard.vercel.app",
  "owner": "Themesberg",
  "intro": "This Figma file has five pages of the free Flowbite admin dashboard, built with Tailwind CSS and Flowbite, copied from its live demo with Lofting. The tables and forms are layers you can edit.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "In the first copy, on 19 December 2026, the dashboard's charts were empty, and we had to edit the copy before pasting to bring most of them back. Lofting has improved since: every chart in this copy pasted as it is, the \"Traffic by device\" ring too, and we edited nothing.",
  "figures": [
   {
