@@ -16,3 +16,4 @@ finish.mjs
 events.mjs
 events.test.mjs
 deploy.sh
+worker.test.mjs
