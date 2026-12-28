@@ -476,6 +476,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (el.querySelector(':scope > [data-pseudo="::marker"]')) styles.listStyleType = 'none';
     // A weight between Figma's instances (Framer's Inter Variable at 550) went to the heavier one, which is wider too:
     // round it to the nearest, a tie to the lighter.
+    // Nor an inset ring (Element Plus draws its fields' borders as "<colour> 0 0 0 1px inset", and they came out bare). On a
+    // box with no border, one ring with no offset or blur is a border of its width, taken out of the padding to keep
+    // what's inside in place.
+    const inset = /^(rgba?\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow);
+    const sides = ['Top', 'Right', 'Bottom', 'Left'];
+    if (inset && sides.every((d) => !parseFloat(cs[`border${d}Width`]) && parseFloat(cs[`padding${d}`]) >= +inset[2])) {
+      for (const d of sides) Object.assign(styles, { [`border${d}Width`]: `${inset[2]}px`, [`border${d}Style`]: 'solid', [`border${d}Color`]: inset[1], [`padding${d}`]: `${parseFloat(cs[`padding${d}`]) - inset[2]}px` });
+      delete styles.boxShadow;
+    }
     // Figma's import draws no outline (Vite's "View on GitHub" lost its ring). One that hugs the box is a shadow with no
     // blur, spread as wide as the outline; one set off from it would fill the gap, so stays an outline.
     const ring = parseFloat(cs.outlineWidth);
