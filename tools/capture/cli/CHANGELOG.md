@@ -2,6 +2,11 @@
 What changed in each version of the `lofting` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Fixed
+- Form fields whose border is drawn as an inset ring keep it (Element Plus).
+- Inline code that wraps onto a second line is one box per line, no longer drawn over the text before it.
+- Table cells are as wide as their column, where a page sets a smaller maximum the browser ignores.
+- A highlighted word in centred text keeps the spaces round it.
 
 ## 0.1.8 - 2026-12-28
 ### Fixed
