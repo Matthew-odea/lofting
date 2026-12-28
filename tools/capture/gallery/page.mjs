@@ -4,7 +4,8 @@
 // Reads gallery/sites.json (the file's pages, Community link and licence) and gallery/pages/<slug>.json, what to say
 // (gallery/pages/tabler.json is one): name, what (the title's "four Tabler dashboard pages"), host, owner (whose pages
 // they are), intro, date, figures [{page, y (where the cut starts), name (its pictures' name, if not the page's), alt, figmaAlt}], faults (one paragraph each),
-// licence, and optionally title, description and h1 (to keep a page's own), how (after the method), faq [[question, answer]], components (that question's answer, when
+// licence, and optionally title, description and h1 (to keep a page's own), how (after the method), photos (the one
+// sentence saying which photos are grey boxes, when sites.json's "photos" or the stock services' pictures were swapped), faq [[question, answer]], components (that question's answer, when
 // Lofting named the layers after components) and related (other gallery slugs). And out/gallery/<slug>-<page>.figma.png
 // for each frame's height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -86,7 +87,7 @@ ${figures}
   <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on ${notes.date}, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed.${notes.how ? ` ${notes.how}` : ''}</p>
+  <p>We copied each page on ${notes.date}, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed.${notes.how ? ` ${notes.how}` : ''}${notes.photos ? ` ${notes.photos}` : ''}</p>
 
   <h2>What came out differently</h2>
 ${notes.faults.map((f) => `  <p>${f}</p>`).join('\n')}

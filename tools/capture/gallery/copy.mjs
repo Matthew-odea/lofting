@@ -16,16 +16,40 @@ const pressure = () => +execFileSync('sysctl', ['-n', 'kern.memorystatus_vm_pres
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // A screenshot in a window as tall as the page (to 16,000px), as the copy lays the page out at its full height.
-// Before the page's own scripts: what signing in leaves in localStorage ("storage"), and a style hiding the boxes that
-// aren't the site's own design ("hide", CSS selectors: daisyUI's ads, which show other companies' products).
-const prepare = ({ storage = {}, hide = [] }) => {
+// Before the page's own scripts: what signing in leaves in localStorage ("storage"), a style hiding the boxes that aren't
+// the site's own design ("hide", CSS selectors: daisyUI's ads, which show other companies' products), and grey boxes
+// for the photos that aren't the project's to give away, as the Community file goes out under an open licence: stock
+// and avatar services' pictures, and the site's own "photos" (CSS selectors: people, brands' products). The screenshot
+// and the copy are both of the page so changed, so the gallery's pictures show the file as published.
+const prepare = ({ storage = {}, hide = [], photos = [] }) => {
   for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
   if (hide.length) addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: `${hide.join(',')}{display:none!important}` })));
+  const STOCK = /unsplash\.com|picsum\.photos|pexels\.com|pravatar\.cc|randomuser\.me|gravatar\.com|avatars\.githubusercontent\.com|github\.com\/[^/]+\.png/i;
+  const chosen = photos.join(',');
+  const GREY = 'rgb(217, 217, 217)';
+  const grey = (w, h) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${GREY}"/></svg>`)}`;
+  const swap = () => {
+    for (const img of document.images) {
+      if (img.src.startsWith('data:image/svg+xml') || !(STOCK.test(img.currentSrc || img.src) || (chosen && img.matches(chosen)))) continue;
+      if (!img.complete || !img.naturalWidth) { img.addEventListener('load', swap, { once: true }); continue; }
+      for (const s of img.closest('picture')?.querySelectorAll('source') ?? []) s.remove();
+      [img.srcset, img.src] = ['', grey(img.naturalWidth, img.naturalHeight)]; // the same size, so the layout stays
+    }
+    for (const el of document.querySelectorAll(chosen ? `[style*="url("], ${chosen}` : '[style*="url("]')) {
+      if (el instanceof HTMLImageElement) continue;
+      const bg = getComputedStyle(el).backgroundImage;
+      if (bg !== 'none' && (STOCK.test(bg) || (chosen && el.matches(chosen)))) for (const [k, v] of [['background-image', 'none'], ['background-color', GREY]]) el.style.setProperty(k, v, 'important');
+    }
+  };
+  addEventListener('DOMContentLoaded', () => {
+    swap();
+    new MutationObserver(swap).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset', 'style'] });
+  });
 };
-const own = (site) => (site.storage || site.hide || site.answers404 ? { storage: site.storage, hide: site.hide, answers404: site.answers404 } : null);
+const own = (site) => ({ storage: site.storage, hide: site.hide, photos: site.photos, answers404: site.answers404 });
 async function shot(browser, url, file, extra) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  if (extra) await page.addInitScript(prepare, extra);
+  await page.addInitScript(prepare, extra);
   try {
     await page.goto(url, { waitUntil: 'load', timeout: 60000 });
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
@@ -71,7 +95,7 @@ async function copyWith(extra, url, file) {
     });
     const got = await capturePage(context, url);
     // Sometimes the demo still sends the page to its sign-in (Arco's, two pages in five): an error, so it's tried again.
-    if (new URL(got.url).pathname !== new URL(url).pathname) throw new Error(`${url} went to ${got.url}`);
+    if (extra.storage && new URL(got.url).pathname !== new URL(url).pathname) throw new Error(`${url} went to ${got.url}`);
     writeFileSync(file, got.html);
   } finally {
     await browser.close();
@@ -87,9 +111,8 @@ try {
       while (pressure() >= 4) await wait(20000);
       const base = `${out}/${slug}-${p.slug}`;
       await shot(browser, p.url, `${base}.png`, own(site));
-      // A demo behind its own sign-in (Arco Design Pro's, with the details filled in) or with boxes to hide: prepared
-      // before the page loads (see prepare), in the command line's own capture.
-      const copy = own(site) ? () => copyWith(own(site), p.url, `${base}.html`) : () => execFileSync('node', [`${here}cli/dist/lofting.mjs`, p.url, '--out', `${base}.html`], { env: { ...process.env, LOFTING_NO_COUNT: '1' }, stdio: ['ignore', 'ignore', 'inherit'], timeout: 180000 });
+      // Prepared before the page loads (see prepare), in the command line's own capture.
+      const copy = () => copyWith(own(site), p.url, `${base}.html`);
       try {
         await copy();
       } catch {

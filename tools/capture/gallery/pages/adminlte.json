@@ -4,7 +4,7 @@
  "host": "adminlte.io",
  "owner": "Colorlib",
  "intro": "This Figma file has five pages of the AdminLTE 4 demo, copied from adminlte.io with Lofting. AdminLTE is a Bootstrap admin template, so buttons, cards, badges and inputs are layers named after their Bootstrap components.",
- "date": "26 December 2026",
+ "date": "28 December 2026",
  "how": "The first copy, on 19 December 2026, needed a fix by hand: the sidebar on Dashboard v2 stopped at the window's height, and we lengthened it. That copy also lost most of the icons in the sidebar, the coloured boxes and the profile's About card. Lofting has improved since, and this copy has every icon and a full-length sidebar.",
  "figures": [
   {
@@ -35,5 +35,6 @@
  ],
  "title": "AdminLTE Figma file: five AdminLTE 4 pages, free",
  "description": "A free Figma file of five AdminLTE 4 demo pages (two dashboards, profile, pricing, login), copied from adminlte.io as editable layers.",
- "h1": "AdminLTE Figma file, free"
+ "h1": "AdminLTE Figma file, free",
+ "photos": "The demo's photos of people, in the chat, the members list and the user menu, are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
 }

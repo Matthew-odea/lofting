@@ -32,6 +32,9 @@
     "name": "Login",
     "url": "https://adminlte.io/themes/v4/examples/login.html"
    }
+  ],
+  "photos": [
+   "img[src*=\"assets/img/user\"]"
   ]
  },
  {
@@ -1751,7 +1754,7 @@
     "url": "https://hugo-coder.netlify.app/posts/"
    }
   ],
-  "owner": "Luiz de Prá",
+  "owner": "Luiz de Pr\u00e1",
   "repo": "https://github.com/luizdepra/hugo-coder",
   "batch": 4
  },
@@ -1788,7 +1791,7 @@
     "url": "https://mcshelby.github.io/hugo-theme-relearn/shortcodes/index.html"
    }
   ],
-  "owner": "Sören Weber",
+  "owner": "S\u00f6ren Weber",
   "repo": "https://github.com/McShelby/hugo-theme-relearn",
   "batch": 4
  },
