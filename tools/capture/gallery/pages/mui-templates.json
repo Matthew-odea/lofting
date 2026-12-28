@@ -21,9 +21,10 @@
   }
  ],
  "faults": [
-  "Six of the seven frames differ from the live pages by 1% or less, and the CRUD dashboard is the closest, at 0.2%. The Blog template is at 4%, because it shows random photos on each visit, so the copy has different photos from our screenshot.",
+  "All seven frames differ from the live pages by 1% or less. The CRUD dashboard is the closest, at 0.2%, and the Blog differs most, at 1%.",
   "The small charts in the dashboard's figure cards are lines with light shading under them on the site. In Figma they're solid shapes.",
-  "On the marketing page, the menu bar's links and buttons come out paler than on the site."
+  "On the marketing page, the menu bar's links and buttons come out paler than on the site.",
+  "On the Blog, the site cuts each post's summary off after two lines with \"…\". In Figma the summary stops at the same place, without the \"…\"."
  ],
  "licence": "Material UI is MIT licensed (<a href=\"https://github.com/mui/material-ui/blob/master/LICENSE\">licence</a>). The templates are in the same repository.",
  "faq": [],
