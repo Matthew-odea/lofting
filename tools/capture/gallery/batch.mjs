@@ -37,7 +37,7 @@ for (const slug of slugs) {
     console.log(py('gallery/figma.py', 'paste', `out/gallery/${slug}-all.paste.html`).trim().split('\n').at(-1));
     // Fonts Figma lacks, swapped for ones it has (their text can't be detached otherwise): "fonts" in sites.json.
     // System fonts Figma on the web lacks: the Mac's, Windows' monospace ones and the Mac's Chinese one (TDesign's).
-    const fonts = { 'SFMono-Regular': 'Roboto Mono', Menlo: 'Roboto Mono', Consolas: 'Roboto Mono', 'Lucida Console': 'Roboto Mono', 'Helvetica Neue': 'Inter', 'PingFang SC': 'Noto Sans SC', 'Liberation Sans': 'Arimo', 'Liberation Mono': 'Cousine', 'Liberation Serif': 'Tinos', ...site.fonts };
+    const fonts = { 'SFMono-Regular': 'Roboto Mono', Menlo: 'Roboto Mono', Consolas: 'Roboto Mono', Monaco: 'Roboto Mono', 'Lucida Console': 'Roboto Mono', 'Helvetica Neue': 'Inter', 'PingFang SC': 'Noto Sans SC', 'Liberation Sans': 'Arimo', 'Liberation Mono': 'Cousine', 'Liberation Serif': 'Tinos', ...site.fonts };
     console.log(py('gallery/figma.py', 'font', ...Object.entries(fonts).map(([a, b]) => `${a}=${b}`)).trim());
     console.log(py('gallery/figma.py', 'detach').trim());
     py('gallery/figma.py', 'export', slug);

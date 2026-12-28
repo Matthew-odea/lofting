@@ -24,9 +24,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // and the copy are both of the page so changed, so the gallery's pictures show the file as published.
 const prepare = ({ storage = {}, hide = [], photos = [] }) => {
   for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
-  // And on every site, the ad networks docs sites carry (Carbon's on Docsify, EthicalAds on Read the Docs, Google's on Tailblocks), which show
+  // And on every site, the ad networks docs sites carry (Carbon's on Docsify, EthicalAds on Read the Docs, Google's on Tailblocks, and
+  // Google's consent dialog, which dimmed Minimal Mistakes' whole page), which show
   // other companies' products, and Read the Docs' version menu, which floats over the page.
-  hide = [...hide, '#carbonads', '[id^="carbonads"]', '.VPCarbonAds', '[data-ea-publisher]', '[data-ea-type]', '#ethical-ad-placement', '.ethical-fixedfooter', '.ethical-sidebar', 'readthedocs-flyout', 'ins.adsbygoogle', 'iframe[id^="google_ads"]', 'iframe[src*="googlesyndication"]'];
+  hide = [...hide, '#carbonads', '[id^="carbonads"]', '.VPCarbonAds', '[data-ea-publisher]', '[data-ea-type]', '#ethical-ad-placement', '.ethical-fixedfooter', '.ethical-sidebar', 'readthedocs-flyout', 'ins.adsbygoogle', '.fc-consent-root', 'iframe[id^="google_ads"]', 'iframe[src*="googlesyndication"]'];
   if (hide.length) addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: `${hide.join(',')}{display:none!important}` })));
   const STOCK = /unsplash\.com|picsum\.photos|pexels\.com|pravatar\.cc|randomuser\.me|gravatar\.com|avatars\.githubusercontent\.com|github\.com\/[^/]+\.png/i;
   // Pictures a demo names as people's (avatars, users, team): photos as a rule. Drawings come as SVG, and stay.

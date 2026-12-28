@@ -1767,29 +1767,6 @@
   "file": "BzqkSIw0Os6ZqNNiGtCmWg"
  },
  {
-  "slug": "minimal-mistakes",
-  "title": "Minimal Mistakes",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://mmistakes.github.io/minimal-mistakes/"
-   },
-   {
-    "slug": "docs",
-    "name": "Docs",
-    "url": "https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/"
-   }
-  ],
-  "owner": "Michael Rose",
-  "repo": "https://github.com/mmistakes/minimal-mistakes",
-  "batch": 4,
-  "kind": "sites",
-  "file": "EMqlGnFrM8fXCm12g1WbJY"
- },
- {
   "slug": "docusaurus",
   "title": "Docusaurus site",
   "owner": "Meta Open Source",
