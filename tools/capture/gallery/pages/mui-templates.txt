@@ -1,0 +1,7 @@
+MUI's seven free templates (Dashboard, CRUD dashboard, Sign in, Sign up, Checkout, Marketing page and Blog), copied from mui.com into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and buttons, inputs and cards are named after their Material UI components, such as "Button / contained". Use it as a starting point for a Material UI design, or to see what Lofting makes of a real page.
+
+Material UI is MIT licensed (https://github.com/mui/material-ui). This file isn't affiliated with MUI.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/mui-templates/

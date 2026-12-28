@@ -1,6 +1,6 @@
 {
- "name": "MUI templates in Figma: all seven, free",
- "what": "",
+ "name": "Material UI",
+ "what": "all seven free templates",
  "host": "mui.com",
  "owner": "MUI",
  "intro": "This Figma file has all seven of Material UI's free templates, copied from mui.com with Lofting. Each template is a frame you can edit, and layers are named after their Material UI components, such as \"Button / contained / sizeMedium\". You can find every button by searching the layers panel.",
