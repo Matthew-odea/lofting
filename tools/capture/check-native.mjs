@@ -206,6 +206,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
   <svg style="display:none"><svg id="symsvg" viewBox="0 0 100 100"><rect width="100" height="100"/></svg></svg><svg id="usesvg" width="20" height="20"><use href="#symsvg"/></svg>
+  <pre style="line-height:30px;margin:0"><code id="strut" style="font-size:12px;line-height:1.4">first line
+second line</code></pre>
   <h2 id="prenl" style="display:inline-flex;flex-direction:column;white-space:pre;margin:0">Two lines
 <br>of heading</h2>
   <section style="display:table;width:100px;padding-top:10px"><div id="mcol"><div id="mchild" style="margin-top:20px;height:10px">Margin</div></div></section>
@@ -666,6 +668,7 @@ function checkSnapshot(html) {
   const symSvg = all.find(([n]) => n.content?.includes('id="usesvg"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(symSvg) || /<svg[^>]*viewBox="0 0 100 100"/.test(symSvg)) fail(`a <use> of a 100-unit <svg> in a sprite sheet isn't scaled to fit, and Figma, which ignores a nested <svg>'s viewBox, draws it five times too big (Geekdoc's icons): ${symSvg}`);
   if (!/linear-gradient\(rgba\(0, 0, 0, 0\.05\)/.test(byId('stripe')?.styles.backgroundImage ?? '') || (byId('stripe')?.styles.boxShadow ?? 'none') !== 'none') fail(`an inset shadow spread over the whole box, which Figma draws as nothing, isn't a background colour over the box's own (Bootstrap's table stripes): ${byId('stripe')?.styles.backgroundImage} ${byId('stripe')?.styles.boxShadow}`);
+  if (byId('strut')?.styles.lineHeight !== '30px') fail(`code in a <pre> with a taller line height kept its own, so Figma packed its lines tight (Just the Docs' code blocks): ${byId('strut')?.styles.lineHeight}`);
   const prenl = byId('prenl')?.childNodes.find((c) => c.nodeType === 3)?.text;
   if (prenl !== 'Two lines') fail(`preserved white space ending in a newline keeps it, and Figma gives it an empty line of its own (Nextra's headline, its second line over the text below): ${JSON.stringify(prenl)}`);
   if (byId('mcol')?.styles.marginTop !== '20px' || parseFloat(byId('mchild')?.styles.marginTop)) fail(`a first child's top margin that collapses through its box stays on the child, so Figma loses it (Lotus Docs' hero, 48px high): ${byId('mcol')?.styles.marginTop} ${byId('mchild')?.styles.marginTop}`);

@@ -527,6 +527,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
       // A size is the box's own, never the plain <div>'s; an inline box has none (Figma's never gives one).
       if (p === 'width' || p === 'height' ? v !== 'auto' : v !== def[p]) styles[camel(p)] = v;
     }
+    // Each line starts with its block's line height (CSS's strut), so text that is all in an inline box with a smaller
+    // one is still spaced at the block's: Just the Docs' code (16.8px, in a <pre> of 25.6px) came out packed tight in
+    // Figma. Not a box that draws (an inline code chip), whose background would grow with it.
+    if (cs.display === 'inline' && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none' && !parseFloat(cs.paddingTop) && !parseFloat(cs.borderTopWidth)) {
+      let block = el.parentElement;
+      while (block && /^(inline|contents)$/.test(getComputedStyle(block).display)) block = block.parentElement;
+      const strut = block ? parseFloat(getComputedStyle(block).lineHeight) : NaN; // shortcut: a block of line-height: normal is left as it is
+      if (strut > (cs.lineHeight === 'normal' ? parseFloat(cs.fontSize) * 1.2 : parseFloat(cs.lineHeight))) styles.lineHeight = `${strut}px`;
+    }
     // Figma's import reads no -webkit- gradient (VitePress's gradient "VitePress" heading was missing), so the standard
     // one: the old syntax's angle runs anticlockwise from the right, and a side is where it starts, not where it goes.
     if (styles.backgroundImage?.includes('-webkit-')) styles.backgroundImage = unprefix(styles.backgroundImage);
