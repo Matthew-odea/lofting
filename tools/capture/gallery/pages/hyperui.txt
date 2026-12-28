@@ -1,0 +1,7 @@
+HyperUI, Mark Mead's free collection of Tailwind CSS components, copied from hyperui.dev into Figma with Lofting, a free browser extension. There are three pages. The home page opens with the pitch, a prompt to give an AI agent, three switches for dark mode, right-to-left and focus order, and a live preview of the SaaS landing page template. Under that are the five templates and a selection of components. The Marketing page lists 21 component sets, from Announcements to Testimonials, and the Application page 36, from Accordions to the Vertical Menu. Each set is a card with a small line drawing of its components in greys, a count and, on some, an Updated or New badge. Two template thumbnails, the Storefront and the SaaS landing page, show stock photos and are grey boxes in the file.
+
+HyperUI is MIT licensed (https://github.com/markmead/hyperui). This file isn't affiliated with HyperUI.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
