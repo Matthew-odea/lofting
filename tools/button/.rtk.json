@@ -4,7 +4,14 @@
     {
       "path": "tools/button/package.json",
       "type": "json",
-      "params": { "property": "version", "post_release_value": "0.1.3" }
+      "params": {
+        "property": "version",
+        "post_release_value": "0.1.3"
+      }
+    },
+    {
+      "path": "tools/button/CHANGELOG.md",
+      "type": "keep-a-changelog"
     }
   ]
 }

@@ -19,6 +19,8 @@
   // Cloudflare delivers for free to an address verified under Email Routing.
   "triggers": { "crons": ["0 6 * * *", "10 6 * * *"] },
   "send_email": [{ "name": "EMAIL" }],
+  // wrangler dev serves over http; this has the Worker see https, as visitors use, so it doesn't redirect every page.
+  "dev": { "upstream_protocol": "https" },
   "routes": [
     { "pattern": "lofting.dev", "custom_domain": true },
     { "pattern": "www.lofting.dev", "custom_domain": true }

@@ -1,0 +1,65 @@
+# Runs the self-checks (tools/check.mjs) on every push and pull request: the quick ones together, and each slow one, which
+# drives a browser, as its own job. A newer push to the same branch stops the older run. vscode's check of VS Code's own
+# binary needs a Mac with VS Code, so it is skipped here; the rest of that check runs.
+name: Check
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/capture/package-lock.json
+      - run: npm ci --prefix tools/capture
+      - run: node tools/check.mjs
+
+  browser:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [native, states, firefox, anonymise, dashes, cli, vscode]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            tools/capture/package-lock.json
+            tools/capture/cli/package-lock.json
+            tools/vscode/package-lock.json
+      - run: npm ci --prefix tools/capture
+      - if: matrix.check == 'cli'
+        run: npm ci --prefix tools/capture/cli
+      - if: matrix.check == 'vscode'
+        run: npm ci --prefix tools/vscode
+      # native, states, anonymise and dashes use Playwright's Chromium; cli and vscode the runner's Chrome; firefox its Firefox.
+      - if: contains(fromJSON('["native", "states", "anonymise", "dashes"]'), matrix.check)
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tools/capture/package-lock.json') }}
+      - if: contains(fromJSON('["native", "states", "anonymise", "dashes"]'), matrix.check)
+        run: npx playwright install chromium
+        working-directory: tools/capture
+      - if: matrix.check == 'firefox'
+        run: echo "FIREFOX=$(which firefox)" >> "$GITHUB_ENV"
+      - run: node tools/check.mjs ${{ matrix.check }}

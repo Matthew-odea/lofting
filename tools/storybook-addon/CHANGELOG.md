@@ -1,0 +1,12 @@
+# Changelog
+What changed in each version of the `lofting-storybook` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+## 0.1.1 - 2026-12-28
+### Fixed
+- Text, fonts, form controls, icons, pictures and overlapping boxes: the converter fixes in the `lofting` package's 0.1.7 and 0.1.8.
+
+## 0.1.0 - 2026-12-19
+### Added
+- Toolbar buttons that copy the story on screen, or every story of a component as one paste, into Figma as editable layers.

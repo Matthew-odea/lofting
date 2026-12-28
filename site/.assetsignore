@@ -23,3 +23,4 @@ stats.test.mjs
 mail.mjs
 mail.test.mjs
 test-db.mjs
+worker.test.mjs

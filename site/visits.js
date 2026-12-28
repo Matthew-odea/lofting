@@ -26,6 +26,7 @@
   document.addEventListener('click', click, true);
   document.addEventListener('auxclick', click, true);
   document.addEventListener('copy', () => {
-    if (getSelection()?.anchorNode?.parentElement?.closest('pre, code')) send('click', 'command');
+    const at = getSelection()?.anchorNode; // a piece of text, or the element when all of it is selected
+    if ((at?.closest ? at : at?.parentElement)?.closest('pre, code')) send('click', 'command');
   });
 })();

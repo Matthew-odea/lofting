@@ -1,0 +1,83 @@
+# Changelog
+What changed in each version of the Lofting browser extension. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+## 0.3.7 - 2026-12-28
+### Changed
+- New store name, screenshots and listing text: "Lofting for Figma: copy any website or HTML page".
+
+### Fixed
+- Text: cut-off text keeps its "…", monospace text keeps its size, in-between font weights are kept, and a variable font is named after its family.
+- Fonts Figma doesn't have, and fonts drawn with a stand-in, no longer wrap differently.
+- Pictures: SVG pictures, masked logos and icons, and zoomed parallax photos come out as drawn.
+- Range sliders, icons under fields, shrunk table cells, outlines and half-finished animations come out as the page shows them.
+- Boxes that overlap keep the page's order, including labels under decorations and backgrounds behind positioned boxes.
+
+## 0.3.6 - 2026-12-25
+### Added
+- A package for Opera.
+- The optional Mac helper works with Arc, Edge, Brave and Vivaldi too.
+
+### Changed
+- figma.com is asked for a matching library only when the page uses UI-library components.
+- The options and the privacy policy list exactly what each anonymous count sends.
+
+### Fixed
+- A picture read back in pieces could make Figma drop the whole paste.
+- Icons drawn by any icon font (Bootstrap Icons), sprite icons (CoreUI) and icons inside web components.
+- Ticks and knobs on checkboxes and toggles, typed text in inputs, and rotated boxes.
+- Words joined together where a line wrapped.
+- Charts whose lines came out black or missing (ApexCharts).
+- Pinned sidebars and window-high pages stretch to the foot of the page.
+- Copying a whole site: a bad address in a sitemap is skipped, a slow file is given up on after 15 seconds, and a sitemap with one address falls back to the site's links.
+
+## 0.3.5 - 2026-12-19
+### Added
+- The extension's name and description in Korean, Japanese, Brazilian Portuguese and Spanish.
+
+### Fixed
+- Google Fonts with an optical size in their name (DM Sans 9pt) paste as the family Figma knows.
+- Centred boxes, raised bars, chart label fonts and pinned background photos stay in place.
+
+## 0.3.4 - 2026-12-14
+### Added
+- Copy a page at phone, tablet and desktop widths side by side, in one paste.
+
+### Fixed
+- Line breaks the page already had were doubled.
+- Pages Firefox doesn't let extensions read are named in the message.
+
+## 0.3.3 - 2026-12-10
+### Added
+- Copy part of the page: pick an element and copy only it.
+- Copy at a phone, tablet or desktop width, or in light or dark mode, from the button's menu.
+- A keyboard shortcut, Alt+Shift+L.
+- Clicking the button again on a copied tab reloads it and copies it afresh.
+- After the third copy, asks once for a store rating.
+
+### Fixed
+- Canvases, videos and embedded frames Figma can't draw come out as pictures.
+- Pages built with web components, SVG gradients, and masked icons.
+- Paragraphs beside a floated picture (Wikipedia), and balanced headings, keep their line breaks.
+
+## 0.3.2 - 2026-12-09
+### Changed
+- The extension is called "Lofting for Figma: copy any website" in the stores.
+
+## 0.3.1 - 2026-12-06
+### Changed
+- The privacy policy names every outside address the extension can reach.
+
+### Fixed
+- Chart labels keep their font instead of turning serif in Figma.
+- Copying a whole site copies a page once when two addresses lead to it.
+
+## 0.3.0 - 2026-11-20
+### Added
+- Copy the whole site: choose from previews of its pages, one of each kind, and paste them side by side, a frame per page.
+- After a second page from one site, offers to copy the whole site.
+
+## 0.2.0 - 2026-11-16
+### Added
+- One anonymous count per copy, with nothing from the page, and an option to turn it off.
