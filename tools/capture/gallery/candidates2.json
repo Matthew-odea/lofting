@@ -1,0 +1,2614 @@
+[
+ {
+  "slug": "bootswatch",
+  "title": "Bootswatch themes",
+  "owner": "Bootswatch",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/thomaspark/bootswatch/blob/v5/LICENSE",
+  "repo": "https://github.com/thomaspark/bootswatch",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://bootswatch.com/"
+   },
+   {
+    "slug": "flatly",
+    "name": "Flatly",
+    "url": "https://bootswatch.com/flatly/"
+   },
+   {
+    "slug": "darkly",
+    "name": "Darkly",
+    "url": "https://bootswatch.com/darkly/"
+   },
+   {
+    "slug": "minty",
+    "name": "Minty",
+    "url": "https://bootswatch.com/minty/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar, sponsor, carbonads. 'avatar' is the initials-only Avatar component; 'sponsor' is the ad slot.",
+  "doubt": "Each page loads a Carbon ad (a third-party ad that can show another company's logo); hide or crop it."
+ },
+ {
+  "slug": "purecss",
+  "title": "Pure.css docs",
+  "owner": "Pure",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/pure-css/pure/blob/main/LICENSE",
+  "repo": "https://github.com/pure-css/pure",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pure-css.github.io/"
+   },
+   {
+    "slug": "forms",
+    "name": "Forms",
+    "url": "https://pure-css.github.io/forms/"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://pure-css.github.io/tables/"
+   },
+   {
+    "slug": "layouts",
+    "name": "Layouts",
+    "url": "https://pure-css.github.io/layouts/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "skeleton-css",
+  "title": "Skeleton CSS",
+  "owner": "Dave Gamache",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/dhg/Skeleton/blob/master/LICENSE.md",
+  "repo": "https://github.com/dhg/Skeleton",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "http://getskeleton.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "picnic",
+  "title": "Picnic CSS",
+  "owner": "Picnic",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/franciscop/picnic/blob/master/LICENSE",
+  "repo": "https://github.com/franciscop/picnic",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://picnicss.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://picnicss.com/documentation"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "chota",
+  "title": "Chota docs",
+  "owner": "Chota",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jenil/chota/blob/main/LICENSE",
+  "repo": "https://github.com/jenil/chota",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://jenil.github.io/chota/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "simple-css",
+  "title": "Simple.css",
+  "owner": "Simple.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/kevquirk/simple.css/blob/main/LICENSE",
+  "repo": "https://github.com/kevquirk/simple.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://simplecss.org/"
+   },
+   {
+    "slug": "demo",
+    "name": "Demo",
+    "url": "https://simplecss.org/demo"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a text link to GitHub Sponsors.",
+  "doubt": ""
+ },
+ {
+  "slug": "new-css",
+  "title": "new.css",
+  "owner": "new.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/xz/new.css/blob/main/LICENSE",
+  "repo": "https://github.com/xz/new.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://newcss.net/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a heading that says there are none.",
+  "doubt": ""
+ },
+ {
+  "slug": "sakura",
+  "title": "sakura.css demo",
+  "owner": "sakura",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/oxalorg/sakura/blob/master/LICENSE.txt",
+  "repo": "https://github.com/oxalorg/sakura",
+  "pages": [
+   {
+    "slug": "demo",
+    "name": "Demo",
+    "url": "https://oxal.org/projects/sakura/demo/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "concrete-css",
+  "title": "Concrete.css",
+  "owner": "Concrete.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/louismerlin/concrete.css/blob/main/LICENSE",
+  "repo": "https://github.com/louismerlin/concrete.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://concrete.style/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "terminal-css",
+  "title": "Terminal CSS",
+  "owner": "Terminal CSS",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Gioni06/terminal.css/blob/master/LICENSE",
+  "repo": "https://github.com/Gioni06/terminal.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://terminalcss.xyz/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a media-object demo image from picsum.photos.",
+  "doubt": "The media-object demo loads a random photo from picsum.photos, which could show a person; check that frame."
+ },
+ {
+  "slug": "98-css",
+  "title": "98.css",
+  "owner": "98.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jdan/98.css/blob/main/LICENSE",
+  "repo": "https://github.com/jdan/98.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://jdan.github.io/98.css/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. 'used by' is prose in the docs.",
+  "doubt": ""
+ },
+ {
+  "slug": "xp-css",
+  "title": "XP.css",
+  "owner": "XP.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/botoxparty/XP.css/blob/main/LICENSE",
+  "repo": "https://github.com/botoxparty/XP.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://botoxparty.github.io/XP.css/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. 'used by' is prose in the docs.",
+  "doubt": ""
+ },
+ {
+  "slug": "7-css",
+  "title": "7.css",
+  "owner": "7.css",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/khang-nd/7.css/blob/main/LICENSE",
+  "repo": "https://github.com/khang-nd/7.css",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://khang-nd.github.io/7.css/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. 'used by' is prose in the docs.",
+  "doubt": ""
+ },
+ {
+  "slug": "papercss",
+  "title": "PaperCSS",
+  "owner": "PaperCSS",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/papercss/papercss/blob/master/LICENSE.md",
+  "repo": "https://github.com/papercss/papercss",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.getpapercss.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://www.getpapercss.com/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "lucide",
+  "title": "Lucide icons",
+  "owner": "Lucide",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "repo": "https://github.com/lucide-icons/lucide",
+  "pages": [
+   {
+    "slug": "icons",
+    "name": "Icons",
+    "url": "https://lucide.dev/icons/"
+   },
+   {
+    "slug": "guide",
+    "name": "Guide",
+    "url": "https://lucide.dev/guide/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor, carbonads. 'sponsor' is a nav button; a 'Powered by Vercel' logo sits in the footer.",
+  "doubt": "VitePress aside loads a Carbon ad (a third-party ad that can show another company's logo); hide or crop it. The footer has a 'Powered by Vercel' logo."
+ },
+ {
+  "slug": "hugo-coder",
+  "title": "Hugo Coder theme",
+  "owner": "Luiz de Prá",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/luizdepra/hugo-coder/blob/main/LICENSE.md",
+  "repo": "https://github.com/luizdepra/hugo-coder",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hugo-coder.netlify.app/"
+   },
+   {
+    "slug": "posts",
+    "name": "Posts",
+    "url": "https://hugo-coder.netlify.app/posts/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a generic silhouette (viewed).",
+  "doubt": ""
+ },
+ {
+  "slug": "hugo-terminal",
+  "title": "Hugo Terminal theme",
+  "owner": "panr",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/panr/hugo-theme-terminal/blob/master/LICENSE.md",
+  "repo": "https://github.com/panr/hugo-theme-terminal",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://panr.github.io/hugo-theme-terminal-demo/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "hugo-relearn",
+  "title": "Hugo Relearn theme",
+  "owner": "Sören Weber",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/McShelby/hugo-theme-relearn/blob/main/LICENSE",
+  "repo": "https://github.com/McShelby/hugo-theme-relearn",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://mcshelby.github.io/hugo-theme-relearn/"
+   },
+   {
+    "slug": "shortcodes",
+    "name": "Shortcodes",
+    "url": "https://mcshelby.github.io/hugo-theme-relearn/shortcodes/index.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "loveit",
+  "title": "LoveIt Hugo theme",
+  "owner": "Dillon",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/dillonzq/LoveIt/blob/master/LICENSE",
+  "repo": "https://github.com/dillonzq/LoveIt",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hugoloveit.com/"
+   },
+   {
+    "slug": "posts",
+    "name": "Posts",
+    "url": "https://hugoloveit.com/posts/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a cartoon illustration (viewed).",
+  "doubt": ""
+ },
+ {
+  "slug": "doit",
+  "title": "DoIt Hugo theme",
+  "owner": "HEIGE-PCloud",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/HEIGE-PCloud/DoIt/blob/main/LICENSE",
+  "repo": "https://github.com/HEIGE-PCloud/DoIt",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hugodoit.pages.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a cartoon illustration (viewed).",
+  "doubt": ""
+ },
+ {
+  "slug": "fixit",
+  "title": "FixIt Hugo theme",
+  "owner": "Lruihao",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/hugo-fixit/FixIt/blob/main/LICENSE",
+  "repo": "https://github.com/hugo-fixit/FixIt",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://fixit.lruihao.cn/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is the FixIt logo.",
+  "doubt": ""
+ },
+ {
+  "slug": "hugo-bearblog",
+  "title": "Hugo Bear Blog",
+  "owner": "Jan Raasch",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/janraasch/hugo-bearblog/blob/master/LICENSE",
+  "repo": "https://github.com/janraasch/hugo-bearblog",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://janraasch.github.io/hugo-bearblog/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://janraasch.github.io/hugo-bearblog/blog/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "lotus-docs",
+  "title": "Lotus Docs",
+  "owner": "Colin Wilson",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/colinwilson/lotusdocs/blob/release/LICENSE",
+  "repo": "https://github.com/colinwilson/lotusdocs",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://lotusdocs.dev/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://lotusdocs.dev/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "geekdoc",
+  "title": "Hugo Geekdoc",
+  "owner": "thegeeklab",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/thegeeklab/hugo-geekdoc/blob/main/LICENSE",
+  "repo": "https://github.com/thegeeklab/hugo-geekdoc",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://geekdocs.de/"
+   },
+   {
+    "slug": "shortcodes",
+    "name": "Shortcodes",
+    "url": "https://geekdocs.de/shortcodes/buttons/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a nav link to the Avatar shortcode page.",
+  "doubt": ""
+ },
+ {
+  "slug": "hugoplate",
+  "title": "Hugoplate",
+  "owner": "Zeon Studio",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/zeon-studio/hugoplate/blob/main/LICENSE",
+  "repo": "https://github.com/zeon-studio/hugoplate",
+  "pages": [
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://hugoplate.netlify.app/blog/"
+   },
+   {
+    "slug": "contact",
+    "name": "Contact",
+    "url": "https://hugoplate.netlify.app/contact/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. Blog cards use placeholder images. The home page was left out: its testimonials have avatars.",
+  "doubt": ""
+ },
+ {
+  "slug": "minimal-mistakes",
+  "title": "Minimal Mistakes",
+  "owner": "Michael Rose",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE",
+  "repo": "https://github.com/mmistakes/minimal-mistakes",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://mmistakes.github.io/minimal-mistakes/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a text link to GitHub Sponsors. The splash page was left out (Unsplash photos).",
+  "doubt": ""
+ },
+ {
+  "slug": "so-simple",
+  "title": "So Simple theme",
+  "owner": "Michael Rose",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mmistakes/so-simple-theme/blob/master/LICENSE",
+  "repo": "https://github.com/mmistakes/so-simple-theme",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://mmistakes.github.io/so-simple-theme/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "cayman",
+  "title": "Cayman theme",
+  "owner": "GitHub Pages",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/cayman/blob/master/LICENSE",
+  "repo": "https://github.com/pages-themes/cayman",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/cayman/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "architect",
+  "title": "Architect theme",
+  "owner": "GitHub Pages",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/architect/blob/master/LICENSE",
+  "repo": "https://github.com/pages-themes/architect",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/architect/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "hacker-theme",
+  "title": "Hacker theme",
+  "owner": "GitHub Pages",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/hacker/blob/master/LICENSE",
+  "repo": "https://github.com/pages-themes/hacker",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/hacker/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "slate-theme",
+  "title": "Slate theme",
+  "owner": "GitHub Pages",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/slate/blob/master/LICENSE",
+  "repo": "https://github.com/pages-themes/slate",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/slate/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "midnight-theme",
+  "title": "Midnight theme",
+  "owner": "GitHub Pages",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/midnight/blob/master/LICENSE",
+  "repo": "https://github.com/pages-themes/midnight",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/midnight/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "merlot-theme",
+  "title": "Merlot theme",
+  "owner": "GitHub Pages",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/pages-themes/merlot/blob/master/LICENSE",
+  "repo": "https://github.com/pages-themes/merlot",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pages-themes.github.io/merlot/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "lanyon",
+  "title": "Lanyon",
+  "owner": "Poole",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/poole/lanyon/blob/master/LICENSE.md",
+  "repo": "https://github.com/poole/lanyon",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://lanyon.getpoole.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "hyde",
+  "title": "Hyde",
+  "owner": "Poole",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/poole/hyde/blob/master/LICENSE.md",
+  "repo": "https://github.com/poole/hyde",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hyde.getpoole.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "jekyll-text",
+  "title": "TeXt theme",
+  "owner": "Tian Qi",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/kitian616/jekyll-TeXt-theme/blob/master/LICENSE",
+  "repo": "https://github.com/kitian616/jekyll-TeXt-theme",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://kitian616.github.io/jekyll-TeXt-theme/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://kitian616.github.io/jekyll-TeXt-theme/docs/en/quick-start"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "no-style-please",
+  "title": "No Style Please",
+  "owner": "Riccardo Graziosi",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/riggraz/no-style-please/blob/master/LICENSE.txt",
+  "repo": "https://github.com/riggraz/no-style-please",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://riggraz.dev/no-style-please/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. 'used by' is prose.",
+  "doubt": ""
+ },
+ {
+  "slug": "astro-sphere",
+  "title": "Astro Sphere",
+  "owner": "Mark Horn",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/markhorn-dev/astro-sphere/blob/main/LICENSE",
+  "repo": "https://github.com/markhorn-dev/astro-sphere",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-sphere-demo.vercel.app/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "astro-cactus",
+  "title": "Astro Cactus",
+  "owner": "Chris Williams",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/chrismwilliams/astro-theme-cactus/blob/main/LICENSE",
+  "repo": "https://github.com/chrismwilliams/astro-theme-cactus",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-cactus.chriswilliams.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "astro-micro",
+  "title": "Astro Micro",
+  "owner": "Trevor Tyler Lee",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/trevortylerlee/astro-micro/blob/main/LICENSE",
+  "repo": "https://github.com/trevortylerlee/astro-micro",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-micro.vercel.app/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "astro-erudite",
+  "title": "astro-erudite",
+  "owner": "jktrn",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jktrn/astro-erudite/blob/main/LICENSE",
+  "repo": "https://github.com/jktrn/astro-erudite",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-erudite.vercel.app/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "fuwari",
+  "title": "Fuwari",
+  "owner": "saicaca",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/saicaca/fuwari/blob/main/LICENSE",
+  "repo": "https://github.com/saicaca/fuwari",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://fuwari.vercel.app/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. The profile picture is an anime illustration (viewed), not a photo.",
+  "doubt": "The anime profile illustration's own licence is unknown; swap it out if that matters."
+ },
+ {
+  "slug": "astro-pure",
+  "title": "Astro Theme Pure",
+  "owner": "cworld1",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/cworld1/astro-theme-pure/blob/main/LICENSE",
+  "repo": "https://github.com/cworld1/astro-theme-pure",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://astro-pure.js.org/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is the theme's logo (viewed).",
+  "doubt": ""
+ },
+ {
+  "slug": "accessible-astro",
+  "title": "Accessible Astro Starter",
+  "owner": "Incluud",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/incluud/accessible-astro-starter/blob/main/LICENSE",
+  "repo": "https://github.com/incluud/accessible-astro-starter",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://accessible-astro-starter.incluud.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: unsplash, avatar, opencollective. Unsplash credit is for an astronaut toy photo; post images are abstract (viewed). 'avatar' is the Avatar component, text initials.",
+  "doubt": "The avatar-group demo couldn't be fully checked with curl; check it shows initials, not photos."
+ },
+ {
+  "slug": "bulma",
+  "title": "Bulma docs",
+  "owner": "Bulma",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jgthms/bulma/blob/main/LICENSE",
+  "repo": "https://github.com/jgthms/bulma",
+  "pages": [
+   {
+    "slug": "card",
+    "name": "Card",
+    "url": "https://bulma.io/documentation/components/card/"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://bulma.io/documentation/form/general/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://bulma.io/documentation/elements/table/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor, carbonads. 'sponsor' is a nav link. The home page was left out: it embeds tweets with people's avatars.",
+  "doubt": "Each docs page loads a Carbon ad (a third-party ad that can show another company's logo); hide or crop it."
+ },
+ {
+  "slug": "materialize",
+  "title": "Materialize docs",
+  "owner": "Materialize",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Dogfalo/materialize/blob/v1-dev/LICENSE",
+  "repo": "https://github.com/Dogfalo/materialize",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://materializecss.com/"
+   },
+   {
+    "slug": "cards",
+    "name": "Cards",
+    "url": "https://materializecss.com/cards.html"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://materializecss.com/table.html"
+   },
+   {
+    "slug": "forms",
+    "name": "Forms",
+    "url": "https://materializecss.com/text-inputs.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor, opencollective, carbonads.",
+  "doubt": "Each page loads a Carbon ad (a third-party ad that can show another company's logo); hide or crop it."
+ },
+ {
+  "slug": "hugo-book",
+  "title": "Hugo Book theme",
+  "owner": "Alex Shpak",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/alex-shpak/hugo-book/blob/main/LICENSE",
+  "repo": "https://github.com/alex-shpak/hugo-book",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://book.alxs.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "sphinx-book-theme",
+  "title": "Sphinx Book Theme",
+  "owner": "Executable Books",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/executablebooks/sphinx-book-theme/blob/main/LICENSE",
+  "repo": "https://github.com/executablebooks/sphinx-book-theme",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://sphinx-book-theme.readthedocs.io/en/stable/"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://sphinx-book-theme.readthedocs.io/en/stable/components/index.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: ethical-ad.",
+  "doubt": "Read the Docs injects an EthicalAds slot (a third-party ad); hide or crop it."
+ },
+ {
+  "slug": "alabaster",
+  "title": "Alabaster theme",
+  "owner": "Sphinx",
+  "licence": "BSD-2-Clause",
+  "licenceUrl": "https://github.com/sphinx-doc/alabaster/blob/master/LICENSE.rst",
+  "repo": "https://github.com/sphinx-doc/alabaster",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://alabaster.readthedocs.io/en/latest/"
+   },
+   {
+    "slug": "customization",
+    "name": "Customization",
+    "url": "https://alabaster.readthedocs.io/en/latest/customization.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. 'used by' is prose.",
+  "doubt": ""
+ },
+ {
+  "slug": "sphinx",
+  "title": "Sphinx docs",
+  "owner": "Sphinx",
+  "licence": "BSD-2-Clause",
+  "licenceUrl": "https://github.com/sphinx-doc/sphinx/blob/master/LICENSE.rst",
+  "repo": "https://github.com/sphinx-doc/sphinx",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.sphinx-doc.org/en/master/"
+   },
+   {
+    "slug": "quickstart",
+    "name": "Quickstart",
+    "url": "https://www.sphinx-doc.org/en/master/usage/quickstart.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "mkdocs",
+  "title": "MkDocs docs",
+  "owner": "MkDocs",
+  "licence": "BSD-2-Clause",
+  "licenceUrl": "https://github.com/mkdocs/mkdocs/blob/master/LICENSE",
+  "repo": "https://github.com/mkdocs/mkdocs",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.mkdocs.org/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://www.mkdocs.org/getting-started/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "typedoc",
+  "title": "TypeDoc docs",
+  "owner": "TypeStrong",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/TypeStrong/typedoc/blob/master/LICENSE",
+  "repo": "https://github.com/TypeStrong/typedoc",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://typedoc.org/"
+   },
+   {
+    "slug": "api",
+    "name": "API",
+    "url": "https://typedoc.org/api/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "redoc",
+  "title": "Redoc demo",
+  "owner": "Redocly",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Redocly/redoc/blob/main/LICENSE",
+  "repo": "https://github.com/Redocly/redoc",
+  "pages": [
+   {
+    "slug": "demo",
+    "name": "Demo",
+    "url": "https://redocly.github.io/redoc/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": "Rendered by JavaScript, so curl saw little of the page: pictures and logos on it couldn't be checked."
+ },
+ {
+  "slug": "swagger-ui",
+  "title": "Swagger UI Petstore",
+  "owner": "SmartBear",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/swagger-api/swagger-ui/blob/main/LICENSE",
+  "repo": "https://github.com/swagger-api/swagger-ui",
+  "pages": [
+   {
+    "slug": "petstore",
+    "name": "Petstore",
+    "url": "https://petstore.swagger.io/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": "Rendered by JavaScript, so curl saw little of the page: pictures and logos on it couldn't be checked."
+ },
+ {
+  "slug": "jekyll-docs",
+  "title": "Jekyll docs",
+  "owner": "Jekyll",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jekyll/jekyll/blob/master/LICENSE",
+  "repo": "https://github.com/jekyll/jekyll",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://jekyllrb.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://jekyllrb.com/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a text link in the footer.",
+  "doubt": ""
+ },
+ {
+  "slug": "tabi",
+  "title": "tabi Zola theme",
+  "owner": "welpo",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/welpo/tabi/blob/main/LICENSE",
+  "repo": "https://github.com/welpo/tabi",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://welpo.github.io/tabi/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://welpo.github.io/tabi/blog/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "abridge",
+  "title": "Abridge Zola theme",
+  "owner": "Jieiku",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Jieiku/abridge/blob/master/LICENSE",
+  "repo": "https://github.com/Jieiku/abridge",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://abridge.pages.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "adidoks",
+  "title": "AdiDoks Zola theme",
+  "owner": "Aaran Xu",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/aaranxu/adidoks/blob/main/LICENSE",
+  "repo": "https://github.com/aaranxu/adidoks",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://adidoks.netlify.app/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://adidoks.netlify.app/docs/getting-started/introduction/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "zola-book",
+  "title": "Zola book theme",
+  "owner": "Zola",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/getzola/book/blob/master/LICENSE",
+  "repo": "https://github.com/getzola/book",
+  "pages": [
+   {
+    "slug": "chapter",
+    "name": "Chapter",
+    "url": "https://getzola.github.io/book/chapter1/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "eleventy-excellent",
+  "title": "Eleventy Excellent",
+  "owner": "Lene Saile",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/madrilene/eleventy-excellent/blob/main/LICENSE.MD",
+  "repo": "https://github.com/madrilene/eleventy-excellent",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://eleventy-excellent.netlify.app/"
+   },
+   {
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://eleventy-excellent.netlify.app/blog/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": "The LICENSE file also lists MIT (Cube boilerplate) and SIL OFL (bundled fonts Red Hat Display and Atkinson Hyperlegible); both allow redistribution, but it isn't a single-licence repo."
+ },
+ {
+  "slug": "eleventy-hp-blog",
+  "title": "Eleventy high performance blog",
+  "owner": "Google",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/google/eleventy-high-performance-blog/blob/main/LICENSE",
+  "repo": "https://github.com/google/eleventy-high-performance-blog",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://eleventy-high-performance-blog-sample.industrialempathy.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "eleventy-notes",
+  "title": "Eleventy Notes",
+  "owner": "Sandro Roth",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/rothsandro/eleventy-notes/blob/main/LICENSE",
+  "repo": "https://github.com/rothsandro/eleventy-notes",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://eleventy-notes.sandroroth.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "hylia",
+  "title": "Hylia",
+  "owner": "Andy Bell",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/hankchizljaw/hylia/blob/master/LICENSE.txt",
+  "repo": "https://github.com/hankchizljaw/hylia",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hylia.website/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "ant-design",
+  "title": "Ant Design docs",
+  "owner": "Ant Group",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/ant-design/ant-design/blob/master/LICENSE",
+  "repo": "https://github.com/ant-design/ant-design",
+  "pages": [
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://ant.design/components/table"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://ant.design/components/form"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar, sponsor. 'avatar' is the nav link and CSS variables.",
+  "doubt": "Every page has a 'Sponsors' link with a sponsor's logo (YouMind) in the header; hide or crop it."
+ },
+ {
+  "slug": "rsuite",
+  "title": "React Suite docs",
+  "owner": "React Suite",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/rsuite/rsuite/blob/main/LICENSE",
+  "repo": "https://github.com/rsuite/rsuite",
+  "pages": [
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://rsuitejs.com/components/table/"
+   },
+   {
+    "slug": "form",
+    "name": "Form",
+    "url": "https://rsuitejs.com/components/form/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar, opencollective. 'avatar' and 'opencollective' are links. The home page was left out: its avatar-group demo may use photos.",
+  "doubt": ""
+ },
+ {
+  "slug": "bootstrap-vue",
+  "title": "BootstrapVue docs",
+  "owner": "BootstrapVue",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/bootstrap-vue/bootstrap-vue/blob/dev/LICENSE",
+  "repo": "https://github.com/bootstrap-vue/bootstrap-vue",
+  "pages": [
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://bootstrap-vue.org/docs/components/table"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar, opencollective. 'avatar' and 'opencollective' are links. The home page was left out: it has an Open Collective backers section.",
+  "doubt": ""
+ },
+ {
+  "slug": "ngx-bootstrap",
+  "title": "ngx-bootstrap docs",
+  "owner": "Valor Software",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/valor-software/ngx-bootstrap/blob/development/LICENSE",
+  "repo": "https://github.com/valor-software/ngx-bootstrap",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://valor-software.com/ngx-bootstrap/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor, opencollective. 'sponsor' and 'opencollective' are a 'Become a sponsor' button.",
+  "doubt": ""
+ },
+ {
+  "slug": "svelte-material-ui",
+  "title": "Svelte Material UI",
+  "owner": "Hunter Perrin",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/hperrin/svelte-material-ui/blob/master/LICENSE",
+  "repo": "https://github.com/hperrin/svelte-material-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://sveltematerialui.com/"
+   },
+   {
+    "slug": "data-table",
+    "name": "Data table",
+    "url": "https://sveltematerialui.com/demo/data-table/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "melt-ui",
+  "title": "Melt UI docs",
+  "owner": "Melt UI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/melt-ui/melt-ui/blob/develop/LICENSE",
+  "repo": "https://github.com/melt-ui/melt-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://melt-ui.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. The docs intro was left out: it lists contributors' GitHub avatars.",
+  "doubt": ""
+ },
+ {
+  "slug": "theme-ui",
+  "title": "Theme UI docs",
+  "owner": "System UI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/system-ui/theme-ui/blob/develop/LICENSE.md",
+  "repo": "https://github.com/system-ui/theme-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://theme-ui.com/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://theme-ui.com/getting-started"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "base-ui",
+  "title": "Base UI docs",
+  "owner": "MUI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mui/base-ui/blob/master/LICENSE",
+  "repo": "https://github.com/mui/base-ui",
+  "pages": [
+   {
+    "slug": "quick-start",
+    "name": "Quick start",
+    "url": "https://base-ui.com/react/overview/quick-start"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a nav link. The home page was left out: it has a row of user companies' names and logos (Unsplash and others).",
+  "doubt": ""
+ },
+ {
+  "slug": "shadcn-vue",
+  "title": "shadcn-vue docs",
+  "owner": "Unovue",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/unovue/shadcn-vue/blob/dev/LICENSE",
+  "repo": "https://github.com/unovue/shadcn-vue",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.shadcn-vue.com/"
+   },
+   {
+    "slug": "blocks",
+    "name": "Blocks",
+    "url": "https://www.shadcn-vue.com/blocks"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "react-native-paper",
+  "title": "React Native Paper docs",
+  "owner": "Callstack",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/callstack/react-native-paper/blob/main/LICENSE.md",
+  "repo": "https://github.com/callstack/react-native-paper",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://oss.callstack.com/react-native-paper/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "franken-ui",
+  "title": "Franken UI",
+  "owner": "Franken UI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/franken-ui/ui/blob/master/LICENSE.md",
+  "repo": "https://github.com/franken-ui/ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://franken-ui.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "basecoat",
+  "title": "Basecoat UI",
+  "owner": "Ronan Berder",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/hunvreus/basecoat/blob/main/LICENSE.md",
+  "repo": "https://github.com/hunvreus/basecoat",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://basecoatui.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a link. The kitchen sink was left out: it has Unsplash photos and avatars.",
+  "doubt": ""
+ },
+ {
+  "slug": "rippleui",
+  "title": "Ripple UI",
+  "owner": "Ripple UI",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/Siumauricio/rippleui/blob/main/LICENSE",
+  "repo": "https://github.com/Siumauricio/rippleui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.ripple-ui.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a nav label.",
+  "doubt": ""
+ },
+ {
+  "slug": "kokonut-ui",
+  "title": "Kokonut UI",
+  "owner": "Kokonut Labs",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/kokonut-labs/kokonutui/blob/main/LICENSE",
+  "repo": "https://github.com/kokonut-labs/kokonutui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://kokonutui.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a nav link.",
+  "doubt": ""
+ },
+ {
+  "slug": "cult-ui",
+  "title": "Cult UI",
+  "owner": "Nolly Studio",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md",
+  "repo": "https://github.com/nolly-studio/cult-ui",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.cult-ui.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a link to the Collab Avatar component.",
+  "doubt": "Component preview images couldn't all be checked; look for faces in the Collab Avatar card."
+ },
+ {
+  "slug": "wired-elements",
+  "title": "Wired Elements",
+  "owner": "Rough Stuff",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/rough-stuff/wired-elements/blob/master/LICENSE",
+  "repo": "https://github.com/rough-stuff/wired-elements",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://wiredjs.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor, opencollective. 'sponsor' and 'opencollective' are a button and text links.",
+  "doubt": ""
+ },
+ {
+  "slug": "gridjs",
+  "title": "Grid.js docs",
+  "owner": "Grid.js",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/grid-js/gridjs/blob/master/LICENSE",
+  "repo": "https://github.com/grid-js/gridjs",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://gridjs.io/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a nav link.",
+  "doubt": ""
+ },
+ {
+  "slug": "mermaid",
+  "title": "Mermaid docs",
+  "owner": "Mermaid",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/mermaid-js/mermaid/blob/develop/LICENSE",
+  "repo": "https://github.com/mermaid-js/mermaid",
+  "pages": [
+   {
+    "slug": "intro",
+    "name": "Intro",
+    "url": "https://mermaid.js.org/intro/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. The home page was left out: it lists contributors' avatars.",
+  "doubt": ""
+ },
+ {
+  "slug": "uswds",
+  "title": "U.S. Web Design System",
+  "owner": "GSA",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/uswds/uswds-site/blob/main/LICENSE.md",
+  "repo": "https://github.com/uswds/uswds-site",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://designsystem.digital.gov/"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://designsystem.digital.gov/components/overview/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://designsystem.digital.gov/components/table/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "cms-design-system",
+  "title": "CMS Design System",
+  "owner": "CMS",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://github.com/CMSgov/design-system/blob/main/LICENSE.md",
+  "repo": "https://github.com/CMSgov/design-system",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://design.cms.gov/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": "LICENSE.md puts the project in the public domain (CC0) but names Open Sans (Apache-2.0) and Bitter (SIL OFL) font files as exceptions."
+ },
+ {
+  "slug": "gc-design-system",
+  "title": "GC Design System",
+  "owner": "Canadian Digital Service",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/cds-snc/gcds-docs/blob/main/LICENSE",
+  "repo": "https://github.com/cds-snc/gcds-docs",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://design-system.canada.ca/en/"
+   },
+   {
+    "slug": "components",
+    "name": "Components",
+    "url": "https://design-system.canada.ca/en/components/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "ontario-design-system",
+  "title": "Ontario Design System",
+  "owner": "Government of Ontario",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/ongov/ontario-design-system/blob/develop/LICENSE",
+  "repo": "https://github.com/ongov/ontario-design-system",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://designsystem.ontario.ca/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "bootstrap-italia",
+  "title": "Bootstrap Italia",
+  "owner": "Developers Italia",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/italia/bootstrap-italia/blob/main/LICENSE",
+  "repo": "https://github.com/italia/bootstrap-italia",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://italia.github.io/bootstrap-italia/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://italia.github.io/bootstrap-italia/docs/come-iniziare/introduzione/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a nav link.",
+  "doubt": ""
+ },
+ {
+  "slug": "patternfly",
+  "title": "PatternFly",
+  "owner": "Red Hat",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/patternfly/patternfly-org/blob/main/LICENSE",
+  "repo": "https://github.com/patternfly/patternfly-org",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.patternfly.org/"
+   },
+   {
+    "slug": "table",
+    "name": "Table",
+    "url": "https://www.patternfly.org/components/table"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar, sponsor. 'avatar' is a nav link; 'sponsor' is prose (sponsored by Red Hat).",
+  "doubt": ""
+ },
+ {
+  "slug": "red-hat-design-system",
+  "title": "Red Hat Design System",
+  "owner": "Red Hat",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/RedHat-UX/red-hat-design-system/blob/main/LICENCE.md",
+  "repo": "https://github.com/RedHat-UX/red-hat-design-system",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://ux.redhat.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a link to the Avatar element.",
+  "doubt": ""
+ },
+ {
+  "slug": "gestalt",
+  "title": "Gestalt",
+  "owner": "Pinterest",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/pinterest/gestalt/blob/master/LICENSE",
+  "repo": "https://github.com/pinterest/gestalt",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://gestalt.pinterest.systems/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is nav data.",
+  "doubt": "Partly rendered by JavaScript; Pinterest-style example images couldn't be checked."
+ },
+ {
+  "slug": "thumbprint",
+  "title": "Thumbprint",
+  "owner": "Thumbtack",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/thumbtack/thumbprint/blob/master/LICENSE",
+  "repo": "https://github.com/thumbtack/thumbprint",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://thumbprint.design/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is a nav link.",
+  "doubt": ""
+ },
+ {
+  "slug": "react-dev",
+  "title": "React docs",
+  "owner": "React",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://github.com/reactjs/react.dev/blob/main/LICENSE-DOCS.md",
+  "repo": "https://github.com/reactjs/react.dev",
+  "pages": [
+   {
+    "slug": "reference",
+    "name": "Reference",
+    "url": "https://react.dev/reference/react"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. Home and Learn were left out: they show photos of real people (conference photos, a scientist's portrait in an example).",
+  "doubt": ""
+ },
+ {
+  "slug": "preact",
+  "title": "Preact site",
+  "owner": "Preact",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/preactjs/preact-www/blob/master/LICENSE",
+  "repo": "https://github.com/preactjs/preact-www",
+  "pages": [
+   {
+    "slug": "guide",
+    "name": "Guide",
+    "url": "https://preactjs.com/guide/v10/getting-started"
+   }
+  ],
+  "imagesNote": "Scanned page source: opencollective. 'opencollective' is a link. The home page was left out: it has a sponsor logo grid.",
+  "doubt": ""
+ },
+ {
+  "slug": "lit-dev",
+  "title": "Lit site",
+  "owner": "Lit",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/lit/lit.dev/blob/main/LICENSE",
+  "repo": "https://github.com/lit/lit.dev",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://lit.dev/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://lit.dev/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "deno-docs",
+  "title": "Deno docs",
+  "owner": "Deno",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/denoland/docs/blob/main/LICENSE",
+  "repo": "https://github.com/denoland/docs",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://docs.deno.com/runtime/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "rust-lang",
+  "title": "Rust site",
+  "owner": "Rust",
+  "licence": "MIT OR Apache-2.0",
+  "licenceUrl": "https://github.com/rust-lang/www.rust-lang.org/blob/main/LICENSE-MIT",
+  "repo": "https://github.com/rust-lang/www.rust-lang.org",
+  "pages": [
+   {
+    "slug": "learn",
+    "name": "Learn",
+    "url": "https://rust-lang.org/learn/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. The home page was left out: it has corporate sponsors' logos.",
+  "doubt": ""
+ },
+ {
+  "slug": "redux",
+  "title": "Redux docs",
+  "owner": "Redux",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/reduxjs/redux/blob/master/LICENSE.md",
+  "repo": "https://github.com/reduxjs/redux",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://redux.js.org/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://redux.js.org/introduction/getting-started"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "yarn",
+  "title": "Yarn docs",
+  "owner": "Yarn",
+  "licence": "BSD-2-Clause",
+  "licenceUrl": "https://github.com/yarnpkg/berry/blob/master/LICENSE.md",
+  "repo": "https://github.com/yarnpkg/berry",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://yarnpkg.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://yarnpkg.com/getting-started"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "kubernetes",
+  "title": "Kubernetes docs",
+  "owner": "Kubernetes",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://github.com/kubernetes/website/blob/main/LICENSE",
+  "repo": "https://github.com/kubernetes/website",
+  "pages": [
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://kubernetes.io/docs/home/"
+   },
+   {
+    "slug": "concepts",
+    "name": "Concepts",
+    "url": "https://kubernetes.io/docs/concepts/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "prometheus",
+  "title": "Prometheus site",
+  "owner": "Prometheus",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/prometheus/docs/blob/main/LICENSE",
+  "repo": "https://github.com/prometheus/docs",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://prometheus.io/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://prometheus.io/docs/introduction/overview/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "flask",
+  "title": "Flask docs",
+  "owner": "Pallets",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/pallets/flask/blob/main/LICENSE.txt",
+  "repo": "https://github.com/pallets/flask",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://flask.palletsprojects.com/en/stable/"
+   }
+  ],
+  "imagesNote": "Scanned page source: ethical-ad.",
+  "doubt": "Read the Docs injects an EthicalAds slot (a third-party ad); hide or crop it."
+ },
+ {
+  "slug": "jupyter-org",
+  "title": "Jupyter site",
+  "owner": "Project Jupyter",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/jupyter/jupyter.github.io/blob/main/LICENSE",
+  "repo": "https://github.com/jupyter/jupyter.github.io",
+  "pages": [
+   {
+    "slug": "install",
+    "name": "Install",
+    "url": "https://jupyter.org/install"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. The home page was left out: it has partners' logos.",
+  "doubt": ""
+ },
+ {
+  "slug": "d3js",
+  "title": "D3 docs",
+  "owner": "Observable",
+  "licence": "ISC",
+  "licenceUrl": "https://github.com/d3/d3/blob/main/LICENSE",
+  "repo": "https://github.com/d3/d3",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://d3js.org/"
+   },
+   {
+    "slug": "getting-started",
+    "name": "Getting started",
+    "url": "https://d3js.org/getting-started"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "chartjs",
+  "title": "Chart.js docs",
+  "owner": "Chart.js",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/chartjs/Chart.js/blob/master/LICENSE.md",
+  "repo": "https://github.com/chartjs/Chart.js",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.chartjs.org/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://www.chartjs.org/docs/latest/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "echarts",
+  "title": "Apache ECharts site",
+  "owner": "Apache Software Foundation",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/apache/echarts-www/blob/master/LICENSE",
+  "repo": "https://github.com/apache/echarts-www",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://echarts.apache.org/en/index.html"
+   },
+   {
+    "slug": "features",
+    "name": "Features",
+    "url": "https://echarts.apache.org/en/feature.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a link to the ASF sponsorship page.",
+  "doubt": ""
+ },
+ {
+  "slug": "leaflet",
+  "title": "Leaflet site",
+  "owner": "Leaflet",
+  "licence": "BSD-2-Clause",
+  "licenceUrl": "https://github.com/Leaflet/Leaflet/blob/main/LICENSE",
+  "repo": "https://github.com/Leaflet/Leaflet",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://leafletjs.com/"
+   },
+   {
+    "slug": "tutorials",
+    "name": "Tutorials",
+    "url": "https://leafletjs.com/examples.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": "The home page's map loads OpenStreetMap tiles, which carry their own attribution terms (ODbL); keep the attribution or crop the map."
+ },
+ {
+  "slug": "hono",
+  "title": "Hono docs",
+  "owner": "Hono",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/honojs/website/blob/main/LICENSE",
+  "repo": "https://github.com/honojs/website",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hono.dev/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://hono.dev/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "playwright-docs",
+  "title": "Playwright docs",
+  "owner": "Microsoft",
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://github.com/microsoft/playwright.dev/blob/main/LICENSE",
+  "repo": "https://github.com/microsoft/playwright.dev",
+  "pages": [
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://playwright.dev/docs/intro"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "pptr-dev",
+  "title": "Puppeteer docs",
+  "owner": "Google",
+  "licence": "Apache-2.0",
+  "licenceUrl": "https://github.com/puppeteer/puppeteer/blob/main/LICENSE",
+  "repo": "https://github.com/puppeteer/puppeteer",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pptr.dev/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "react-email",
+  "title": "React Email",
+  "owner": "Resend",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/resend/react-email/blob/canary/LICENSE.md",
+  "repo": "https://github.com/resend/react-email",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://react.email/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "cerberus",
+  "title": "Cerberus email templates",
+  "owner": "Ted Goas",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/emailmonday/Cerberus/blob/main/LICENSE",
+  "repo": "https://github.com/emailmonday/Cerberus",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.cerberusemail.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "responsive-email",
+  "title": "Responsive HTML email template",
+  "owner": "Lee Munroe",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/leemunroe/responsive-html-email-template/blob/master/license.txt",
+  "repo": "https://github.com/leemunroe/responsive-html-email-template",
+  "pages": [
+   {
+    "slug": "email",
+    "name": "Email",
+    "url": "https://leemunroe.github.io/responsive-html-email-template/email.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "black-dashboard",
+  "title": "Black Dashboard",
+  "owner": "Creative Tim",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/creativetimofficial/black-dashboard/blob/master/LICENSE.md",
+  "repo": "https://github.com/creativetimofficial/black-dashboard",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://demos.creative-tim.com/black-dashboard/examples/dashboard.html"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://demos.creative-tim.com/black-dashboard/examples/tables.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "paper-dashboard",
+  "title": "Paper Dashboard",
+  "owner": "Creative Tim",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/creativetimofficial/paper-dashboard/blob/master/LICENSE",
+  "repo": "https://github.com/creativetimofficial/paper-dashboard",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://demos.creative-tim.com/paper-dashboard/examples/dashboard.html"
+   },
+   {
+    "slug": "tables",
+    "name": "Tables",
+    "url": "https://demos.creative-tim.com/paper-dashboard/examples/tables.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "light-bootstrap-dashboard",
+  "title": "Light Bootstrap Dashboard",
+  "owner": "Creative Tim",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/creativetimofficial/light-bootstrap-dashboard/blob/master/LICENSE",
+  "repo": "https://github.com/creativetimofficial/light-bootstrap-dashboard",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://demos.creative-tim.com/light-bootstrap-dashboard/examples/dashboard.html"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. The sidebar background is a forest photo (viewed).",
+  "doubt": ""
+ },
+ {
+  "slug": "tailwind-toolbox-admin",
+  "title": "Tailwind Toolbox admin template",
+  "owner": "Tailwind Toolbox",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/tailwindtoolbox/Admin-Template/blob/master/LICENSE",
+  "repo": "https://github.com/tailwindtoolbox/Admin-Template",
+  "pages": [
+   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://tailwindtoolbox.github.io/Admin-Template/"
+   }
+  ],
+  "imagesNote": "Scanned page source: carbonads.",
+  "doubt": "Loads a Carbon ad (a third-party ad that can show another company's logo); hide or crop it."
+ },
+ {
+  "slug": "tailwind-toolbox-app-landing",
+  "title": "App landing page",
+  "owner": "Tailwind Toolbox",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/tailwindtoolbox/App-Landing-Page/blob/master/LICENSE",
+  "repo": "https://github.com/tailwindtoolbox/App-Landing-Page",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://tailwindtoolbox.github.io/App-Landing-Page/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-small-business",
+  "title": "Start Bootstrap Small Business",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-small-business/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-small-business",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-small-business/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-simple-sidebar",
+  "title": "Start Bootstrap Simple Sidebar",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-simple-sidebar/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-simple-sidebar",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-simple-sidebar/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-shop-homepage",
+  "title": "Start Bootstrap Shop Homepage",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-shop-homepage/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-shop-homepage",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-shop-homepage/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. Product images are dummyimage.com placeholders.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-business-frontpage",
+  "title": "Start Bootstrap Business Frontpage",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-business-frontpage/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-business-frontpage",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-business-frontpage/"
+   }
+  ],
+  "imagesNote": "Scanned page source: testimonial. The testimonials use placeholder images.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-heroic-features",
+  "title": "Start Bootstrap Heroic Features",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-heroic-features/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-heroic-features",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-heroic-features/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-blog-home",
+  "title": "Start Bootstrap Blog Home",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-blog-home/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-blog-home",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-blog-home/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-modern-business",
+  "title": "Start Bootstrap Modern Business",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-modern-business/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-modern-business",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-modern-business/"
+   }
+  ],
+  "imagesNote": "Scanned page source: testimonial. The testimonial uses a placeholder image.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-stylish-portfolio",
+  "title": "Start Bootstrap Stylish Portfolio",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-stylish-portfolio/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-stylish-portfolio",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-stylish-portfolio/"
+   }
+  ],
+  "imagesNote": "Scanned page source: unsplash. Unsplash credit is for portfolio photos of stationery and fruit (viewed); no people.",
+  "doubt": ""
+ },
+ {
+  "slug": "start-bootstrap-scrolling-nav",
+  "title": "Start Bootstrap Scrolling Nav",
+  "owner": "Start Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/StartBootstrap/startbootstrap-scrolling-nav/blob/master/LICENSE",
+  "repo": "https://github.com/StartBootstrap/startbootstrap-scrolling-nav",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://startbootstrap.github.io/startbootstrap-scrolling-nav/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "quartz",
+  "title": "Quartz",
+  "owner": "Jacky Zhao",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/jackyzha0/quartz/blob/v5/LICENSE.txt",
+  "repo": "https://github.com/jackyzha0/quartz",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://quartz.jzhao.xyz/"
+   },
+   {
+    "slug": "features",
+    "name": "Features",
+    "url": "https://quartz.jzhao.xyz/features/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "slidev",
+  "title": "Slidev docs",
+  "owner": "Slidev",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/slidevjs/slidev/blob/main/LICENSE",
+  "repo": "https://github.com/slidevjs/slidev",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://sli.dev/"
+   },
+   {
+    "slug": "guide",
+    "name": "Guide",
+    "url": "https://sli.dev/guide/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "pagefind",
+  "title": "Pagefind docs",
+  "owner": "CloudCannon",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/CloudCannon/pagefind/blob/main/LICENSE",
+  "repo": "https://github.com/CloudCannon/pagefind",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://pagefind.app/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://pagefind.app/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: sponsor. 'sponsor' is a heading about CloudCannon funding the project.",
+  "doubt": ""
+ },
+ {
+  "slug": "lume",
+  "title": "Lume docs",
+  "owner": "Lume",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/lumeland/lume.land/blob/main/LICENSE",
+  "repo": "https://github.com/lumeland/lume.land",
+  "pages": [
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://lume.land/docs/overview/about-lume/"
+   }
+  ],
+  "imagesNote": "Scanned page source: opencollective. 'opencollective' is a nav link. The home page was left out: it has testimonials with avatars.",
+  "doubt": ""
+ },
+ {
+  "slug": "bridgetown",
+  "title": "Bridgetown site",
+  "owner": "Bridgetown",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/bridgetownrb/bridgetown/blob/main/LICENSE",
+  "repo": "https://github.com/bridgetownrb/bridgetown",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://www.bridgetownrb.com/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://www.bridgetownrb.com/docs"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar, sponsor. 'avatar' is the Bridgetown logo; 'sponsor' is an announcement bar asking for donations.",
+  "doubt": ""
+ },
+ {
+  "slug": "hexo",
+  "title": "Hexo docs",
+  "owner": "Hexo",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/hexojs/site/blob/master/LICENSE",
+  "repo": "https://github.com/hexojs/site",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://hexo.io/"
+   },
+   {
+    "slug": "docs",
+    "name": "Docs",
+    "url": "https://hexo.io/docs/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "icarus",
+  "title": "Icarus Hexo theme",
+  "owner": "PPOffice",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/ppoffice/hexo-theme-icarus/blob/master/LICENSE",
+  "repo": "https://github.com/ppoffice/hexo-theme-icarus",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://ppoffice.github.io/hexo-theme-icarus/"
+   }
+  ],
+  "imagesNote": "Scanned page source: avatar. 'avatar' is the theme's logo (viewed); post covers are graphics.",
+  "doubt": ""
+ },
+ {
+  "slug": "starlight-rapide",
+  "title": "Starlight Rapide theme",
+  "owner": "HiDeoo",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/HiDeoo/starlight-theme-rapide/blob/main/LICENSE",
+  "repo": "https://github.com/HiDeoo/starlight-theme-rapide",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://starlight-theme-rapide.vercel.app/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "bootstrap-icons",
+  "title": "Bootstrap Icons",
+  "owner": "Bootstrap",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/twbs/icons/blob/main/LICENSE",
+  "repo": "https://github.com/twbs/icons",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://icons.getbootstrap.com/"
+   }
+  ],
+  "imagesNote": "Scanned page source: opencollective. 'opencollective' is a menu link.",
+  "doubt": ""
+ },
+ {
+  "slug": "billboard-js",
+  "title": "billboard.js",
+  "owner": "NAVER",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/naver/billboard.js/blob/master/LICENSE",
+  "repo": "https://github.com/naver/billboard.js",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://naver.github.io/billboard.js/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by.",
+  "doubt": ""
+ },
+ {
+  "slug": "vega-lite",
+  "title": "Vega-Lite docs",
+  "owner": "Vega",
+  "licence": "BSD-3-Clause",
+  "licenceUrl": "https://github.com/vega/vega-lite/blob/main/LICENSE",
+  "repo": "https://github.com/vega/vega-lite",
+  "pages": [
+   {
+    "slug": "home",
+    "name": "Home",
+    "url": "https://vega.github.io/vega-lite/"
+   }
+  ],
+  "imagesNote": "Scanned page source: no matches for unsplash, pexels, pravatar, randomuser, avatar, sponsor, testimonial or trusted by. 'used by' is prose.",
+  "doubt": "Example chart thumbnails couldn't be checked one by one."
+ }
+]
