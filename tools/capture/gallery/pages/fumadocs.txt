@@ -1,0 +1,7 @@
+The documentation of Fumadocs, a documentation framework for React, copied from fumadocs.dev into Figma with Lofting, a free browser extension. There are three pages: the Introduction, the Fumadocs UI overview and Markdown. Each has the sidebar on the grey ground, with a framework picker, search and sections with small icons, and the page itself on a lighter panel with a thin border and a soft shadow, the table of contents in its right-hand column. The Introduction has four cards for the parts of Fumadocs and five for the frameworks it supports, Next.js, React Router, TanStack Start, Waku and Astro. The UI overview is a short page of six link cards. Markdown is the long one: frontmatter, headings, code blocks with highlighted lines and tab groups, install commands, callouts, cards, steps, tabs, file trees, accordions and type tables, each with its Markdown in JetBrains Mono. The text is Geist. The sponsors' names that rotate in the right-hand column are left out.
+
+Fumadocs is MIT licensed (https://github.com/fuma-nama/fumadocs). This file isn't affiliated with Fumadocs.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
