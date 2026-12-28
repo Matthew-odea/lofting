@@ -1777,7 +1777,10 @@
   "repo": "https://github.com/panr/hugo-theme-terminal",
   "batch": 4,
   "kind": "sites",
-  "file": "rkqOQ15mnycngcod2zUNlM"
+  "file": "rkqOQ15mnycngcod2zUNlM",
+  "photos": [
+   "img[src*=\"posts/hello/cover\"]"
+  ]
  },
  {
   "slug": "hugo-relearn",
