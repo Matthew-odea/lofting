@@ -19,6 +19,7 @@ const llms = staged || !existsSync(`${root}site/llms-full.txt`) ? [['site/llms-f
 const quick = {
   privacy: { run: [['tools/capture/extension/privacy.test.mjs']], on: /^tools\/capture\/(extension\/|[^/]+\.mjs$|package)/, needs: ['tools/capture'] },
   count: { run: [['site/count.test.mjs']], on: /^site\/count/ },
+  stats: { run: [['site/daily.test.mjs'], ['site/stats.test.mjs'], ['site/mail.test.mjs']], on: /^site\/(daily|stats|mail|test-db|worker|schema)/ },
   'figma-plugin': { run: [['tools/figma-plugin/test.mjs']], on: /^tools\/(figma-plugin\/|capture\/components\.mjs)/ },
   pages: { run: [['tools/capture/check-site.mjs']], on: /^tools\/capture\/(pages|check-site)\.mjs/, alone: true }, // it times itself, so nothing else runs meanwhile
   site: { run: [...llms, ['site/check.mjs']], on: /^site\// },
