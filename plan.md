@@ -52,6 +52,12 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 - **Listings with no answer recorded:** AlternativeTo (since 9 Dec), Toools.design, SaaSHub and Chrome's spotlight form (14 Dec), Sidebar (17 Dec), grok-build.directory and mcp.directory (19 Dec). uneed's free launch slot is 4 Sept 2027.
 - **Reddit:** the r/FigmaDesign and r/SideProject posts are held by its spam filter, with no reply from the moderators by 14 Dec.
 
+## Lookalike kits (Matt, 28 Dec 2026)
+
+- Free, open-source kits that look like well-known sites, so an AI tool can build, say, a page of charts that looks like Clay from ready-made parts. Matt's call: other people's looks are the stronger draw, not a kit of your own product. Nothing is sold.
+- First kit: Clay-style, with charts. Then the same page built by an AI with and without the kit, comparing cost and closeness.
+- Suggested limits: our own code, no logos, illustrations or paid fonts, and each kit says it isn't made by the brand.
+
 ## Suggested, not decided
 
 - **Direction: keep a team's Figma and its live product the same** (28 Dec, answering Matt's question about Anima). Plain copying is turning into a built-in: Figma's own code to canvas is on every plan, but "as flat layers, without a connection to your libraries" (https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/). In order: publish the plugin that swaps in the reader's components; update an earlier copy in place and show what changed; then the drift report across a whole product, the likeliest thing to charge for. Not an app builder like Anima (from $20 a seat, against Lovable, v0 and Bolt), nor another DESIGN.md extractor (over a dozen exist). Untested: nobody has asked us for drift reports, so first a page for teams on lofting.dev with a real example, and five teams asked.
