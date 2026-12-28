@@ -1,0 +1,7 @@
+Radix Themes' playground page, copied from radix-ui.com into Figma with Lofting, a free browser extension. It lays out the Radix Themes components one after another, each in its variants, sizes and colours, in one frame about 20,000 pixels tall. Text is text and icons are vectors, so it works as a reference sheet for a Radix design. The photos in its examples are grey boxes, as they aren't ours to share.
+
+The Radix website is MIT licensed (https://github.com/radix-ui/website). This file isn't affiliated with Radix or WorkOS.
+
+The live page beside the paste, and what came out differently: https://lofting.dev/figma-files/radix-themes/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

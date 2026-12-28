@@ -1,0 +1,38 @@
+{
+ "name": "Radix UI",
+ "what": "the Radix Themes playground",
+ "host": "www.radix-ui.com",
+ "owner": "WorkOS",
+ "intro": "This Figma file has the Radix Themes playground, copied from radix-ui.com with Lofting. The playground lays out the Radix Themes components one after another, each in its variants, sizes and colours, so the file is one long reference sheet, a frame about 20,000 pixels tall.",
+ "date": "28 December 2026",
+ "how": "We first copied it on 19 December 2026. That copy lost the space before a link that starts a new line (\"firstApple\"), the outline round the theme panel's selected options, and the borders of the outline and surface buttons. This copy, of 28 December, keeps all three.",
+ "figures": [
+  {
+   "page": "playground",
+   "y": 0,
+   "alt": "The top of the playground: the theme panel, the alert dialog buttons and the aspect ratio examples.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "playground",
+   "y": 8860,
+   "name": "icon-button",
+   "alt": "Further down: the icon buttons in each variant and colour, then the Inset cards.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, the outline and surface buttons' borders included."
+  }
+ ],
+ "faults": [
+  "Over the top 16,000 of its 20,842 pixels, which is as far as our screenshot of the live page goes, the frame differs from the page by about 0.9%.",
+  "In the theme panel, the accent and grey colour swatches lose the ring that marks the selected one.",
+  "The grey links' faint underline comes out as dark as their text.",
+  "The largest headings come out a little wider than on the site, though they still break onto the same lines.",
+  "We left out the Radix home page. When we first copied it, its example cards, which the site shrinks with a CSS scale, came in full size and ran off the right edge."
+ ],
+ "licence": "The Radix website, playground included, is MIT licensed (<a href=\"https://github.com/radix-ui/website/blob/main/LICENSE\">licence</a>).",
+ "faq": [],
+ "related": [],
+ "title": "Radix UI Figma file: the Radix Themes playground, free",
+ "description": "A free Figma file of the Radix Themes playground, its components in their variants, sizes and colours, copied from radix-ui.com as editable layers.",
+ "h1": "Radix UI Figma file, free",
+ "photos": "The photos in the playground (the aspect ratio and inset examples, and the avatars) are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
+}
