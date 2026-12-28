@@ -1,0 +1,3 @@
+# The goodbye page says nothing is sent until a reason is clicked, so Cloudflare mustn't add its visit counter: no-transform stops it.
+/goodbye/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

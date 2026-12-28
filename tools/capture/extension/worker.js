@@ -301,22 +301,46 @@ function plain(message) {
 }
 
 // One anonymous count a capture, to lofting.dev (site/worker.js): whether it worked or what kind of failure, how big,
-// which UI libraries, whether components pasted as instances, and the version and browser. No address, title or content
-// of the page, and nothing that tells one reader from another. Off in the options; in Firefox, off unless the reader
-// left Firefox's own "technical and interaction data" choice on. Never from an unpacked copy (ours, and the checks').
+// which UI libraries, whether components pasted as instances, whether it's the reader's first copy, 2nd to 5th or later,
+// and the version and browser. No address, title or content of the page, and nothing that tells one reader from another.
+// Off in the options; in Firefox, off unless the reader left Firefox's own "technical and interaction data" choice on.
+// Never from an unpacked copy (ours, and the checks').
 const COUNT = 'https://lofting.dev/count';
 async function counting() {
   if ((await chrome.management?.getSelf?.().catch(() => null))?.installType !== 'normal') return false;
   if (!DEBUGGER) return !!(await chrome.permissions.getAll()).data_collection?.includes('technicalAndInteraction');
   return (await chrome.storage.local.get('counts')).counts !== false;
 }
+const ABOUT = { v: chrome.runtime.getManifest().version, browser: DEBUGGER ? 'chrome' : 'firefox' };
 async function count(fields) {
   try {
     if (!(await counting())) return;
-    const body = JSON.stringify({ v: chrome.runtime.getManifest().version, browser: DEBUGGER ? 'chrome' : 'firefox', ...fields });
+    const body = JSON.stringify({ ...ABOUT, ...fields });
     await fetch(COUNT, { method: 'POST', body }); // as text/plain, so no CORS preflight and no host permission
   } catch {} // a count is never worth an error
 }
+
+// Just added, not updated: one count, and the page on lofting.dev that shows how to make a first copy (site/welcome/).
+// Neither when the counts are off.
+async function added({ reason }) {
+  if (reason !== 'install' || !(await counting().catch(() => false))) return;
+  count({ install: true });
+  await chrome.tabs.create({ url: 'https://lofting.dev/welcome/' });
+}
+chrome.runtime.onInstalled.addListener(added);
+
+// The page the browser opens when Lofting is removed, which asks why (site/goodbye/). None when the counts are off, as its
+// address carries the version and browser. Set each time the worker starts, and at the browser's start too: Firefox
+// forgets it when it closes, and runs this script then only for onStartup.
+async function goodbye() {
+  const on = await counting().catch(() => false);
+  await chrome.runtime.setUninstallURL(on ? `https://lofting.dev/goodbye/?${new URLSearchParams(ABOUT)}` : '');
+}
+goodbye();
+chrome.runtime.onStartup.addListener(goodbye);
+chrome.storage.local.onChanged.addListener(({ counts }) => counts && goodbye()); // the options' switch
+chrome.permissions.onAdded.addListener(goodbye); // and Firefox's
+chrome.permissions.onRemoved.addListener(goodbye);
 
 // Tabs being captured, so a second click waits for the first. Kept for the session too: Chrome can stop the worker
 // mid-capture, and the next one to start says so on that tab.
@@ -331,17 +355,27 @@ const stale = chrome.storage.session.get('capturing').then(async ({ capturing: l
 });
 const remember = () => chrome.storage.session.set({ capturing: [...capturing] });
 
-// Once, after the third page copied: a link to the store's reviews, which is how others find Lofting. Only how many
-// copies have worked is kept, up to that third one, in local storage.
+// One more copy that worked: is it the reader's first, one of a few (2nd to 5th) or one of many, for count()? Only how many
+// is kept, up to the sixth, in local storage. Undefined, and nothing kept, when the number can't be read or written.
+const MANY = 6;
+async function another() {
+  try {
+    const { copies: before = 0 } = await chrome.storage.local.get('copies');
+    const copies = Math.min(before + 1, MANY);
+    if (copies > before) await chrome.storage.local.set({ copies, ...(copies === RATE_AFTER && { askRating: true }) });
+    return copies === 1 ? 'first' : copies < MANY ? 'few' : 'many';
+  } catch {}
+}
+
+// Once, after the third copy, or the next one that has no other offer to make: a link to the store's reviews, which is
+// how others find Lofting. another() notes that it's due.
 const RATE_AFTER = 3;
 const RATE_TEXT = "Lofting is free. If it's been useful, a rating in the store helps other people find it.";
 const CHROME_REVIEWS = 'https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli/reviews';
 const FIREFOX_REVIEWS = 'https://addons.mozilla.org/firefox/addon/lofting/reviews/';
 async function rateNow() {
-  const { copies = 0 } = await chrome.storage.local.get('copies').catch(() => ({}));
-  if (copies >= RATE_AFTER) return false;
-  await chrome.storage.local.set({ copies: copies + 1 }).catch(() => {});
-  return copies + 1 === RATE_AFTER;
+  const { askRating } = await chrome.storage.local.get('askRating').catch(() => ({}));
+  return !!askRating && chrome.storage.local.remove('askRating').then(() => true, () => false);
 }
 
 async function run(tab, options = {}) {
@@ -363,7 +397,7 @@ async function run(tab, options = {}) {
       });
     });
     const { layers, missing, reverted, notes: limits, unfetched, components, made, library, kits, helper } = result;
-    count({ ok: true, layers, components, instances: made, kits, helper, library: !!library, notes: limits.length, seconds: seconds() });
+    count({ ok: true, nth: await another(), layers, components, instances: made, kits, helper, library: !!library, notes: limits.length, seconds: seconds() });
     const notes = [
       ...limits,
       made
@@ -455,7 +489,7 @@ async function widths(tab) {
     }
     await go(tab.id);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, sizes.map(([name, px]) => `${name} (${px}px)`), __pages.host(tab.url))], func: copy });
-    count({ ok: true, layers, kits: [...kits], seconds: seconds() });
+    count({ ok: true, nth: await another(), layers, kits: [...kits], seconds: seconds() });
     const text = `Copied this page at ${sizes.map(([, px]) => `${px}px`).join(', ')}, side by side. ${PASTE}`;
     await show(tab.id, '✓', '#0a7d4f', text);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js'] }).catch(() => {});
@@ -570,7 +604,7 @@ async function site(tab, allowed, picked) {
     away = false;
     if (!htmls.length) throw new Error("None of the site's pages could be copied.");
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, names, __pages.host(back))], func: copy });
-    count({ ok: true, pages: htmls.length, layers, kits: [...kits], seconds: seconds() });
+    count({ ok: true, nth: await another(), pages: htmls.length, layers, kits: [...kits], seconds: seconds() });
     const text = [
       `Copied ${htmls.length} page${htmls.length > 1 ? 's' : ''} of ${__pages.host(back)}, side by side. ${PASTE}`,
       names.some((n) => n.includes(' like it)')) && 'Pages made from the same template were copied once; their frames say how many there are.',

@@ -44,7 +44,8 @@ for (const file of htmlFiles(root)) {
   pages.set(path, { file, html, ids, links, alternates, canonical: attr(/<link rel="canonical" href="([^"]+)"/) });
 }
 
-// The sitemap lists every page but the 404 page and the held-back ones, once each.
+// The sitemap lists every page but the noindex ones (404, welcome, goodbye) and the held-back ones, once each.
+const noindex = (path) => /<meta name="robots" content="noindex">/.test(pages.get(path)?.html);
 const locs = [...readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const listed = new Set();
 for (const loc of locs) {
@@ -53,14 +54,15 @@ for (const loc of locs) {
   listed.add(path);
   if (!pages.has(path)) fail('sitemap.xml', `lists ${loc}, which has no page`);
   if (heldBack.has(path)) fail('sitemap.xml', `lists ${loc}, which is held back`);
+  if (noindex(path)) fail('sitemap.xml', `lists ${loc}, which is noindex`);
 }
-const indexable = [...pages.keys()].filter((p) => p !== '/404.html' && !heldBack.has(p));
+const indexable = [...pages.keys()].filter((p) => !noindex(p) && !heldBack.has(p));
 for (const p of indexable) if (!listed.has(p)) fail(p, 'is missing from sitemap.xml');
 
 for (const [path, page] of pages) {
   const { html } = page;
   if (!/<title>[^<]+<\/title>/.test(html)) fail(path, 'has no title');
-  if (path === '/404.html') continue;
+  if (noindex(path)) continue; // no search result or share card to fill in
   if (!/<meta name="description" content="[^"]{50,}">/.test(html)) fail(path, 'has no meta description of 50 characters or more');
   if (page.canonical !== site + path) fail(path, `canonical is ${page.canonical}, not ${site + path}`);
   const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];

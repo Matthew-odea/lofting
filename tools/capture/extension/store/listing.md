@@ -54,7 +54,7 @@ Chrome shows "Lofting started debugging this browser" during a copy. The extensi
 The copy changes the page, so reload the tab before you use it again. Clicking Lofting again on the same tab reloads it and copies it afresh.
 
 Privacy
-The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each copy (whether it worked, how many layers, which UI library), never the page's address or anything on it. You can turn the count off in its options.
+The copy goes to your clipboard and nowhere else. The extension sends one anonymous count when you add it and one for each copy (whether it worked, how many layers, which UI library, whether it's your first), never the page's address or anything on it. You can turn the counts off in its options.
 
 Lofting isn't made by Figma.
 ```
@@ -82,8 +82,9 @@ Copy the current page to the clipboard as editable Figma layers.
 - **storage:** keeps the component list of a Figma library the reader chose in the options, and remembers, for the
   browser session only, which tabs are mid-capture, so if Chrome stops the extension part way it can say so on that tab,
   and whether the reader turned off the anonymous counts; and, for the browser session only, how many pages were copied
-  from each site (its name only), to offer the whole site after the second; and how many pages have been copied, up to
-  three, to ask once for a rating.
+  from each site (its name only), to offer the whole site after the second; and how many copies have been made, up
+  to six, to ask once for a rating after the third and to say in the anonymous count whether a copy was the first, 2nd to
+  5th or later.
 - **nativeMessaging:** talks to an optional helper on the reader's Mac, which they install themselves from the options
   page. After a capture it removes the mark Chrome puts on every copy saying which page it came from, because Figma's
   desktop app ignores a copy with that mark when it holds a library's components. It changes nothing else, and only
@@ -104,6 +105,12 @@ Copy the current page to the clipboard as editable Figma layers.
 - Collects: website content, read from the tab you choose, to make the copy. It goes to your clipboard only.
 - Sold, transferred or used for anything else: no.
 - Remote code: none. Every script ships in the package.
+- From 0.3.8 each anonymous count also says whether the copy was the first, 2nd to 5th or later, adding the extension sends
+  one count, and removing it opens lofting.dev/goodbye/. No new permission. Before submitting, check the form's data boxes
+  against that: Chrome counts "a user's use of the Product" as user data, to be disclosed and agreed to
+  (https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements), and says a store description
+  alone isn't enough (question 10 of https://developer.chrome.com/docs/webstore/program-policies/user-data-faq). The
+  description, the options and the welcome page tell people; in Chrome nothing asks them first.
 
 ## Pictures
 
@@ -147,7 +154,9 @@ where it ends on screen, as Firefox doesn't let extensions enlarge the page; and
 in light or dark mode, which need Chrome's debugger. Upload `out/lofting-capture-<version>-firefox.zip`
 (made by `node extension/pack.mjs`); it declares the anonymous counts as optional "technical and interaction data"
 (`data_collection_permissions`), which Firefox lets the reader turn off when installing, and the extension sends
-nothing unless it's on. Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
+nothing unless it's on. The count when it's added (0.3.8) falls under the same choice, which Firefox saves before the
+add-on first runs, so it needs no new permission or consent page
+(https://extensionworkshop.com/documentation/publish/add-on-policies/, 6.2.1 and 6.2.2.3). Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
 `../page.mjs`, `../snapshot.mjs` and `../fonts.mjs`, built with `node extension/build.mjs`. AMO keeps a licence per version, and "Manage Authors & License" sets only the listed version's: after a new version is approved, save MIT there again if the listing shows All Rights Reserved.
 
 
@@ -187,7 +196,7 @@ The copy changes the page, so reload the tab before you use it again. Clicking L
 
 **Privacy**
 
-The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each copy (whether it worked, how many layers, which UI library), never the page's address or anything on it, and only if you leave Firefox's "technical and interaction data" choice on. You can turn it off when installing, in the extension's permissions or in its options.
+The copy goes to your clipboard and nowhere else. The extension sends one anonymous count when you add it and one for each copy (whether it worked, how many layers, which UI library, whether it's your first), never the page's address or anything on it, and only if you leave Firefox's "technical and interaction data" choice on. You can turn it off when installing, in the extension's permissions or in its options.
 
 Lofting isn't made by Figma.
 ```

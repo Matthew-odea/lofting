@@ -1,6 +1,6 @@
 # Lofting: privacy policy
 
-Last updated 25 December 2026.
+Last updated 28 December 2026.
 
 Lofting is a browser extension, for Chrome and Firefox, that copies the page you're on to your clipboard as Figma layers.
 
@@ -26,11 +26,18 @@ kind of error stopped it, how long it took, the extension's version and browser 
 site how many pages it copied. When it worked, the count also has how many layers it made and which UI libraries it
 recognised (such as MUI); for one page, also how many components it recognised, how many pasted as your library's,
 whether a Figma library was found or linked, whether the Mac helper is installed, and how many notes about the copy's
-limits it showed you. It never sends the page's address, its title, anything on it or the library's name, nor anything
+limits it showed you. From version 0.3.8 it also says whether the copy was your first, your 2nd to 5th or a later one,
+and adding the extension to your browser sends one count, with only its version and browser. It never sends the page's address, its title, anything on it or the library's name, nor anything
 that tells one person from another. lofting.dev keeps each count with the day it arrived, not the address it came from. It uses that address
 only to refuse more than 60 counts a minute from one place, and doesn't store it.
 Turn the counts off in the extension's options. In Firefox they are Firefox's own "technical and interaction data"
 choice, which you can turn off when you install the extension or later in its permissions.
+
+**When you add or remove it.** From version 0.3.8, adding the extension opens lofting.dev/welcome/, which shows how to
+make a first copy. Removing it opens lofting.dev/goodbye/, which asks why, with the extension's version and browser in the
+page's address. That page sends nothing until you click a reason. Then it sends the reason and the browser (Chrome or
+Firefox), and lofting.dev keeps them with the day, your country and whether you're on a computer, tablet or phone, not the
+address they came from. Neither page opens if the counts are off.
 
 **Your Figma libraries.** Only when the page has components from a UI library it recognises (MUI, Ant Design, Bootstrap,
 Mantine, shadcn/ui, Chakra), it asks figma.com, as you, signed in in this browser, whether Figma's setting for pasting
@@ -48,8 +55,8 @@ choose "Stop using it".
 you if the capture stopped part way. That note is deleted when the capture ends, and the browser clears it when it
 closes. It also counts, in the same session storage, how many copies you've made from each site, by the site's name
 alone (example.com), so that after a second copy from one site it can offer to copy the whole site; the browser clears
-that when it closes too. In local storage it counts the pages you've copied, up to three, so that once, after the
-third, it can ask you to rate it in the store. That pop-up links to Lofting's reviews on chromewebstore.google.com or
+that when it closes too. In local storage it counts the copies you've made, up to six, for the count above and so that once,
+after the third, it can ask you to rate it in the store; until it has asked, it notes there that it still has to. That pop-up links to Lofting's reviews on chromewebstore.google.com or
 addons.mozilla.org, which open only if you click the link. Nothing else is stored.
 
 **Your clipboard.** The copy replaces what was on your clipboard, as any copy does.
