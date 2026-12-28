@@ -1,0 +1,7 @@
+Ant Design Vue's documentation, copied from antdv.com into Figma with Lofting, a free browser extension: the components overview and the Button, Form and Table pages. Ant Design Vue is Ant Design, Ant Group's design system, made for Vue. Each demo works in a card of its own above a short note, with its code folded away. The Form page has login forms, inline and fixed-width labels, validation, dynamic fields and a form in a modal, and the Table page has sorting, filters, editable cells, fixed columns and nested tables. Table is a single frame about 34,000 pixels tall, and Form about 23,000. The sidebar's sponsor ads are left out of the copy.
+
+Ant Design Vue is MIT licensed (https://github.com/vueComponent/ant-design-vue). This file isn't affiliated with Ant Design Vue or Ant Group.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
