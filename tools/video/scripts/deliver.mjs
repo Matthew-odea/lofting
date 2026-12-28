@@ -4,7 +4,7 @@
 // `howto` (npm run deliver:howto) makes the how-to instead: its sound, lofting-howto-16x9.mp4, its thumbnail and a contact
 // sheet of a frame from each step. `howto-short` (npm run deliver:howto-short) makes the 9:16 YouTube Short the same way,
 // as lofting-howto-short.mp4, without a thumbnail (a Short's comes from its frames).
-// One render at a time, two frames at once: this Mac has 8 GB (see the repo's CLAUDE.md). bt709 makes plain yuv420p
+// One render at a time, two frames at once: this Mac has 8 GB. bt709 makes plain yuv420p
 // (TV range); without it the JPEG frames come out as full-range yuvj420p, which some upload pipelines mishandle.
 import { execFileSync } from 'node:child_process';
 import { statSync } from 'node:fs';

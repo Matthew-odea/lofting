@@ -2,7 +2,7 @@
 
 Copies live web pages into Figma as editable layers: a Chrome and Firefox extension, the `lofting` npm package and the scripts in `tools/capture`, all sharing one converter, `tools/capture/page.mjs`. The site, https://lofting.dev, is in `site/`, which has its own CLAUDE.md. Matt owns the repo and does the product and design work.
 
-The scripts also keep one project's screens in Figma. `tools/workspace.json` sets the project, its Figma file and its app's repo: change them there, not in scripts. Today it's the oral assessment apps. Their screen sets, maps and design records are in `~/development/AI-Tutor-Agent/design` (start with its `README.md`). Changes to the apps go through PRs in that repo, under its CLAUDE.md.
+The scripts also keep one project's screens in Figma. `tools/workspace.json` sets the project, its Figma file and its app's repo: change them there (and the Figma key and name in the project's `figma-map.js`), not in scripts. Today it's the oral assessment apps. Their screen sets, maps and design records are in `~/development/AI-Tutor-Agent/design` (start with its `README.md`). Changes to the apps go through PRs in that repo, under its CLAUDE.md.
 
 Every script says what it does and how to run it in the comment at its top.
 
@@ -26,7 +26,7 @@ Every script says what it does and how to run it in the comment at its top.
 - After adding, moving, renaming or deleting a page or top-level frame in the Figma file, run `node tools/capture/regen-map.mjs` in the same turn. Never edit the maps by hand. A new page also needs a line in `about` in the project's `figma-map.js`.
 - After changing a project's screen set, run `node tools/capture/screen-map.mjs` and commit the map with the set. Every screen needs `shows` (what it shows and when) and `source` (the `file:line` that renders it).
 - Paste with `python3 tools/capture/paste-check.py <set>`. Read the strips it lists, then look over the other frames.
-- `copy.mjs --paste` is only for testing Figma's desktop app, and asks Matt first. Never drive that app with keystrokes.
+- `copy.mjs --paste` is only for testing Figma's desktop app, and asks Matt first, but pastes after 30 seconds without an answer. Never drive that app with keystrokes.
 - Give evidence anyone can check: a file path, a PR or issue number, or a link.
 
 ## Checks
@@ -39,4 +39,4 @@ Every script says what it does and how to run it in the comment at its top.
 - Write what changed under "Unreleased" in the package's `CHANGELOG.md`. Then, on `main`, run `node tools/release.mjs <extension|cli|storybook|button> <version>`: a dry run until you add `--go`. It runs `rtk` itself.
 - npm packages are published only by GitHub (`publish.yml`), never from here. Releases need no sign-in. The npm account is `lofting` (hello@lofting.dev, keychain "npm: lofting (Lofting)"); signing in takes Matt's passkey, or a code from "npm recovery codes: lofting (Lofting)".
 - Deploy the site with `site/deploy.sh`. Keep `site/.well-known/mcp-registry-auth` live: the MCP registry checks it at each `lofting` release.
-- The repo was called design-workspace until 6 Dec 2026, when its history was rewritten, so older commit ids are gone. The old history is in `~/development/design-workspace-backup-2026-12-06.git`.
+- The repo was called design-workspace until 6 Dec 2026, when its history was rewritten, so older commit ids are gone. The old history is in `~/development/design-workspace-backup-2026-12-06.git`. It holds private names: never push it or copy from it.
