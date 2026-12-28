@@ -17,7 +17,6 @@
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lofting","item":"https://lofting.dev/"},{"@type":"ListItem","position":2,"name":"Free Figma files","item":"https://lofting.dev/figma-files/"},{"@type":"ListItem","position":3,"name":"Sakai Figma file, free","item":"https://lofting.dev/figma-files/sakai/"}]}</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -29,7 +28,7 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716051908222112165">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has 6 frames, side by side inside one frame named "Sakai admin template". Each is 1,440 pixels wide, the width the pages were copied at.</p>
+  <p>Six frames side by side in a frame named "Sakai template", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://sakai.primevue.org/">Dashboard</a>, 1,359 pixels tall</li>
     <li><a href="https://sakai.primevue.org/pages/crud">CRUD</a>, 1,359 pixels tall</li>
@@ -38,48 +37,31 @@
     <li><a href="https://sakai.primevue.org/landing">Landing page</a>, 4,951 pixels tall</li>
     <li><a href="https://sakai.primevue.org/auth/login">Login</a>, 900 pixels tall</li>
   </ul>
+  <p>Lofting named 195 layers after the component they came from, all of them "Icon". The layers are plain frames, not Figma components, but you can search for these names in the layers panel.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-sakai-dashboard-page.jpg" width="960" height="800" loading="lazy" alt="The dashboard: figure cards, recent sales, a revenue chart and notifications."></figure>
-    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-sakai-dashboard-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page."></figure>
+    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-sakai-dashboard-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. It matches the page, icons included."></figure>
   </div>
   <div class="windows">
-    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-sakai-landing-page.jpg" width="960" height="800" loading="lazy" alt="The landing page&#x27;s &quot;Powerful everywhere&quot; section, with a phone mockup."></figure>
-    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-sakai-landing-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. The feature text beside the phone sits higher than on the site."></figure>
+    <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-sakai-landing-page-page.jpg" width="960" height="800" loading="lazy" alt="The landing page&#x27;s Powerful Everywhere section: a phone and a laptop, each beside a short feature."></figure>
+    <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-sakai-landing-page-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. Both features&#x27; text sits at the top of its space, and the second&#x27;s yellow icon box is a thin line."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 19 December 2026, in a window 1,440 pixels wide. We used Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a new Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. The percentages below are that comparison: the average difference per pixel, where 0% means identical.</p>
+  <p>We copied these pages on 28 December 2026. The first copy, on 19 December 2026, came through with every PrimeIcons icon blank, and we swapped all 195 for vectors by hand. Lofting draws icon fonts itself now, so this copy needed no fixes. The product photos and the people's photos in the tables are grey boxes in the file and in the pictures on this page, as they aren't ours to share.</p>
 
   <h2>What came out differently</h2>
-  <p>PrimeIcons, the icon font Sakai uses, came through blank: Lofting copied each icon as a letter in a font Figma doesn't have. We swapped each of the 195 icons for a vector of the same glyph from PrimeIcons 7 by hand. Lofting can't draw icon fonts yet.</p>
-  <p>After that fix the frames differ from the live pages by under 1%.</p>
-  <p>On the landing page, the text of the "Congue Quisque Egestas" feature sits higher than on the site, level with the top of the phone picture.</p>
+  <p>On average the frames differ from the live pages by about 0.7%. The login page is the closest, at 0.2%, and Tables the furthest, at 1.4%. For Tables we compared the 2,917 pixels the Figma frame has, as our screenshot of it ran on past the page's foot.</p>
+  <p>On the landing page, the text beside the phone and the laptop sits at the top of its space instead of lower down, and the yellow box round the laptop feature's icon is a thin line.</p>
+  <p>On Tables, the sidebar stops after All Blocks, where the bottom of the window was when we copied the page, so its Pages, Hierarchy and Get Started groups are missing. The shorter pages show the whole menu.</p>
 
   <h2>Licence</h2>
-  <p>Sakai is MIT licensed (<a href="https://github.com/primefaces/sakai-vue/blob/master/LICENSE.md">licence</a>), and so is PrimeIcons 7. The product photos load from PrimeTek's servers, as on the site. Figma Community shares the file under CC BY 4.0.</p>
+  <p>Sakai is MIT licensed (<a href="https://github.com/primefaces/sakai-vue/blob/master/LICENSE.md">licence</a>), and so is PrimeIcons 7. PrimeTek had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Sakai Figma file?</h3></summary>
-      <p>No. We copied Sakai's public pages with Lofting, and PrimeTek had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Sakai pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No. They're plain frames and groups, and Lofting didn't recognise Sakai's components, so the layers are named after the page's HTML elements.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716051908222112165">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-sakai">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-sakai">Add Lofting to Firefox</a></p>
   <p class="related">More admin dashboards in the gallery: <a href="/figma-files/shadcn-admin/">Shadcn Admin template</a>, <a href="/figma-files/tabler/">Tabler templates</a> and <a href="/figma-files/adminlte/">AdminLTE templates</a>.</p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has the rest, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-sakai">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-sakai">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to PrimeTek. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
