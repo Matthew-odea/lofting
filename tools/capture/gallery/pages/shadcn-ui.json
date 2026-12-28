@@ -1,0 +1,34 @@
+{
+ "name": "shadcn/ui",
+ "what": "the four examples",
+ "host": "ui.shadcn.com",
+ "owner": "shadcn",
+ "intro": "This Figma file has shadcn/ui's four example pages, copied from ui.shadcn.com with Lofting: a dashboard, a task list, a prompt playground with model settings and a sign-up screen. Each layer is named after the shadcn/ui component it came from, such as \"Button\" or \"Card\".",
+ "date": "28 December 2026",
+ "how": "We first copied these pages on 19 December 2026. In that copy, the task titles the site cuts short with \"...\" ran on to the edge of their column; Lofting now cuts them where the browser does. This copy needed no fixes by hand.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0,
+   "alt": "The top of the dashboard example: the page's heading, the example tabs, the sidebar, four figure cards and the start of the visitors chart.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "tasks",
+   "y": 500,
+   "alt": "The tasks table: task IDs, labels, titles cut short with \"...\", status and priority.",
+   "figmaAlt": "The same part of the page in the Figma file, with the titles cut short in the same places."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 0.7%. Playground and Authentication are the closest, at 0.4%, and Tasks the furthest, at 1.3%, most of it from small differences in how Figma draws the table's text. For the Dashboard we compared the top 2,049 pixels, the height of the frame, as our screenshot of it came out taller than the page."
+ ],
+ "licence": "shadcn/ui is MIT licensed (<a href=\"https://github.com/shadcn-ui/ui/blob/main/LICENSE.md\">licence</a>), and the examples are part of that repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [],
+ "title": "shadcn/ui Figma file: the four examples, free",
+ "description": "A free Figma file of shadcn/ui's four example pages (Dashboard, Tasks, Playground, Authentication), copied from ui.shadcn.com as editable layers.",
+ "h1": "shadcn/ui Figma file, free",
+ "photos": "The avatar photos are grey circles in the file and in the pictures on this page, as they aren't ours to share."
+}

@@ -1,0 +1,7 @@
+Three of Element Plus's component pages (Button, Form and Card), copied from element-plus.org into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the demos, code samples and API tables keep their own layers. The sponsor blocks were hidden before copying, and a collapsed block of type declarations on the Form page, which came through open, was emptied by hand. Use it as a starting point for an Element Plus design, or to see what Lofting makes of a real page.
+
+Element Plus is MIT licensed (https://github.com/element-plus/element-plus). This file isn't affiliated with Element Plus.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/element-plus/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev/figma-files/element-plus/
