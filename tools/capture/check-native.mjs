@@ -171,6 +171,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="lifts" style="display:flex;flex-direction:column"><div style="position:relative;z-index:5;height:30px;background:#eee">Raised bar</div><div>Under the raised bar</div></div>
   <div id="pinned" style="width:200px;height:100px;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='red'/%3E%3C/svg%3E&quot;) 0% 0% / cover"></div>
   <svg width="60" height="20" style="font:12px 'Helvetica Neue', Arial"><text id="label" x="0" y="15">Jan</text></svg>
+  <style>.twice svg{transform:rotate(90deg)}</style><svg style="display:none"><symbol id="chev" viewBox="0 0 24 24"><svg viewBox="0 0 24 24" class="inner-chev"><polyline points="9 18 15 12 9 6" stroke="black" fill="none"/></svg></symbol></svg><span class="twice"><svg id="twice" width="16" height="16"><use href="#chev"/></svg></span>
   <svg width="24" height="24" viewBox="0 0 24 24"><path id="turned" style="rotate:90deg;transform-origin:center" d="M9 5l7 7-7 7" stroke="black" fill="none"/></svg>
   <svg width="20" height="20"><rect id="bright" width="20" height="20" fill="rgb(0, 100, 200)" style="filter:brightness(150%)"/></svg>
   <div class="MuiChip-root MuiChip-filled" style="display:inline-block">Chip</div>
@@ -490,6 +491,8 @@ function checkSnapshot(html) {
   if (!spanned || !(parseFloat(spanned.styles.width) < 300) || spanned.childNodes.filter((c) => c.tag === 'BR').length < 2) fail(`the paragraph beside the float whose lines are in spans is ${spanned?.styles.width} wide, with ${spanned?.childNodes.filter((c) => c.tag === 'BR').length} line breaks`);
   const turned = all.find(([n]) => n.content?.includes('id="turned"'))?.[0]?.content ?? '';
   if (!/<path[^>]*transform="rotate\(90 12 12\)"/.test(turned)) fail(`a shape inside an SVG turned by CSS (rotate: 90deg) lost its turn (Hextra's sidebar arrows): ${turned.slice(0, 300)}`);
+  const twice = all.find(([n]) => n.content?.includes('inner-chev'))?.[0]?.content ?? '';
+  if (!twice || /inner-chev"[^>]*transform=|transform="[^"]*"[^>]*class="inner-chev/.test(twice)) fail(`an <svg> brought out of a <use> took the page's turn for the outer SVG too, so the arrow turned twice and left its box (Furo's sidebar): ${twice.slice(0, 400)}`);
   const bright = all.find(([n]) => n.content?.includes('id="bright"'))?.[0]?.content ?? '';
   if (!/fill="rgba\(0, 150, 255, 1\)"/.test(bright) || /filter=/.test(bright)) fail('the SVG\'s brightness filter wasn\'t put into its fill');
   const label = all.find(([n]) => n.content?.includes('id="label"'))?.[0]?.content ?? '';

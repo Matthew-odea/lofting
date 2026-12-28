@@ -456,9 +456,11 @@ export async function snapshot(title = document.title, given = {}, library = nul
       }
       // A shape turned by CSS (`rotate: 90deg`, a transform) as an SVG transform, which Figma's import reads: the arrow of
       // an open section in Hextra's sidebar pointed right, not down. About its transform-origin, which Chrome gives in
-      // the SVG's own units. One from the transform attribute alone is there already; a translate in % is left out.
+      // the SVG's own units. One from the transform attribute alone is there already; a translate in % is left out. Not
+      // an <svg> inside the SVG, which page.mjs brings out of a <use> (Furo's arrows): the page's `.icon svg` turn then
+      // matched it too, though the browser turns only the outer one, and the arrows went out of their boxes.
       const moved = [cs.rotate, cs.translate, cs.scale].some((v) => v && v !== 'none');
-      if (src !== el && (moved || (cs.transform !== 'none' && !src.hasAttribute('transform'))) && !/%/.test(cs.translate)) {
+      if (src !== el && !(src instanceof SVGSVGElement) && (moved || (cs.transform !== 'none' && !src.hasAttribute('transform'))) && !/%/.test(cs.translate)) {
         const [ox, oy] = cs.transformOrigin.split(' ').map(parseFloat);
         const turn = /^(-?[\d.]+)(deg|turn|rad|grad)$/.exec(cs.rotate);
         const deg = turn ? +(+turn[1] * { deg: 1, turn: 360, rad: 180 / Math.PI, grad: 0.9 }[turn[2]]).toFixed(4) : 0;
