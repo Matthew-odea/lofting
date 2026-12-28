@@ -1587,7 +1587,8 @@
   "owner": "Google",
   "repo": "https://github.com/angular/components",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "abYDgit9ocnNs4caEGiT3P"
  },
  {
   "slug": "astro-nano",
@@ -1619,7 +1620,8 @@
   "owner": "Mark Horn",
   "repo": "https://github.com/markhorn-dev/astro-nano",
   "batch": 3,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "CAxjjUqkh2uCBhOG24l83r"
  },
  {
   "slug": "eleventy-base-blog",
@@ -1646,7 +1648,8 @@
   "owner": "11ty",
   "repo": "https://github.com/11ty/eleventy-base-blog",
   "batch": 3,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "9KsYlRzivyuiL2RH5Rutvr"
  },
  {
   "slug": "purecss",
@@ -1678,7 +1681,8 @@
   "owner": "Pure",
   "repo": "https://github.com/pure-css/pure",
   "batch": 4,
-  "kind": "css"
+  "kind": "css",
+  "file": "ucH3O9xl3Z6s27IIjJlzFL"
  },
  {
   "slug": "skeleton-css",
@@ -1717,7 +1721,8 @@
   "owner": "Picnic",
   "repo": "https://github.com/franciscop/picnic",
   "batch": 4,
-  "kind": "css"
+  "kind": "css",
+  "file": "oyIk6srtmjqufGYOKxlGAY"
  },
  {
   "slug": "chota",
@@ -1824,7 +1829,8 @@
   "owner": "98.css",
   "repo": "https://github.com/jdan/98.css",
   "batch": 4,
-  "kind": "css"
+  "kind": "css",
+  "file": "9N0aYTaWM3jOD4eDf5oUnQ"
  },
  {
   "slug": "xp-css",
@@ -1841,7 +1847,8 @@
   "owner": "XP.css",
   "repo": "https://github.com/botoxparty/XP.css",
   "batch": 4,
-  "kind": "css"
+  "kind": "css",
+  "file": "X1HAxNnkQk04LIAv7cRkeT"
  },
  {
   "slug": "7-css",
@@ -1858,7 +1865,8 @@
   "owner": "7.css",
   "repo": "https://github.com/khang-nd/7.css",
   "batch": 4,
-  "kind": "css"
+  "kind": "css",
+  "file": "VK5MCrBrmALMEAWAY0daqW"
  },
  {
   "slug": "papercss",
@@ -1880,7 +1888,8 @@
   "owner": "PaperCSS",
   "repo": "https://github.com/papercss/papercss",
   "batch": 4,
-  "kind": "css"
+  "kind": "css",
+  "file": "a3PcDLyroX0RFrXIlucrYZ"
  },
  {
   "slug": "hugo-coder",
@@ -1902,7 +1911,8 @@
   "owner": "Luiz de Prá",
   "repo": "https://github.com/luizdepra/hugo-coder",
   "batch": 4,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "fnAyiWtt40DdWjNrLIDpYY"
  },
  {
   "slug": "hugo-terminal",
