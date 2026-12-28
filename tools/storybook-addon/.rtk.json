@@ -4,7 +4,14 @@
     {
       "path": "tools/storybook-addon/package.json",
       "type": "json",
-      "params": { "property": "version", "post_release_value": "0.1.2" }
+      "params": {
+        "property": "version",
+        "post_release_value": "0.1.2"
+      }
+    },
+    {
+      "path": "tools/storybook-addon/CHANGELOG.md",
+      "type": "keep-a-changelog"
     }
   ]
 }

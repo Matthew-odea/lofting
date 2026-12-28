@@ -1,0 +1,74 @@
+# Changelog
+What changed in each version of the `lofting` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+## 0.1.9 - 2026-12-28
+### Fixed
+- Form fields whose border is drawn as an inset ring keep it (Element Plus).
+- Inline code that wraps onto a second line is one box per line, no longer drawn over the text before it.
+- Table cells are as wide as their column, where a page sets a smaller maximum the browser ignores.
+- A highlighted word in centred text keeps the spaces round it.
+
+## 0.1.8 - 2026-12-28
+### Fixed
+- Text: cut-off text keeps its "…", monospace text keeps its size, in-between font weights are kept, and a variable font is named after its family.
+- Fonts Figma doesn't have, and fonts drawn with a stand-in, no longer wrap differently.
+- Pictures: SVG pictures, masked logos and icons, and zoomed parallax photos come out as drawn.
+- Range sliders, icons under fields, shrunk table cells, outlines and half-finished animations come out as the page shows them.
+- Boxes that overlap keep the page's order, including labels under decorations and backgrounds behind positioned boxes.
+
+## 0.1.7 - 2026-12-25
+### Changed
+- With no clipboard, the copy is saved to the system's temporary folder instead of the current one.
+- The MCP server's `copy_site` copies 5 pages unless told otherwise, and reports its progress.
+- The README lists every field the anonymous count sends.
+
+### Fixed
+- Icons drawn by any icon font (Bootstrap Icons), sprite icons (CoreUI) and icons inside web components.
+- Ticks and knobs on checkboxes and toggles, typed text in inputs, and rotated boxes.
+- Words joined together where a line wrapped.
+- Charts whose lines came out black or missing (ApexCharts).
+- Google Fonts with an optical size in their name (DM Sans 9pt) paste as the family Figma knows.
+- Copying a whole site: a bad address in a sitemap is skipped, and a slow file is given up on after 15 seconds.
+
+## 0.1.6 - 2026-12-19
+### Added
+- One anonymous count per copy, with nothing from the page. `--no-count`, `LOFTING_NO_COUNT=1` or `DO_NOT_TRACK=1` turns it off.
+- A Claude Code plugin.
+
+### Changed
+- Licensed under MIT.
+
+### Fixed
+- Canvases, videos and embedded frames Figma can't draw come out as pictures.
+- Pages built with web components, SVG gradients, and masked icons.
+- Paragraphs beside a floated picture (Wikipedia), and balanced headings, keep their line breaks.
+- Line breaks the page already had were doubled.
+- Centred boxes, raised bars, chart label fonts and pinned background photos stay in place.
+
+## 0.1.5 - 2026-12-09
+### Changed
+- The MCP SDK and zod are bundled in, so `npx` installs one dependency and starts sooner.
+
+## 0.1.4 - 2026-12-09
+### Changed
+- The MCP server is registered as `dev.lofting/lofting`.
+
+## 0.1.3 - 2026-12-09
+### Added
+- The name the official MCP registry checks for (`mcpName`).
+
+## 0.1.2 - 2026-12-06
+### Fixed
+- Chart labels keep their font instead of turning serif in Figma.
+- Cookie banners are left out of copies.
+
+## 0.1.1 - 2026-12-06
+### Changed
+- The package links to its repository on GitHub.
+
+## 0.1.0 - 2026-12-06
+### Added
+- `lofting <url>` copies a page to the clipboard as Figma layers, and `--site` copies a whole site.
+- `lofting mcp`, an MCP server that does the same for Claude and other AI tools.

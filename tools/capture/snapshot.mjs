@@ -354,7 +354,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       const there = [...edge.getClientRects()].filter((r) => r.width > 0);
       return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + 2 : there.at(-1).top < here[0].top - 2);
     };
-    if (/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? (breakable && at ? ((broken = true), '\n') : ' ') : ''));
+    // Centred text too, where the space sits between inline pieces and so is drawn: Mantine's centred heading lost the
+    // spaces round its highlighted "not". A centred line's own edge spaces stay as they are.
+    if (!/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(/^\s+|\s+$/g, (m, at) => (!keeps && (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0' : m));
+    else value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? (breakable && at ? ((broken = true), '\n') : ' ') : ''));
     let rect = range.getBoundingClientRect();
     // Text the page cuts short with an ellipsis (text-overflow) went in whole, and Figma clipped it mid-letter with no
     // "…" (shadcn-admin's task titles). Cut it where the browser drew the ellipsis.
@@ -476,6 +479,18 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (el.querySelector(':scope > [data-pseudo="::marker"]')) styles.listStyleType = 'none';
     // A weight between Figma's instances (Framer's Inter Variable at 550) went to the heavier one, which is wider too:
     // round it to the nearest, a tie to the lighter.
+    // Nor an inset ring (Element Plus draws its fields' borders as "<colour> 0 0 0 1px inset", and they came out bare). On a
+    // box with no border, one ring with no offset or blur is a border of its width, taken out of the padding to keep
+    // what's inside in place.
+    const inset = /^(rgba?\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(cs.boxShadow);
+    const sides = ['Top', 'Right', 'Bottom', 'Left'];
+    if (inset && sides.every((d) => !parseFloat(cs[`border${d}Width`]) && parseFloat(cs[`padding${d}`]) >= +inset[2])) {
+      for (const d of sides) Object.assign(styles, { [`border${d}Width`]: `${inset[2]}px`, [`border${d}Style`]: 'solid', [`border${d}Color`]: inset[1], [`padding${d}`]: `${parseFloat(cs[`padding${d}`]) - inset[2]}px` });
+      delete styles.boxShadow;
+    }
+    // Browsers ignore max-width on a table cell, and Figma's import doesn't: Element Plus's API tables set 250px on every
+    // cell, so the wider columns' cells stopped short of the next column, with a gap in each row's lines.
+    if (cs.display === 'table-cell') delete styles.maxWidth;
     // Figma's import draws no outline (Vite's "View on GitHub" lost its ring). One that hugs the box is a shadow with no
     // blur, spread as wide as the outline; one set off from it would fill the gap, so stays an outline.
     const ring = parseFloat(cs.outlineWidth);
@@ -554,6 +569,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // A closed <details> still lays out what it hides, so Chrome measures it, and it drew over the text below (Element
     // Plus, Material Web): only its summary shows.
     const summary = el instanceof HTMLDetailsElement && !el.open && el.querySelector(':scope > summary');
+    let pieces; // a wrapped inline box's lines, below
     for (const child of shown) {
       if (summary !== false && child !== summary) continue;
       if (child.nodeType === Node.TEXT_NODE) {
@@ -569,6 +585,18 @@ export async function snapshot(title = document.title, given = {}, library = nul
         // was drawn.
         // An empty one, such as a span whose space the line broke at, is left out for the same reason.
         if (c && bare(child) && new Set(boxes.map((r) => Math.round(r.top))).size > 1 && c.childNodes.every((k) => k.nodeType === 1 || !k.text.trim())) node.childNodes.push(...c.childNodes);
+        // An inline box that draws something (code with a background) and wraps onto a second line: one box round
+        // both lines, which Figma drew over the paragraph, hiding the text before it (Element Plus's "label-position").
+        // So a copy of the box a line, each round its line's text, cut open where the browser cut it.
+        else if (c && boxes.length > 1 && getComputedStyle(child).display === 'inline' && c.childNodes.length === 1 && c.childNodes[0].nodeType === 3 && (pieces = perLine(c.childNodes[0])).length === boxes.length) {
+          for (const [i, r] of boxes.entries()) {
+            const cut = {};
+            if (i) Object.assign(cut, { paddingLeft: '0px', borderLeftWidth: '0px', borderTopLeftRadius: '0px', borderBottomLeftRadius: '0px' });
+            if (i < boxes.length - 1) Object.assign(cut, { paddingRight: '0px', borderRightWidth: '0px', borderTopRightRadius: '0px', borderBottomRightRadius: '0px' });
+            const piece = { ...c, id: id(), styles: { ...c.styles, ...cut }, rect: rectOf(r), childNodes: [pieces[i]] };
+            node.childNodes.push(lined(Object.defineProperty(Object.defineProperty(piece, 'el', { value: child }), 'box', { value: r }), [r]));
+          }
+        }
         else if (c && !(child.tagName === 'SPAN' && !c.childNodes.length && bare(child))) node.childNodes.push(lined(Object.defineProperty(c, 'el', { value: child }), boxes));
       }
     }
@@ -576,7 +604,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (node.childNodes.some((c) => c.broken)) styles.whiteSpace = 'pre'; // its lines broken above, and none more
     if (!node.childNodes.length && !shows(box) && el !== document.documentElement) return null;
     // A run of text over several lines is one piece, so split it into a piece a line, where the browser broke it.
-    const perLine = (c) => {
+    function perLine(c) {
       if (c.nodeType !== 3 || c.lineCount < 2 || !c.dom) return [c];
       const range = document.createRange();
       const lines = [];
@@ -654,7 +682,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
         if (boxy(c.el)) {
           close();
           out.push(c);
-          const r = c.el.getBoundingClientRect();
+          const r = c.box ?? c.el.getBoundingClientRect(); // a line's copy of a box over two lines has its own
           [mid, group] = [r.top + r.height / 2, []];
           continue;
         }

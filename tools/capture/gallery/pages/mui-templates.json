@@ -1,0 +1,39 @@
+{
+ "name": "MUI templates in Figma: all seven, free",
+ "what": "",
+ "host": "mui.com",
+ "owner": "MUI",
+ "intro": "This Figma file has all seven of Material UI's free templates, copied from mui.com with Lofting. Each template is a frame you can edit, and layers are named after their Material UI components, such as \"Button / contained / sizeMedium\". You can find every button by searching the layers panel.",
+ "date": "28 December 2026",
+ "how": "MUI's site opens a cookie dialog over the templates, which we hid before copying. The templates scroll inside the window, so we took our screenshots as tall as each template, the height Lofting copies them at.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0,
+   "alt": "The MUI dashboard template: stat cards, a sessions chart and a page views bar chart.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  },
+  {
+   "page": "checkout",
+   "y": 0,
+   "alt": "The checkout template's first step, a shipping address form.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "Six of the seven frames differ from the live pages by 1% or less, and the CRUD dashboard is the closest, at 0.2%. The Blog template is at 4%, because it shows random photos on each visit, so the copy has different photos from our screenshot.",
+  "The small charts in the dashboard's figure cards are lines with light shading under them on the site. In Figma they're solid shapes.",
+  "On the marketing page, the menu bar's links and buttons come out paler than on the site."
+ ],
+ "licence": "Material UI is MIT licensed (<a href=\"https://github.com/mui/material-ui/blob/master/LICENSE\">licence</a>). The templates are in the same repository.",
+ "faq": [],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "shadcn-ui",
+  "chakra-ui",
+  "mantine-ui"
+ ],
+ "title": "MUI templates in Figma: all seven, free",
+ "description": "A free Figma file of MUI's seven free templates (Dashboard, CRUD dashboard, Sign in, Sign up, Checkout, Marketing page, Blog), copied as editable layers.",
+ "h1": "MUI templates Figma file, free"
+}

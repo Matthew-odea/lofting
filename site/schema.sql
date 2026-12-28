@@ -14,7 +14,31 @@ create table if not exists captures (
   library integer,          -- 1 if a Figma library was found or linked
   notes integer,            -- how many limits the capture ran into (a cut-off panel, an unmasked picture)
   seconds integer,          -- how long the capture took
-  pages integer             -- for the whole site: how many pages it copied; null for one page
+  pages integer,            -- for the whole site: how many pages it copied; null for one page
+  nth text                  -- how many copies the extension has made in that browser so far: first, few (2 to 5) or many (6 or more)
 );
 -- Added 19 Nov 2026, to the table already made:
 --   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --command "alter table captures add column pages integer"
+-- Added 28 Dec 2026, to the table already made:
+--   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --command "alter table captures add column nth text"
+
+-- What happens on lofting.dev, and the extension being added or removed (site/events.mjs). To add this table and the next one
+-- to the database already made, run this whole file again, as at the top: it leaves the tables that exist alone.
+create table if not exists events (
+  at text not null,         -- the day, as 2026-12-28
+  kind text not null,       -- view, click, bot (a crawler's or AI tool's fetch), install, removed
+  page text,                -- the path, /html-to-figma/; null for install
+  source text,              -- view, click: where the visit came from (utm_source, or the host that linked here), lofting.dev from another of our own pages, null if unknown; bot: its name; install, removed: chrome or firefox
+  campaign text,            -- view, click: utm_campaign
+  country text,             -- view, click, removed: two letters, from Cloudflare
+  device text,              -- view, click, removed: desktop, mobile or tablet
+  detail text               -- click: chrome, firefox, npm, github, figma, copy (the Copy to Figma button), command (a command copied); bot: answer, search, training; install: the version; removed: the reason chosen
+);
+-- One number a day from somewhere else, such as the stores' own figures.
+create table if not exists metrics (
+  day text not null,        -- as 2026-12-28
+  source text not null,
+  name text not null,
+  value real not null,
+  primary key (day, source, name)
+);

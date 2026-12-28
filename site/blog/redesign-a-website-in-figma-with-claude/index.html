@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
+<script src="/visits.js" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article",
  "headline": "Redesign a website in Figma with Claude",
@@ -72,7 +73,7 @@
 
   <h2>What you need</h2>
   <ul>
-    <li><a href="/">Lofting</a>, to copy the page. It's free: the extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>, or <code>npx lofting</code> in a terminal, which also runs as an MCP server.</li>
+    <li><a href="/">Lofting</a>, to copy the page. It's free: the extension for <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=blog-redesign-a-website-in-figma-with-cl">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=blog-redesign-a-website-in-figma-with-cl">Firefox</a>, or <code>npx lofting</code> in a terminal, which also runs as an MCP server.</li>
     <li>A Figma file you can edit, on a paid plan. Figma's <a href="https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/">write to canvas</a> page (read 25 December 2026) says writing to a file works on "Professional, Education, Organization, and Enterprise plans" and needs edit access to the file.</li>
     <li>Claude Code or Claude desktop with Figma's MCP server connected. Its <code>use_figma</code> tool is what lets Claude change a file.</li>
   </ul>
@@ -158,7 +159,7 @@
   <h2>How we ran this</h2>
   <p>Lofting's own Figma account is on the free Starter plan, and Figma's MCP server can't write to files on it. So for this post, Claude took each prompt above and wrote a plugin API script for it, and we ran the scripts in the same file through Figma's plugin API in the browser. <code>use_figma</code> runs plugin API code in your file too, but this exact session didn't go through it. The before and after pictures are Figma's own exports of the frames.</p>
 
-  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add to Firefox</a></p>
+  <p><a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=blog-redesign-a-website-in-figma-with-cl">Add to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=blog-redesign-a-website-in-figma-with-cl">Add to Firefox</a></p>
   <p class="note">Lofting is free and <a href="https://github.com/Matthew-odea/lofting">open source</a> (MIT). For more on the terminal and the MCP server, see <a href="/html-to-figma/">HTML to Figma</a>. For copying a page without the redesign, see <a href="/copy-website-to-figma/">how to copy a website into Figma</a>. If something here is wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>
 </main>
 <footer>The page pictured is MUI's marketing page template, MIT licence. Larkspur is made up. · <a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>

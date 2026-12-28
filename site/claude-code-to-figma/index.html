@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<script src="/visits.js" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
  {"@type": "Question", "name": "Can Claude Code export to Figma?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself, but it can through an MCP server. Lofting's server copies a running page and puts it on your clipboard for you to paste into Figma. Figma's own MCP server has a capture tool too, which it calls code to canvas."}},
@@ -123,7 +124,7 @@ Components found (shadcn/ui): SidebarWrapper, Sidebar, SidebarGap, SidebarContai
       <p>No. Lofting opens the page in its own Chrome window, out of sight, and reads what it draws. Nothing is added to your app.</p>
     </details>
     <details><summary><h3>Can it copy a page I have to sign in to?</h3></summary>
-      <p>Not from Claude Code. The MCP server's Chrome isn't signed in to anything. For those pages, use the Lofting extension in <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>, which copies the page in the browser you're signed in with.</p>
+      <p>Not from Claude Code. The MCP server's Chrome isn't signed in to anything. For those pages, use the Lofting extension in <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=claude-code-to-figma">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=claude-code-to-figma">Firefox</a>, which copies the page in the browser you're signed in with.</p>
     </details>
     <details><summary><h3>What's the difference between the plugin and <code>claude mcp add</code>?</h3></summary>
       <p>Nothing in what they do. The plugin is the same MCP server, packaged so it installs in one step. <code>claude mcp add</code> sets the server up by hand, and you choose its scope.</p>

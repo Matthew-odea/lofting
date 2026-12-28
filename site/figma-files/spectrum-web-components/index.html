@@ -14,8 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
+<script src="/visits.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official Spectrum Figma file?", "acceptedAnswer": {"@type": "Answer", "text": "No. We copied pages from the public Storybook of Spectrum Web Components with Lofting, and Adobe had no part in it."}}, {"@type": "Question", "name": "Is the file free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}}, {"@type": "Question", "name": "Why does Figma ask for a font when I edit some of the text?", "acceptedAnswer": {"@type": "Answer", "text": "The demos are set in Adobe Clean, which Figma doesn't have. We swapped it for Source Sans 3, the open font Spectrum falls back to, everywhere Figma allowed. About 120 lines mix Adobe Clean with code, and those still ask for a font when you edit them."}}, {"@type": "Question", "name": "Are the layers real Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. They're plain frames and groups, and Lofting didn't recognise Spectrum's components, so the layers are named after the page's HTML elements."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official Spectrum Figma file?", "acceptedAnswer": {"@type": "Answer", "text": "No. We copied pages from the public Storybook of Spectrum Web Components with Lofting, and Adobe had no part in it."}}, {"@type": "Question", "name": "Is the file free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}}, {"@type": "Question", "name": "Which font is the text in?", "acceptedAnswer": {"@type": "Answer", "text": "The demos are set in Adobe Clean, which Figma doesn't have, so all the text is set in Source Sans 3, the open font Spectrum falls back to."}}, {"@type": "Question", "name": "Are the layers real Figma components?", "acceptedAnswer": {"@type": "Answer", "text": "No. They're plain frames and groups, and Lofting didn't recognise Spectrum's components, so the layers are named after the page's HTML elements."}}]}
 </script>
 <style>
   .caption { margin: 14px 0 0; font-size: 15px; }
@@ -55,11 +56,11 @@
 
   <h2>What came out differently</h2>
   <p>The frames differ from the live pages by 0.5% at most.</p>
-  <p>The demos are set in Adobe Clean, which Figma doesn't have. We swapped it for Source Sans 3, the open font Spectrum falls back to, everywhere Figma allowed. About 120 lines mix Adobe Clean with code, and those still ask for a font when you edit them.</p>
+  <p>The demos are set in Adobe Clean, which Figma doesn't have, so all the text is set in Source Sans 3, the open font Spectrum falls back to.</p>
   <p>On the Table and Accordion pages, the property tables lose part of their right-hand outline, and the line under each heading has gaps.</p>
   <p>On the Menu page, the search field has no magnifying glass icon.</p>
   <p>Near the end of the Tabs page, the last few stories sit higher in Figma than on the page. We didn't find out why.</p>
-  <p>Figma's paste linked some colours and sizes to variables from the UI kits it turns on in every file, such as Simple Design System and Material 3. We detached them on 26 December, apart from about 120 lines of text that still use Adobe Clean, which Figma won't let anyone change without the font.</p>
+  <p>Figma's paste linked some colours and sizes to variables from the UI kits it turns on in every file, such as Simple Design System and Material 3. We detached them all on 28 December.</p>
 
   <h2>Licence</h2>
   <p>Spectrum Web Components, its Storybook included, is Apache 2.0 licensed (<a href="https://github.com/adobe/spectrum-web-components/blob/main/LICENSE">licence</a>). Figma Community shares the file under CC BY 4.0.</p>
@@ -72,15 +73,15 @@
     <details><summary><h3>Is the file free?</h3></summary>
       <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
     </details>
-    <details><summary><h3>Why does Figma ask for a font when I edit some of the text?</h3></summary>
-      <p>The demos are set in Adobe Clean, which Figma doesn't have. We swapped it for Source Sans 3, the open font Spectrum falls back to, everywhere Figma allowed. About 120 lines mix Adobe Clean with code, and those still ask for a font when you edit them.</p>
+    <details><summary><h3>Which font is the text in?</h3></summary>
+      <p>The demos are set in Adobe Clean, which Figma doesn't have, so all the text is set in Source Sans 3, the open font Spectrum falls back to.</p>
     </details>
     <details><summary><h3>Are the layers real Figma components?</h3></summary>
       <p>No. They're plain frames and groups, and Lofting didn't recognise Spectrum's components, so the layers are named after the page's HTML elements.</p>
     </details>
   </section>
 
-  <p><a class="button" href="https://www.figma.com/community/file/1718269598915856324">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add Lofting to Firefox</a></p>
+  <p><a class="button" href="https://www.figma.com/community/file/1718269598915856324">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-spectrum-web-components">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-spectrum-web-components">Add Lofting to Firefox</a></p>
   <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>. To copy stories from your own Storybook, there's the <a href="/storybook-to-figma/">lofting-storybook addon</a>.</p>
 </main>
 <footer>The pages pictured belong to Adobe. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>

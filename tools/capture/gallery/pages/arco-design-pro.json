@@ -1,0 +1,41 @@
+{
+ "name": "Arco Design",
+ "what": "five Arco Design Pro pages",
+ "host": "vue-pro.arco.design",
+ "owner": "ByteDance",
+ "intro": "This Figma file has five pages of Arco Design Pro, the admin template built on Arco Design, copied in English from its Vue demo with Lofting. The charts and tables are layers you can edit.",
+ "date": "26 December 2026",
+ "how": "The demo opens on a sign-in form that comes filled in, so we signed in and switched the site to English before copying. The first copy was on 19 December 2026.",
+ "figures": [
+  {
+   "page": "workplace",
+   "y": 0,
+   "alt": "The workplace dashboard: four counters, a content chart and quick links.",
+   "figmaAlt": "The same part of the page in the Figma file. The carousel on the right shows a different slide."
+  },
+  {
+   "page": "card-list",
+   "y": 0,
+   "alt": "The card list: content queues, services and rules, each with buttons or a switch.",
+   "figmaAlt": "The same part of the page in the Figma file. The switches show their knob on the wrong side."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 1.3%. The Step form is the closest, at 0.4%.",
+  "Even in English, the demo shows some sample data in Chinese, such as the announcements and the card list.",
+  "The demo makes up the search table's rows and the chart's figures on each visit, and its carousel moves on its own, so those differ from the screenshots.",
+  "On the card list, the switches that are on show their knob on the left, the side an off switch uses.",
+  "On the step form, the red stars that mark required fields are missing, and the Activity Name field's grey placeholder wraps onto a second line.",
+  "In the Quick Operation card, \"Content Management\" breaks in the middle of \"Management\"."
+ ],
+ "licence": "Arco Design Pro for Vue is MIT licensed (<a href=\"https://github.com/arco-design/arco-design-pro-vue/blob/main/LICENSE\">licence</a>), and the demo is built from that repository. Its pictures load from Arco's own servers.",
+ "faq": [],
+ "related": [
+  "ant-design-pro",
+  "element-plus",
+  "naive-ui"
+ ],
+ "title": "Arco Design Figma file: five Arco Design Pro pages, free",
+ "description": "A free Figma file of five Arco Design Pro pages (workplace, search table, card list, step form, profile), copied from the Vue demo as editable layers.",
+ "h1": "Arco Design Figma file, free"
+}

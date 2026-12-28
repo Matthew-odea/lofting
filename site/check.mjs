@@ -1,9 +1,11 @@
 // node site/check.mjs: fails if sitemap.xml and the pages disagree, an internal link or anchor is broken, a page's
 // JSON-LD doesn't parse or carries ratings, canonicals or hreflang pairs are wrong, a page lacks a title, description
-// or social image, or a page in the sitemap is more than two clicks from the home page. Run it before each deploy.
+// or social image, a page lacks the visits script or a store link its tags (finish.mjs), or a page in the sitemap is more
+// than two clicks from the home page. Run it before each deploy.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SCRIPT, campaign, counted, finish } from './finish.mjs';
 import { llmsFull } from './llms-full.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -59,8 +61,14 @@ for (const loc of locs) {
 const indexable = [...pages.keys()].filter((p) => !noindex(p) && !heldBack.has(p));
 for (const p of indexable) if (!listed.has(p)) fail(p, 'is missing from sitemap.xml');
 
+const campaigns = new Map();
 for (const [path, page] of pages) {
   const { html } = page;
+  if (!counted(path) && html.includes('visits.js')) fail(path, 'has the visits script, but says it sends nothing by itself');
+  else if (counted(path) && !html.includes(SCRIPT)) fail(path, `has no ${SCRIPT}, so its visits aren't counted: run node site/build.mjs, which adds it after the style.css link`);
+  else if (finish(html, path) !== html) fail(path, 'has a store link without its tags: run node site/build.mjs');
+  if (campaigns.has(campaign(path))) fail(path, `has the same utm_campaign as ${campaigns.get(campaign(path))}`);
+  campaigns.set(campaign(path), path);
   if (!/<title>[^<]+<\/title>/.test(html)) fail(path, 'has no title');
   if (noindex(path)) continue; // no search result or share card to fill in
   if (!/<meta name="description" content="[^"]{50,}">/.test(html)) fail(path, 'has no meta description of 50 characters or more');
