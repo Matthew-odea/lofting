@@ -1058,6 +1058,25 @@ export const prepare = async ([fontNames, locale]) => {
     }
   }
 
+  // Figma's import draws only a text field's value: an <input type="submit"> came out an empty button, and a file input
+  // lost its "Choose file" button and "No file chosen" (CoreUI's Buttons and Form controls). A box with the input's
+  // styles stands in, holding the label, and for a file input a box with the button's own styles.
+  for (const el of document.querySelectorAll('input[type=submit], input[type=button], input[type=reset], input[type=file]')) {
+    const style = getComputedStyle(el);
+    if (style.display === 'none') continue;
+    const host = document.createElement('figma-input');
+    for (const prop of style) host.style.setProperty(prop, style.getPropertyValue(prop));
+    if (el.type === 'file') {
+      const button = document.createElement('span');
+      const own = getComputedStyle(el, '::file-selector-button');
+      for (const prop of own) button.style.setProperty(prop, own.getPropertyValue(prop));
+      button.style.display = 'inline-block';
+      button.textContent = el.multiple ? 'Choose files' : 'Choose file';
+      host.append(button, el.files?.length ? [...el.files].map((f) => f.name).join(', ') : 'No file chosen');
+    } else host.textContent = el.value || { submit: 'Submit', reset: 'Reset' }[el.type] || '';
+    el.before(host);
+    el.style.setProperty('display', 'none', 'important');
+  }
   for (const el of document.querySelectorAll('input, textarea')) {
     if (DATE_TYPES[el.type]) continue; // drawn over above
     if (el.value && !/checkbox|radio|hidden|range|color|file|submit|button|image/.test(el.type)) {
