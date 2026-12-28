@@ -807,11 +807,11 @@ export const prepare = async ([fontNames, locale]) => {
     const read = (rules) => {
       for (const rule of rules) {
         if (rule instanceof CSSMediaRule ? matchMedia(rule.conditionText).matches : rule instanceof CSSSupportsRule || rule instanceof CSSLayerBlockRule) read(rule.cssRules);
-        else if (rule instanceof CSSStyleRule && rule.selectorText.includes(`::-webkit-slider-${part}`)) {
+        else if (rule instanceof CSSStyleRule && rule.selectorText.includes(part)) {
           const hit = cssSplit(rule.selectorText).some((sel) => {
-            if (!sel.includes(`::-webkit-slider-${part}`) || /:(hover|focus|active)/.test(sel)) return false;
+            if (!sel.includes(part) || /:(hover|focus|active)/.test(sel)) return false;
             try {
-              return el.matches(sel.replace(`::-webkit-slider-${part}`, '').trim() || '*');
+              return el.matches(sel.replace(part, '').trim() || '*');
             } catch {
               return false;
             }
@@ -835,8 +835,8 @@ export const prepare = async ([fontNames, locale]) => {
     const at = max > min ? Math.min(1, Math.max(0, (+input.value - min) / (max - min))) : 0;
     const { width: W, height: H } = input.getBoundingClientRect();
     const own = s.appearance === 'none';
-    const track = own ? partCss(input, 'runnable-track') : '';
-    const thumb = own ? partCss(input, 'thumb') : '';
+    const track = own ? partCss(input, '::-webkit-slider-runnable-track') : '';
+    const thumb = own ? partCss(input, '::-webkit-slider-thumb') : '';
     if (own && !track && !thumb) continue; // styled some other way, which the copy of its box keeps
     const pct = `${(at * 100).toFixed(2)}%`;
     overlay(input, '', `<div style="height:4px;border-radius:2px;background:linear-gradient(to right, ${accent} ${pct}, #efefef ${pct});box-shadow:inset 0 0 0 1px #b2b2b2;${track};position:absolute;left:0;right:0;width:auto;margin:0;top:50%;transform:translateY(-50%)"></div>` +
@@ -1060,8 +1060,9 @@ export const prepare = async ([fontNames, locale]) => {
 
   // Figma's import draws only a text field's value: an <input type="submit"> came out an empty button, and a file input
   // lost its "Choose file" button and "No file chosen" (CoreUI's Buttons and Form controls). A box with the input's
-  // styles stands in, holding the label, and for a file input a box with the button's own styles.
-  for (const el of document.querySelectorAll('input[type=submit], input[type=button], input[type=reset], input[type=file]')) {
+  // styles stands in, holding the label, and for a file input a box with the button's own styles. A colour input came
+  // out white (CoreUI's colour picker): its swatch, in the chosen colour, is drawn from the page's rules or Chrome's.
+  for (const el of document.querySelectorAll('input[type=submit], input[type=button], input[type=reset], input[type=file], input[type=color]')) {
     const style = getComputedStyle(el);
     if (style.display === 'none') continue;
     const host = document.createElement('figma-input');
@@ -1073,6 +1074,13 @@ export const prepare = async ([fontNames, locale]) => {
       button.style.display = 'inline-block';
       button.textContent = el.multiple ? 'Choose files' : 'Choose file';
       host.append(button, el.files?.length ? [...el.files].map((f) => f.name).join(', ') : 'No file chosen');
+    } else if (el.type === 'color') {
+      const wrapper = document.createElement('span');
+      wrapper.style.cssText = `display:block;box-sizing:border-box;width:100%;height:100%;padding:4px 2px;${partCss(el, '::-webkit-color-swatch-wrapper')}`;
+      const swatch = document.createElement('span');
+      swatch.style.cssText = `display:block;box-sizing:border-box;width:100%;height:100%;border:1px solid #777;${partCss(el, '::-webkit-color-swatch')};background:${el.value}`;
+      wrapper.append(swatch);
+      host.append(wrapper);
     } else host.textContent = el.value || { submit: 'Submit', reset: 'Reset' }[el.type] || '';
     el.before(host);
     el.style.setProperty('display', 'none', 'important');
