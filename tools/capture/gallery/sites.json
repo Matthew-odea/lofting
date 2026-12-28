@@ -1832,11 +1832,6 @@
   "repo": "https://github.com/withastro/starlight",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://starlight.astro.build/"
-   },
-   {
     "slug": "getting-started",
     "name": "Getting started",
     "url": "https://starlight.astro.build/getting-started/"
@@ -1845,6 +1840,11 @@
     "slug": "components",
     "name": "Components",
     "url": "https://starlight.astro.build/components/using-components/"
+   },
+   {
+    "slug": "authoring",
+    "name": "Authoring content in Markdown",
+    "url": "https://starlight.astro.build/guides/authoring-content/"
    }
   ],
   "imagesNote": "Scanned page source: avatar, testimonial.",
@@ -2045,7 +2045,8 @@
   "imagesNote": "Scanned page source: avatar, testimonial.",
   "doubt": "Testimonial components may use stock photos of people; check the marketing page.",
   "batch": 5,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "hf9aBZeGiINhzjTJAfH96g"
  },
  {
   "slug": "quasar",
