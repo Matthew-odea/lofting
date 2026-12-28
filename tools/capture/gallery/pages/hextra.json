@@ -1,0 +1,9 @@
+{
+ "card": "Hextra's own site: the home page with its gradient heading and feature cards, the docs introduction and the blog. The announcement bar, the docs sidebar with its open Guide section and the \"On this page\" outline are each their own layers.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

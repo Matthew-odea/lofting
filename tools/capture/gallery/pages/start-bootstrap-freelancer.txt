@@ -1,0 +1,7 @@
+Freelancer, a one-page portfolio theme from Start Bootstrap, copied from its demo at startbootstrap.github.io into Figma with Lofting, a free browser extension. It's one frame: the teal header with a cartoon avatar, six illustrated portfolio tiles, the About section, a contact form with underlined fields, and a dark footer with social buttons. The headings are Montserrat and the body text Lato. White text on teal looks a little thinner in Figma than in Chrome.
+
+Freelancer is MIT licensed (https://github.com/StartBootstrap/startbootstrap-freelancer). This file isn't affiliated with Start Bootstrap.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

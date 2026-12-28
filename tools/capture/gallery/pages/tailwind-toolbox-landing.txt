@@ -1,0 +1,7 @@
+Tailwind Toolbox's landing page template, copied from its demo at tailwindtoolbox.com into Figma with Lofting, a free browser extension. The whole page is one frame: a pink-to-orange gradient hero, wave dividers between the sections, feature rows, a three-column pricing table with the middle plan raised, a call to action and a footer of links, all in Source Sans Pro. The copy matches the page closely. The hero illustration is a grey box of the same size, because the template's README credits it to Freepik and it comes under Freepik's licence, not the template's.
+
+The template is MIT licensed (https://github.com/tailwindtoolbox/Landing-Page). This file isn't affiliated with Tailwind Toolbox.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

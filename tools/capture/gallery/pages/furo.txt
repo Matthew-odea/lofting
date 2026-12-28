@@ -1,0 +1,7 @@
+Furo's own documentation, copied from pradyunsg.me/furo into Figma with Lofting, a free browser extension: the home page, Quickstart and the admonitions reference. Furo is a Sphinx documentation theme. The admonitions page is a single frame 4,637 pixels tall that shows every kind of note Furo styles (attention, caution, danger, tip, warning and the rest), each in its own colour, with the reStructuredText and Markdown source tabs above them. The sidebar's grey background stops 900 pixels down, the height of the window the copy was made in; on the page it stays in view as you scroll.
+
+Furo is MIT licensed (https://github.com/pradyunsg/furo). This file isn't affiliated with Furo or its author.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

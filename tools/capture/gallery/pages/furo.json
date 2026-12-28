@@ -1,0 +1,9 @@
+{
+ "card": "Furo's own docs: the home page, Quickstart and the admonitions reference, every kind of note in its own colour. The sidebar's grey background stops 900 pixels down, the height of the window the copy was made in.",
+ "figures": [
+  {
+   "page": "admonitions",
+   "y": 900
+  }
+ ]
+}

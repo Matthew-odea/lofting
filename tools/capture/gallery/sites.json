@@ -1607,11 +1607,6 @@
     "slug": "table",
     "name": "Table",
     "url": "https://material.angular.dev/components/table/overview"
-   },
-   {
-    "slug": "button",
-    "name": "Button",
-    "url": "https://material.angular.dev/components/button/overview"
    }
   ],
   "owner": "Google",

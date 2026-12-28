@@ -1,0 +1,7 @@
+Hextra's own site, copied from imfing.github.io/hextra into Figma with Lofting, a free browser extension: the home page, the docs introduction and the blog. Hextra is a Hugo theme for docs and blogs, built with Tailwind CSS. The home page has a heading that fades from dark to grey and three feature cards with pictures of the theme itself. On the docs page the announcement bar, the sidebar with its open Guide section and the "On this page" outline are each their own layers.
+
+Hextra is MIT licensed (https://github.com/imfing/hextra). This file isn't affiliated with Hextra or its author.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
