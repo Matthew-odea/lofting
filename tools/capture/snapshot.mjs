@@ -804,6 +804,19 @@ export async function snapshot(title = document.title, given = {}, library = nul
   const stacking = (s) => s.zIndex !== 'auto' || s.opacity !== '1' || s.transform !== 'none' || s.filter !== 'none' || s.isolation === 'isolate' || s.mixBlendMode !== 'normal' || /fixed|sticky/.test(s.position) || s.maskImage !== 'none' || s.clipPath !== 'none';
   const SPACE = /^(width|height|min|max|margin|flex|align|justifySelf|grid(Row|Column)|boxSizing|order|float|clear)/; // what a box's room comes from
   const zOf = (n) => (n.nodeType === 1 && n.styles.zIndex ? +n.styles.zIndex : 0);
+  const inFlow = (c) => c.nodeType !== 1 || !c.el || !/absolute|fixed/.test(getComputedStyle(c.el).position);
+  // c, out of its parent's flow and into ctx's layers, drawn where it was. An empty box of its size keeps its place.
+  const unflow = (c, ctx) => {
+    const room = { nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] };
+    // Left in the flow of another parent, Webflow's "Contact us" became the last item of its navbar's row and pushed
+    // the logo past the frame's edge.
+    const at = ctx.el ? getComputedStyle(ctx.el) : { borderLeftWidth: '0', borderTopWidth: '0' };
+    // Only what places it among its old siblings: its own flex direction and alignment lay out what's inside it
+    // (shadcn/ui's page wrapper, a column, became a row and pushed the page body off the frame).
+    for (const k of Object.keys(c.styles)) if (/^(margin|flex(Grow|Shrink|Basis)?$|alignSelf|justifySelf|grid(Row|Column)|order|float|clear)/.test(k)) delete c.styles[k];
+    Object.assign(c.styles, { position: 'absolute', left: `${c.rect.x - ctx.rect.x - parseFloat(at.borderLeftWidth)}px`, top: `${c.rect.y - ctx.rect.y - parseFloat(at.borderTopWidth)}px`, right: 'auto', bottom: 'auto' });
+    return room;
+  };
   const lift = (ctx) => {
     const lifted = [];
     const visit = (n, clipped) => {
@@ -819,16 +832,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
           lift(c);
           // A box in the page's flow left a gap when lifted, which Figma's auto layout closed: everything under the
           // toolbar of mui.com's template pages moved up 53px. An empty box of its size keeps its place.
-          if (s && /absolute|fixed/.test(s.position)) return [];
-          const room = { nodeType: 1, id: id(), tag: 'DIV', attributes: {}, styles: Object.fromEntries(Object.entries(c.styles).filter(([k]) => SPACE.test(k))), rect: { ...c.rect }, childNodes: [] };
-          // And the box itself, now in another parent, sits where it was drawn, out of that parent's flow: left in it,
-          // Webflow's "Contact us" became the last item of its navbar's row and pushed the logo past the frame's edge.
-          const at = ctx.el ? getComputedStyle(ctx.el) : { borderLeftWidth: '0', borderTopWidth: '0' };
-          // Only what places it among its old siblings: its own flex direction and alignment lay out what's inside it
-          // (shadcn/ui's page wrapper, a column, became a row and pushed the page body off the frame).
-          for (const k of Object.keys(c.styles)) if (/^(margin|flex(Grow|Shrink|Basis)?$|alignSelf|justifySelf|grid(Row|Column)|order|float|clear)/.test(k)) delete c.styles[k];
-          Object.assign(c.styles, { position: 'absolute', left: `${c.rect.x - ctx.rect.x - parseFloat(at.borderLeftWidth)}px`, top: `${c.rect.y - ctx.rect.y - parseFloat(at.borderTopWidth)}px`, right: 'auto', bottom: 'auto' });
-          return [room];
+          return s && /absolute|fixed/.test(s.position) ? [] : [unflow(c, ctx)];
         }
         if (s && stacking(s)) lift(c);
         else visit(c, clipped || (s && s.overflow !== 'visible'));
@@ -839,7 +843,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Its own children with a z-index are in its layers already, but still in the page's order: Vite's "Get Started"
     // has a ::before at z-index -2 and an ::after at -1, which painted over its label.
     if (!lifted.length && !ctx.childNodes.some((c) => zOf(c))) return;
-    ctx.childNodes = [...ctx.childNodes, ...lifted].map((c, i) => [c, i]).sort(([a, i], [b, j]) => zOf(a) - zOf(b) || i - j).map(([c]) => c);
+    const byZ = (list) => list.map((c, i) => [c, i]).sort(([a, i], [b, j]) => zOf(a) - zOf(b) || i - j).map(([c]) => c);
+    // Moving a box in the flow moves where Figma's auto layout puts it: shadcn/ui's sticky header (z-index 50) went
+    // below the page under it, which moved up 64px. If the order in the flow would change, those with a z-index leave it.
+    const flow = ctx.childNodes.filter(inFlow);
+    const taken = [];
+    if (byZ(ctx.childNodes).filter(inFlow).some((c, i) => c !== flow[i])) ctx.childNodes = ctx.childNodes.map((c) => (zOf(c) && inFlow(c) ? (taken.push(c), unflow(c, ctx)) : c));
+    ctx.childNodes = byZ([...ctx.childNodes, ...taken, ...lifted]);
   };
 
   try {
