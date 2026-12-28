@@ -354,7 +354,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       const there = [...edge.getClientRects()].filter((r) => r.width > 0);
       return here.length && there.length && (ahead ? there[0].top > here.at(-1).top + 2 : there.at(-1).top < here[0].top - 2);
     };
-    if (/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? (breakable && at ? ((broken = true), '\n') : ' ') : ''));
+    // Centred text too, where the space sits between inline pieces and so is drawn: Mantine's centred heading lost the
+    // spaces round its highlighted "not". A centred line's own edge spaces stay as they are.
+    if (!/^(start|left|justify)$/.test(cs.textAlign)) value = value.replace(/^\s+|\s+$/g, (m, at) => (!keeps && (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0' : m));
+    else value = value.replace(keeps ? /^ +| +$/g : /^\s+|\s+$/g, (m, at) => (keeps || (at ? drawn(nodes.at(-1), nodes.at(-1).length - last, nodes.at(-1).length) : drawn(nodes[0], 0, first)) ? '\u00a0'.repeat(keeps ? m.length : 1) : wraps(at ? nodes.at(-1) : nodes[0], !!at) ? (breakable && at ? ((broken = true), '\n') : ' ') : ''));
     let rect = range.getBoundingClientRect();
     // Text the page cuts short with an ellipsis (text-overflow) went in whole, and Figma clipped it mid-letter with no
     // "…" (shadcn-admin's task titles). Cut it where the browser drew the ellipsis.
