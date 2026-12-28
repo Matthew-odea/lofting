@@ -507,7 +507,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // their colours blended, as the browser draws them.
     const rings = cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map((r) => /^\s*([a-z]+\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px inset$/.exec(r)); // any colour: Nuxt UI's are oklch()
     const sides = ['Top', 'Right', 'Bottom', 'Left'];
-    if (rings.length && rings.every((r) => r?.[2] === rings[0][2]) && sides.every((d) => !parseFloat(cs[`border${d}Width`]))) {
+    if (rings.length && rings.every((r) => r && r[2] === rings[0]?.[2]) && sides.every((d) => !parseFloat(cs[`border${d}Width`]))) {
       const width = +rings[0][2];
       let colour = rings[0][1];
       if (rings.length > 1) {
