@@ -16,147 +16,177 @@
 <link rel="stylesheet" href="../style.css">
 <script src="/visits.js" defer></script>
 <style>
-  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+  h2 + .posts { margin-top: 16px; }
   .posts a { color: inherit; text-decoration: none; }
   .posts figure { aspect-ratio: 16 / 9; background: #fff; }
   .posts figure img { height: 100%; object-fit: cover; object-position: top; }
-  .posts h2 { font-size: 26px; margin: 22px 0 6px; }
-  .posts a:hover h2 { text-decoration: underline; }
+  .posts h2, .posts h3 { font-size: 26px; margin: 22px 0 6px; }
+  .posts a:hover h2, .posts a:hover h3 { text-decoration: underline; }
   .posts p { margin: 0; }
+  .posts .meta { margin-top: 6px; font-size: 15px; }
+  .posts .meta a { text-decoration: underline; }
+  main > h2 { margin-top: 56px; }
   @media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
 </style>
 <body class="home">
 <header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
 <main>
   <h1>Free Figma files of open-source websites</h1>
-  <p>We copied the demo and example pages of 25 open-source sites and UI kits into Figma with Lofting, and put each set on Figma Community as a free file. Every page is a frame of editable layers. Each file has its own page here, with the live page and the paste side by side and a list of what came out differently.</p>
-  <p>We only copy sites whose licence lets anyone reuse them, such as MIT or Apache 2.0.</p>
+  <p>We copied the demo and example pages of 25 open-source sites and UI kits into Figma with Lofting, and put each set on Figma Community as a free file. Each page is a frame of editable layers. Open a file and Figma puts a copy in your drafts.</p>
+  <p>Every page is copied in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. To check a file, we export each frame from Figma at full size and compare it pixel by pixel with a screenshot of the live page. The notes on a copy give the average difference per pixel, where 0% means identical, and list what came out differently.</p>
+  <p>We only copy sites whose licence lets anyone reuse them, such as MIT or Apache 2.0, and Figma Community shares the files under CC BY 4.0. In files published from 28 December 2026 on, photos of people, stock photos and photos of other brands' products are grey boxes, as they aren't ours to share.</p>
   <div class="posts">
-    <article><a href="/figma-files/shadcn-ui/">
-      <figure><img src="../img/figma-files-shadcn-ui-card.jpg" width="640" height="360" loading="lazy" alt="shadcn/ui examples pasted into Figma."></figure>
-      <h2>shadcn/ui examples</h2>
-      <p>Dashboard, Tasks, Playground, Authentication.</p>
-    </a></article>
-    <article><a href="/figma-files/mui-templates/">
-      <figure><img src="../img/figma-files-mui-templates-card.jpg" width="640" height="360" loading="lazy" alt="MUI templates pasted into Figma."></figure>
-      <h2>MUI templates</h2>
-      <p>Dashboard, CRUD dashboard, Sign in, Sign up, Checkout, Marketing page, Blog.</p>
-    </a></article>
-    <article><a href="/figma-files/bootstrap-examples/">
-      <figure><img src="../img/figma-files-bootstrap-examples-card.jpg" width="640" height="360" loading="lazy" alt="Bootstrap examples pasted into Figma."></figure>
-      <h2>Bootstrap examples</h2>
-      <p>Album, Pricing, Checkout, Blog, Dashboard, Sign in.</p>
-    </a></article>
-    <article><a href="/figma-files/ant-design-pro/">
-      <figure><img src="../img/figma-files-ant-design-pro-card.jpg" width="640" height="360" loading="lazy" alt="Ant Design Pro templates pasted into Figma."></figure>
-      <h2>Ant Design Pro templates</h2>
-      <p>Analysis dashboard, Workplace, Table list, Advanced form, Advanced profile.</p>
-    </a></article>
-    <article><a href="/figma-files/mantine-ui/">
-      <figure><img src="../img/figma-files-mantine-ui-card.jpg" width="640" height="360" loading="lazy" alt="Mantine examples pasted into Figma."></figure>
-      <h2>Mantine examples</h2>
-      <p>Hero headers, Features, Stats, Authentication, Application cards.</p>
-    </a></article>
-    <article><a href="/figma-files/radix-themes/">
-      <figure><img src="../img/figma-files-radix-themes-card.jpg" width="640" height="360" loading="lazy" alt="Radix Themes examples pasted into Figma."></figure>
-      <h2>Radix Themes examples</h2>
-      <p>Playground.</p>
-    </a></article>
-    <article><a href="/figma-files/adminlte/">
-      <figure><img src="../img/figma-files-adminlte-card.jpg" width="640" height="360" loading="lazy" alt="AdminLTE templates pasted into Figma."></figure>
-      <h2>AdminLTE templates</h2>
+    <article>
+      <a href="/figma-files/adminlte/"><figure><img src="../img/figma-files-adminlte-card.jpg" width="640" height="360" loading="lazy" alt="AdminLTE templates pasted into Figma."></figure>
+      <h2>AdminLTE templates</h2></a>
       <p>Dashboard, Dashboard v2, Profile, Pricing, Login.</p>
-    </a></article>
-    <article><a href="/figma-files/tabler/">
-      <figure><img src="../img/figma-files-tabler-card.jpg" width="640" height="360" loading="lazy" alt="Tabler templates pasted into Figma."></figure>
-      <h2>Tabler templates</h2>
-      <p>Dashboard, CRM dashboard, Pricing, Sign in.</p>
-    </a></article>
-    <article><a href="/figma-files/heroui/">
-      <figure><img src="../img/figma-files-heroui-card.jpg" width="640" height="360" loading="lazy" alt="HeroUI examples pasted into Figma."></figure>
-      <h2>HeroUI examples</h2>
-      <p>All components.</p>
-    </a></article>
-    <article><a href="/figma-files/daisyui/">
-      <figure><img src="../img/figma-files-daisyui-card.jpg" width="640" height="360" loading="lazy" alt="daisyUI examples pasted into Figma."></figure>
-      <h2>daisyUI examples</h2>
-      <p>All components, Theme generator.</p>
-    </a></article>
-    <article><a href="/figma-files/chakra-ui/">
-      <figure><img src="../img/figma-files-chakra-ui-card.jpg" width="640" height="360" loading="lazy" alt="Chakra UI examples pasted into Figma."></figure>
-      <h2>Chakra UI examples</h2>
-      <p>Components.</p>
-    </a></article>
-    <article><a href="/figma-files/coreui/">
-      <figure><img src="../img/figma-files-coreui-card.jpg" width="640" height="360" loading="lazy" alt="CoreUI templates pasted into Figma."></figure>
-      <h2>CoreUI templates</h2>
-      <p>Dashboard, Cards, Buttons, Form controls, Charts, Login.</p>
-    </a></article>
-    <article><a href="/figma-files/shadcn-admin/">
-      <figure><img src="../img/figma-files-shadcn-admin-card.jpg" width="640" height="360" loading="lazy" alt="Shadcn Admin template pasted into Figma."></figure>
-      <h2>Shadcn Admin template</h2>
-      <p>Dashboard, Tasks, Users, Apps, Settings, Sign in.</p>
-    </a></article>
-    <article><a href="/figma-files/sakai/">
-      <figure><img src="../img/figma-files-sakai-card.jpg" width="640" height="360" loading="lazy" alt="Sakai template pasted into Figma."></figure>
-      <h2>Sakai template</h2>
-      <p>Dashboard, CRUD, Form layout, Tables, Landing page, Login.</p>
-    </a></article>
-    <article><a href="/figma-files/nuxt-ui-templates/">
-      <figure><img src="../img/figma-files-nuxt-ui-templates-card.jpg" width="640" height="360" loading="lazy" alt="Nuxt UI templates pasted into Figma."></figure>
-      <h2>Nuxt UI templates</h2>
-      <p>Dashboard, Inbox, Customers, Settings, Pricing.</p>
-    </a></article>
-    <article><a href="/figma-files/element-plus/">
-      <figure><img src="../img/figma-files-element-plus-card.jpg" width="640" height="360" loading="lazy" alt="Element Plus examples pasted into Figma."></figure>
-      <h2>Element Plus examples</h2>
-      <p>Button, Form, Card.</p>
-    </a></article>
-    <article><a href="/figma-files/arco-design-pro/">
-      <figure><img src="../img/figma-files-arco-design-pro-card.jpg" width="640" height="360" loading="lazy" alt="Arco Design Pro template pasted into Figma."></figure>
-      <h2>Arco Design Pro template</h2>
+      <p class="meta"><a href="https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716013407977632077">Open in Figma</a> · <a href="/figma-files/adminlte/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/ant-design-pro/"><figure><img src="../img/figma-files-ant-design-pro-card.jpg" width="640" height="360" loading="lazy" alt="Ant Design Pro templates pasted into Figma."></figure>
+      <h2>Ant Design Pro templates</h2></a>
+      <p>Analysis dashboard, Workplace, Table list, Advanced form, Advanced profile.</p>
+      <p class="meta"><a href="https://github.com/ant-design/ant-design-pro/blob/master/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716005592114985278">Open in Figma</a> · <a href="/figma-files/ant-design-pro/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/arco-design-pro/"><figure><img src="../img/figma-files-arco-design-pro-card.jpg" width="640" height="360" loading="lazy" alt="Arco Design Pro template pasted into Figma."></figure>
+      <h2>Arco Design Pro template</h2></a>
       <p>Workplace, Search table, Card list, Step form, Profile.</p>
-    </a></article>
-    <article><a href="/figma-files/carbon-react/">
-      <figure><img src="../img/figma-files-carbon-react-card.jpg" width="640" height="360" loading="lazy" alt="Carbon examples pasted into Figma."></figure>
-      <h2>Carbon examples</h2>
+      <p class="meta"><a href="https://github.com/arco-design/arco-design-pro-vue/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716059479389100471">Open in Figma</a> · <a href="/figma-files/arco-design-pro/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/bootstrap-examples/"><figure><img src="../img/figma-files-bootstrap-examples-card.jpg" width="640" height="360" loading="lazy" alt="Bootstrap examples pasted into Figma."></figure>
+      <h2>Bootstrap examples</h2></a>
+      <p>Album, Pricing, Checkout, Blog, Dashboard, Sign in.</p>
+      <p class="meta"><a href="https://github.com/twbs/bootstrap/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716002893940504889">Open in Figma</a> · <a href="/figma-files/bootstrap-examples/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/carbon-react/"><figure><img src="../img/figma-files-carbon-react-card.jpg" width="640" height="360" loading="lazy" alt="Carbon examples pasted into Figma."></figure>
+      <h2>Carbon examples</h2></a>
       <p>Data table, Button, Tile, Inline notification.</p>
-    </a></article>
-    <article><a href="/figma-files/flowbite-admin/">
-      <figure><img src="../img/figma-files-flowbite-admin-card.jpg" width="640" height="360" loading="lazy" alt="Flowbite template pasted into Figma."></figure>
-      <h2>Flowbite template</h2>
+      <p class="meta"><a href="https://github.com/carbon-design-system/carbon/blob/main/LICENSE">Apache 2.0 licence</a> · <a href="https://www.figma.com/community/file/1716061992801213886">Open in Figma</a> · <a href="/figma-files/carbon-react/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/chakra-ui/"><figure><img src="../img/figma-files-chakra-ui-card.jpg" width="640" height="360" loading="lazy" alt="Chakra UI examples pasted into Figma."></figure>
+      <h2>Chakra UI examples</h2></a>
+      <p>Components.</p>
+      <p class="meta"><a href="https://github.com/chakra-ui/chakra-ui/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716023472036080996">Open in Figma</a> · <a href="/figma-files/chakra-ui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/coreui/"><figure><img src="../img/figma-files-coreui-card.jpg" width="640" height="360" loading="lazy" alt="CoreUI templates pasted into Figma."></figure>
+      <h2>CoreUI templates</h2></a>
+      <p>Dashboard, Cards, Buttons, Form controls, Charts, Login.</p>
+      <p class="meta"><a href="https://github.com/coreui/coreui-free-bootstrap-admin-template/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716026238169596263">Open in Figma</a> · <a href="/figma-files/coreui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/daisyui/"><figure><img src="../img/figma-files-daisyui-card.jpg" width="640" height="360" loading="lazy" alt="daisyUI examples pasted into Figma."></figure>
+      <h2>daisyUI examples</h2></a>
+      <p>All components, Theme generator.</p>
+      <p class="meta"><a href="https://github.com/saadeghi/daisyui/blob/master/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716020962292497757">Open in Figma</a> · <a href="/figma-files/daisyui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/element-plus/"><figure><img src="../img/figma-files-element-plus-card.jpg" width="640" height="360" loading="lazy" alt="Element Plus examples pasted into Figma."></figure>
+      <h2>Element Plus examples</h2></a>
+      <p>Button, Form, Card.</p>
+      <p class="meta"><a href="https://github.com/element-plus/element-plus/blob/dev/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716056925153895857">Open in Figma</a> · <a href="/figma-files/element-plus/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/flowbite-admin/"><figure><img src="../img/figma-files-flowbite-admin-card.jpg" width="640" height="360" loading="lazy" alt="Flowbite template pasted into Figma."></figure>
+      <h2>Flowbite template</h2></a>
       <p>Dashboard, Products, Users, Settings, Sign in.</p>
-    </a></article>
-    <article><a href="/figma-files/naive-ui/">
-      <figure><img src="../img/figma-files-naive-ui-card.jpg" width="640" height="360" loading="lazy" alt="Naive UI examples pasted into Figma."></figure>
-      <h2>Naive UI examples</h2>
-      <p>Button, Card, Input, Form.</p>
-    </a></article>
-    <article><a href="/figma-files/material-web/">
-      <figure><img src="../img/figma-files-material-web-card.jpg" width="640" height="360" loading="lazy" alt="Material Web examples pasted into Figma."></figure>
-      <h2>Material Web examples</h2>
+      <p class="meta"><a href="https://github.com/themesberg/flowbite-admin-dashboard/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716064502796209603">Open in Figma</a> · <a href="/figma-files/flowbite-admin/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/grommet/"><figure><img src="../img/figma-files-grommet-card.jpg" width="640" height="360" loading="lazy" alt="Grommet stories pasted into Figma."></figure>
+      <h2>Grommet stories</h2></a>
+      <p>All components, Data table with search and filters, Data cards, Data chart, Footer with a sitemap.</p>
+      <p class="meta"><a href="https://github.com/grommet/grommet/blob/master/LICENSE">Apache 2.0 licence</a> · <a href="https://www.figma.com/community/file/1718271003719726027">Open in Figma</a> · <a href="/figma-files/grommet/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/heroui/"><figure><img src="../img/figma-files-heroui-card.jpg" width="640" height="360" loading="lazy" alt="HeroUI examples pasted into Figma."></figure>
+      <h2>HeroUI examples</h2></a>
+      <p>All components.</p>
+      <p class="meta"><a href="https://github.com/heroui-inc/heroui/blob/v3/LICENSE">Apache 2.0 licence</a> · <a href="https://www.figma.com/community/file/1716018460000757082">Open in Figma</a> · <a href="/figma-files/heroui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/mantine-ui/"><figure><img src="../img/figma-files-mantine-ui-card.jpg" width="640" height="360" loading="lazy" alt="Mantine examples pasted into Figma."></figure>
+      <h2>Mantine examples</h2></a>
+      <p>Hero headers, Features, Stats, Authentication, Application cards.</p>
+      <p class="meta"><a href="https://github.com/mantinedev/ui.mantine.dev/blob/master/LICENCE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716008193118648640">Open in Figma</a> · <a href="/figma-files/mantine-ui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/material-web/"><figure><img src="../img/figma-files-material-web-card.jpg" width="640" height="360" loading="lazy" alt="Material Web examples pasted into Figma."></figure>
+      <h2>Material Web examples</h2></a>
       <p>Buttons, Text fields, Theming.</p>
-    </a></article>
-    <article><a href="/figma-files/shoelace/">
-      <figure><img src="../img/figma-files-shoelace-card.jpg" width="640" height="360" loading="lazy" alt="Shoelace examples pasted into Figma."></figure>
-      <h2>Shoelace examples</h2>
+      <p class="meta"><a href="https://github.com/material-components/material-web/blob/main/LICENSE">Apache 2.0 licence</a> · <a href="https://www.figma.com/community/file/1716069521208225232">Open in Figma</a> · <a href="/figma-files/material-web/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/mui-templates/"><figure><img src="../img/figma-files-mui-templates-card.jpg" width="640" height="360" loading="lazy" alt="MUI templates pasted into Figma."></figure>
+      <h2>MUI templates</h2></a>
+      <p>Dashboard, CRUD dashboard, Sign in, Sign up, Checkout, Marketing page, Blog.</p>
+      <p class="meta"><a href="https://github.com/mui/material-ui/blob/master/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1715972518845734136">Open in Figma</a> · <a href="/figma-files/mui-templates/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/naive-ui/"><figure><img src="../img/figma-files-naive-ui-card.jpg" width="640" height="360" loading="lazy" alt="Naive UI examples pasted into Figma."></figure>
+      <h2>Naive UI examples</h2></a>
+      <p>Button, Card, Input, Form.</p>
+      <p class="meta"><a href="https://github.com/tusen-ai/naive-ui/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716067012811022793">Open in Figma</a> · <a href="/figma-files/naive-ui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/nuxt-ui-templates/"><figure><img src="../img/figma-files-nuxt-ui-templates-card.jpg" width="640" height="360" loading="lazy" alt="Nuxt UI templates pasted into Figma."></figure>
+      <h2>Nuxt UI templates</h2></a>
+      <p>Dashboard, Inbox, Customers, Settings, Pricing.</p>
+      <p class="meta"><a href="https://github.com/nuxt-ui-templates/dashboard/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716054415623144876">Open in Figma</a> · <a href="/figma-files/nuxt-ui-templates/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/primer-react/"><figure><img src="../img/figma-files-primer-react-card.jpg" width="640" height="360" loading="lazy" alt="Primer React stories pasted into Figma."></figure>
+      <h2>Primer React stories</h2></a>
+      <p>Data table with pagination, Underline nav on a profile page, Page layout with a sidebar and filters, Action list, all combinations, Tree view.</p>
+      <p class="meta"><a href="https://github.com/primer/react/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1718270347838608327">Open in Figma</a> · <a href="/figma-files/primer-react/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/radix-themes/"><figure><img src="../img/figma-files-radix-themes-card.jpg" width="640" height="360" loading="lazy" alt="Radix Themes examples pasted into Figma."></figure>
+      <h2>Radix Themes examples</h2></a>
+      <p>Playground.</p>
+      <p class="meta"><a href="https://github.com/radix-ui/website/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716010769823278405">Open in Figma</a> · <a href="/figma-files/radix-themes/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/sakai/"><figure><img src="../img/figma-files-sakai-card.jpg" width="640" height="360" loading="lazy" alt="Sakai template pasted into Figma."></figure>
+      <h2>Sakai template</h2></a>
+      <p>Dashboard, CRUD, Form layout, Tables, Landing page, Login.</p>
+      <p class="meta"><a href="https://github.com/primefaces/sakai-vue/blob/master/LICENSE.md">MIT licence</a> · <a href="https://www.figma.com/community/file/1716051908222112165">Open in Figma</a> · <a href="/figma-files/sakai/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/shadcn-admin/"><figure><img src="../img/figma-files-shadcn-admin-card.jpg" width="640" height="360" loading="lazy" alt="Shadcn Admin template pasted into Figma."></figure>
+      <h2>Shadcn Admin template</h2></a>
+      <p>Dashboard, Tasks, Users, Apps, Settings, Sign in.</p>
+      <p class="meta"><a href="https://github.com/satnaing/shadcn-admin/blob/main/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716049314344460704">Open in Figma</a> · <a href="/figma-files/shadcn-admin/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/shadcn-ui/"><figure><img src="../img/figma-files-shadcn-ui-card.jpg" width="640" height="360" loading="lazy" alt="shadcn/ui examples pasted into Figma."></figure>
+      <h2>shadcn/ui examples</h2></a>
+      <p>Dashboard, Tasks, Playground, Authentication.</p>
+      <p class="meta"><a href="https://github.com/shadcn-ui/ui/blob/main/LICENSE.md">MIT licence</a> · <a href="https://www.figma.com/community/file/1715971727898994934">Open in Figma</a> · <a href="/figma-files/shadcn-ui/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/shoelace/"><figure><img src="../img/figma-files-shoelace-card.jpg" width="640" height="360" loading="lazy" alt="Shoelace examples pasted into Figma."></figure>
+      <h2>Shoelace examples</h2></a>
       <p>Home, Button, Card.</p>
-    </a></article>
-    <article><a href="/figma-files/primer-react/">
-      <figure><img src="../img/figma-files-primer-react-card.jpg" width="640" height="360" loading="lazy" alt="Primer React stories pasted into Figma."></figure>
-      <h2>Primer React stories</h2>
-      <p>Data table, Profile page, Page layout, Action list, Tree view.</p>
-    </a></article>
-    <article><a href="/figma-files/grommet/">
-      <figure><img src="../img/figma-files-grommet-card.jpg" width="640" height="360" loading="lazy" alt="Grommet stories pasted into Figma."></figure>
-      <h2>Grommet stories</h2>
-      <p>All components, Data table, Data cards, Data chart, Footer.</p>
-    </a></article>
-    <article><a href="/figma-files/spectrum-web-components/">
-      <figure><img src="../img/figma-files-spectrum-web-components-card.jpg" width="640" height="360" loading="lazy" alt="Spectrum Web Components docs pasted into Figma."></figure>
-      <h2>Spectrum Web Components docs</h2>
+      <p class="meta"><a href="https://github.com/shoelace-style/shoelace/blob/next/LICENSE.md">MIT licence</a> · <a href="https://www.figma.com/community/file/1716072031641278934">Open in Figma</a> · <a href="/figma-files/shoelace/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/spectrum-web-components/"><figure><img src="../img/figma-files-spectrum-web-components-card.jpg" width="640" height="360" loading="lazy" alt="Spectrum Web Components docs pasted into Figma."></figure>
+      <h2>Spectrum Web Components docs</h2></a>
       <p>Card, Table, Tabs, Menu, Accordion.</p>
-    </a></article>
+      <p class="meta"><a href="https://github.com/adobe/spectrum-web-components/blob/main/LICENSE">Apache 2.0 licence</a> · <a href="https://www.figma.com/community/file/1718269598915856324">Open in Figma</a> · <a href="/figma-files/spectrum-web-components/">Notes on the copy</a></p>
+    </article>
+    <article>
+      <a href="/figma-files/tabler/"><figure><img src="../img/figma-files-tabler-card.jpg" width="640" height="360" loading="lazy" alt="Tabler templates pasted into Figma."></figure>
+      <h2>Tabler templates</h2></a>
+      <p>Dashboard, CRM dashboard, Pricing, Sign in.</p>
+      <p class="meta"><a href="https://github.com/tabler/tabler/blob/dev/LICENSE">MIT licence</a> · <a href="https://www.figma.com/community/file/1716015907847914837">Open in Figma</a> · <a href="/figma-files/tabler/">Notes on the copy</a></p>
+    </article>
   </div>
   <p class="note">To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
 </main>

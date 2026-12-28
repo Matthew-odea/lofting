@@ -16,10 +16,9 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the official Carbon Figma file?","acceptedAnswer":{"@type":"Answer","text":"No. We copied Carbon's public pages with Lofting, and IBM had no part in it."}},{"@type":"Question","name":"Is the file free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}},{"@type":"Question","name":"Can I copy other Carbon pages into Figma myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account."}},{"@type":"Question","name":"Is Storybook's sidebar in the file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each frame has the sidebar on the left, open at that component's entry, with the whole list of components rather than only the part that fits in the window."}},{"@type":"Question","name":"Are the layers real Figma components?","acceptedAnswer":{"@type":"Answer","text":"No. They're plain frames and groups, and Lofting didn't recognise Carbon's components, so the layers are named after the page's HTML elements."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Storybook's sidebar in the file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each frame has the sidebar on the left, open at that component's entry, with the whole list of components rather than only the part that fits in the window."}}]}
 </script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -31,13 +30,14 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716061992801213886">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has four frames, side by side inside one frame named "Carbon examples". Each is 1,440 pixels wide, the width we copied them at.</p>
+  <p>Four frames side by side in a frame named "Carbon examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://react.carbondesignsystem.com/?path=/docs/components-datatable-sorting--overview">Data table</a>, 3,650 pixels tall</li>
     <li><a href="https://react.carbondesignsystem.com/?path=/docs/components-button--overview">Button</a>, 3,622 pixels tall</li>
     <li><a href="https://react.carbondesignsystem.com/?path=/docs/components-tile--overview">Tile</a>, 3,706 pixels tall</li>
     <li><a href="https://react.carbondesignsystem.com/?path=/docs/components-notifications-inline--overview">Inline notification</a>, 3,454 pixels tall</li>
   </ul>
+  <p>Lofting didn't recognise Carbon's components, so the layers carry the names of the page's HTML elements.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
@@ -48,10 +48,9 @@
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-carbon-react-inline-notification-page.jpg" width="960" height="800" loading="lazy" alt="The top of the inline notification page: its table of contents, an error notification demo and IBM&#x27;s cookie notice."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-carbon-react-inline-notification-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. The docs match. The sidebar starts from its top, and where the page has the cookie notice, the Figma frame carries on with the notification types."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 26 December 2026, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter. The first copy left out Storybook's sidebar; this one keeps it.</p>
+  <p>We copied these pages on 26 December 2026. We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter. The first copy left out Storybook's sidebar; this one keeps it.</p>
 
   <h2>What came out differently</h2>
   <p>On average the frames differ from the live pages by about 2.7%. The Button page is the closest, at 2%. These figures cover only the top 900 pixels of each page. Storybook scrolls its sidebar and its docs panel inside the window, so our screenshots of the live pages are 900 pixels tall, while the Figma frames show both in full, 3,454 to 3,706 pixels tall.</p>
@@ -60,29 +59,16 @@
   <p>Below the top 900 pixels we could only check the frames by eye, and we found no overlapping text, missing icons or empty boxes. IBM's dark footer bar (Contact IBM, Privacy and the rest) sits at the bottom of each frame; on the page it stays at the bottom of the window.</p>
 
   <h2>Licence</h2>
-  <p>Carbon, its React Storybook included, is Apache 2.0 licensed (<a href="https://github.com/carbon-design-system/carbon/blob/main/LICENSE">licence</a>). Figma Community shares the file under CC BY 4.0.</p>
+  <p>Carbon, its React Storybook included, is Apache 2.0 licensed (<a href="https://github.com/carbon-design-system/carbon/blob/main/LICENSE">licence</a>). IBM had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
   <section class="faq">
     <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Carbon Figma file?</h3></summary>
-      <p>No. We copied Carbon's public pages with Lofting, and IBM had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Carbon pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Is Storybook's sidebar in the file?</h3></summary>
+    <details open><summary><h3>Is Storybook's sidebar in the file?</h3></summary>
       <p>Yes. Each frame has the sidebar on the left, open at that component's entry, with the whole list of components rather than only the part that fits in the window.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No. They're plain frames and groups, and Lofting didn't recognise Carbon's components, so the layers are named after the page's HTML elements.</p>
     </details>
   </section>
 
-  <p><a class="button" href="https://www.figma.com/community/file/1716061992801213886">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-carbon-react">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-carbon-react">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>, such as <a href="/figma-files/spectrum-web-components/">Spectrum Web Components docs</a>, <a href="/figma-files/primer-react/">Primer React stories</a> and <a href="/figma-files/material-web/">Material Web examples</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this, such as <a href="/figma-files/spectrum-web-components/">Spectrum Web Components docs</a>, <a href="/figma-files/primer-react/">Primer React stories</a> and <a href="/figma-files/material-web/">Material Web examples</a>, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-carbon-react">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-carbon-react">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to IBM. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>

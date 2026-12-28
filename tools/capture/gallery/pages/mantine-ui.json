@@ -29,7 +29,6 @@
  ],
  "licence": "Mantine UI is MIT licensed (<a href=\"https://github.com/mantinedev/ui.mantine.dev/blob/master/LICENCE\">licence</a>). The photos in the hero sections are from Unsplash, as they are on the site.",
  "faq": [],
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "shadcn-ui",
   "radix-themes",
@@ -37,5 +36,6 @@
  ],
  "title": "Mantine Figma file: 31 Mantine UI sections, free",
  "description": "A free Figma file of five Mantine UI category pages (hero headers, features, stats, authentication, app cards): 31 sections copied as editable layers.",
- "h1": "Mantine Figma file, free"
+ "h1": "Mantine Figma file, free",
+ "photos": "The Unsplash photos behind the hero sections and on the cards, and the avatars, are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
 }

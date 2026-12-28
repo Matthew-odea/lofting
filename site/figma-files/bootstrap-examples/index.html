@@ -15,11 +15,7 @@
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the official Bootstrap Figma file?","acceptedAnswer":{"@type":"Answer","text":"No. We copied Bootstrap's public pages with Lofting, and Bootstrap had no part in it."}},{"@type":"Question","name":"Is the file free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit."}},{"@type":"Question","name":"Can I copy other Bootstrap pages into Figma myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account."}},{"@type":"Question","name":"Are the layers real Figma components?","acceptedAnswer":{"@type":"Answer","text":"No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one."}}]}
-</script>
 <style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -31,7 +27,7 @@
   <p><a class="button" href="https://www.figma.com/community/file/1716002893940504889">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has six frames, side by side inside one frame named "Bootstrap examples". Each is 1,440 pixels wide, the width we copied them at.</p>
+  <p>Six frames side by side in a frame named "Bootstrap examples", 1,440 pixels wide:</p>
   <ul class="pages">
     <li><a href="https://getbootstrap.com/docs/5.3/examples/album/">Album</a>, 1,890 pixels tall</li>
     <li><a href="https://getbootstrap.com/docs/5.3/examples/pricing/">Pricing</a>, 1,458 pixels tall</li>
@@ -40,6 +36,7 @@
     <li><a href="https://getbootstrap.com/docs/5.3/examples/dashboard/">Dashboard</a>, 1,226 pixels tall</li>
     <li><a href="https://getbootstrap.com/docs/5.3/examples/sign-in/">Sign in</a>, 900 pixels tall</li>
   </ul>
+  <p>Lofting named 105 layers after the component they came from, 9 components in all, most often "Button", "NavLink", "Input", "Card", "Checkbox" and "ListItem". A variant follows a slash, as in "Button / sm / outline / secondary". The layers are plain frames, not Figma components, but you can search for these names in the layers panel.</p>
 
   <h2>The live page and the paste, side by side</h2>
   <div class="windows">
@@ -50,10 +47,9 @@
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-bootstrap-examples-blog-page.jpg" width="960" height="800" loading="lazy" alt="The top of the blog example, with its serif headings."></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-bootstrap-examples-blog-figma.jpg" width="960" height="800" loading="lazy" alt="The same part of the page in the Figma file. The serif headings are lighter, and the featured post&#x27;s title breaks after &quot;featured&quot; rather than before it."></figure>
   </div>
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on 26 December 2026, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed. We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter. We left out Bootstrap's Product example: in the first copy its two rotated device pictures came into Figma upright and covered the headline, and we haven't copied it again.</p>
+  <p>We copied these pages on 26 December 2026. We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter. We left out Bootstrap's Product example: in the first copy its two rotated device pictures came into Figma upright and covered the headline, and we haven't copied it again.</p>
 
   <h2>What came out differently</h2>
   <p>On average the frames differ from the live pages by about 1.2%. The Sign in page is the closest, at 0.1%, and the Blog page differs most, at 2.4%.</p>
@@ -64,26 +60,9 @@
   <p>On the Dashboard page the table has lost the grey stripes on every other row, and the This week button has lost its small arrow.</p>
 
   <h2>Licence</h2>
-  <p>Bootstrap's code is MIT licensed and its docs are CC BY 3.0 (<a href="https://github.com/twbs/bootstrap/blob/main/LICENSE">licence</a>). The examples are part of the Bootstrap repository, in <code>site/src/assets/examples</code>. Figma Community shares the file under CC BY 4.0.</p>
+  <p>Bootstrap's code is MIT licensed and its docs are CC BY 3.0 (<a href="https://github.com/twbs/bootstrap/blob/main/LICENSE">licence</a>). The examples are part of the Bootstrap repository, in <code>site/src/assets/examples</code>. Bootstrap had no part in this file. Figma Community shares it under CC BY 4.0.</p>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details open><summary><h3>Is this the official Bootstrap Figma file?</h3></summary>
-      <p>No. We copied Bootstrap's public pages with Lofting, and Bootstrap had no part in it.</p>
-    </details>
-    <details><summary><h3>Is the file free?</h3></summary>
-      <p>Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.</p>
-    </details>
-    <details><summary><h3>Can I copy other Bootstrap pages into Figma myself?</h3></summary>
-      <p>Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.</p>
-    </details>
-    <details><summary><h3>Are the layers real Figma components?</h3></summary>
-      <p>No, they're plain frames without variants or properties. Each is named after the component it came from, such as "Button", so you can search the layers panel for one.</p>
-    </details>
-  </section>
-
-  <p><a class="button" href="https://www.figma.com/community/file/1716002893940504889">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-bootstrap-examples">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-bootstrap-examples">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>, such as <a href="/figma-files/coreui/">CoreUI templates</a>, <a href="/figma-files/adminlte/">AdminLTE templates</a> and <a href="/figma-files/tabler/">Tabler templates</a>. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this, such as <a href="/figma-files/coreui/">CoreUI templates</a>, <a href="/figma-files/adminlte/">AdminLTE templates</a> and <a href="/figma-files/tabler/">Tabler templates</a>, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-bootstrap-examples">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/?utm_source=lofting.dev&amp;utm_medium=website&amp;utm_campaign=figma-files-bootstrap-examples">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to Bootstrap. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
