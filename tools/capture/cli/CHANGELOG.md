@@ -45,6 +45,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - An icon that points into a sprite sheet holding `<svg>` elements, not `<symbol>`, is scaled to its box, where it came out huge and cut off (Geekdoc).
 - A shape drawn by `<use fill="url(#…)">` keeps the `<use>`'s fill, where it came out black (the Tailwind Next.js blog's logo).
 - Bootstrap 5.3's select arrows stay at the right of the box, where they sat at the left: the arrow's second background layer, which is empty, kept it from being placed in pixels.
+- A fixed header stays over the page on a site whose body has `overflow-x: hidden`, where it was hidden under the content after it (Lotus Docs).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

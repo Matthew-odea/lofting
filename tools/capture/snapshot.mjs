@@ -936,7 +936,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
           return s && /absolute|fixed/.test(s.position) ? [] : [unflow(c, ctx)];
         }
         if (s && stacking(s)) lift(c);
-        else visit(c, clipped || (s && s.overflow !== 'visible'));
+        // The body's overflow goes to the window when the root's is visible, and clips nothing: Lotus Docs' body, with
+        // overflow-x: hidden, kept its fixed header (z-index 999) under the hero.
+        else visit(c, clipped || (s && s.overflow !== 'visible' && !(c.el === document.body && getComputedStyle(document.documentElement).overflow === 'visible')));
         return [c];
       });
     };
