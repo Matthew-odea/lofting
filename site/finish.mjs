@@ -1,7 +1,8 @@
 // What every page gets when the site is built, so a new page can't be missed: the script that counts visits (visits.js), its
-// place in the site for search results (BreadcrumbList), and on each link to Lofting's own store pages the tags the stores
+// place in the site for search results (BreadcrumbList), the footer (footer.mjs), and on each link to Lofting's own store pages the tags the stores
 // report, naming the page the link is on. build.mjs runs it over every page, and check.mjs fails on a page it would still
 // change. Links in JSON-LD and llms.txt have no href, so they stay clean.
+import { footer } from './footer.mjs';
 import { decode } from './llms-full.mjs';
 
 export const SCRIPT = '<script src="/visits.js" defer></script>';
@@ -34,7 +35,7 @@ export function finish(html, path) {
     return `href="${url.href.replaceAll('&', '&amp;')}"`;
   });
   const script = tagged.includes(SCRIPT) || !counted(path) ? '' : `${SCRIPT}\n`;
-  return tagged.replace(/<link rel="stylesheet" href="[^"]*style\.css">\n(?:<script src="\/visits\.js" defer><\/script>\n)?/, (all) => all + script + crumbs(html, path));
+  return footer(tagged, path).replace(/<link rel="stylesheet" href="[^"]*style\.css">\n(?:<script src="\/visits\.js" defer><\/script>\n)?/, (all) => all + script + crumbs(html, path));
 }
 
 // Self-check: a link is tagged after what it already carries, a competitor's isn't, and a second run or a moved page comes out right.

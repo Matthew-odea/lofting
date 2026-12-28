@@ -16,6 +16,7 @@ lastmod.mjs
 lastmod.json
 faq.mjs
 finish.mjs
+footer.mjs
 events.mjs
 events.test.mjs
 deploy.sh
