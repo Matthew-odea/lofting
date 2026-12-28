@@ -11,6 +11,8 @@ counts.sql
 check.mjs
 llms-full.mjs
 indexnow.mjs
+lastmod.mjs
+lastmod.json
 faq.mjs
 finish.mjs
 events.mjs

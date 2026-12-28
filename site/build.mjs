@@ -1,5 +1,5 @@
 // node site/build.mjs: writes site/privacy/index.html from the extension's privacy policy, so there is one copy to edit,
-// llms-full.txt (llms-full.mjs), what every page shares (faq.mjs, finish.mjs), and the Copy to Figma button's files (button.js, button-converter.js and button-converter@<version>.js) from tools/button.
+// llms-full.txt (llms-full.mjs), what every page shares (faq.mjs, finish.mjs), the day its words last changed (lastmod.mjs), and the Copy to Figma button's files (button.js, button-converter.js and button-converter@<version>.js) from tools/button.
 // shortcut: handles only what privacy.md uses (a heading, paragraphs, **bold**, `code`, <address>); use a Markdown package if it grows.
 import { readFileSync, writeFileSync } from 'node:fs';
 await import('../tools/button/build.mjs');
@@ -37,4 +37,5 @@ ${body}
 <footer><a href="/">Lofting</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </html>
 `, '/privacy/'));
+(await import('./lastmod.mjs')).build(); // the day each page's words last changed, once they're all written
 writeFileSync(new URL('llms-full.txt', here), (await import('./llms-full.mjs')).llmsFull()); // last, as it quotes the pages above
