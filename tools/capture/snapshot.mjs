@@ -452,13 +452,17 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const styles = {};
     // A z-index only counts on a positioned box or a flex or grid item; Chrome reports it anyway, and Figma's import
     // obeys it, so a plain box's stray z-index: 1 (Stripe's hero) lifted its section's background over the header.
-    const zApplies = cs.position !== 'static' || /flex|grid/.test(el.parentElement ? getComputedStyle(el.parentElement).display : '');
+    const holder = el.parentElement ?? el.parentNode?.host; // a shadow root's top boxes are laid out in its host
+    const zApplies = cs.position !== 'static' || /flex|grid/.test(holder ? getComputedStyle(holder).display : '');
     for (const p of STYLES) {
       if (p === 'z-index' && !zApplies) continue;
       const v = cs.getPropertyValue(p);
       // A size is the box's own, never the plain <div>'s; an inline box has none (Figma's never gives one).
       if (p === 'width' || p === 'height' ? v !== 'auto' : v !== def[p]) styles[camel(p)] = v;
     }
+    // A flex or grid item with a z-index paints with the positioned boxes, in the page's order, but Figma's import paints
+    // a plain box under them: Material Web's button labels (z-index 0) went under the button's absolute background.
+    if (cs.position === 'static' && zApplies && cs.zIndex !== 'auto') styles.position = 'relative';
     // Chrome can report an auto margin as 0px once prepare() has changed the page, though the box still sits centred
     // (shadcn's .container on its tasks page), and Figma's import then set it against the left edge. Measure it from
     // where the box sits in its parent's content box. shortcut: block and column-flex parents only; a row's auto
@@ -842,9 +846,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
       let any = false;
       for (const c of n.childNodes) {
         const s = c.el && getComputedStyle(c.el);
-        const positioned = s && s.position !== 'static' && /^(auto|0)$/.test(s.zIndex);
+        const placed = s && (s.position !== 'static' || c.styles.position === 'relative'); // a flex item with a z-index too (above)
+        const positioned = placed && /^(auto|0)$/.test(s.zIndex);
         const inside = paintOrder(c);
-        any ||= inside || (s && s.position !== 'static');
+        any ||= inside || placed;
         if (positioned && /absolute|fixed/.test(s.position)) held.push(c);
         else {
           if (positioned || inside) (out.push(...held), (held = []));

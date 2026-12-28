@@ -190,7 +190,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.undef :not(:defined), .undef :not(:defined) * { opacity: 0 }</style><ul class="undef"><li id="dot">Dotted ✓</li></ul>
   <style>.pill input:checked + label { background: rgb(17, 34, 51); border-radius: 40px }</style>
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
-  <icon-host></icon-host><scroll-host></scroll-host>
+  <icon-host></icon-host><scroll-host></scroll-host><pill-host style="display:inline-flex;position:relative;padding:10px 24px"></pill-host>
   <p style="font:medium serif"><code id="mono">bare monospace</code></p>
   <table style="border-collapse:collapse"><tr><td id="maxcell" style="max-width:50px;white-space:nowrap">a cell wider than its max-width</td></tr></table>
   <p id="standinwrap" style="width:300px;font:22px system-ui"><a href="#">Buttons</a> help people initiate actions, from
@@ -232,6 +232,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <script>
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
 customElements.define('icon-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span style="font:24px \\'Material Symbols Outlined\\'">menu</span>'; } });
+customElements.define('pill-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="position:absolute;inset:0;background:rgb(127, 87, 0)"></div><button id="pilllabel" style="z-index:0;background:none;border:0;color:#fff">Filled</button>'; } });
 customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><p>Panel foot</p></div>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
 document.getElementById('typed').value = 'Typed after load'; document.getElementById('pass').value = 'secret';
@@ -563,6 +564,8 @@ function checkSnapshot(html) {
   const doubled = sw.filter((c, i) => c.tag === 'BR' && i && /\n$/.test(textOf(sw[i - 1])));
   if (!sw.length || doubled.length) fail(`a line in a stand-in font ends with a newline and a line break too, so Figma double spaces it (Material Web's banner): ${JSON.stringify(sw.map((c) => c.tag ?? c.text))}`);
   if (byId('spread')?.styles.justifyContent !== 'flex-end') fail(`a space-between row whose empty first box is left out puts the box left at its start (Arco's card switches): ${byId('spread')?.styles.justifyContent}`);
+  const pillRow = all.find(([n]) => n.childNodes?.includes(byId('pilllabel')))?.[0]?.childNodes.map((c) => c.attributes?.id ?? c.styles?.position);
+  if (byId('pilllabel')?.styles.position !== 'relative' || pillRow?.at(-1) !== 'pilllabel') fail(`a flex item with z-index 0 isn't positioned and last, so Figma drew the button's absolute background over its label (Material Web's filled buttons): ${JSON.stringify([byId('pilllabel')?.styles.position, pillRow])}`);
   const wrapcode = byId('wrapcode');
   const codes = (wrapcode?.childNodes ?? []).flatMap((c) => (c.tag === 'CODE' ? [c] : (c.childNodes ?? []).filter((k) => k.tag === 'CODE')));
   if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);
