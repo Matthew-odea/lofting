@@ -1,0 +1,9 @@
+{
+ "card": "Docsify's own docs: the cover page and the Quick start, Configuration and Themes pages, with the sidebar's nested sections. Configuration is one frame 30,000 pixels tall.",
+ "figures": [
+  {
+   "page": "quickstart",
+   "y": 0
+  }
+ ]
+}

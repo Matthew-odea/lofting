@@ -1,0 +1,7 @@
+Docsify's documentation, copied from docsify.js.org into Figma with Lofting, a free browser extension: the cover page and the Quick start, Configuration and Themes pages. Docsify builds a documentation site in the browser from Markdown files, with no HTML to generate first. The docs pages have its sidebar of nested sections, code blocks labelled with their language, and callouts. Configuration goes through close to fifty options, each with its type and an example, in a single frame about 30,000 pixels tall. The cover's gradient is picked at random each time the page loads, so the file has the one it got.
+
+Docsify is MIT licensed (https://github.com/docsifyjs/docsify). This file isn't affiliated with Docsify.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
