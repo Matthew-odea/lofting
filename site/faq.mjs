@@ -24,7 +24,7 @@ export function everyPage(dir, path = '/') {
     if (statSync(p).isDirectory()) everyPage(p, `${path}${f}/`);
     else if (f === 'index.html' || f === '404.html') {
       const html = readFileSync(p, 'utf8');
-      const out = finish(faq(html), path);
+      const out = finish(faq(html), path + f.replace('index.html', ''));
       if (out !== html) writeFileSync(p, out);
     }
   }
