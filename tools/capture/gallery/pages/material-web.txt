@@ -1,0 +1,7 @@
+Three pages of Material Web's documentation (Buttons, Text fields and Theming), copied from material-web.dev into Figma with Lofting, a free browser extension. Every frame is editable: text is text, and the demos and property tables keep their own layers. Figma doesn't have Google Sans, so the text is set in Roboto. Use it as a starting point for a Material 3 design, or to see what Lofting makes of a real page.
+
+Material Web is Apache 2.0 licensed (https://github.com/material-components/material-web), and so are Material Symbols. This file isn't affiliated with Google.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/material-web/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

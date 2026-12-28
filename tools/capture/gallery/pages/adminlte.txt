@@ -1,0 +1,7 @@
+Five pages of the AdminLTE 4 demo (Dashboard, Dashboard v2, Profile, Pricing and Login), copied from adminlte.io into Figma with Lofting, a free browser extension. Every frame is editable, and buttons, cards, badges and inputs are layers named after their Bootstrap components. The photos of people are grey boxes, as they aren't ours to share. Use it as a starting point for an admin dashboard, or to see what Lofting makes of a real page.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/adminlte/
+
+AdminLTE is MIT licensed (https://github.com/ColorlibHQ/AdminLTE). This file isn't affiliated with AdminLTE or Colorlib.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
