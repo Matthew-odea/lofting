@@ -2433,10 +2433,12 @@
    }
   ],
   "imagesNote": "Scanned page source: avatar.",
-  "doubt": "Sidebar avatar is a generic image; check.",
   "batch": 5,
   "kind": "sites",
-  "file": "t5GLJAERN2iTtcwDpTf3Y9"
+  "file": "t5GLJAERN2iTtcwDpTf3Y9",
+  "hide": [
+   "iframe.embed-video"
+  ]
  },
  {
   "slug": "congo",
