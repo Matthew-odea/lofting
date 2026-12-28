@@ -24,7 +24,7 @@ chrome.tabs.onUpdated.addListener((id, info, tab) => {
   capture(tab, { part: tab.url.endsWith('#part') }).then((r) => ({ layers: r.layers, notes: r.notes, covered: r.covered, snapshot: r.snapshot }), (e) => ({ error: String(e?.message ?? e) }))
     .then((res) => chrome.scripting.executeScript({ target: { tabId: id }, args: [JSON.stringify(res)], func: (s) => void (document.documentElement.dataset.result = s) }));
 });
-// and on #added: what adding and removing a store install would send and open, with Firefox's own choice off, then on
+// and on #added: what adding, removing and updating a store install would send, open and say, with Firefox's own choice off, then on
 chrome.tabs.onUpdated.addListener(async (id, info, tab) => {
   if (info.status !== 'complete' || !tab.url?.endsWith('#added')) return;
   const said = {};
@@ -38,6 +38,9 @@ chrome.tabs.onUpdated.addListener(async (id, info, tab) => {
     self.fetch = async (url, { body }) => (did.push(url + ' ' + body), new Response(null, { status: 204 }));
     await added({ reason: 'install' });
     await goodbye();
+    await chrome.storage.local.remove('toldCounts'); // as for a reader who updated
+    popUp = async (id, title, text, offer) => did.push('told: ' + Object.keys(offer));
+    await tell(id, 'Copied.');
     await new Promise((r) => setTimeout(r, 300));
     did.sort();
   }
@@ -116,16 +119,16 @@ try {
     const words = JSON.stringify(doc?.root ?? '');
     if (got.error || !words.includes('Firefox capture') || words.includes('Line 0') || doc.documentRect.height > 60) fails.push(`copying part of the page: ${got.error ?? JSON.stringify({ size: doc.documentRect, words: words.match(/Firefox capture|Line \d+/g) })}`);
   }
-  // Adding and removing a store install: nothing without Firefox's "technical and interaction data" choice, and with it
-  // one count, the welcome page, and the page asking why.
+  // Adding, removing and updating a store install: nothing without Firefox's "technical and interaction data" choice, and with it
+  // one count, the welcome page, the page asking why, and a reader who updated told what the counts now say.
   await send('browsingContext.navigate', { context, url: `http://127.0.0.1:${server.address().port}/added#added`, wait: 'complete' });
   let said;
   for (let i = 0; i < 20 && !said; i++) {
     await sleep(500);
     said = (await send('script.evaluate', { expression: 'document.documentElement.dataset.result ?? null', target: { context }, awaitPromise: false })).result?.result?.value;
   }
-  const wanted = JSON.stringify({ off: ['removed: '], on: [`https://lofting.dev/count {"v":"${version}","browser":"firefox","install":true}`, 'https://lofting.dev/welcome/', `removed: https://lofting.dev/goodbye/?v=${version}&browser=firefox`] });
-  if (said !== wanted) fails.push(`just added, then removed: ${said}`);
+  const wanted = JSON.stringify({ off: ['removed: '], on: [`https://lofting.dev/count {"v":"${version}","browser":"firefox","install":true}`, 'https://lofting.dev/welcome/', `removed: https://lofting.dev/goodbye/?v=${version}&browser=firefox`, 'told: tell'] });
+  if (said !== wanted) fails.push(`just added, removed, then updated: ${said}`);
   // The package's own permissions (activeTab, no <all_urls>), and two clicks on the toolbar button on one tab, through
   // the button's own handler (triggerAction, which a click or the shortcut calls). activeTab lasts one page load, so the
   // second click's reload-and-retry can't reach the page: it must say to reload it, not that Firefox won't allow the page.
@@ -157,7 +160,7 @@ try {
   if (fails.length) {
     console.error(fails.join('\n'));
     process.exitCode = 1;
-  } else console.log("ok (the Firefox package): a capture, the picture over the window, the copy's text, the note about the panel, and a part of the page, what adding and removing it sends and opens with Firefox's data choice off and on, and two clicks on the toolbar button with the package's own permissions");
+  } else console.log("ok (the Firefox package): a capture, the picture over the window, the copy's text, the note about the panel, and a part of the page, what adding, removing and updating it sends, opens and says with Firefox's data choice off and on, and two clicks on the toolbar button with the package's own permissions");
 } finally {
   ws?.close();
   ff.kill();

@@ -26,7 +26,8 @@ kind of error stopped it, how long it took, the extension's version and browser 
 site how many pages it copied. When it worked, the count also has how many layers it made and which UI libraries it
 recognised (such as MUI); for one page, also how many components it recognised, how many pasted as your library's,
 whether a Figma library was found or linked, whether the Mac helper is installed, and how many notes about the copy's
-limits it showed you. From version 0.3.8 it also says whether the copy was your first, your 2nd to 5th or a later one,
+limits it showed you. From version 0.3.8 it also says whether the copy was your first, your 2nd to 5th or a later one
+(if you updated from an earlier version, only once Lofting has told you so in its pop-up),
 and adding the extension to your browser sends one count, with only its version and browser. It never sends the page's address, its title, anything on it or the library's name, nor anything
 that tells one person from another. lofting.dev keeps each count with the day it arrived, not the address it came from. It uses that address
 only to refuse more than 60 counts a minute from one place, and doesn't store it.
@@ -56,7 +57,8 @@ you if the capture stopped part way. That note is deleted when the capture ends,
 closes. It also counts, in the same session storage, how many copies you've made from each site, by the site's name
 alone (example.com), so that after a second copy from one site it can offer to copy the whole site; the browser clears
 that when it closes too. In local storage it counts the copies you've made, up to six, for the count above and so that once,
-after the third, it can ask you to rate it in the store; until it has asked, it notes there that it still has to. That pop-up links to Lofting's reviews on chromewebstore.google.com or
+after the third, it can ask you to rate it in the store; until it has asked, it notes there that it still has to. It
+also notes there that you've been told what the counts say. The rating pop-up links to Lofting's reviews on chromewebstore.google.com or
 addons.mozilla.org, which open only if you click the link. Nothing else is stored.
 
 **Your clipboard.** The copy replaces what was on your clipboard, as any copy does.

@@ -21,6 +21,7 @@ const context = await chromium.launchPersistentContext(`${dir}/profile`, {
 // A long page, so the capture scrolls, with a masked picture, so it screenshots.
 const body = `<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0;font:16px sans-serif">${Array.from({ length: 80 }, (_, i) => `<p style="height:80px">Para ${i}</p>`).join('')}<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='red'/%3E%3C/svg%3E" style="width:80px;height:40px;mask-image:linear-gradient(to right, transparent, #000)"></body>`;
 await context.route('https://states.test/**', (r) => r.fulfill({ contentType: 'text/html', body }));
+await context.route('https://lofting.dev/**', (r) => r.abort()); // the welcome page, if a check ever opened the real one
 // A small site with no sitemap, whose home page links to its other pages: two of them made from one template.
 await context.route('https://site.test/**', (r) => {
   const { pathname } = new URL(r.request().url());
@@ -57,7 +58,8 @@ try {
   };
 
   // The anonymous counts (count() in worker.js): stand in for a store install, which an unpacked copy isn't, and catch
-  // what would go to lofting.dev.
+  // what would go to lofting.dev. First let added() finish with the real, unpacked install, or it would count that one.
+  await worker.evaluate(async () => { while (!(await chrome.storage.local.get('toldCounts')).toldCounts) await new Promise((r) => setTimeout(r, 50)); });
   await worker.evaluate(() => {
     self.counted = [];
     chrome.management.getSelf = async () => ({ installType: 'normal' });
@@ -219,6 +221,42 @@ try {
   });
   const right = { none: 'first,false,false', 1: 'few,false,false', 2: 'few,true,false', 3: 'few,false,false', 4: 'few,false,false', 5: 'many,false,false', 6: 'many,false,false' };
   for (const [copies, want] of Object.entries(right)) if (nths[copies] !== want) fails.push(`a copy after ${copies}: ${nths[copies]}, not ${want} (which copy, asked for a rating, asked again)`);
+  // A reader who updated from 0.3.7 after two copies, one of them from this site: the whole site is offered first, then
+  // they're told what the counts now say, then asked for a rating, a copy each. No count says which copy it is until then.
+  const popped = () => worker.evaluate(async () => {
+    const [popup] = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] });
+    const q = popup && new URL(popup.documentUrl).searchParams;
+    const { toldCounts } = await chrome.storage.local.get('toldCounts');
+    return JSON.stringify({ offers: q && ['site', 'tell', 'rate'].filter((k) => q.has(k)), says: !!q?.get('text').includes('now also says whether it was your first copy'), toldCounts });
+  });
+  await worker.evaluate(async () => {
+    await chrome.storage.local.remove(['toldCounts', 'askRating']);
+    await chrome.storage.local.set({ copies: 2 });
+    await chrome.storage.session.set({ copied: { 'states.test': 1 } });
+    await added({ reason: 'update', previousVersion: '0.3.7' });
+  });
+  for (const [path, want, nth] of [
+    ['updated-1', { offers: ['site'], says: false }, undefined],
+    ['updated-2', { offers: ['tell'], says: true, toldCounts: true }, undefined],
+    ['updated-3', { offers: ['rate'], says: false, toldCounts: true }, 'few'],
+    ['updated-4', { says: false, toldCounts: true }, 'many'],
+  ]) {
+    p = await open(`https://states.test/${path}`);
+    await click(`https://states.test/${path}`);
+    await new Promise((r) => setTimeout(r, 300)); // the pop-up notes that it was shown
+    const got = await popped();
+    if (got !== JSON.stringify(want)) fails.push(`${path}, after an update: the pop-up ${got}, not ${JSON.stringify(want)}`);
+    await counted(`${path}, after an update`, [{ ok: true, nth }]);
+  }
+  // The pop-up's button opens the options.
+  const telling = await context.newPage();
+  await telling.goto(`${worker.url().replace(/worker\.js$/, '')}status.html?${new URLSearchParams({ tab: 0, title: 'Copied', text: 'Copied.', tell: true })}`);
+  await telling.evaluate(() => { chrome.runtime.openOptionsPage = () => (document.title = 'options opened'); });
+  const buttons = await telling.$$eval('button, a', (els) => els.filter((e) => e.checkVisibility()).map((e) => e.id).join());
+  if (buttons !== 'options') fails.push(`the pop-up after an update shows ${buttons}, not just the options button`);
+  await telling.click('#options');
+  if ((await telling.title()) !== 'options opened') fails.push("the pop-up's button doesn't open the options");
+  await telling.close();
   // Storage that can't be read: the page is still copied, and nothing is counted as a first copy.
   await worker.evaluate(() => { self.get = chrome.storage.local.get; chrome.storage.local.get = async () => { throw new Error('unreadable'); }; });
   p = await open('https://states.test/unread');
@@ -253,6 +291,8 @@ try {
   await opened('the counts switched off', ['removed: ']);
   await worker.evaluate(() => added({ reason: 'install' }));
   await opened('just added with the counts off', []);
+  await worker.evaluate(() => chrome.storage.local.remove('toldCounts'));
+  if (await worker.evaluate(() => tell(0, ''))) fails.push('updated with the counts off: told of a change to the counts');
   await counted('just added with the counts off', []);
   await worker.evaluate(() => { chrome.tabs.create = self.create; });
 
@@ -322,4 +362,4 @@ if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");
+console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");

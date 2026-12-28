@@ -263,9 +263,10 @@ const show = (tabId, text, color, title) =>
 // A failure, or news the page couldn't show, opens the toolbar button's pop-up with it. The pop-up is set for this one
 // opening (status.js puts it back), since while a tab has one, a click opens it instead of capturing. Chrome opens it
 // only in the window in front; otherwise the badge's ! waits, and a click on it opens the pop-up.
-// site: a page's address, to offer to copy its whole site.
-async function popUp(tabId, title, text, site, rate) {
-  await chrome.action.setPopup({ tabId, popup: `status.html?${new URLSearchParams({ tab: tabId, title, text, ...(site && { site }), ...(rate && { rate }) })}` }).catch(() => {});
+// offer: what else it holds (status.js): site, a page's address, to offer to copy its whole site; rate, the store's
+// reviews; tell, the options, for the reader told what the counts now say.
+async function popUp(tabId, title, text, offer) {
+  await chrome.action.setPopup({ tabId, popup: `status.html?${new URLSearchParams({ tab: tabId, title, text, ...offer })}` }).catch(() => {});
   const { windowId } = await chrome.tabs.get(tabId).catch(() => ({}));
   if (windowId) await chrome.action.openPopup({ windowId }).catch(() => {});
 }
@@ -321,9 +322,12 @@ async function count(fields) {
 }
 
 // Just added, not updated: one count, and the page on lofting.dev that shows how to make a first copy (site/welcome/).
-// Neither when the counts are off.
+// Neither when the counts are off. The welcome page says what they hold, so there's no change to tell of (tell(), below).
 async function added({ reason }) {
-  if (reason !== 'install' || !(await counting().catch(() => false))) return;
+  if (reason !== 'install') return;
+  const on = await counting().catch(() => false);
+  await chrome.storage.local.set({ toldCounts: true }).catch(() => {});
+  if (!on) return;
   count({ install: true });
   await chrome.tabs.create({ url: 'https://lofting.dev/welcome/' });
 }
@@ -356,15 +360,26 @@ const stale = chrome.storage.session.get('capturing').then(async ({ capturing: l
 const remember = () => chrome.storage.session.set({ capturing: [...capturing] });
 
 // One more copy that worked: is it the reader's first, one of a few (2nd to 5th) or one of many, for count()? Only how many
-// is kept, up to the sixth, in local storage. Undefined, and nothing kept, when the number can't be read or written.
+// is kept, up to the sixth, in local storage. Undefined, and nothing kept, when the number can't be read or written; and
+// undefined for a reader who updated from before 0.3.8, whose counts didn't say this, until tell() has told them.
 const MANY = 6;
 async function another() {
   try {
-    const { copies: before = 0 } = await chrome.storage.local.get('copies');
+    const { copies: before = 0, toldCounts } = await chrome.storage.local.get(['copies', 'toldCounts']);
     const copies = Math.min(before + 1, MANY);
     if (copies > before) await chrome.storage.local.set({ copies, ...(copies === RATE_AFTER && { askRating: true }) });
-    return copies === 1 ? 'first' : copies < MANY ? 'few' : 'many';
+    if (toldCounts) return copies === 1 ? 'first' : copies < MANY ? 'few' : 'many';
   } catch {}
+}
+
+// Once, to a reader who updated from before 0.3.8 and has the counts on: what the counts now say too, and the options, to
+// turn them off. status.js notes that it was shown. True if there was something to tell.
+const TELL = "The anonymous count Lofting sends after each copy now also says whether it was your first copy, 2nd to 5th or later. You can turn the counts off in Lofting's options.";
+async function tell(tabId, text) {
+  const { toldCounts } = await chrome.storage.local.get('toldCounts').catch(() => ({ toldCounts: true }));
+  if (toldCounts || !(await counting().catch(() => false))) return false;
+  await popUp(tabId, 'Copied', `${text}\n\n${TELL}`, { tell: true });
+  return true;
 }
 
 // Once, after the third copy, or the next one that has no other offer to make: a link to the store's reviews, which is
@@ -412,9 +427,11 @@ async function run(tab, options = {}) {
     const fromSite = await copiedFrom(tab.url);
     const offer = fromSite === 2 && `That's your second copy from ${__pages.host(tab.url)}. Copy the whole site? You'll see its pages and pick which to copy, into one paste.`;
     const noticed = await step(tab.id, 'notice', `Copied. ${text}`, 10).then(() => true, () => false);
-    if (offer) await popUp(tab.id, 'Copied', `${text}\n\n${offer}`, tab.url);
-    else if (await rateNow()) await popUp(tab.id, 'Copied', `${text}\n\n${RATE_TEXT}`, null, DEBUGGER ? CHROME_REVIEWS : FIREFOX_REVIEWS);
-    else if (!noticed) await popUp(tab.id, 'Copied', text);
+    if (offer) await popUp(tab.id, 'Copied', `${text}\n\n${offer}`, { site: tab.url });
+    else if (!(await tell(tab.id, text))) {
+      if (await rateNow()) await popUp(tab.id, 'Copied', `${text}\n\n${RATE_TEXT}`, { rate: DEBUGGER ? CHROME_REVIEWS : FIREFOX_REVIEWS });
+      else if (!noticed) await popUp(tab.id, 'Copied', text);
+    }
   } catch (err) {
     if (err?.message === UNPICKED) return void (await show(tab.id, '', '#777', chrome.runtime.getManifest().action.default_title).catch(() => {}));
     count({ ok: false, error: cause(String(err?.message ?? err)), seconds: seconds() });
@@ -493,7 +510,8 @@ async function widths(tab) {
     const text = `Copied this page at ${sizes.map(([, px]) => `${px}px`).join(', ')}, side by side. ${PASTE}`;
     await show(tab.id, '✓', '#0a7d4f', text);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js'] }).catch(() => {});
-    await step(tab.id, 'notice', text, 10).catch(() => popUp(tab.id, 'Copied', text));
+    const noticed = await step(tab.id, 'notice', text, 10).then(() => true, () => false);
+    if (!(await tell(tab.id, text)) && !noticed) await popUp(tab.id, 'Copied', text);
   } catch (err) {
     count({ ok: false, error: cause(String(err?.message ?? err)), seconds: seconds() });
     const text = plain(String(err?.message ?? err));
@@ -612,7 +630,8 @@ async function site(tab, allowed, picked) {
     ].filter(Boolean).join('\n');
     await show(tab.id, '✓', '#0a7d4f', text);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js'] }).catch(() => {});
-    await step(tab.id, 'notice', text, 10).catch(() => popUp(tab.id, 'Copied', text));
+    const noticed = await step(tab.id, 'notice', text, 10).then(() => true, () => false);
+    if (!(await tell(tab.id, text)) && !noticed) await popUp(tab.id, 'Copied', text);
   } catch (err) {
     if (away) await go(tab.id, back).catch(() => {});
     count({ ok: false, pages: 0, error: cause(String(err?.message ?? err)), seconds: seconds() });
