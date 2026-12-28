@@ -2,6 +2,7 @@
 # The tab is the one whose id is in $FIGMA_TAB; open one with `cdp.py newtab https://www.figma.com/design/new`.
 #   python3 gallery/figma.py new "<file name>"        make a new file in the tab, name it, print its key
 #   python3 gallery/figma.py open <file key>          open a file in the tab
+#   python3 gallery/figma.py rename <name>            name the file open in the tab
 #   python3 gallery/figma.py paste <copy.html>        clear the page, paste the copy, wait for its frame (up to 4 min)
 #   python3 gallery/figma.py export <slug>            each page frame of a site's paste at 1:1 to out/gallery/<slug>-<page>.figma.png
 #   python3 gallery/figma.py frame <name> <out.png>   one top-level frame at 1:1
@@ -18,6 +19,15 @@ TAB = 'id:' + os.environ['FIGMA_TAB']
 def site(slug):
     return next(s for s in json.load(open(os.environ.get('SITES') or os.path.join(HERE, 'sites.json'))) if s['slug'] == slug)
 
+def rename(t, name):
+    # The plugin API can't name a file (figma.root.name stays "Untitled"), and a Community file takes its title from
+    # it: so the title bar's name, double-clicked into a text box.
+    t.js("(()=>{const b=[...document.querySelectorAll('button')].find(b=>/, file name$/.test(b.getAttribute('aria-label')||''));if(b)b.id='fname';return !!b})()") or sys.exit('no file name in the title bar')
+    cdp.op_dblclick(t, ['#fname']); time.sleep(1)
+    t.js("(()=>{const i=[...document.querySelectorAll('input')].find(i=>i.getAttribute('aria-label')==='File name'||i===document.activeElement);if(i)i.id='fnamein';return !!i})()") or sys.exit('the file name box did not open')
+    cdp.op_fill(t, ['#fnamein', name]); cdp.op_press(t, ['Enter']); time.sleep(2)
+    if t.js("figma.root.name") != name: sys.exit(f'the file is still named {t.js("figma.root.name")!r}')
+
 def export(t, node_js, path):
     b64 = t.js(f"""(async()=>{{const n={node_js};const u=await n.exportAsync({{format:'PNG',constraint:{{type:'SCALE',value:1}}}});
       let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}})()""")
@@ -25,16 +35,17 @@ def export(t, node_js, path):
     print('wrote', path)
 
 cmd, args = sys.argv[1], sys.argv[2:]
-with cdp.Tab(TAB, timeout=300) as t:
+with cdp.Tab(TAB, timeout=900) as t:  # detaching a big file (Docsify, 30,000px) took over 5 minutes
     if cmd in ('new', 'open'):
         cdp.op_nav(t, ['https://www.figma.com/design/' + ('new' if cmd == 'new' else args[0] + '/')])
         for _ in range(60):
             time.sleep(1)
             if t.js("typeof figma === 'object' && !!figma.currentPage"): break
         if cmd == 'new':
-            t.js(f"(()=>{{figma.root.name={json.dumps(args[0])};return 1}})()")  # shortcut: if Figma ignores this, rename from the title bar
-            time.sleep(2)
+            rename(t, args[0])
         print(t.js("location.href"))
+    elif cmd == 'rename':
+        rename(t, args[0])
     elif cmd == 'paste':
         before = t.js("figma.currentPage.children.length")
         t.js("(()=>{figma.currentPage.children.forEach(n=>n.remove());return 1})()")
