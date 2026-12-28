@@ -1419,45 +1419,6 @@
   ]
  },
  {
-  "slug": "tdesign",
-  "title": "TDesign Vue Next",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/Tencent/tdesign-vue-next/blob/develop/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://tdesign.tencent.com/vue-next/overview"
-   },
-   {
-    "slug": "button",
-    "name": "Button",
-    "url": "https://tdesign.tencent.com/vue-next/components/button"
-   },
-   {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://tdesign.tencent.com/vue-next/components/table"
-   },
-   {
-    "slug": "form",
-    "name": "Form",
-    "url": "https://tdesign.tencent.com/vue-next/components/form"
-   }
-  ],
-  "owner": "Tencent",
-  "repo": "https://github.com/Tencent/tdesign-vue-next",
-  "batch": 3,
-  "kind": "ui-kits",
-  "file": "zwgnqDkrsvlIhhrhGhFD8G",
-  "fonts": {
-   "TencentSans": "Noto Sans SC"
-  },
-  "photos": [
-   "img[src*=\"avatar\"]"
-  ]
- },
- {
   "slug": "ant-design-vue",
   "title": "Ant Design Vue",
   "licence": "MIT",
@@ -1559,44 +1520,6 @@
   "batch": 3,
   "kind": "ui-kits",
   "file": "OboVQ4AMQNHypYn1pBAivl"
- },
- {
-  "slug": "buefy",
-  "title": "Buefy",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/buefy/buefy/blob/main/LICENSE.md",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://buefy.org/"
-   },
-   {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://buefy.org/documentation/table"
-   },
-   {
-    "slug": "field",
-    "name": "Field",
-    "url": "https://buefy.org/documentation/field"
-   },
-   {
-    "slug": "datepicker",
-    "name": "Datepicker",
-    "url": "https://buefy.org/documentation/datepicker"
-   }
-  ],
-  "owner": "Buefy",
-  "repo": "https://github.com/buefy/buefy",
-  "batch": 3,
-  "kind": "ui-kits",
-  "file": "9cwWzn5xkUVKDnhxYSn3Ke",
-  "photos": [
-   "img[alt=\"Leasy\"]",
-   "img[alt=\"Travelstop\"]",
-   "img[alt=\"Moonlight\"]"
-  ]
  },
  {
   "slug": "angular-material",
@@ -1804,29 +1727,6 @@
   "batch": 4,
   "kind": "docs",
   "file": "D9tDTEiVDdOKrylGJh8qZu"
- },
- {
-  "slug": "loveit",
-  "title": "LoveIt Hugo theme",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/dillonzq/LoveIt/blob/master/LICENSE",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://hugoloveit.com/"
-   },
-   {
-    "slug": "posts",
-    "name": "Posts",
-    "url": "https://hugoloveit.com/posts/"
-   }
-  ],
-  "owner": "Dillon",
-  "repo": "https://github.com/dillonzq/LoveIt",
-  "batch": 4,
-  "kind": "sites",
-  "file": "CmgN5xbNWDIfx8S8BprVDf"
  },
  {
   "slug": "lotus-docs",

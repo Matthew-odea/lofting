@@ -1,7 +1,0 @@
-Buefy's documentation, copied from buefy.org into Figma with Lofting, a free browser extension: the home page and the Table, Field and Datepicker pages. Buefy is a set of Vue 3 components built on Bulma, the CSS framework. Each docs page sets its examples beside their code and ends with the component's API in tables. Table is the longest, a single frame of about 24,500 pixels, with selection, checkable rows, search, pagination and sorting, detail rows, sticky headers and columns, and rows you can drag. The sponsors' logos on the home page are grey boxes the same size, as they aren't Buefy's to give away. The arrow after "Browse Components" sits a few pixels low in Figma.
-
-Buefy is MIT licensed (https://github.com/buefy/buefy). This file isn't affiliated with Buefy.
-
-Lofting is free for Chrome and Firefox: https://lofting.dev
-
-More Figma files copied with Lofting: https://lofting.dev/figma-files/
