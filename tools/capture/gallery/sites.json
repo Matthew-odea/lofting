@@ -35,7 +35,8 @@
   ],
   "photos": [
    "img[src*=\"assets/img/user\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "ant-design-pro",
@@ -77,7 +78,8 @@
   "photos": [
    "img[src*=\"rmsportal\"][src$=\".png\"]",
    "img[src*=\"antfincdn\"][src$=\".png\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "arco-design-pro",
@@ -121,7 +123,8 @@
   "photos": [
    "img[src*=\"a8c8cdb109cb051163646151a4a5083b\"]",
    ".arco-carousel img"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "bootstrap-examples",
@@ -161,7 +164,8 @@
     "name": "Sign in",
     "url": "https://getbootstrap.com/docs/5.3/examples/sign-in/"
    }
-  ]
+  ],
+  "kind": "sites"
  },
  {
   "slug": "carbon-react",
@@ -191,7 +195,8 @@
     "name": "Inline notification",
     "url": "https://react.carbondesignsystem.com/?path=/docs/components-notifications-inline--overview"
    }
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "chakra-ui",
@@ -206,7 +211,8 @@
     "name": "Components",
     "url": "https://chakra-ui.com/docs/components/concepts/overview"
    }
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "coreui",
@@ -250,7 +256,8 @@
   "photos": [
    "img[src*=\"assets/img/avatars/\"]",
    "img[src*=\"assets/img/full\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "daisyui",
@@ -278,7 +285,8 @@
   "photos": [
    "img[src*=\"images/stock/\"]",
    "img[src*=\"images/profile/\"]"
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "element-plus",
@@ -310,7 +318,8 @@
   ],
   "photos": [
    "img[src*=\"hamburger\"]"
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "flowbite-admin",
@@ -350,7 +359,8 @@
    "img[src*=\"/images/people/\"]",
    "img[src*=\"/images/products/\"]",
    "img[src*=\"/images/users/\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "grommet",
@@ -386,7 +396,8 @@
     "url": "https://storybook.grommet.io/?path=/story/layout-footer-sitemap--sitemap"
    }
   ],
-  "storybook": true
+  "storybook": true,
+  "kind": "ui-kits"
  },
  {
   "slug": "heroui",
@@ -401,7 +412,8 @@
     "name": "All components",
     "url": "https://heroui.com/en/docs/react/components"
    }
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "mantine-ui",
@@ -440,7 +452,8 @@
   "photos": [
    "img[src*=\"imgur.com\"]",
    "img[src*=\"/.demo/avatars/\"]"
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "material-web",
@@ -465,7 +478,8 @@
     "name": "Theming",
     "url": "https://material-web.dev/theming/material-theming/"
    }
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "mui-templates",
@@ -516,7 +530,8 @@
   ],
   "photos": [
    "img[src*=\"static/images/avatar\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "naive-ui",
@@ -550,7 +565,8 @@
   "answers404": true,
   "photos": [
    "img[src*=\"07akioni\"]"
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "nuxt-ui-templates",
@@ -585,7 +601,8 @@
     "name": "Pricing",
     "url": "https://saas-template.nuxt.dev/pricing"
    }
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "primer-react",
@@ -621,7 +638,8 @@
     "url": "https://primer.style/react/storybook/?path=/story/components-treeview--default"
    }
   ],
-  "storybook": true
+  "storybook": true,
+  "kind": "ui-kits"
  },
  {
   "slug": "radix-themes",
@@ -636,7 +654,8 @@
     "name": "Playground",
     "url": "https://www.radix-ui.com/themes/playground"
    }
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "sakai",
@@ -680,7 +699,8 @@
   "photos": [
    "img[src*=\"primevue/images/product\"]",
    "img[src*=\"primevue/images/avatar\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "shadcn-admin",
@@ -720,7 +740,8 @@
     "name": "Sign in",
     "url": "https://shadcn-admin.netlify.app/sign-in"
    }
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "shadcn-ui",
@@ -753,7 +774,8 @@
   ],
   "photos": [
    "img[src*=\"/avatars/\"]"
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "shoelace",
@@ -778,7 +800,8 @@
     "name": "Card",
     "url": "https://shoelace.style/components/card"
    }
-  ]
+  ],
+  "kind": "ui-kits"
  },
  {
   "slug": "spectrum-web-components",
@@ -814,7 +837,8 @@
     "url": "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/docs/accordion--docs"
    }
   ],
-  "storybook": true
+  "storybook": true,
+  "kind": "ui-kits"
  },
  {
   "slug": "tabler",
@@ -849,7 +873,8 @@
    "[style*=\"static/avatars\"]",
    "[style*=\"static/photos\"]",
    "img[src*=\"static/photos\"]"
-  ]
+  ],
+  "kind": "dashboards"
  },
  {
   "slug": "vitepress",
@@ -880,7 +905,8 @@
   ],
   "owner": "VitePress contributors",
   "repo": "https://github.com/vuejs/vitepress",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "furo",
@@ -906,7 +932,8 @@
   ],
   "owner": "Pradyun Gedam",
   "repo": "https://github.com/pradyunsg/furo",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "pydata-sphinx-theme",
@@ -937,7 +964,8 @@
   ],
   "owner": "PyData",
   "repo": "https://github.com/pydata/pydata-sphinx-theme",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "sphinx-rtd-theme",
@@ -968,7 +996,8 @@
   ],
   "owner": "Read the Docs",
   "repo": "https://github.com/readthedocs/sphinx_rtd_theme",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "docsify",
@@ -999,7 +1028,8 @@
   ],
   "owner": "Docsify contributors",
   "repo": "https://github.com/docsifyjs/docsify",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "rspress",
@@ -1030,7 +1060,8 @@
   ],
   "owner": "ByteDance Web Infra",
   "repo": "https://github.com/web-infra-dev/rspress",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "hextra",
@@ -1056,7 +1087,8 @@
   ],
   "owner": "Xin",
   "repo": "https://github.com/imfing/hextra",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "papermod",
@@ -1087,7 +1119,8 @@
   ],
   "owner": "Aditya Telange",
   "repo": "https://github.com/adityatelange/hugo-PaperMod",
-  "batch": 3
+  "batch": 3,
+  "kind": "sites"
  },
  {
   "slug": "tailwind-nextjs-blog",
@@ -1118,7 +1151,8 @@
   ],
   "owner": "Timothy Lin",
   "repo": "https://github.com/timlrx/tailwind-nextjs-starter-blog",
-  "batch": 3
+  "batch": 3,
+  "kind": "sites"
  },
  {
   "slug": "tailblocks",
@@ -1134,7 +1168,8 @@
   ],
   "owner": "Mert Cukuren",
   "repo": "https://github.com/mertJF/tailblocks",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "vuetify",
@@ -1165,7 +1200,8 @@
   ],
   "owner": "Vuetify",
   "repo": "https://github.com/vuetifyjs/vuetify",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "blueprint",
@@ -1196,7 +1232,8 @@
   ],
   "owner": "Palantir",
   "repo": "https://github.com/palantir/blueprint",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "base-web",
@@ -1227,7 +1264,8 @@
   ],
   "owner": "Uber",
   "repo": "https://github.com/uber/baseweb",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "start-bootstrap-sb-admin",
@@ -1258,7 +1296,8 @@
   ],
   "owner": "Start Bootstrap",
   "repo": "https://github.com/StartBootstrap/startbootstrap-sb-admin",
-  "batch": 3
+  "batch": 3,
+  "kind": "dashboards"
  },
  {
   "slug": "start-bootstrap-freelancer",
@@ -1274,7 +1313,8 @@
   ],
   "owner": "Start Bootstrap",
   "repo": "https://github.com/StartBootstrap/startbootstrap-freelancer",
-  "batch": 3
+  "batch": 3,
+  "kind": "sites"
  },
  {
   "slug": "tailwind-toolbox-landing",
@@ -1290,7 +1330,8 @@
   ],
   "owner": "Tailwind Toolbox",
   "repo": "https://github.com/tailwindtoolbox/Landing-Page",
-  "batch": 3
+  "batch": 3,
+  "kind": "sites"
  },
  {
   "slug": "vant",
@@ -1321,7 +1362,8 @@
   ],
   "owner": "Youzan",
   "repo": "https://github.com/youzan/vant",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "tdesign",
@@ -1352,7 +1394,8 @@
   ],
   "owner": "Tencent",
   "repo": "https://github.com/Tencent/tdesign-vue-next",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "ant-design-vue",
@@ -1383,7 +1426,8 @@
   ],
   "owner": "Ant Design Vue team",
   "repo": "https://github.com/vueComponent/ant-design-vue",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "vuepress",
@@ -1409,7 +1453,8 @@
   ],
   "owner": "VuePress",
   "repo": "https://github.com/vuepress/docs",
-  "batch": 3
+  "batch": 3,
+  "kind": "docs"
  },
  {
   "slug": "react-bootstrap",
@@ -1440,7 +1485,8 @@
   ],
   "owner": "React Bootstrap",
   "repo": "https://github.com/react-bootstrap/react-bootstrap",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "buefy",
@@ -1471,7 +1517,8 @@
   ],
   "owner": "Buefy",
   "repo": "https://github.com/buefy/buefy",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "angular-material",
@@ -1502,7 +1549,8 @@
   ],
   "owner": "Google",
   "repo": "https://github.com/angular/components",
-  "batch": 3
+  "batch": 3,
+  "kind": "ui-kits"
  },
  {
   "slug": "astro-nano",
@@ -1533,7 +1581,8 @@
   ],
   "owner": "Mark Horn",
   "repo": "https://github.com/markhorn-dev/astro-nano",
-  "batch": 3
+  "batch": 3,
+  "kind": "sites"
  },
  {
   "slug": "eleventy-base-blog",
@@ -1559,7 +1608,8 @@
   ],
   "owner": "11ty",
   "repo": "https://github.com/11ty/eleventy-base-blog",
-  "batch": 3
+  "batch": 3,
+  "kind": "sites"
  },
  {
   "slug": "purecss",
@@ -1590,7 +1640,8 @@
   ],
   "owner": "Pure",
   "repo": "https://github.com/pure-css/pure",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "skeleton-css",
@@ -1606,7 +1657,8 @@
   ],
   "owner": "Dave Gamache",
   "repo": "https://github.com/dhg/Skeleton",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "picnic",
@@ -1627,7 +1679,8 @@
   ],
   "owner": "Picnic",
   "repo": "https://github.com/franciscop/picnic",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "chota",
@@ -1643,7 +1696,8 @@
   ],
   "owner": "Chota",
   "repo": "https://github.com/jenil/chota",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "simple-css",
@@ -1664,7 +1718,8 @@
   ],
   "owner": "Simple.css",
   "repo": "https://github.com/kevquirk/simple.css",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "new-css",
@@ -1680,7 +1735,8 @@
   ],
   "owner": "new.css",
   "repo": "https://github.com/xz/new.css",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "sakura",
@@ -1696,7 +1752,8 @@
   ],
   "owner": "sakura",
   "repo": "https://github.com/oxalorg/sakura",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "concrete-css",
@@ -1712,7 +1769,8 @@
   ],
   "owner": "Concrete.css",
   "repo": "https://github.com/louismerlin/concrete.css",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "98-css",
@@ -1728,7 +1786,8 @@
   ],
   "owner": "98.css",
   "repo": "https://github.com/jdan/98.css",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "xp-css",
@@ -1744,7 +1803,8 @@
   ],
   "owner": "XP.css",
   "repo": "https://github.com/botoxparty/XP.css",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "7-css",
@@ -1760,7 +1820,8 @@
   ],
   "owner": "7.css",
   "repo": "https://github.com/khang-nd/7.css",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "papercss",
@@ -1781,7 +1842,8 @@
   ],
   "owner": "PaperCSS",
   "repo": "https://github.com/papercss/papercss",
-  "batch": 4
+  "batch": 4,
+  "kind": "css"
  },
  {
   "slug": "hugo-coder",
@@ -1800,9 +1862,10 @@
     "url": "https://hugo-coder.netlify.app/posts/"
    }
   ],
-  "owner": "Luiz de Prá",
+  "owner": "Luiz de Pr\u00e1",
   "repo": "https://github.com/luizdepra/hugo-coder",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "hugo-terminal",
@@ -1818,7 +1881,8 @@
   ],
   "owner": "panr",
   "repo": "https://github.com/panr/hugo-theme-terminal",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "hugo-relearn",
@@ -1837,9 +1901,10 @@
     "url": "https://mcshelby.github.io/hugo-theme-relearn/shortcodes/index.html"
    }
   ],
-  "owner": "Sören Weber",
+  "owner": "S\u00f6ren Weber",
   "repo": "https://github.com/McShelby/hugo-theme-relearn",
-  "batch": 4
+  "batch": 4,
+  "kind": "docs"
  },
  {
   "slug": "loveit",
@@ -1860,7 +1925,8 @@
   ],
   "owner": "Dillon",
   "repo": "https://github.com/dillonzq/LoveIt",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "doit",
@@ -1876,7 +1942,8 @@
   ],
   "owner": "HEIGE-PCloud",
   "repo": "https://github.com/HEIGE-PCloud/DoIt",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "fixit",
@@ -1892,7 +1959,8 @@
   ],
   "owner": "Lruihao",
   "repo": "https://github.com/hugo-fixit/FixIt",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "hugo-bearblog",
@@ -1913,7 +1981,8 @@
   ],
   "owner": "Jan Raasch",
   "repo": "https://github.com/janraasch/hugo-bearblog",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "lotus-docs",
@@ -1934,7 +2003,8 @@
   ],
   "owner": "Colin Wilson",
   "repo": "https://github.com/colinwilson/lotusdocs",
-  "batch": 4
+  "batch": 4,
+  "kind": "docs"
  },
  {
   "slug": "geekdoc",
@@ -1955,7 +2025,8 @@
   ],
   "owner": "thegeeklab",
   "repo": "https://github.com/thegeeklab/hugo-geekdoc",
-  "batch": 4
+  "batch": 4,
+  "kind": "docs"
  },
  {
   "slug": "hugoplate",
@@ -1976,7 +2047,8 @@
   ],
   "owner": "Zeon Studio",
   "repo": "https://github.com/zeon-studio/hugoplate",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "minimal-mistakes",
@@ -1997,7 +2069,8 @@
   ],
   "owner": "Michael Rose",
   "repo": "https://github.com/mmistakes/minimal-mistakes",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "so-simple",
@@ -2013,7 +2086,8 @@
   ],
   "owner": "Michael Rose",
   "repo": "https://github.com/mmistakes/so-simple-theme",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  },
  {
   "slug": "cayman",
@@ -2029,6 +2103,7 @@
   ],
   "owner": "GitHub Pages",
   "repo": "https://github.com/pages-themes/cayman",
-  "batch": 4
+  "batch": 4,
+  "kind": "sites"
  }
 ]

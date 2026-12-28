@@ -31,7 +31,6 @@
  ],
  "licence": "daisyUI is MIT licensed (<a href=\"https://github.com/saadeghi/daisyui/blob/master/LICENSE\">licence</a>), and the website is in the same repository.",
  "faq": [],
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "flowbite-admin",
   "tailwind",

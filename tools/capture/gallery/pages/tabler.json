@@ -5,7 +5,7 @@
  "owner": "Tabler",
  "intro": "This Figma file has four pages of Tabler, the open-source admin template, copied from its live preview with Lofting. The charts and the world map come through as layers, and you can type over the text.",
  "date": "28 December 2026",
- "how": "That comparison gives the percentages below: the average difference per pixel, where 0% means identical. We first copied these pages on 19 December and had to fix four faults by hand. The copies since needed no fixes.",
+ "how": "We first copied these pages on 19 December and had to fix four faults by hand. The copies since needed no fixes.",
  "figures": [
   {
    "page": "dashboard",

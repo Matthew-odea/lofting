@@ -34,7 +34,6 @@
    "The site uses Alibaba Sans, which Figma doesn't have. Without a swap Figma left out some Chinese characters and wouldn't let you edit the text, so we set it in Noto Sans SC, a free Google font Figma has."
   ]
  ],
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "arco-design-pro",
   "element-plus",

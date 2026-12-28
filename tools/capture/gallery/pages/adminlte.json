@@ -27,7 +27,6 @@
  ],
  "licence": "AdminLTE is MIT licensed (<a href=\"https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE\">licence</a>). The demo pages are built from the same repository.",
  "faq": [],
- "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
  "related": [
   "coreui",
   "tabler",

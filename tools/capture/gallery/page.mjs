@@ -1,13 +1,16 @@
-// Writes a gallery file's page on lofting.dev from its notes, in the same template as the others, and adds it to the
-// gallery's index and the sitemap.
+// Writes a gallery file's page on lofting.dev from its notes, in the same template as the others, adds it to the
+// sitemap and rewrites the gallery's index. Only what's specific to the file goes on its page: how we copy and check
+// files is said once, on the index, so the pages don't repeat each other. From batch 3 on, a file gets a card on the
+// index and no page: notes with "card" (one sentence of its own) and "figures" (the card's picture) but no "intro".
 //   node gallery/page.mjs <slug> ...      (from tools/capture)
 // Reads gallery/sites.json (the file's pages, Community link and licence) and gallery/pages/<slug>.json, what to say
 // (gallery/pages/tabler.json is one): name, what (the title's "four Tabler dashboard pages"), host, owner (whose pages
 // they are), intro, date, figures [{page, y (where the cut starts), name (its pictures' name, if not the page's), alt, figmaAlt}], faults (one paragraph each),
-// licence, and optionally title, description and h1 (to keep a page's own), how (after the method), photos (the one
-// sentence saying which photos are grey boxes, when sites.json's "photos" or the stock services' pictures were swapped), faq [[question, answer]], components (that question's answer, when
-// Lofting named the layers after components) and related (other gallery slugs). And out/gallery/<slug>-<page>.figma.png
-// for each frame's height. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
+// licence, and optionally card (the index card's sentence), title, description and h1 (to keep a page's own), how (after the method), photos (the one
+// sentence saying which photos are grey boxes, when sites.json's "photos" or the stock services' pictures were swapped), faq [[question, answer]], components (to say
+// what the layers are named after, in place of the count from the copies) and related (other gallery slugs). And
+// out/gallery/<slug>-<page>.figma.png for each frame's height, and <slug>-<page>.html for the layers' component names.
+// sites.json's "kind" puts a file's card under its heading on the index, once the index has more than 40 cards. Writes site/figma-files/<slug>/index.html; gallery/images.py makes the pictures it links to.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { faq } from '../../../site/faq.mjs';
 import { finish } from '../../../site/finish.mjs';
@@ -23,6 +26,29 @@ const count = (x) => words[x] ?? String(x);
 const height = (file) => readFileSync(file).readUInt32BE(20);
 const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
+// What the layers are named after: the components the converter recognised (the snapshot's owningReactComponent),
+// counted over the file's copies in out/gallery. Pseudo-elements (::before) aren't components.
+function names(site, name) {
+  const all = new Map();
+  for (const p of site.pages) {
+    const file = `${here}out/gallery/${site.slug}-${p.slug}.html`;
+    const m = existsSync(file) && /\(figh2d\)(.*?)\(\/figh2d\)/.exec(readFileSync(file, 'utf8'));
+    const walk = (node) => {
+      const k = node.owningReactComponent;
+      if (k && !k.startsWith('::')) all.set(k, (all.get(k) ?? 0) + 1);
+      node.childNodes?.forEach(walk);
+    };
+    if (m) walk(JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')).root);
+  }
+  const total = [...all.values()].reduce((a, b) => a + b, 0);
+  if (!total) return `Lofting didn't recognise ${esc(name)}'s components, so the layers carry the names of the page's HTML elements.`;
+  const kinds = new Map();
+  for (const [k, c] of all) kinds.set(k.split(' / ')[0], (kinds.get(k.split(' / ')[0]) ?? 0) + c);
+  const top = [...kinds].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => `"${esc(k)}"`);
+  const variant = [...all].filter(([k]) => k.includes(' / ') && !k.startsWith('Icon')).sort((a, b) => b[0].split(' / ').length - a[0].split(' / ').length || b[1] - a[1])[0]?.[0];
+  return `Lofting named ${n(total)} layers after the component they came from, ${kinds.size === 1 ? 'all of them' : `${n(kinds.size)} components in all, most often`} ${list(top)}.${variant ? ` A variant follows a slash, as in "${esc(variant)}".` : ''} The layers are plain frames, not Figma components, but you can search for these names in the layers panel.`;
+}
+
 export function render(site, notes) {
   // Only pages already on the site: a related file from a batch not yet published would be a broken link.
   notes = { ...notes, related: notes.related?.filter((r) => existsSync(`${siteDir}figma-files/${r}/index.html`)) };
@@ -32,15 +58,10 @@ export function render(site, notes) {
   // A page tuned by hand for search keeps its own title, description and heading.
   const title = notes.title ?? `${notes.name} Figma file: ${notes.what}, free`;
   const description = notes.description ?? `A free Figma file of ${notes.what} (${list(pages.map((p) => p.name))}), copied from ${notes.host} as editable layers.`;
-  const faq = [
-    [`Is this the official ${notes.name} Figma file?`, `No. We copied ${notes.name}'s public pages with Lofting, and ${notes.owner} had no part in it.`],
-    ['Is the file free?', 'Yes. Click Open in Figma and Figma puts a copy in your drafts for you to edit.'],
-    [`Can I copy other ${notes.name} pages into Figma myself?`, 'Yes. Add Lofting to Chrome or Firefox, open any page, click the Lofting button and paste into Figma. Lofting is free and needs no account.'],
-    ...(notes.faq ?? []),
-    ['Are the layers real Figma components?', notes.components ?? `No. They're plain frames and groups, and Lofting didn't recognise ${notes.name}'s components, so the layers are named after the page's HTML elements.`],
-  ];
+  const faq = notes.faq ?? [];
   const strip = (h) => h.replace(/<[^>]+>/g, '');
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
+  const layers = notes.components ?? names(site, notes.name);
   const figures = notes.figures.map((f) => `  <div class="windows">
     <figure><figcaption>On the web</figcaption><img src="../../img/figma-files-${site.slug}-${f.name ?? f.page}-page.jpg" width="960" height="800" loading="lazy" alt="${esc(f.alt)}"></figure>
     <figure><figcaption>Pasted in Figma</figcaption><img src="../../img/figma-files-${site.slug}-${f.name ?? f.page}-figma.jpg" width="960" height="800" loading="lazy" alt="${esc(f.figmaAlt)}"></figure>
@@ -61,11 +82,7 @@ export function render(site, notes) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">
-${JSON.stringify(ld)}
-</script>
-<style>
-  .caption { margin: 14px 0 0; font-size: 15px; }
+${faq.length ? `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>\n` : ''}<style>
   .pages { margin-top: 12px; }
   .windows + .windows { margin-top: 24px; }
 </style>
@@ -77,31 +94,30 @@ ${JSON.stringify(ld)}
   <p><a class="button" href="${community}">Open the file in Figma</a></p>
 
   <h2>What's in the file</h2>
-  <p>The file has ${pages.length === 1 ? 'one frame' : `${count(pages.length)} frames, side by side`} inside one frame named "${esc(site.title)}". ${pages.length === 1 ? 'It is' : 'Each is'} 1,440 pixels wide, the width we copied them at.</p>
+  <p>${pages.length === 1 ? 'One frame' : `${count(pages.length)[0].toUpperCase()}${count(pages.length).slice(1)} frames side by side`} in a frame named "${esc(site.title)}", 1,440 pixels wide:</p>
   <ul class="pages">
 ${pages.map((p) => `    <li><a href="${esc(p.url)}">${esc(p.name)}</a>, ${n(p.height)} pixels tall</li>`).join('\n')}
   </ul>
+  <p>${layers}</p>
 
   <h2>The live page and the paste, side by side</h2>
 ${figures}
-  <p class="caption">In each pair, "On the web" is a screenshot of the live page and "Pasted in Figma" is the same part of the Figma file, exported from Figma at full size.</p>
 
   <h2>How we made it</h2>
-  <p>We copied each page on ${notes.date}, in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. We pasted the copies into a Figma file, one frame per page. To check them, we exported every frame from Figma at full size and compared it pixel by pixel with a screenshot of the live page, then looked at each place where the two differed.${notes.how ? ` ${notes.how}` : ''}${notes.photos ? ` ${notes.photos}` : ''}</p>
+  <p>We copied ${pages.length === 1 ? 'this page' : 'these pages'} on ${notes.date}.${notes.how ? ` ${notes.how}` : ''}${notes.photos ? ` ${notes.photos}` : ''}</p>
 
   <h2>What came out differently</h2>
 ${notes.faults.map((f) => `  <p>${f}</p>`).join('\n')}
 
   <h2>Licence</h2>
-  <p>${notes.licence} Figma Community shares the file under CC BY 4.0.</p>
-
+  <p>${notes.licence} ${esc(notes.owner)} had no part in this file. Figma Community shares it under CC BY 4.0.</p>
+${faq.length ? `
   <section class="faq">
     <h2>Questions</h2>
 ${faq.map(([q, a]) => `    <h3>${q}</h3>\n    <p>${a}</p>`).join('\n')}
   </section>
-
-  <p><a class="button" href="${community}">Open the file in Figma</a> <a class="button" href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Add Lofting to Chrome</a> <a class="button" href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Add Lofting to Firefox</a></p>
-  <p class="note">There are more files like this in the <a href="/figma-files/">gallery of free Figma files</a>${notes.related?.length ? `, such as ${list(notes.related.map((r) => `<a href="/figma-files/${r}/">${esc(sites.find((s) => s.slug === r)?.title ?? r)}</a>`))}` : ''}. To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+` : ''}
+  <p class="note">The <a href="/figma-files/">gallery of free Figma files</a> has more like this${notes.related?.length ? `, such as ${list(notes.related.map((r) => `<a href="/figma-files/${r}/">${esc(sites.find((s) => s.slug === r)?.title ?? r)}</a>`))}` : ''}, and says how we copy and check them. To copy pages yourself, add Lofting to <a href="https://chromewebstore.google.com/detail/bmjakekghfkgkamicoldfpnbkopfdfli">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/lofting/">Firefox</a>.</p>
 </main>
 <footer>The pages pictured belong to ${esc(notes.owner)}. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
 </body>
@@ -109,20 +125,84 @@ ${faq.map(([q, a]) => `    <h3>${q}</h3>\n    <p>${a}</p>`).join('\n')}
 `;
 }
 
-// The gallery's index: one card a file, newest last; the count in its text follows.
-function index(site) {
-  const file = `${siteDir}figma-files/index.html`;
-  let html = readFileSync(file, 'utf8');
-  const card = `    <article><a href="/figma-files/${site.slug}/">
-      <figure><img src="../img/figma-files-${site.slug}-card.jpg" width="640" height="360" loading="lazy" alt="${esc(site.title)} pasted into Figma."></figure>
-      <h2>${esc(site.title)}</h2>
-      <p>${esc(site.pages.map((p) => p.name).join(', '))}.</p>
-    </a></article>`;
-  const re = new RegExp(`    <article><a href="/figma-files/${site.slug}/">[\\s\\S]*?</article>`);
-  html = re.test(html) ? html.replace(re, card) : html.replace(/(\n  <\/div>\n<\/main>)/, `\n${card}$1`);
-  const total = (html.match(/<article>/g) ?? []).length;
-  html = html.replace(/\b\d+ open-source sites/g, `${total} open-source sites`);
-  writeFileSync(file, html);
+// The gallery's index, written whole from sites.json: a card for each published file, in the list's order, under its
+// kind's heading once there are more than 40. A card links to the file's page if it has one, or else to Figma.
+const KINDS = {
+  dashboards: 'Admin dashboards and app templates',
+  'ui-kits': 'UI kits and component libraries',
+  sites: 'Landing pages, blogs and site templates',
+  docs: 'Docs themes',
+  css: 'CSS frameworks',
+};
+export function index() {
+  const published = sites.filter((s) => s.community);
+  const grouped = published.length > 40;
+  const card = (site) => {
+    const notesFile = `${here}gallery/pages/${site.slug}.json`;
+    const notes = existsSync(notesFile) ? JSON.parse(readFileSync(notesFile, 'utf8')) : {};
+    const figma = `https://www.figma.com/community/file/${site.community}`;
+    const page = existsSync(`${siteDir}figma-files/${site.slug}/index.html`) ? `/figma-files/${site.slug}/` : null;
+    const h = grouped ? 'h3' : 'h2';
+    return `    <article>
+      <a href="${page ?? figma}"><figure><img src="../img/figma-files-${site.slug}-card.jpg" width="640" height="360" loading="lazy" alt="${esc(site.title)} pasted into Figma."></figure>
+      <${h}>${esc(site.title)}</${h}></a>
+      <p>${notes.card ?? `${esc(site.pages.map((p) => p.name).join(', '))}.`}</p>
+      <p class="meta"><a href="${esc(site.licenceUrl)}">${esc(site.licence)} licence</a> · <a href="${figma}">Open in Figma</a>${page ? ` · <a href="${page}">Notes on the copy</a>` : ''}</p>
+    </article>`;
+  };
+  const grid = (list) => `  <div class="posts">\n${list.map(card).join('\n')}\n  </div>`;
+  const body = grouped
+    ? Object.entries(KINDS).map(([kind, heading]) => [heading, published.filter((s) => s.kind === kind)]).filter(([, list]) => list.length)
+      .map(([heading, list]) => `  <h2>${heading}</h2>\n${grid(list)}`).join('\n')
+    : grid(published);
+  const missing = grouped && published.filter((s) => !KINDS[s.kind]).map((s) => s.slug);
+  if (missing?.length) throw new Error(`no "kind" in sites.json for ${missing.join(', ')}`);
+  const total = published.length;
+  const html = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Figma files of open-source websites</title>
+<link rel="canonical" href="https://lofting.dev/figma-files/">
+<meta name="description" content="Free Figma Community files of ${total} open-source sites and UI kits, including Bootstrap, Ant Design Pro, Mantine and shadcn/ui, copied into Figma as editable layers.">
+<meta property="og:title" content="Free Figma files of open-source websites">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lofting">
+<meta property="og:description" content="Pages from Bootstrap, Ant Design Pro, Mantine, shadcn/ui and more, copied into Figma with Lofting.">
+<meta property="og:image" content="https://lofting.dev/img/figma-files-shadcn-ui-card.jpg">
+<meta property="og:url" content="https://lofting.dev/figma-files/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+  h2 + .posts { margin-top: 16px; }
+  .posts a { color: inherit; text-decoration: none; }
+  .posts figure { aspect-ratio: 16 / 9; background: #fff; }
+  .posts figure img { height: 100%; object-fit: cover; object-position: top; }
+  .posts h2, .posts h3 { font-size: 26px; margin: 22px 0 6px; }
+  .posts a:hover h2, .posts a:hover h3 { text-decoration: underline; }
+  .posts p { margin: 0; }
+  .posts .meta { margin-top: 6px; font-size: 15px; }
+  .posts .meta a { text-decoration: underline; }
+  main > h2 { margin-top: 56px; }
+  @media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
+</style>
+<body class="home">
+<header><img src="../icon.png" alt=""><a href="/">Lofting</a><nav><a href="/features/">Features</a><a href="/#compare">Compare</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a></nav></header>
+<main>
+  <h1>Free Figma files of open-source websites</h1>
+  <p>We copied the demo and example pages of ${total} open-source sites and UI kits into Figma with Lofting, and put each set on Figma Community as a free file. Each page is a frame of editable layers. Open a file and Figma puts a copy in your drafts.</p>
+  <p>Every page is copied in a window 1,440 pixels wide, with Lofting's command line tool, which runs the same converter as the Chrome and Firefox extension. To check a file, we export each frame from Figma at full size and compare it pixel by pixel with a screenshot of the live page. The notes on a copy give the average difference per pixel, where 0% means identical, and list what came out differently.</p>
+  <p>We only copy sites whose licence lets anyone reuse them, such as MIT or Apache 2.0, and Figma Community shares the files under CC BY 4.0. In files published from 28 December 2026 on, photos of people, stock photos and photos of other brands' products are grey boxes, as they aren't ours to share.</p>
+${body}
+  <p class="note">To copy a page of your own, see <a href="/copy-website-to-figma/">how to copy a website to Figma</a>.</p>
+</main>
+<footer>The pages pictured belong to their projects. · <a href="/">Lofting</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/Matthew-odea/lofting">GitHub</a></footer>
+</body>
+</html>
+`;
+  writeFileSync(`${siteDir}figma-files/index.html`, finish(html, '/figma-files/'));
 }
 
 function sitemap(slug) {
@@ -140,11 +220,17 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     const notesFile = `${here}gallery/pages/${slug}.json`;
     if (!existsSync(notesFile)) process.exit(console.error(`write ${notesFile} first`) ?? 1);
     const notes = JSON.parse(readFileSync(notesFile, 'utf8'));
-    for (const f of ['name', 'what', 'host', 'owner', 'intro', 'date', 'figures', 'faults', 'licence']) if (!notes[f]) process.exit(console.error(`${slug}: notes need "${f}"`) ?? 1);
     if (!site.community) process.exit(console.error(`${slug}: no Community link in sites.json yet (publish first)`) ?? 1);
+    if (!notes.intro) { // a card on the index, no page
+      for (const f of ['card', 'figures']) if (!notes[f]) process.exit(console.error(`${slug}: a card needs "${f}"`) ?? 1);
+      index();
+      console.log(`added ${slug}'s card to site/figma-files/index.html`);
+      continue;
+    }
+    for (const f of ['name', 'what', 'host', 'owner', 'intro', 'date', 'figures', 'faults', 'licence']) if (!notes[f]) process.exit(console.error(`${slug}: notes need "${f}"`) ?? 1);
     mkdirSync(`${siteDir}figma-files/${slug}`, { recursive: true });
     writeFileSync(`${siteDir}figma-files/${slug}/index.html`, finish(faq(render(site, notes)), `/figma-files/${slug}/`)); // as build.mjs makes them: questions as open/close boxes, the visits script and store tags
-    index(site);
+    index();
     sitemap(slug);
     console.log(`wrote site/figma-files/${slug}/index.html`);
   }
