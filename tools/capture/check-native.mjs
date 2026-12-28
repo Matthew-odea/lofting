@@ -191,6 +191,11 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.pill input:checked + label { background: rgb(17, 34, 51); border-radius: 40px }</style>
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
   <icon-host></icon-host><scroll-host></scroll-host><pill-host style="display:inline-flex;position:relative;padding:10px 24px"></pill-host>
+  <card-host>
+    <div slot="header" style="height:40px">Header Title</div>
+
+    Slotted body text
+  </card-host>
   <p style="font:medium serif"><code id="mono">bare monospace</code></p>
   <table style="border-collapse:collapse"><tr><td id="maxcell" style="max-width:50px;white-space:nowrap">a cell wider than its max-width</td></tr></table>
   <p id="standinwrap" style="width:300px;font:22px system-ui"><a href="#">Buttons</a> help people initiate actions, from
@@ -241,6 +246,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <script>
 customElements.define('shadow-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>In the shadow</b> <slot></slot>'; } });
 customElements.define('icon-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span style="font:24px \\'Material Symbols Outlined\\'">menu</span>'; } });
+customElements.define('card-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="display:flex;flex-direction:column;width:300px"><slot name="header" style="display:block"></slot><slot id="cardbody" style="display:block;padding:20px"></slot></div>'; } });
 customElements.define('pill-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="position:absolute;inset:0;background:rgb(127, 87, 0)"></div><button id="pilllabel" style="z-index:0;background:none;border:0;color:#fff">Filled</button>'; } });
 customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><p>Panel foot</p></div>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
@@ -588,6 +594,11 @@ function checkSnapshot(html) {
   if (plain(textOf(wrapcode ?? {})).replace(/\s/g, '') !== 'Youcansetonetwothreefourfiveofit.' || codes.length !== 2 || codes.some((c) => c.rect.height > 30)) fail(`inline code wrapping onto a second line isn't a box a line, so Figma draws one box over the paragraph (Element Plus): ${JSON.stringify([plain(textOf(wrapcode ?? {})), codes.map((c) => [Math.round(c.rect.height), textOf(c)])])}`);
   const ring = byId('ring')?.styles ?? {};
   if (ring.borderTopWidth !== '1px' || ring.borderLeftColor !== 'rgb(220, 223, 230)' || ring.paddingLeft !== '10px' || ring.boxShadow) fail(`a field's border drawn as an inset ring, which Figma drops, isn't a border (Element Plus's fields): ${JSON.stringify([ring.borderTopWidth, ring.borderLeftColor, ring.paddingLeft, ring.boxShadow])}`);
+  {
+    const body = all.find(([n]) => n.nodeType === 3 && n.text?.includes('Slotted body text'))?.[0];
+    const head = all.find(([n]) => n.nodeType === 3 && n.text?.includes('Header Title'))?.[0];
+    if (!body || !head || body.rect.y < head.rect.y + 40) fail(`a slot's text took in the box between its text nodes, which went to another slot, and sat over it (Shoelace's card): ${JSON.stringify(body?.rect)} ${JSON.stringify(head?.rect)}`);
+  }
   if (byId('bareoutline')?.styles.borderTopWidth !== '2px') fail(`an outline round a box with nothing in or behind it is a shadow, which Figma draws from the box's fill, so not at all (Radix Themes' chosen options): ${JSON.stringify(byId('bareoutline')?.styles)}`);
   if (byId('wkgrad')?.styles.backgroundImage !== 'linear-gradient(-30deg, rgb(189, 52, 254) 30%, rgb(65, 209, 255))') fail(`a -webkit- gradient goes in as it is, which Figma's import doesn't read (VitePress's gradient heading): ${byId('wkgrad')?.styles.backgroundImage}`);
   {

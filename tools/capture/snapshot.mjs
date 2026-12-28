@@ -598,6 +598,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
     for (const child of shown) {
       if (summary !== false && child !== summary) continue;
       if (child.nodeType === Node.TEXT_NODE) {
+        // A slot's text nodes can have a box between them that went to another slot, which their range then took in:
+        // the text of Shoelace's card body sat over its header.
+        if (run.length && run.at(-1).nextSibling !== child) flush();
         run.push(child);
         continue;
       }
