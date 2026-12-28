@@ -8,12 +8,12 @@
     "id": "1422857950",
     "subfolder": "tools/capture/cli"
   },
-  "version": "0.1.7",
+  "version": "0.1.8",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "lofting",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "transport": {
         "type": "stdio"
       },
