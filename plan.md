@@ -6,13 +6,13 @@ Only open work belongs here, a line or two each. When something is done, move it
 
 ## Goals
 
-- **A capture tool anyone can use:** `tools/capture` as a Chrome and Firefox extension, probably public (Matt, 17 Oct 2026). It is published under the name Lofting, which is meant to grow into a broader design-with-AI tool (Matt, 14 Nov 2026).
+- **A capture tool anyone can use:** `tools/capture` as a Chrome and Firefox extension, probably public (Matt, 17 Oct 2026). Lofting is meant to grow into a broader design-with-AI tool (Matt, 14 Nov 2026).
 
 ## 1. Extension and packages
 
 - **Extension 0.3.7 in the stores** (Matt approved it, 28 Dec): live on Firefox. Chrome still showed 0.3.6 on 28 Dec and publishes 0.3.7 once reviewed. Opera's moderators have had 0.3.4 to 0.3.7 waiting since 19 Dec (`tools/capture/extension/store/listing.md`). 0.3.8 is written and waits for Chrome to approve 0.3.7.
 - **Store uploads from the release command** (`--upload`): both stores' keys are stored and checked with a read-only call. No real upload has been made with it yet.
-- **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Also watch for Figma's desktop app refusing our own layers again, as it did that morning for no known reason (`tools/capture/qa/2026-11-14-library-instances.md`).
+- **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Background: `tools/capture/qa/2026-11-14-library-instances.md`.
 - **Windows and Linux:** `npx lofting`'s clipboard has never been tried for real on either.
 
 ## 2. Bigger bets
@@ -54,11 +54,9 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 
 ## Lookalike kits (Matt, 28 Dec 2026): building
 
-- Free, open-source kits that look like well-known sites, with reference screens and a sample to copy from, for AI tools. Matt wants near-identical, and hundreds.
-- Researched and tested 28 Dec. Blind judges, a page of charts "like Clay", out of 10 for looking like Clay: no help 3, the popular written guide 2, Open Design's Clay kit 3, our trial parts 7, real screens 7.5. A cheaper AI: no help 2, screens 4.5, trial parts 6. One page each, so a strong hint, not proof.
-- Nobody found with real screens, near-identical parts and a sample page, free, for many companies. Open Design (https://github.com/nexu-io/open-design) is nearest, but its Clay parts don't look like Clay.
-- Matt, 28 Dec, later: "make them deeper", "super useful for an agent", with design systems and key assets. Being built in `~/development/lookalike-kits` (its `FORMAT.md` says what a kit holds): Clay and Apple first. Not public until Matt has seen it.
-- Suggested, not decided: ten kits that pass a blind test, plus a command that makes a kit from any address, rather than hundreds kept up by hand (2 of 5 sites checked changed their look in 2026). In its own repo, with our own code and no logos or paid fonts.
+- Free, open-source kits that look nearly the same as well-known companies' sites, for AI tools: a whole design system, key assets, parts, sample pages and pictures of the real pages. Matt wants hundreds, "deeper" and "super useful for an agent". Research and first test: `notes/2026-12.md`.
+- Being built in `~/development/lookalike-kits` (`FORMAT.md` there says what a kit holds): Clay and Apple first. Next: a blind test, where a kit has to beat real screenshots. Not public until Matt has seen it.
+- Suggested, not decided: ten kits that pass, plus a command that makes a kit from any address, rather than hundreds kept up by hand.
 
 ## Suggested, not decided
 
