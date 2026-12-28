@@ -16,3 +16,10 @@ finish.mjs
 events.mjs
 events.test.mjs
 deploy.sh
+daily.mjs
+daily.test.mjs
+stats.mjs
+stats.test.mjs
+mail.mjs
+mail.test.mjs
+test-db.mjs
