@@ -1,0 +1,7 @@
+Two pages of the docs of React Spectrum v3, Adobe's React implementation of its Spectrum design system, copied from react-spectrum.adobe.com into Figma with Lofting, a free browser extension. Both open with a red-to-pink gradient banner pointing to Spectrum 2, a big serif title and a sidebar that lists every component by group, from collection components to drag and drop. Getting Started covers installing, build tooling and setting up an app with the Provider, with code in Source Code Pro. The Button page has the install and import lines, links to the guidelines, repository and package, then examples for content, accessibility, events, the pending state, props and the visual options: accent, primary, secondary, negative, static colour, disabled and icon only. The site's own font, Adobe Clean, isn't in Figma, so the file uses Source Sans 3, the current version of the font the site falls back on, and some lines run a little longer. Apart from that, the copy is close to the page, down to the coloured types in the props table.
+
+React Spectrum is Apache-2.0 licensed (https://github.com/adobe/react-spectrum). This file isn't affiliated with React Spectrum or Adobe.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
