@@ -1,0 +1,9 @@
+{
+ "card": "AstroPaper, a minimal Astro blog theme set in a monospaced font: the home page with featured and recent posts, the posts list, the tags page and the About page.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

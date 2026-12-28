@@ -1,0 +1,7 @@
+AstroPaper, a minimal blog theme for Astro, copied from its demo at astro-paper.pages.dev into Figma with Lofting, a free browser extension. Everything is set in Google Sans Code on a narrow white column. The home page greets readers with "Mingalaba" and an RSS icon, then lists featured and recent posts, each a blue title, a date beside a small calendar icon and a line of summary. The posts page has the same list with a page counter, the tags page lays out 15 tags, each with a hash mark and a dashed underline, and the About page has a picture of the theme's own pages laid at an angle, a features list and a note on how to support the author. The header has Posts, Tags and About, an archive icon, search and a dark mode switch, and the footer has social icons. In Figma the wavy underline under the current menu item comes out straight, and the list bullets turn black where the page has them teal.
+
+AstroPaper is MIT licensed (https://github.com/satnaing/astro-paper). This file isn't affiliated with AstroPaper.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
