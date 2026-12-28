@@ -1548,7 +1548,8 @@
   "repo": "https://github.com/angular/components",
   "batch": 3,
   "kind": "ui-kits",
-  "file": "abYDgit9ocnNs4caEGiT3P"
+  "file": "abYDgit9ocnNs4caEGiT3P",
+  "community": "1719500572257084537"
  },
  {
   "slug": "astro-nano",
@@ -1760,7 +1761,8 @@
   "owner": "Zeon Studio",
   "repo": "https://github.com/zeon-studio/hugoplate",
   "batch": 4,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "BzqkSIw0Os6ZqNNiGtCmWg"
  },
  {
   "slug": "minimal-mistakes",
@@ -1782,7 +1784,8 @@
   "owner": "Michael Rose",
   "repo": "https://github.com/mmistakes/minimal-mistakes",
   "batch": 4,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "EMqlGnFrM8fXCm12g1WbJY"
  },
  {
   "slug": "docusaurus",
