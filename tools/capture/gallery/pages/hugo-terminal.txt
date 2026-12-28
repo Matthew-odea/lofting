@@ -1,0 +1,7 @@
+The demo site of Terminal, a theme for the Hugo site builder, copied from panr.github.io/hugo-theme-terminal-demo into Figma with Lofting, a free browser extension: the home page and the Showcase post. Everything is set in Fira Code, in amber and off-white on a near-black brown, and the logo sits in an amber box beside a bar of thin vertical stripes. The home page opens with a framed note from the theme's author and a picture of its colour schemes, then lists the posts, each title over a dotted rule. The Showcase post runs through what a post can hold: six levels of heading, pictures with captions, blockquotes, a button and a link, tables with borders, a form of bordered fields, code blocks and lists. The cover photo of the first post, a toy figure, is a grey box.
+
+Terminal is MIT licensed (https://github.com/panr/hugo-theme-terminal). This file isn't affiliated with Terminal or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
