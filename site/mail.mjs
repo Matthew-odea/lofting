@@ -13,7 +13,7 @@ const list = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} an
 export function broken({ today, copies }) {
   const yesterday = daysBefore(today, 1);
   const { broke = 0, worked = 0, failed = 0 } = copies.find((r) => r.day === yesterday) ?? {};
-  const before = copies.filter((r) => r.day < yesterday);
+  const before = copies.filter((r) => r.day < yesterday && r.day >= daysBefore(yesterday, 28));
   const share = (bad, good) => (bad ? bad / (bad + good) : 0);
   const usual = share(add(before, 'broke'), add(before, 'worked'));
   if (!worked && failed >= 5) return `None of the ${failed} copies tried on ${date(yesterday)} worked.`;
@@ -89,7 +89,7 @@ export function weekly(data) {
       part('CHANGED ELSEWHERE', changed.length ? changed.map((m) => `${title(m.source)}, ${called(m.name)}: ${amount(m.now)}, was ${amount(m.was)}${m.source === 'npm' ? ' (bots included)' : ''}`) : ['Nothing.']),
       part('STOPPED WORKING', stopped.length ? stopped : ['Nothing.']),
       part('NOT CONNECTED YET', missing.map((m) => `${m.what}: needs ${m.needs.join(' and ')}`)),
-      'Everything, by day: https://lofting.dev/stats',
+      'The charts: https://lofting.dev/stats',
     ].filter(Boolean).join('\n\n') + '\n',
   };
 }

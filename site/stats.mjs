@@ -22,7 +22,7 @@ export async function stats(request, env) {
   if (!right || !cookie || !same(cookie, right)) return env.ASSETS.fetch(request);
   return new Response(render(await load(env)), { headers: {
     'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff',
-    'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   } });
 }
 
@@ -35,9 +35,9 @@ export async function load(env, today = todayIs()) {
   const ask = (sql, ...values) => env.DB.prepare(sql).bind(...values);
   const [events, copies, reasons, pages, sources, tools, removed, searches, metrics, failures, [began]] = (await env.DB.batch([
     ask(`select at as day, sum(${VISIT}) as visits, sum(${INSTALL_CLICK}) as clicks, sum(kind = 'install') as installs, sum(kind = 'removed') as removed,
-      sum(kind = 'bot' and detail = 'answer') as answers from events where at >= ? group by at`, ago(28)),
+      sum(kind = 'bot' and detail = 'answer') as answers from events where at >= ? group by at`, ago(56)),
     ask(`select at as day, sum(ok) as worked, count(*) - sum(ok) as failed, sum(not ok and coalesce(error, 'other') in ('other', 'timeout')) as broke,
-      sum(ok and nth is 'first') as first, sum(ok and nth in ('few', 'many')) as again, sum(ok and nth is null) as unsaid from captures where at >= ? group by at`, ago(29)),
+      sum(ok and nth is 'first') as first, sum(ok and nth in ('few', 'many')) as again from captures where at >= ? group by at`, ago(56)),
     ask("select coalesce(error, 'other') as error, sum(at >= ?) as week, count(*) as month from captures where not ok and at >= ? and at < ? group by 1 order by month desc", ago(7), ago(28), today),
     ask(`select page, sum(kind = 'view' and at >= ?) as week, sum(kind = 'view') as month, sum(${INSTALL_CLICK}) as clicks from events
       where kind in ('view', 'click') and at >= ? and at < ? group by page order by month desc, clicks desc limit 15`, ago(7), ago(28), today),
@@ -50,7 +50,7 @@ export async function load(env, today = todayIs()) {
       select source, words, sum(shown) as shown, sum(clicks) as clicks, sum(position * shown) / sum(shown) as position from days group by source, words order by shown desc limit 15`, ago(28)),
     ask("select source, name, json_group_object(day, value) as days from metrics where source <> 'failed' and instr(name, '|') = 0 and day >= ? group by source, name order by min(rowid)", ago(90)),
     ask("select day, name from metrics where source = 'failed' and day >= ? order by day", ago(28)),
-    ask("select (select min(at) from events where kind <> 'install') as visits, (select min(at) from events where kind = 'install') as installs, (select min(at) from captures where nth is not null) as copies"),
+    ask("select (select min(at) from events where kind <> 'install') as visits, (select min(at) from events where kind = 'install') as installs, (select min(at) from captures where nth is not null) as copies, (select min(at) from captures) as captured"),
   ])).map((r) => r.results);
   return {
     today, events, copies, reasons, pages, sources, tools, removed, searches, began,
@@ -95,8 +95,8 @@ export function figure({ source, name, days }, all) {
   return { last, now: days[last], was: days[known.findLast((d) => d <= before)] ?? null };
 }
 
-/** The steps from finding Lofting to coming back: { step, says, now, was }, null where nothing was being counted. */
-export function path({ today, events, copies, metrics, began, removed }) {
+/** The steps from finding Lofting to coming back: { step, now, was }, null where nothing was being counted. */
+export function path({ today, events, copies, metrics, began }) {
   const [yesterday, week1, week2End, week2] = [1, 7, 8, 14].map((n) => daysBefore(today, n));
   const week = (rows, name, since) => {
     const total = (from, to) => rows.reduce((sum, r) => (r.day >= from && r.day <= to ? sum + r[name] : sum), 0);
@@ -106,17 +106,15 @@ export function path({ today, events, copies, metrics, began, removed }) {
   const seen = metrics.filter((m) => ['google', 'bing'].includes(m.source) && m.name === 'impressions').map((m) => ({ source: m.source, ...figure(m, metrics) })).filter((f) => f.last >= week1);
   // Named, as with only one of them connected a low count would read as nobody finding us.
   const engines = ['google', 'bing'].filter((e) => seen.some((f) => f.source === e)).map((e) => ({ google: 'Google', bing: 'Bing' })[e]).join(' or ');
-  const unsaid = week(copies, 'unsaid', '0').now;
   return [
-    { step: 'Shown in search', in: engines, says: !seen.length ? 'Google and Bing aren’t connected yet.'
-      : `Times ${engines} listed a lofting.dev page. ${seen.length > 1 ? 'They run' : 'It runs'} a few days behind, so this is the last 7 days ${seen.length > 1 ? 'they have' : 'it has'}.${seen.length > 1 ? '' : ` ${engines === 'Bing' ? 'Google' : 'Bing'} isn’t connected yet, so its searches are missing.`}`, now: seen.length ? seen.reduce((sum, f) => sum + f.now, 0) : null, was: seen.some((f) => f.was != null) ? seen.reduce((sum, f) => sum + (f.was ?? 0), 0) : null },
-    { step: 'Read by an AI tool', says: 'Times ChatGPT, Claude or another assistant opened a page to answer someone.', ...week(events, 'answers', began.visits) },
-    { step: 'Visited', says: 'Visits, not people: a reload or a new tab counts again.', ...week(events, 'visits', began.visits) },
-    { step: 'Clicked install', says: 'Clicks through to the Chrome or Firefox store or to npm, and commands copied.', ...week(events, 'clicks', began.visits) },
-    { step: 'Installed', says: 'Extensions added. Some of Chrome’s are automated, so trust its weekly users further down.', ...week(events, 'installs', began.installs) },
-    { step: 'Made a first copy', says: `The first copy in a browser.${unsaid ? ` ${unsaid} more came from the command line or versions before 0.3.8, which don’t say if it was the first.` : ''}`, ...week(copies, 'first', began.copies) },
-    { step: 'Came back', says: 'Copies by someone who had copied before, which can be minutes earlier.', ...week(copies, 'again', began.copies) },
-    { step: 'Removed it', says: removed.length ? `Reasons in the last 28 days: ${removed.map((r) => `${r.reason} (${r.month})`).join(', ')}.` : 'Extensions removed.', ...week(events, 'removed', began.installs) },
+    { step: 'Shown in search', in: engines, now: seen.length ? seen.reduce((sum, f) => sum + f.now, 0) : null, was: seen.some((f) => f.was != null) ? seen.reduce((sum, f) => sum + (f.was ?? 0), 0) : null },
+    { step: 'Read by an AI tool', ...week(events, 'answers', began.visits) },
+    { step: 'Visited', ...week(events, 'visits', began.visits) },
+    { step: 'Clicked install', ...week(events, 'clicks', began.visits) },
+    { step: 'Installed', ...week(events, 'installs', began.installs) },
+    { step: 'Made a first copy', ...week(copies, 'first', began.copies) },
+    { step: 'Came back', ...week(copies, 'again', began.copies) },
+    { step: 'Removed it', ...week(events, 'removed', began.installs) },
   ];
 }
 
@@ -138,92 +136,91 @@ export const amount = (n) => (n == null ? '–' : String(Math.round(n * 10) / 10
 export const count = (n, one, many = `${one}s`) => `${amount(n)} ${n === 1 ? one : many}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-// The first column is words, the rest numbers. A cell is text, or [text, small print under it].
-const table = (heads, rows) => `<div class="scroll"><table>${heads.some(Boolean) ? `<thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${r.map((c) => (Array.isArray(c) ? `<td>${esc(c[0])}<small>${esc(c[1])}</small></td>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
-
-// Across in percentages and down in pixels, so a chart fits any width without stretching its text. Pointing at a day names its numbers,
-// except on the small ones: that was half the page's work, and the free plan allows 10 ms of processor time a page.
-// series: [{ name, colour, values }], one value a day, null where there is none. columns stacks them; otherwise each is a line.
-function chart({ days, series, columns = false, small = false, says }) {
-  const height = small ? 104 : 170;
-  const plot = height - 38;
-  const most = Math.max(1, ...days.map((_, i) => (columns ? series.reduce((sum, s) => sum + (s.values[i] ?? 0), 0) : Math.max(...series.map((s) => s.values[i] ?? 0)))));
-  const power = 10 ** Math.floor(Math.log10(most));
-  const top = [1, 2, 4, 5, 10].map((n) => n * power).find((n) => n >= most);
-  const slot = 100 / days.length;
-  const pc = (n) => `${Math.round(n * 100) / 100}%`;
-  const tall = (v) => (v / top) * plot;
-  const marks = columns
-    ? days.map((_, i) => {
-      let under = 0;
-      return series.map((s) => {
-        const v = s.values[i] ?? 0;
-        if (!v) return '';
-        const gap = under ? 2 : 0; // a sliver of background between the two parts
-        const high = Math.max(2, tall(v) - gap);
-        const y = plot - tall(under) - gap - high;
-        under += v;
-        return `<rect class="${s.colour}" x="${pc((i + 0.12) * slot)}" width="${pc(slot * 0.76)}" y="${y.toFixed(1)}" height="${high.toFixed(1)}" rx="2"/>`;
-      }).join('');
-    }).join('')
-    : series.map((s) => {
-      const points = s.values.flatMap((v, i) => (v == null ? [] : [[i + 0.5, plot - tall(v)]]));
-      const [x, y] = points.at(-1) ?? [];
-      return `<svg class="line" width="100%" height="${plot}" viewBox="0 0 ${days.length} ${plot}" preserveAspectRatio="none"><polyline class="${s.colour}" points="${points.map(([px, py]) => `${px},${py.toFixed(1)}`).join(' ')}"/></svg>${points.length ? `<circle class="${s.colour}" cx="${pc(x * slot)}" cy="${y.toFixed(1)}" r="4"/>` : ''}`;
-    }).join('');
-  const tip = (i) => `${date(days[i])}: ${series.map((s) => (series.length > 1 ? `${amount(s.values[i])} ${s.name}` : amount(s.values[i]))).join(', ')}`;
-  return `<svg class="chart" width="100%" height="${height}" role="img" aria-label="${esc(says)}">
-<line class="grid" x2="100%" y1="18" y2="18"/><line class="base" x2="100%" y1="${plot + 18}" y2="${plot + 18}"/><text y="12">${amount(top)}</text>
-<text y="${height - 4}">${date(days[0])}</text><text x="100%" y="${height - 4}" class="end">${date(days.at(-1))}</text>
-<svg y="18" width="100%" height="${plot}" class="plot">${marks}</svg>
-${small ? '' : days.map((_, i) => `<g class="day"><rect x="${pc(i * slot)}" y="18" width="${pc(slot)}" height="${plot}"/><text x="100%" y="12" class="end">${esc(tip(i))}</text></g>`).join('')}</svg>`;
+/** A number's last eight weeks, oldest first: [{ from, to, n }], leaving out a week that began before counting did. A standing number (each: false) is the last one known by the week's end. */
+export function weeks(days, { each = true, last = Object.keys(days).sort().at(-1), since = Object.keys(days).sort()[0] } = {}) {
+  const known = Object.keys(days).sort();
+  const all = [];
+  for (let to = last; to && since && all.length < 8; to = daysBefore(to, 7)) {
+    const from = daysBefore(to, 6);
+    if ((each ? from : to) < since) break;
+    all.unshift({ from, to, n: each ? known.reduce((sum, d) => (d >= from && d <= to ? sum + days[d] : sum), 0) : days[known.findLast((d) => d <= to)] });
+  }
+  return all;
 }
-const legend = (series) => `<p class="legend">${series.map((s) => `<span><i class="${s.colour}"></i>${esc(s.name)}</span>`).join('')}</p>`;
-const byDay = (days, series) => `<details><summary>The numbers by day</summary>${table(['Day', ...series.map((s) => s.name)], days.map((d, i) => [date(d), ...series.map((s) => amount(s.values[i]))]).reverse())}</details>`;
-const daysTo = (last, n) => Array.from({ length: n }, (_, i) => daysBefore(last, n - 1 - i));
+
+// A column a week, the latest in yellow. Pointing at one gives its dates.
+const columns = (all, says) => {
+  const most = Math.max(1, ...all.map((w) => w.n));
+  return `<div class="columns" role="img" aria-label="${esc(`${says}: ${all.map((w) => `${dates(w.from, w.to)}, ${amount(w.n)}`).join('; ')}`)}">${all.map((w) => `<div title="${dates(w.from, w.to)}: ${amount(w.n)}"><b>${amount(w.n)}</b><i style="--n:${Math.round((w.n / most) * 1000) / 1000}"></i><span>${date(w.from)}</span></div>`).join('')}</div>`;
+};
+// A row each, longest first: [words, number, small print].
+const rows = (all) => {
+  const most = Math.max(1, ...all.map(([, n]) => n));
+  return `<ol>${all.map(([words, n, small]) => `<li><span>${esc(words)}${small ? ` <small>${esc(small)}</small>` : ''}</span><b>${amount(n)}</b><i style="width:${Math.max(1, Math.round((n / most) * 100))}%"></i></li>`).join('')}</ol>`;
+};
 
 function render(data) {
-  const { today, events, copies, metrics, failures, missing, tools } = data;
+  const { today, events, copies, metrics, failures, missing, began } = data;
   const yesterday = daysBefore(today, 1);
-  const month = daysTo(yesterday, 28);
-  const on = (rows, name, since = '0') => { const found = new Map(rows.map((r) => [r.day, r[name]])); return (d) => found.get(d) ?? (since && d >= since ? 0 : null); };
   const so = { ...events.find((r) => r.day === today), ...copies.find((r) => r.day === today) };
+  const byDay = (from, name) => Object.fromEntries(from.map((r) => [r.day, r[name]]));
+  const ours = (from, name, since) => weeks(byDay(from, name), { last: yesterday, since });
+  const metric = (source, name) => metrics.find((m) => m.source === source && m.name === name)?.days ?? {};
+  const lately = (from, name) => from.reduce((sum, r) => (r.day >= daysBefore(today, 7) && r.day <= yesterday ? sum + r[name] : sum), 0);
 
-  const cloudflare = metrics.find((m) => m.source === 'cloudflare' && m.name === 'visits')?.days ?? {};
-  const visits = [{ name: 'counted here', colour: 'a', values: month.map(on(events, 'visits', data.began.visits)) }, { name: 'by Cloudflare', colour: 'b', values: month.map((d) => cloudflare[d] ?? null) }].filter((s) => s.values.some((v) => v != null));
-  const copied = [{ name: 'worked', colour: 'a', values: month.map(on(copies, 'worked')) }, { name: 'failed', colour: 'bad', values: month.map(on(copies, 'failed')) }];
+  // Google and Bing together, up to the last day both have.
+  const engines = [['Google', metric('google', 'impressions')], ['Bing', metric('bing', 'impressions')]].filter(([, days]) => (Object.keys(days).sort().at(-1) ?? '') >= daysBefore(today, 7));
+  const searched = {};
+  for (const [, days] of engines) for (const [day, n] of Object.entries(days)) searched[day] = (searched[day] ?? 0) + n;
+  const searchedTo = engines.map(([, days]) => Object.keys(days).sort().at(-1)).sort()[0];
 
-  const FOR = { answer: 'Answering someone’s question', search: 'Building a search index', training: 'Collecting text to train on' };
-  const readers = Object.values(tools.reduce((all, t) => {
-    const one = (all[t.source] ??= { ...t, week: 0, month: 0, pages: [] });
-    one.week += t.week;
-    one.month += t.month;
-    one.pages.push(`${t.page} (${t.month})`);
-    return all;
-  }, {})).sort((a, b) => Object.keys(FOR).indexOf(a.detail) - Object.keys(FOR).indexOf(b.detail) || b.month - a.month);
+  // Cloudflare's visits until ours cover two weeks, so there is one to compare with. Never both in one chart, as they count differently.
+  const visits = ours(events, 'visits', began.visits);
+  const cloudflare = weeks(metric('cloudflare', 'visits'));
+  const users = weeks(metric('chrome', 'weekly users'), { each: false });
+  const firefox = weeks(metric('firefox', 'daily users'), { each: false }).at(-1)?.n;
+  const broke = lately(copies, 'broke');
+  const again = lately(copies, 'again');
+  const tiles = [
+    { title: 'Times shown in search', all: weeks(searched, { last: searchedTo }), note: engines.map(([name]) => name).join(' and ') + (engines.length === 1 ? ' only: the other isn’t connected' : '') },
+    visits.length > 1 || !cloudflare.length ? { title: 'Visits to lofting.dev', all: visits, note: 'Yours aren’t counted' } : { title: 'Visits to lofting.dev', all: cloudflare, note: 'Cloudflare’s count, until ours covers two weeks' },
+    { title: 'Install clicks', all: ours(events, 'clicks', began.visits), note: 'To a store or npm, or a command copied' },
+    { title: 'Copies that worked', all: ours(copies, 'worked', began.captured), note: `${broke ? `Lofting broke on ${broke} more` : 'Lofting broke on none'}. ${again ? `${again} by people who had copied before` : 'Yours are in here too'}` },
+    { title: 'People using it in Chrome', all: users, note: firefox == null ? '' : `And ${firefox} in Firefox` },
+    { title: 'Pages read by AI tools', all: ours(events, 'answers', began.visits), note: 'ChatGPT, Claude and others, to answer someone' },
+  ];
+  const tile = ({ title, all, note }) => {
+    const [before, now] = [all.at(-2), all.at(-1)];
+    const more = before && Math.round(now.n - before.n);
+    const change = !before ? '' : more ? `<em class="${more > 0 ? 'up' : 'down'}">${more > 0 ? '▲' : '▼'} ${amount(Math.abs(more))} ${more > 0 ? 'more' : 'fewer'}</em>` : '<em>Same as the week before</em>';
+    return `<section class="tile"><h2>${title}</h2><p class="now"><strong>${amount(now.n)}</strong>${change}</p>${columns(all, title)}<p>${esc(note)}</p></section>`;
+  };
+  const soon = tiles.filter((t) => !t.all.length);
+
+  const page = (n) => (n == null ? '' : `Google page ${Math.ceil(n / 10)}`);
+  const lists = [
+    ['What people searched for', data.searches.filter((s) => s.source === 'google').slice(0, 8).map((s) => [s.words, s.shown, page(s.position)])],
+    ['Where visits come from', data.sources.slice(0, 8).map((s) => [s.source?.replace(/^www\./, '') ?? 'Not known', s.month])],
+    ['Most visited pages', data.pages.filter((p) => p.month).slice(0, 8).map((p) => [p.page === '/' ? 'Home page' : p.page, p.month, p.clicks ? count(p.clicks, 'install click') : ''])],
+    ['Who reads the site for AI and search', Object.entries(data.tools.reduce((all, t) => ({ ...all, [t.source]: (all[t.source] ?? 0) + t.month }), {})).sort((a, b) => b[1] - a[1]).slice(0, 8)],
+    ['Why copies failed', data.reasons.map((r) => [REASONS[r.error] ?? r.error, r.month])],
+    ['Why people removed it', data.removed.map((r) => [r.reason, r.month])],
+  ].filter(([, all]) => all.length);
 
   const failing = Object.values(failures.reduce((all, f) => { (all[f.name] ??= { name: f.name, days: [] }).days.push(date(f.day)); all[f.name].reason = f.reason; all[f.name].last = f.day; return all; }, {}));
-  const down = failing.filter((f) => f.last >= yesterday);
   const title = (name) => (name === 'email' ? 'The weekly email' : sourceOf(name).title);
+  const down = failing.filter((f) => f.last >= yesterday);
 
-  const elsewhere = [...new Set([...Object.keys(SOURCES), ...metrics.map((m) => m.source)])].map((source) => {
-    const mine = metrics.filter((m) => m.source === source);
+  const everything = [...new Set([...Object.keys(SOURCES), ...metrics.map((m) => m.source)])].map((source) => {
+    const mine = metrics.filter((m) => m.source === source && Object.values(m.days).some(Boolean));
     if (!mine.length) return '';
     const { title: name, note = '', each } = sourceOf(source);
-    const some = mine.filter((m) => Object.values(m.days).some(Boolean));
-    const nothing = mine.filter((m) => !some.includes(m)).map((m) => called(m.name));
-    const first = some.flatMap((m) => Object.keys(m.days)).sort()[0] ?? today;
-    const days = daysTo(today, Math.min(90, Math.max(14, (Date.parse(today) - Date.parse(first)) / 864e5 + 1)));
-    const series = some.map((m) => ({ name: called(m.name), colour: 'a', values: days.map((d) => m.days[d] ?? null) }));
-    return `<h3>${esc(name)}</h3><p>${esc(note)}</p><div class="cards">${some.map((m, i) => {
-      const { last, now, was } = figure(m, metrics);
-      const daily = each?.test(m.name);
-      const before = was == null ? '' : `, ${amount(was)} ${daily ? 'the 7 before' : 'a week before'}`;
-      return `<figure><figcaption>${esc(called(m.name))}</figcaption><p><b>${amount(now)}</b> ${daily ? `in 7 days to ${date(last)}` : `on ${date(last)}`}${before}</p>${chart({ days, series: [series[i]], small: true, says: `${called(m.name)}, ${dates(days[0], today)}` })}</figure>`;
-    }).join('')}</div>${nothing.length ? `<p>Still at zero: ${esc(nothing.join(', '))}.</p>` : ''}${some.length ? byDay(days, series) : ''}`;
+    return `<h3>${esc(name)}</h3><p>${esc(note)}</p><table><thead><tr><th></th><th></th><th>Now</th><th>Week before</th></tr></thead><tbody>${mine.map((m) => {
+      const { now, was } = figure(m, metrics);
+      const all = m.name === 'position' ? [] : weeks(m.days, { each: Boolean(each?.test(m.name)) }); // a position is an average, so its days don't add up
+      return `<tr><td>${esc(called(m.name))}</td><td>${all.length > 1 ? columns(all, called(m.name)) : ''}</td><td>${amount(now)}</td><td>${amount(was)}</td></tr>`;
+    }).join('')}</tbody></table>`;
   }).join('');
-
-  const steps = path(data);
 
   return `<!doctype html>
 <html lang="en">
@@ -233,70 +230,47 @@ function render(data) {
 <title>Lofting’s numbers</title>
 <link rel="icon" href="/icon.png">
 <style>
-:root { color-scheme: light dark; --page: #f9f9f9; --card: #fff; --ink: #191919; --soft: #666; --grid: #e7e7e7; --base: #c2c2c2; --a: #257de0; --b: #f47230; --bad: #dc3c3d; }
-@media (prefers-color-scheme: dark) { :root { --page: #0b0b0b; --card: #191919; --ink: #efefef; --soft: #9c9c9c; --grid: #303030; --base: #474747; --a: #338ced; --b: #e76624; } }
+@font-face { font-family: "Bricolage Grotesque"; src: url(/fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(/fonts/ibm-plex-sans.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+/* Light only, like the rest of lofting.dev. */
+:root { color-scheme: light; --ink: #14161a; --soft: #555b66; --faint: #e6e8ec; --now: #ffc93c; --then: #cfdbff; --bad: #ffb3c7; --good: #b5e6a2; }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 1080px; padding: 24px 16px 64px; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 20px; margin: 48px 0 4px; }
-h3 { font-size: 16px; margin: 32px 0 0; }
-p { margin: 4px 0 12px; max-width: 70ch; color: var(--soft); }
-section, figure { background: var(--card); border-radius: 8px; padding: 12px 16px; margin: 0; min-width: 0; }
-.two { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
-.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-body > section { max-width: 760px; }
-figcaption { font-weight: 600; }
-figure p { font-size: 14px; margin: 0 0 8px; }
-figure b { font-size: 24px; font-weight: 600; color: var(--ink); }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 8px 0 8px 16px; text-align: right; vertical-align: top; border-top: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
-th { border: 0; font-size: 14px; font-weight: 400; color: var(--soft); vertical-align: bottom; }
-th:first-child, td:first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; }
-small { display: block; font-size: 14px; color: var(--soft); max-width: 60ch; }
-.path td:first-child { font-weight: 600; } .path small { font-weight: 400; } .path td:nth-child(2) { font-weight: 600; } .path th:not(:first-child) { min-width: 76px; }
-/* On a phone the small print gets a row of its own under the numbers, rather than a narrow column. */
-@media (max-width: 560px) {
-  .path tr { display: grid; grid-template-columns: 1fr 72px 72px; border-top: 1px solid var(--grid); padding: 8px 0; } .path thead tr { border: 0; }
-  .path td, .path th { border: 0; padding: 0; min-width: 0 !important; } .path td:first-child { display: contents; } .path small { grid-column: 1 / -1; order: 1; }
-}
-details { margin-top: 8px; } summary { cursor: pointer; color: var(--soft); font-size: 14px; } details .scroll { max-height: 320px; overflow-y: auto; }
-.alert { border-left: 4px solid var(--bad); margin: 16px 0; } .alert p { color: var(--ink); margin: 0; }
-.legend { display: flex; gap: 16px; font-size: 14px; margin: 0 0 8px; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-i.a { background: var(--a); } i.b { background: var(--b); } i.bad { background: var(--bad); }
-.chart { display: block; overflow: visible; } .chart text { font-size: 12px; fill: var(--soft); font-variant-numeric: tabular-nums; } .chart .end { text-anchor: end; }
-.plot, .line { overflow: visible; }
-.grid { stroke: var(--grid); } .base { stroke: var(--base); }
-rect.a, circle.a { fill: var(--a); } circle.b { fill: var(--b); } rect.bad { fill: var(--bad); } circle { stroke: var(--card); stroke-width: 2; }
-polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; } polyline.a { stroke: var(--a); } polyline.b { stroke: var(--b); }
-.day rect { fill: transparent; } .day text { visibility: hidden; fill: var(--ink) !important; font-weight: 600; } .day:hover rect { fill: var(--ink); fill-opacity: .1; } .day:hover text { visibility: visible; }
+body { margin: 0 auto; max-width: 1120px; padding: 24px 20px 64px; background: #fff; color: var(--ink); font: 16px/1.45 "IBM Plex Sans", sans-serif; }
+h1, h2, h3, strong { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+h1 { font-size: 36px; margin: 0; } h2 { font-size: 22px; margin: 0; } h3 { font-size: 20px; margin: 32px 0 4px; }
+p { margin: 0; color: var(--soft); }
+.today { margin: 8px 0 24px; font-size: 18px; } .today b { color: var(--ink); }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-bottom: 24px; }
+section, details { min-width: 0; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); padding: 20px 24px; }
+.alert { background: var(--bad); margin-bottom: 24px; } .alert p { color: var(--ink); }
+.now { display: flex; align-items: center; gap: 12px; } .now strong { font-size: 64px; color: var(--ink); }
+em { font-style: normal; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--faint); border-radius: 99px; padding: 3px 12px; } em.up { background: var(--good); } em.down { background: var(--bad); }
+.columns { display: flex; gap: 10px; height: 190px; margin: 12px 0; }
+.columns div { flex: 1; max-width: 72px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 14px; }
+.columns b { font-weight: 600; } .columns span { color: var(--soft); font-size: 13px; border-top: 2px solid var(--ink); margin: 0 -5px; padding-top: 4px; white-space: nowrap; }
+.columns i { flex: none; height: calc((100% - 46px) * var(--n)); /* the labels take 46px */ background: var(--then); border: 2px solid var(--ink); border-bottom: 0; border-radius: 6px 6px 0 0; } .columns div:last-child i { background: var(--now); } .columns div:hover i { background: var(--ink); }
+ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; } li span { min-width: 0; overflow-wrap: anywhere; } li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+li i { grid-column: 1 / -1; height: 12px; background: var(--then); border: 2px solid var(--ink); border-radius: 0 6px 6px 0; }
+small { font-size: 14px; color: var(--soft); white-space: nowrap; }
+summary { cursor: pointer; font-weight: 600; } details p { max-width: 70ch; font-size: 15px; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; table-layout: fixed; } th:nth-child(2) { width: 130px; } th:nth-child(n + 3) { width: 100px; } th { font-weight: 400; font-size: 14px; color: var(--soft); }
+th, td { text-align: right; padding: 8px 0 8px 16px; border-top: 1px solid var(--faint); font-variant-numeric: tabular-nums; } th { border: 0; padding-bottom: 0; } td:first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; }
+td .columns { height: 32px; gap: 3px; margin: 0; justify-content: flex-end; } td .columns div { max-width: 12px; } td .columns :is(b, span) { display: none; } td .columns i { height: calc(100% * var(--n)); border-width: 1px; border-radius: 2px 2px 0 0; }
+@media (max-width: 480px) { section, details { padding: 16px; } .now strong { font-size: 52px; } .columns { gap: 6px; } .columns span { font-size: 11px; } th:nth-child(2) { width: 84px; } th:nth-child(n + 3) { width: 64px; } td .columns { gap: 2px; } }
 </style>
 <h1>Lofting’s numbers</h1>
-<p>Today so far: ${count(so.visits ?? 0, 'visit')}, ${count(so.clicks ?? 0, 'install click')} and ${count((so.worked ?? 0) + (so.failed ?? 0), 'copy', 'copies')}. A day runs from midnight to midnight UTC. Your own visits don’t count in any browser that has opened this page.</p>
+<p class="today">Today so far: <b>${count(so.visits ?? 0, 'visit')}</b>, <b>${count(so.clicks ?? 0, 'install click')}</b>, <b>${count(so.worked ?? 0, 'copy', 'copies')}</b>. Below, each bar is a week and yellow is the latest.</p>
 ${down.length ? `<section class="alert">${down.map((f) => `<p>${esc(title(f.name))} failed on ${esc(date(f.last))}: ${esc(f.reason)}.</p>`).join('')}</section>` : ''}
-<h2>From finding Lofting to coming back</h2>
-<section class="path">${table(['', dates(daysBefore(today, 7), yesterday), dates(daysBefore(today, 14), daysBefore(today, 8))], steps.map((s) => [[s.step, s.says], amount(s.now), amount(s.was)]))}</section>
-<p>${steps.some((s) => s.was == null) ? 'A dash means it wasn’t being counted then, or not for the whole week.' : ''}${data.began.visits > daysBefore(today, 14) ? ` Visits, clicks and AI tools have been counted since ${date(data.began.visits)}.` : ''}</p>
-<div class="two">
-<div><h2>Visits by day</h2><p>Cloudflare’s own count is here as a check on ours.</p><section>${visits.length ? `${legend(visits)}${chart({ days: month, series: visits, says: `Visits by day, ${dates(month[0], yesterday)}` })}${byDay(month, visits)}` : 'No visits counted yet.'}</section></div>
-<div><h2>Copies by day</h2><p>From the extension and the command line. Your own copies are in here too.</p><section>${legend(copied)}${chart({ days: month, series: copied, columns: true, says: `Copies by day, ${dates(month[0], yesterday)}` })}${byDay(month, copied)}</section></div>
-</div>
-<h2>Why copies failed</h2>
-<section>${data.reasons.length ? table(['', '7\u00a0days', '28\u00a0days'], data.reasons.map((r) => [REASONS[r.error] ?? r.error, amount(r.week), amount(r.month)])) : 'No copy failed in the last 28 days.'}</section>
-<div class="two">
-<div><h2>Pages</h2><p>How often each was opened, and the install clicks on it. The 15 opened most.</p><section>${data.pages.length ? table(['', '7\u00a0days', '28\u00a0days', 'Install clicks, 28\u00a0days'], data.pages.map((p) => [p.page, amount(p.week), amount(p.month), amount(p.clicks)])) : 'No page counted yet.'}</section></div>
-<div><h2>Where visits come from</h2><p>The site that linked here, or the name in a tagged link. The 15 that sent most.</p><section>${data.sources.length ? table(['', '7\u00a0days', '28\u00a0days'], data.sources.map((s) => [s.source ?? 'Unknown: typed, bookmarked, or an app that doesn’t say', amount(s.week), amount(s.month)])) : 'No visit counted yet.'}</section></div>
-</div>
-<h2>AI tools and search engines reading the site</h2>
-<p>Each time one opened a page. They go by the name they give, which anyone can fake.</p>
-<section class="path">${readers.length ? table(['', '7\u00a0days', '28\u00a0days'], readers.map((r) => [[r.source, `${FOR[r.detail] ?? r.detail}: ${r.pages.slice(0, 4).join(', ')}${r.pages.length > 4 ? ` and ${r.pages.length - 4} more` : ''}`], amount(r.week), amount(r.month)])) : 'None counted yet.'}</section>
-${data.searches.length ? `<h2>Searches that showed Lofting</h2><p>In the last 28 days. Rare searches are left out by Google, so these don’t add up to its total. Position 1 is the top result.</p>
-<section>${table(['', 'Shown', 'Clicked', 'Position'], data.searches.map((s) => [[s.words, sourceOf(s.source).title], amount(s.shown), amount(s.clicks), amount(s.position)]))}</section>` : ''}
-<h2>Numbers from elsewhere</h2>
-<p>Asked for once a day, at 6:00 UTC, and kept for good. The lines show up to 90 days.</p>
-${elsewhere || '<section>Nothing yet.</section>'}
-<h2>What failed or isn’t connected</h2>
-<section class="path">${failing.length || missing.length ? table([''], [...failing.map((f) => [[title(f.name), `Failed on ${f.days.join(', ')}: ${f.reason}`]]), ...missing.map((m) => [[m.what, `Not connected: needs the secret${m.needs.length > 1 ? 's' : ''} ${m.needs.join(' and ')}`]])]) : 'Everything is connected, and nothing has failed in the last 28 days.'}</section>
+<div class="grid">${tiles.filter((t) => t.all.length).map(tile).join('\n')}</div>
+${soon.length ? `<p class="today">Waiting for a first full week: ${esc(soon.map((t) => t.title.toLowerCase().replace('ai', 'AI')).join(', '))}.</p>` : ''}
+<div class="grid">${lists.map(([name, all]) => `<section><h2>${name}</h2><p>Last 28 days</p>${rows(all)}</section>`).join('\n')}</div>
+<details><summary>Everything else</summary>
+${everything || '<p>Nothing yet.</p>'}
+${failing.length || missing.length ? `<h3>Failed or not connected</h3>${[...failing.map((f) => `${title(f.name)} failed on ${f.days.join(', ')}: ${f.reason}`), ...missing.map((m) => `Not connected: ${m.what}, which needs ${m.needs.join(' and ')}`)].map((t) => `<p>${esc(t)}.</p>`).join('')}` : ''}
+<h3>How it’s counted</h3>
+<p>A day runs from midnight to midnight UTC. Other sites are asked once a day, at 6:00. A visit isn’t a person: a reload or a new tab counts again. AI tools go by the name they give, which anyone can fake.</p>
+</details>
 </html>
 `;
 }
