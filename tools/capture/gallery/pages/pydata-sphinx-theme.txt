@@ -1,0 +1,7 @@
+The PyData Sphinx Theme's own documentation, copied from pydata-sphinx-theme.readthedocs.io into Figma with Lofting, a free browser extension: the home page, the user guide, the Kitchen Sink page and the Community page. It's a Bootstrap-based Sphinx theme made, as its home page says, by and for the PyData community. Each frame keeps the purple community banner, the top bar with its version menu, the section sidebar and the outline on the right. The Font Awesome icons in the notes, the breadcrumbs and the external links are drawn as shapes. The icons beside the notes' titles sit a few pixels higher than on the page.
+
+The theme is BSD-3-Clause licensed (https://github.com/pydata/pydata-sphinx-theme). This file isn't affiliated with the PyData project or NumFOCUS.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

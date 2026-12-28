@@ -1,0 +1,9 @@
+{
+ "card": "The PyData Sphinx Theme's own docs: the home page with six feature cards, the user guide, the Kitchen Sink page and Community, under the purple banner it shows on every page. The icons beside the notes' titles sit a few pixels high.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}
