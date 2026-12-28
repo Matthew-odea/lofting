@@ -1109,7 +1109,8 @@
   "owner": "Xin",
   "repo": "https://github.com/imfing/hextra",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "fKAIFgJWK9qGEZ7pW8JWEQ"
  },
  {
   "slug": "papermod",
@@ -1141,7 +1142,8 @@
   "owner": "Aditya Telange",
   "repo": "https://github.com/adityatelange/hugo-PaperMod",
   "batch": 3,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "p3g8eTJwOcco41wkimOO9F"
  },
  {
   "slug": "tailwind-nextjs-blog",
@@ -1173,7 +1175,8 @@
   "owner": "Timothy Lin",
   "repo": "https://github.com/timlrx/tailwind-nextjs-starter-blog",
   "batch": 3,
-  "kind": "sites"
+  "kind": "sites",
+  "file": "HuLZmc73VacMaoob4Wlrfu"
  },
  {
   "slug": "tailblocks",
@@ -1190,7 +1193,8 @@
   "owner": "Mert Cukuren",
   "repo": "https://github.com/mertJF/tailblocks",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "meXCMRmwjpx94VtQ8DbEp8"
  },
  {
   "slug": "vuetify",
@@ -1222,7 +1226,8 @@
   "owner": "Vuetify",
   "repo": "https://github.com/vuetifyjs/vuetify",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "7n6qEfR2wsnSjMM83CT90Q"
  },
  {
   "slug": "blueprint",
@@ -1254,7 +1259,8 @@
   "owner": "Palantir",
   "repo": "https://github.com/palantir/blueprint",
   "batch": 3,
-  "kind": "ui-kits"
+  "kind": "ui-kits",
+  "file": "Q4680SOPBm2VXPnQghF9q2"
  },
  {
   "slug": "base-web",
