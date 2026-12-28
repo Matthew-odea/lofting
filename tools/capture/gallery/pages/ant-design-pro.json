@@ -17,15 +17,14 @@
    "page": "table-list",
    "y": 0,
    "alt": "The table list page: a search form above a table of rules with status dots and links.",
-   "figmaAlt": "The same part of the page in the Figma file. It matches the page, though the search fields' grey placeholder text is darker."
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
   }
  ],
  "faults": [
   "On average the frames differ from the live pages by about 1.4%. The advanced form is the closest, at 1%.",
   "The preview now opens in Chinese, menus included, so the file is in Chinese too.",
   "Figma doesn't have the site's font, Alibaba Sans, so after pasting we set its text in Noto Sans SC, which has every Chinese character the pages use, and its code font, SFMono-Regular, in Roboto Mono. The type looks close to the page's, not the same.",
-  "The bar chart, the sparklines and the numbers in the search table are random: the demo makes them up on each visit, so they differ from the screenshots.",
-  "The grey placeholder text in the table list's search fields (请输入) came out dark, so it looks like typed text."
+  "The bar chart, the sparklines and the numbers in the search table are random: the demo makes them up on each visit, so they differ from the screenshots."
  ],
  "licence": "Ant Design Pro is MIT licensed (<a href=\"https://github.com/ant-design/ant-design-pro/blob/master/LICENSE\">licence</a>), and the preview is built from that repository.",
  "faq": [

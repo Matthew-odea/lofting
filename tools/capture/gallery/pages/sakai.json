@@ -21,7 +21,7 @@
   }
  ],
  "faults": [
-  "On average the frames differ from the live pages by about 0.6%. The login page is the closest, at 0.2%, and Tables the furthest, at 1.3%. For Tables we compared the 2,917 pixels the Figma frame has, as our screenshot of it ran on past the page's foot.",
+  "On average the frames differ from the live pages by about 0.7%. The login page is the closest, at 0.2%, and Tables the furthest, at 1.4%. For Tables we compared the 2,917 pixels the Figma frame has, as our screenshot of it ran on past the page's foot.",
   "On the landing page, the text beside the phone and the laptop sits at the top of its space instead of lower down, and the yellow box round the laptop feature's icon is a thin line.",
   "On Tables, the sidebar stops after All Blocks, where the bottom of the window was when we copied the page, so its Pages, Hierarchy and Get Started groups are missing. The shorter pages show the whole menu."
  ],

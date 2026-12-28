@@ -4,27 +4,25 @@
  "host": "react.carbondesignsystem.com",
  "owner": "IBM",
  "intro": "This Figma file has four pages of Carbon's React component docs, copied from react.carbondesignsystem.com with Lofting. Each frame has Storybook's sidebar, open at that component, beside its docs page, set in IBM Plex Sans as on the site. The demos are editable layers: the sortable data table, the buttons, the tiles and the inline notifications.",
- "date": "26 December 2026",
- "how": "We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter. The first copy left out Storybook's sidebar; this one keeps it.",
+ "date": "28 December 2026",
+ "how": "We first copied these pages on 19 December 2026 and again on 26 December. The first copy left out Storybook's sidebar. For this copy, on 28 December, we used a window as tall as the sidebar, so our screenshots of the live pages are whole pages too.",
  "figures": [
   {
    "page": "data-table",
    "y": 0,
-   "alt": "The top of the data table page: Storybook's sidebar, scrolled down to DataTable, the sortable table demo, and IBM's cookie notice across the bottom of the window.",
-   "figmaAlt": "The same part of the page in the Figma file. The table matches. The sidebar starts from its top, there is no cookie notice, and the table of contents carries on below the demo."
+   "alt": "The top of the data table page: Storybook's sidebar, open at DataTable, and the sortable table demo.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
   },
   {
    "page": "inline-notification",
    "y": 0,
-   "alt": "The top of the inline notification page: its table of contents, an error notification demo and IBM's cookie notice.",
-   "figmaAlt": "The same part of the page in the Figma file. The docs match. The sidebar starts from its top, and where the page has the cookie notice, the Figma frame carries on with the notification types."
+   "alt": "The top of the inline notification page: its table of contents and an error notification demo.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
   }
  ],
  "faults": [
-  "On average the frames differ from the live pages by about 2.7%. The Button page is the closest, at 2%. These figures cover only the top 900 pixels of each page. Storybook scrolls its sidebar and its docs panel inside the window, so our screenshots of the live pages are 900 pixels tall, while the Figma frames show both in full, 3,454 to 3,706 pixels tall.",
-  "Most of that difference comes from two things. IBM's cookie notice covers the bottom of each live screenshot and isn't in the Figma frames. And on the Data table, Tile and Inline notification pages the live sidebar was scrolled down to that component, while Figma shows the sidebar from its top, with the version number and the search box.",
-  "The docs panel stops where the frame ends, at the bottom of the sidebar's list. Only the Inline notification frame has its whole docs page, down to the Component API table and the Feedback section. The Data table frame stops in the Getting started section, the Button frame in the Radius section and the Tile frame in the Improved Contrast Flag section, so their later examples and prop tables are missing.",
-  "Below the top 900 pixels we could only check the frames by eye, and we found no overlapping text, missing icons or empty boxes. IBM's dark footer bar (Contact IBM, Privacy and the rest) sits at the bottom of each frame; on the page it stays at the bottom of the window."
+  "Leaving out the bottom 300 pixels, the frames differ from the live pages by about 0.1%. Over the whole page it's about 1.6%, as at the bottom our screenshots have IBM's cookie notice and the frames have IBM's dark footer bar (Contact IBM, Privacy and the rest), which on the page stays at the bottom of the window.",
+  "The docs panel stops where the frame ends, at the bottom of the sidebar's list. Only the Inline notification frame has its whole docs page, down to the Component API table and the Feedback section. The Data table frame stops in the Getting started section, the Button frame in the Radius section and the Tile frame in the Improved Contrast Flag section, so their later examples and prop tables are missing."
  ],
  "licence": "Carbon, its React Storybook included, is Apache 2.0 licensed (<a href=\"https://github.com/carbon-design-system/carbon/blob/main/LICENSE\">licence</a>).",
  "faq": [
