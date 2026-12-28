@@ -100,6 +100,13 @@ DB.exec(madeUp(today));
 const full = (await page()).html;
 assert.ok(!/NaN|undefined|Infinity|null/.test(full), full.match(/.{60}(NaN|undefined|Infinity|null).{20}/)?.[0]);
 assert.match(full, /Firefox Add-ons failed on/);
+// The search count names the engines that are in it (the made-up rows have only Google).
+const listed = async () => /Times (.*?) listed/.exec((await page()).html)?.[1];
+assert.equal(await listed(), 'Google');
+await add('metrics', { day: ago(2), source: 'bing', name: 'impressions', value: 1 });
+assert.equal(await listed(), 'Google or Bing');
+DB.exec("delete from metrics where source = 'google'");
+assert.equal(await listed(), 'Bing');
 
 // None of the scripts in this folder is served.
 const kept = new Set(readFileSync(new URL('.assetsignore', import.meta.url), 'utf8').split('\n'));

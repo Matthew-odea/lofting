@@ -103,10 +103,13 @@ export function path({ today, events, copies, metrics, began, removed }) {
     // Half a week before would look like growth, so only a whole one shows.
     return { now: since && since <= yesterday ? total(week1, yesterday) : null, was: since && since <= week2 ? total(week2, week2End) : null };
   };
-  const seen = metrics.filter((m) => ['google', 'bing'].includes(m.source) && m.name === 'impressions').map((m) => figure(m, metrics)).filter((f) => f.last >= week1);
+  const seen = metrics.filter((m) => ['google', 'bing'].includes(m.source) && m.name === 'impressions').map((m) => ({ source: m.source, ...figure(m, metrics) })).filter((f) => f.last >= week1);
+  // Named, as with only one of them connected a low count would read as nobody finding us.
+  const engines = ['google', 'bing'].filter((e) => seen.some((f) => f.source === e)).map((e) => ({ google: 'Google', bing: 'Bing' })[e]).join(' or ');
   const unsaid = week(copies, 'unsaid', '0').now;
   return [
-    { step: 'Shown in search', says: seen.length ? 'Times Google or Bing listed a lofting.dev page. They run a few days behind, so this is the last 7 days they have.' : 'Google and Bing aren’t connected yet.', now: seen.length ? seen.reduce((sum, f) => sum + f.now, 0) : null, was: seen.some((f) => f.was != null) ? seen.reduce((sum, f) => sum + (f.was ?? 0), 0) : null },
+    { step: 'Shown in search', in: engines, says: !seen.length ? 'Google and Bing aren’t connected yet.'
+      : `Times ${engines} listed a lofting.dev page. ${seen.length > 1 ? 'They run' : 'It runs'} a few days behind, so this is the last 7 days ${seen.length > 1 ? 'they have' : 'it has'}.${seen.length > 1 ? '' : ` ${engines === 'Bing' ? 'Google' : 'Bing'} isn’t connected yet, so its searches are missing.`}`, now: seen.length ? seen.reduce((sum, f) => sum + f.now, 0) : null, was: seen.some((f) => f.was != null) ? seen.reduce((sum, f) => sum + (f.was ?? 0), 0) : null },
     { step: 'Read by an AI tool', says: 'Times ChatGPT, Claude or another assistant opened a page to answer someone.', ...week(events, 'answers', began.visits) },
     { step: 'Visited', says: 'Visits, not people: a reload or a new tab counts again.', ...week(events, 'visits', began.visits) },
     { step: 'Clicked install', says: 'Clicks through to the Chrome or Firefox store or to npm, and commands copied.', ...week(events, 'clicks', began.visits) },
