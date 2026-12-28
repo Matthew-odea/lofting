@@ -22,7 +22,7 @@ const quick = {
   'figma-plugin': { run: [['tools/figma-plugin/test.mjs']], on: /^tools\/(figma-plugin\/|capture\/components\.mjs)/ },
   pages: { run: [['tools/capture/check-site.mjs']], on: /^tools\/capture\/(pages|check-site)\.mjs/, alone: true }, // it times itself, so nothing else runs meanwhile
   site: { run: [...llms, ['site/check.mjs']], on: /^site\// },
-  'vscode-quick': { run: [['--test', '--test-force-exit', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped copy lofting.dev: vscode, below
+  'vscode-quick': { run: [['--test', '--test-force-exit', '--test-skip-pattern=/copies a page|the command asks/', 'tools/vscode/extension.test.js']], on: /^tools\/vscode\// }, // the two skipped drive a browser: vscode, below
   release: { run: [['tools/release.test.mjs']], on: /^tools\/release|\.rtk\.json$|CHANGELOG\.md$/ },
   hooks: { run: [['.githooks/hooks.test.mjs']], on: /^\.githooks\// },
 };
