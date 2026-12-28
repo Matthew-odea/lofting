@@ -1,7 +1,9 @@
 // Google searches that showed lofting.dev, for the private stats page: how often, clicks and position, each day, by page and by
 // query, from the Search Console API. Reads as hello@lofting.dev, who gave our own Google app ("Lofting search stats", in the Google
 // Cloud project lofting-search-stats) leave to view Search Console and nothing else. The Worker secret GOOGLE_SIGN_IN holds that
-// app's client_id and client_secret and the refresh_token, as JSON.
+// app's client_id and client_secret and the refresh_token, as JSON. It's also in the login keychain, as "Google sign-in: Search
+// Console read-only, hello@lofting.dev (Lofting)". Keep the app "In production": while it's in "Testing", Google ends a sign-in
+// after 7 days.
 //
 // A name is `impressions`, `clicks` or `position` for the whole day, or that with `|page|/html-to-figma/` or `|query|the words`
 // after it (split on the first two bars: a query can hold one). Google leaves rare queries out, so they add up to less than the day.
