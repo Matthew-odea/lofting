@@ -183,15 +183,21 @@ export async function snapshot(title = document.title, given = {}, library = nul
 
   // An SVG picture went in as an SVG, which Figma's import draws only in part (Docusaurus's logo and its undraw
   // illustrations: a shape or two of each). Drawn to a PNG first, at twice its size, up to 2,048 pixels a side.
+  // One with only a viewBox (VitePress's feature icons) is drawn at the viewBox's size: left as an SVG, the one with a
+  // mask and blurs came out blank.
   const flatten = async (blob) => {
     if (blob.type !== 'image/svg+xml') return blob;
+    const text = await blob.text();
+    const box = /<svg\b[^>]*>/.exec(text)?.[0] ?? '';
+    const view = !/\swidth=/.test(box) && /\sviewBox=["']([^"']+)["']/.exec(box)?.[1].trim().split(/[\s,]+/).map(Number);
+    if (view?.[2] > 0 && view[3] > 0) blob = new Blob([text.replace(/<svg\b/, `<svg width="${view[2]}" height="${view[3]}"`)], { type: blob.type });
     const src = URL.createObjectURL(blob);
     try {
       const img = new Image();
       img.src = src;
       await img.decode();
       const [w, h] = [img.naturalWidth, img.naturalHeight];
-      if (!w || !h) return blob; // shortcut: an SVG with only a viewBox has no size to draw at, so stays an SVG; draw it at its box's size if Figma drops those too
+      if (!w || !h) return blob; // no size to draw at: as it was
       const k = Math.min(2048 / Math.max(w, h), Math.max(2, 256 / Math.max(w, h)));
       const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) });
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
