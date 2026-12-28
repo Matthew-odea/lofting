@@ -169,7 +169,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <svg width="60" height="20" style="font:12px 'Helvetica Neue', Arial"><text id="label" x="0" y="15">Jan</text></svg>
   <svg width="20" height="20"><rect id="bright" width="20" height="20" fill="rgb(0, 100, 200)" style="filter:brightness(150%)"/></svg>
   <div class="MuiChip-root MuiChip-filled" style="display:inline-block">Chip</div>
-  <canvas id="gl" width="50" height="30"></canvas>
+  <canvas id="gl" width="50" height="30"></canvas><canvas id="blankgl" width="60" height="40"></canvas>
   <iframe srcdoc="<p>Framed</p>" style="width:70px;height:44px;border:0"></iframe>
   <div style="position:relative"><div id="stray" style="z-index:1;height:20px;background:#ddd">Stray z-index</div></div>
   <span id="gtext" style="background:linear-gradient(90deg, red, blue);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px">Gradient text</span>
@@ -264,6 +264,7 @@ customElements.define('card-host', class extends HTMLElement { constructor() { s
 customElements.define('pill-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="position:absolute;inset:0;background:rgb(127, 87, 0)"></div><button id="pilllabel" style="z-index:0;background:none;border:0;color:#fff">Filled</button>'; } });
 customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><p>Panel foot</p></div>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
+document.getElementById('blankgl').getContext('webgl');
 document.getElementById('typed').value = 'Typed after load'; document.getElementById('pass').value = 'secret';
 document.getElementById('modal').showModal(); document.getElementById('upper').showModal(); document.querySelector('#upper button').focus({ focusVisible: true })</script>`);
 writeFileSync(`${dir}/native-check.mjs`, `export const baseUrl = 'file://${dir}/page.html';\nexport default [{ name: 'page', path: '' }];`);
@@ -537,6 +538,7 @@ function checkSnapshot(html) {
   if (!all.some(([n]) => n.owningReactComponent === 'Chip / filled')) fail('the MUI chip isn\'t named "Chip / filled"');
   if (!doc.fonts.inter?.usages.length) fail('Inter isn\'t among its fonts');
   // Converter fixes from sampling complex pages (qa/2026-12-10-complex-pages.md).
+  if (all.some(([n]) => /^(IMG|CANVAS)$/.test(n.tag) && Math.round(n.rect.width) === 60 && Math.round(n.rect.height) === 40)) fail('a WebGL canvas with nothing drawn went in as a clear picture, which takes the clicks in Figma (HeroUI\'s confetti canvas)');
   if (!all.some(([n]) => n.tag === 'IMG' && Math.round(n.rect.width) === 50 && Math.round(n.rect.height) === 30 && n.attributes.currentSrc?.startsWith('data:image/png'))) fail('the WebGL canvas, which the page can\'t read, isn\'t its screenshot');
   if (!all.some(([n]) => n.tag === 'IMG' && Math.round(n.rect.width) === 70 && Math.round(n.rect.height) === 44 && n.attributes.currentSrc?.startsWith('data:image/png'))) fail('the frame isn\'t its screenshot, so Figma draws a grey box');
   if (byId('stray')?.styles.zIndex) fail('a z-index on a box it doesn\'t apply to is in it, which Figma obeys (Stripe\'s hero over its header)');

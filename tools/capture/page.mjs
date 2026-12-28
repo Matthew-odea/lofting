@@ -1215,7 +1215,8 @@ export const markMasks = () => {
 
 export const unmask = async ([solo, src]) => {
   let img = document.querySelector(solo);
-  if (!(img instanceof HTMLImageElement)) {
+  const made = !(img instanceof HTMLImageElement);
+  if (made) {
     // A canvas, video or frame becomes a picture of itself, the same size and where it was; put back if that moves it.
     const el = img;
     const s = getComputedStyle(el);
@@ -1230,6 +1231,16 @@ export const unmask = async ([solo, src]) => {
   Object.assign(img, { loading: 'eager', srcset: '', src });
   Object.assign(img.style, { maskImage: 'none', webkitMaskImage: 'none', objectFit: 'fill' });
   await img.decode();
+  // A canvas with nothing drawn on it (HeroUI's, fixed over the whole window for confetti) is left out: a clear picture
+  // over the page took every click in Figma.
+  if (made && img.naturalWidth) {
+    const g = new OffscreenCanvas(img.naturalWidth, img.naturalHeight).getContext('2d');
+    g.drawImage(img, 0, 0);
+    const px = g.getImageData(0, 0, img.naturalWidth, img.naturalHeight).data;
+    let i = 3;
+    while (i < px.length && !px[i]) i += 4;
+    if (i >= px.length) img.remove();
+  }
 };
 
 // Then stop everything moving, so the screenshot and the layers show the same moment. The AI search box's
