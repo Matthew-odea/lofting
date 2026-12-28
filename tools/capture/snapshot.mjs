@@ -527,6 +527,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
       // A size is the box's own, never the plain <div>'s; an inline box has none (Figma's never gives one).
       if (p === 'width' || p === 'height' ? v !== 'auto' : v !== def[p]) styles[camel(p)] = v;
     }
+    // An SVG file shown in a box of another shape keeps its own shape, centred in the box (its preserveAspectRatio),
+    // but Figma filled the box and cut off the sides: Evergreen's logo lost its last letter. shortcut: SVG files only,
+    // not data: ones (the gallery's grey stand-ins for photos), and as if preserveAspectRatio is the default.
+    if (tag === 'IMG' && cs.objectFit === 'fill' && /\.svg([?#]|$)/i.test(el.currentSrc) && el.naturalWidth && el.naturalHeight && el.clientWidth && el.clientHeight) {
+      const [own, box] = [el.naturalWidth / el.naturalHeight, el.clientWidth / el.clientHeight];
+      if (Math.abs(own - box) > 0.02 * box) styles.objectFit = 'contain';
+    }
     // Each line starts with its block's line height (CSS's strut), so text that is all in an inline box with a smaller
     // one is still spaced at the block's: Just the Docs' code (16.8px, in a <pre> of 25.6px) came out packed tight in
     // Figma. Not a box that draws (an inline code chip), whose background would grow with it.

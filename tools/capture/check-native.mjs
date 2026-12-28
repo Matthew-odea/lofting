@@ -344,7 +344,7 @@ async function throughExtension() {
       // A picture on the page's own site that isn't there: its 404 page mustn't go in as the picture.
       if (req.url === '/missing.png') return res.writeHead(404, { 'content-type': 'text/html' }).end('<h1>Not found</h1>');
       if (req.url !== '/') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2"><rect width="3" height="2" fill="#c0c"/></svg>');
-      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('') + '<img id="missing" src="/missing.png" style="width:30px;height:20px">';
+      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('') + `<img id="squaresvg" src="http://localhost:${other.address().port}/square.svg" style="width:30px;height:30px">` + '<img id="missing" src="/missing.png" style="width:30px;height:20px">';
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `connect-src 'self' http://localhost:${other.address().port}` }).end(readFileSync(`${dir}/page.html`, 'utf8') + foreign);
     });
     await new Promise((r) => other.listen(0, '127.0.0.1', r));
@@ -578,6 +578,7 @@ function checkSnapshot(html) {
   if (decode(field('figmeta')).source !== 'make-local') fail("a page with design-system tags isn't marked as the source Figma links components for");
   const foreign = byId('foreign');
   if (!foreign || !doc.assets[foreign.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site, which won't let the page read it, isn't in the assets");
+  if (byId('squaresvg') && byId('squaresvg').styles.objectFit !== 'contain') fail(`an SVG file of 3 by 2 in a square box isn't drawn at its own shape, so Figma crops its sides (Evergreen's logo): ${byId('squaresvg').styles.objectFit}`);
   if (!doc.assets[byId('evicted')?.attributes.currentSrc]?.blob?.base64Blob) fail("the picture from another site that was gone from the cache isn't in the assets");
   if (!byId('missing') || doc.assets[byId('missing').attributes.currentSrc]) fail('a missing picture (a 404) went in as its error page, not left out');
   const drawing = doc.assets[byId('parallax')?.attributes.currentSrc]?.blob?.type;
