@@ -1,4 +1,5 @@
-// tools/workspace.json: the Figma file, the project and the app repo the scripts here work on.
+// tools/workspace.json: the Figma file, the project and the app repo the scripts here work on. The Figma file's key and
+// name are also at the top of the project's figma-map.js, which runs inside Figma and can't read that file: change both.
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';

@@ -27,7 +27,7 @@ const at = (name) => +cf.toString().match(new RegExp(`${name}:(\\d+)`))[1];
 assert.equal(cf.subarray(at('StartFragment'), at('EndFragment')).toString(), html);
 assert.match(cf.subarray(at('StartHTML'), at('EndHTML')).toString(), /^<html><body><!--StartFragment-->.*<!--EndFragment--><\/body><\/html>$/);
 assert.equal(at('EndHTML'), cf.length);
-// The command each system runs. Only macOS's is run for real, by hand (see CLAUDE.md); these say what the others would run.
+// The command each system runs. Only macOS's has been run for real, by hand; these say what the others would run.
 assert.deepEqual(clipboardCommands('darwin', {}, '/t/c.html').map((c) => [c.cmd, c.args.at(-1)]), [['osascript', '/t/c.html']]);
 const [win] = clipboardCommands('win32', {}, 'C:\\t\\c.html');
 assert.equal(win.cmd, 'powershell.exe');
