@@ -5,7 +5,7 @@
  "owner": "Themesberg",
  "intro": "This Figma file has five pages of the free Flowbite admin dashboard, built with Tailwind CSS and Flowbite, copied from its live demo with Lofting. The tables and forms are layers you can edit.",
  "date": "26 December 2026",
- "how": "We first copied these pages on 19 December 2026. The dashboard's charts came through empty then, and we had to edit the copy before pasting to bring most of them back. On 26 December we copied the pages again with a newer converter, and every chart came through as it is, the \"Traffic by device\" ring included, with no editing.",
+ "how": "In the first copy, on 19 December 2026, the dashboard's charts were empty, and we had to edit the copy before pasting to bring most of them back. Lofting has improved since: every chart in this copy pasted as it is, the \"Traffic by device\" ring too, and we edited nothing.",
  "figures": [
   {
    "page": "dashboard",
@@ -23,7 +23,7 @@
  "faults": [
   "On average the frames differ from the live pages by about 0.8%. The sign-in page is the closest, at 0.2%.",
   "The GitHub star button at the top right of each page is missing.",
-  "On the site, the row of icons at the foot of the sidebar stays at the bottom of the window. In Figma it sits about 400 pixels down the frame.",
+  "In the demo, the row of icons at the foot of the sidebar stays at the bottom of the window. In Figma it sits about 400 pixels down the frame.",
   "On Settings, the language and time zone menus lose their arrow, and a \"V\" appears in front of the value instead.",
   "The key under the dashboard's sales chart (Revenue, and Revenue for the previous period) is missing."
  ],
