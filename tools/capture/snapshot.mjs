@@ -1089,6 +1089,13 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // fill it covered the boxes lift() put under the body (Rspress's hero gradient, z-index -1), so it goes on the root.
     const background = (n) => Object.keys(n.styles).filter((k) => k.startsWith('background'));
     if (body && !background(root).length) for (const k of background(body)) [root.styles[k]] = [body.styles[k], delete body.styles[k]];
+    // A body that starts below the page's top clipped the fixed boxes above it: React Spectrum's, at 48px under its
+    // fixed header, lost the header and the top of its fixed sidebar. It reaches the top, padded down by as much.
+    if (body && body.rect.y > 0.5) {
+      Object.assign(body.styles, { paddingTop: `${(parseFloat(body.styles.paddingTop) || 0) + body.rect.y}px`, marginTop: '0px' });
+      body.rect = { ...body.rect, y: 0, height: body.rect.height + body.rect.y };
+      body.styles.height = `${body.rect.height}px`;
+    }
     // A body as tall as the window (height: 100%), with the page running on past it, clipped everything below the
     // window's height (Ant Design Pro, Tabler), so it reaches the page's foot.
     if (body && body.rect.y + body.rect.height < page.height) {
