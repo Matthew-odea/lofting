@@ -1,0 +1,9 @@
+{
+ "card": "Docsy, the Hugo theme for technical documentation: its home page with the blue section of three calls to action, the docs index, Get started with its three columns, and the blog.",
+ "figures": [
+  {
+   "page": "get-started",
+   "y": 0
+  }
+ ]
+}
