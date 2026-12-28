@@ -1,0 +1,7 @@
+Sneat, the free admin template from ThemeSelection built on Bootstrap 5, copied from its demo at demos.themeselection.com into Figma with Lofting, a free browser extension. Every page has the white sidebar, with a purple logo, grey PRO tags on the paid pages and a purple bar beside the current one, and a floating search bar. The analytics dashboard opens with a "Congratulations John!" card and a drawing of a man at a laptop, then has profit and sales tiles, a total revenue bar chart beside a dotted growth ring, order statistics by category, an income chart with tabs and a list of transactions. The Cards page runs through Bootstrap's card types, the Buttons page has solid, rounded, outline and icon buttons in each colour, and the form inputs page has text fields, selects, a datalist, sizes and shapes. Photos in the card examples are grey boxes, as is the avatar. In Figma the multiple-choice select boxes come out empty, the GitHub star button in the top bar is missing and the red "Upgrade to Pro" button sits at the foot of the first screen.
+
+Sneat is MIT licensed (https://github.com/themeselection/sneat-html-admin-template-free). This file isn't affiliated with Sneat or ThemeSelection.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
