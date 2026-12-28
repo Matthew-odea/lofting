@@ -875,11 +875,17 @@ export async function snapshot(title = document.title, given = {}, library = nul
     }
     // Figma's import reads no calc() in a background's place, and put Bootstrap's select arrow (calc(100% - 12px)) at
     // the left. Worked out in pixels, for one picture of a size in pixels in the padding box.
-    const size = cs.backgroundSize.split(' ');
+    // Bootstrap 5.3's select has a second picture that's none (url(…), none), and was left out: so the one picture.
+    if (/\), none(, none)*$/.test(styles.backgroundImage ?? '')) {
+      styles.backgroundImage = styles.backgroundImage.replace(/(, none)+$/, '');
+      for (const k of ['backgroundPositionX', 'backgroundPositionY', 'backgroundSize', 'backgroundRepeat', 'backgroundOrigin', 'backgroundClip']) if (styles[k]) styles[k] = styles[k].split(/,\s*(?![^()]*\))/)[0]; // the first layer's
+    }
+    const first = (v) => v.split(/,\s*(?![^()]*\))/)[0];
+    const size = first(styles.backgroundSize ?? cs.backgroundSize).split(' ');
     for (const [axis, i, box] of [['X', 0, el.clientWidth], ['Y', 1, el.clientHeight]]) {
       const [, pc, sign, px] = /^calc\(([\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(styles[`backgroundPosition${axis}`] ?? '') ?? [];
       const picture = parseFloat(size[i]);
-      if (pc && box && /px$/.test(size[i] ?? '') && cs.backgroundOrigin === 'padding-box' && !cs.backgroundImage.includes('),')) styles[`backgroundPosition${axis}`] = `${((box - picture) * pc) / 100 + (sign === '-' ? -px : +px)}px`;
+      if (pc && box && /px$/.test(size[i] ?? '') && first(cs.backgroundOrigin) === 'padding-box' && !(styles.backgroundImage ?? '').includes('),')) styles[`backgroundPosition${axis}`] = `${((box - picture) * pc) / 100 + (sign === '-' ? -px : +px)}px`;
     }
     // A box that runs past the window's bottom (a page-length background, the body) stops at it, as Figma would grow
     // the frame to it: Wikipedia's article came out 43,080px tall.
