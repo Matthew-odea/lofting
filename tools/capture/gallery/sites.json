@@ -2031,7 +2031,10 @@
   "imagesNote": "Scanned page source: avatar, sponsor.",
   "batch": 5,
   "kind": "ui-kits",
-  "file": "UvKbtu002M7GJAllu6pbCU"
+  "file": "UvKbtu002M7GJAllu6pbCU",
+  "photos": [
+   "img[src*=\"cdn.quasar.dev/img/\"]"
+  ]
  },
  {
   "slug": "evergreen",
