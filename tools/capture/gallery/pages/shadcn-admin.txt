@@ -1,0 +1,7 @@
+Six pages of Shadcn Admin (Dashboard, Tasks, Users, Apps, Settings and Sign in), copied from shadcn-admin.netlify.app into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and the sidebar, cards, buttons and form fields are layers named after their shadcn/ui components. A sponsor link in the sidebar was hidden before copying. Use it as a starting point for a shadcn/ui dashboard, or to see what Lofting makes of a real page.
+
+Shadcn Admin is MIT licensed (https://github.com/satnaing/shadcn-admin). This file isn't affiliated with shadcn/ui or Shadcn Admin.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/shadcn-admin/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

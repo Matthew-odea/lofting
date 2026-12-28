@@ -1,0 +1,5 @@
+shadcn/ui's four example pages (Dashboard, Tasks, Playground and Authentication), copied from ui.shadcn.com into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and buttons and inputs are named after their shadcn/ui components. The avatar photos are grey circles, as they aren't ours to share. Use it as a starting point for a shadcn/ui design, or to see what Lofting makes of a real page.
+
+shadcn/ui is MIT licensed (https://github.com/shadcn-ui/ui). This file isn't affiliated with shadcn/ui.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

@@ -1,0 +1,7 @@
+Five pages of the Nuxt UI templates (Dashboard, Inbox, Customers and Settings from the dashboard template, and Pricing from the SaaS template), copied from dashboard-template.nuxt.dev and saas-template.nuxt.dev into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and the tables, forms and cards keep their own layers. The customers' photos are grey boxes, as they aren't ours to share. Use it as a starting point for a Nuxt UI design, or to see what Lofting makes of a real page.
+
+The Nuxt UI dashboard and SaaS templates are MIT licensed (https://github.com/nuxt-ui-templates/dashboard and https://github.com/nuxt-ui-templates/saas). This file isn't affiliated with Nuxt.
+
+The live pages beside the paste, and what came out differently: https://lofting.dev/figma-files/nuxt-ui-templates/
+
+Lofting is free for Chrome and Firefox: https://lofting.dev

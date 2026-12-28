@@ -1,0 +1,34 @@
+{
+ "name": "Shoelace",
+ "what": "Home, Button and Card pages",
+ "host": "shoelace.style",
+ "owner": "Shoelace",
+ "intro": "This Figma file has three pages of Shoelace, the open-source web components library, copied from shoelace.style with Lofting. The Button and Card pages have every demo and the property tables.",
+ "date": "28 December 2026",
+ "how": "Shoelace's site opens with a pop-up saying Shoelace is now Web Awesome, which we hid before copying. The first copy, on 19 December 2026, lost the bullets from the lists, ran words together where a link or inline code wrapped, and put the card body's text over its header. Lofting gets those right now, so this copy needed no fixes by hand.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0,
+   "alt": "The top of the home page: the Shoelace logo, the list of what it does with an emoji per line, the illustration and the install snippets.",
+   "figmaAlt": "The same part of the page in the Figma file. The emoji are smaller, and the wheelchair and atom come out as black symbols."
+  },
+  {
+   "page": "card",
+   "y": 1330,
+   "alt": "Two of the Card page's examples: a card with a header, holding a title and a gear button, and a card with a footer.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 1.2%. Card is the closest, at 0.8%, and Home the furthest, at 1.9%, most of it from small differences in how Figma draws the long paragraphs.",
+  "Figma draws the emoji smaller than the browser does, and two of them, the wheelchair after \"Built with accessibility in mind\" and the atom after \"React support\", as plain black symbols instead of colour emoji."
+ ],
+ "licence": "Shoelace, its documentation site included, is MIT licensed (<a href=\"https://github.com/shoelace-style/shoelace/blob/next/LICENSE.md\">licence</a>).",
+ "faq": [],
+ "related": [],
+ "title": "Shoelace Figma file: Home, Button and Card pages, free",
+ "description": "A free Figma file of three pages of the Shoelace web components site (home, Button, Card), with demos and property tables, copied as editable layers.",
+ "h1": "Shoelace Figma file, free",
+ "photos": "The kitten photos in the card demos are grey boxes in the file and in the pictures on this page, as they aren't ours to share."
+}
