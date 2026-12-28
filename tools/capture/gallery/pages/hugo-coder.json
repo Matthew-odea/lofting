@@ -1,0 +1,9 @@
+{
+ "card": "The Hugo Coder theme's demo: the home page, the post list and its Markdown syntax guide, a post that runs through headings, quotes, tables, code, lists and footnotes.",
+ "figures": [
+  {
+   "page": "post",
+   "y": 0
+  }
+ ]
+}

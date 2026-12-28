@@ -1,0 +1,7 @@
+The demo site of Hugo Coder, a theme for the Hugo site builder, copied from hugo-coder.netlify.app into Figma with Lofting, a free browser extension: the home page, the post list and the Markdown Syntax Guide post. The home page is a centred card with an avatar, a name, a role and a row of social icons, and the post list is dates and titles with page numbers. The syntax guide shows how the theme styles each element of a post: six levels of heading, blockquotes with and without a source, a table, code blocks, ordered and unordered lists, footnotes, and abbr, sub, sup, kbd and mark. The avatar is the theme's own placeholder silhouette. The theme sets its text in the reader's system font, San Francisco on a Mac, and the bigger headings come out a little wider in Figma.
+
+Hugo Coder is MIT licensed (https://github.com/luizdepra/hugo-coder). This file isn't affiliated with Hugo Coder or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
