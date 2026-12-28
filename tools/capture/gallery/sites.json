@@ -406,6 +406,9 @@
   "licenceUrl": "https://github.com/heroui-inc/heroui/blob/v3/LICENSE",
   "file": "xjtwHXftDGezvYSJmNQq8o",
   "community": "1716018460000757082",
+  "hide": [
+   "div.fixed.end-6.bottom-6.z-40"
+  ],
   "pages": [
    {
     "slug": "all-components",
