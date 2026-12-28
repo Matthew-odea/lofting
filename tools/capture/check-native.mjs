@@ -343,11 +343,11 @@ async function throughExtension() {
     // server: Playwright's routes let any page read what they serve, and keep it out of the cache.
     other = createServer((req, res) => {
       // The second, a PNG, comes back from the debugger as base64 (an SVG as text).
-      if (req.url === '/evicted.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGM4w3AGghjgLABftAmRA1RMbgAAAABJRU5ErkJggg==', 'base64'));
+      if (req.url === '/evicted.png' || req.url === '/grain.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGM4w3AGghjgLABftAmRA1RMbgAAAABJRU5ErkJggg==', 'base64'));
       // A picture on the page's own site that isn't there: its 404 page mustn't go in as the picture.
       if (req.url === '/missing.png') return res.writeHead(404, { 'content-type': 'text/html' }).end('<h1>Not found</h1>');
       if (req.url !== '/') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2"><rect width="3" height="2" fill="#c0c"/></svg>');
-      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('') + `<img id="squaresvg" src="http://localhost:${other.address().port}/square.svg" style="width:30px;height:30px">` + '<img id="missing" src="/missing.png" style="width:30px;height:20px">';
+      const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('') + `<img id="squaresvg" src="http://localhost:${other.address().port}/square.svg" style="width:30px;height:30px"><div id="grain" style="width:40px;height:20px;background:#2563eb url(http://localhost:${other.address().port}/grain.png);background-blend-mode:overlay">Live</div>` + '<img id="missing" src="/missing.png" style="width:30px;height:20px">';
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `connect-src 'self' http://localhost:${other.address().port}` }).end(readFileSync(`${dir}/page.html`, 'utf8') + foreign);
     });
     await new Promise((r) => other.listen(0, '127.0.0.1', r));
@@ -640,6 +640,7 @@ function checkSnapshot(html) {
   if (doc.root.childNodes.find((c) => c.tag === 'BODY')?.styles.overflow !== 'hidden') fail("the page's body doesn't clip, so Figma's frame grows to fit what hangs past the window");
   const cell = byId('cell');
   if (!cell || !/2016; ?10 ?years ago/.test(plain(textOf(cell))) || cell.childNodes.some((c) => c.tag === 'SPAN' && !c.childNodes.length) || cell.childNodes.some((c) => c.tag === 'SPAN' && c.rect.height > 30)) fail(`a plain span over two lines is still one box, which Figma starts at the left: ${JSON.stringify(cell?.childNodes.map((c) => [c.tag, Math.round(c.rect.height), textOf(c)]))}`);
+  if (!byId('grain') || byId('grain').styles.backgroundImage) fail(`a small picture tiled and blended over a box's colour (Skeleton's grain) is still there, where Figma draws it as one grey square: ${byId('grain')?.styles.backgroundImage?.slice(0, 40)}`);
   if (plain(textOf(byId('ownappend') ?? {})) !== '[own]') fail(`::before and ::after on an element whose append and prepend the page set to a string (Vuestic's inputs, through Vue) came out "${plain(textOf(byId('ownappend') ?? {}))}", not "[own]"`);
   if (plain(textOf(byId('alt') ?? {})) !== '[edit]') fail(`a ::before with alt text came out "${plain(textOf(byId('alt') ?? {}))}", not "[edit]"`);
   if (textOf(byId('trail') ?? {}) !== 'About') fail(`a link's collapsed edge spaces came out as spaces: "${textOf(byId('trail') ?? {})}"`);

@@ -809,6 +809,9 @@ export const prepare = async ([fontNames, locale]) => {
       span.append(...el.childNodes);
       el.append(span);
     }
+    // A small picture tiled over the box's colour and blended into it (Skeleton's grain, background-blend-mode: overlay)
+    // came out as one grey square in the corner, as Figma neither tiles nor blends a picture. The colour alone is closer.
+    if (/^url\([^)]*\)$/.test(style.backgroundImage) && style.backgroundBlendMode !== 'normal' && style.backgroundRepeat !== 'no-repeat' && cssAlpha(style.backgroundColor)) el.style.setProperty('background-image', 'none', 'important');
     // The converter paints gradients but not background-image: url(), so a photo set as a background vanished.
     // Put it in an <img> over the box, sized and placed the same way. Gradients layered over the photo (a dark veil
     // on a marketing site's banners) go in a box over the <img>, or Figma showed the veil alone, a flat grey.
