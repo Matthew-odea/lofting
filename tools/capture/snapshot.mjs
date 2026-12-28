@@ -953,7 +953,10 @@ export async function snapshot(title = document.title, given = {}, library = nul
         // it: lifted past them, or left with it (which Figma paints over its siblings), Ant Design Pro's fixed background
         // covered the whole page.
         if (c.styles.zIndex === '0') delete c.styles.zIndex;
-        if (n !== ctx && !clipped && c.styles.zIndex && c.styles.zIndex !== 'auto') {
+        // A fixed box escapes the clips round it in its stacking context (a transform would start one, and hold it): the
+        // sidebars of Berry and Mantis, fixed in a nav with overflow: hidden and a box 0px high, were cut to nothing.
+        const free = clipped && s?.position === 'fixed';
+        if (n !== ctx && (!clipped || free) && ((c.styles.zIndex && c.styles.zIndex !== 'auto') || free)) {
           lifted.push(c);
           lift(c);
           // A box in the page's flow left a gap when lifted, which Figma's auto layout closed: everything under the
