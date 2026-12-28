@@ -5,7 +5,7 @@
  "owner": "Tabler",
  "intro": "This Figma file has four pages of Tabler, the open-source admin template, copied from its live preview with Lofting. The charts and the world map come through as layers, and you can type over the text.",
  "date": "28 December 2026",
- "how": "That comparison gives the percentages below: the average difference per pixel, where 0% means identical. We first copied these pages on 19 December and had to fix four faults by hand. This copy needed no fixes.",
+ "how": "That comparison gives the percentages below: the average difference per pixel, where 0% means identical. We first copied these pages on 19 December and had to fix four faults by hand. The copies since needed no fixes.",
  "figures": [
   {
    "page": "dashboard",
@@ -21,9 +21,10 @@
   }
  ],
  "faults": [
-  "On average the frames differ from the live pages by about 1%. The sign-in page is the closest, at 0.2%.",
+  "On average the frames differ from the live pages by about 0.7%. The sign-in page is the closest, at 0.2%.",
   "The round Customize button floats at the bottom right of the window. In Figma it sits beside the traffic chart, where the bottom of the window was when we copied the page.",
-  "The small sparkline charts draw random data on each visit, so their lines differ from the screenshot."
+  "The small sparkline charts draw random data on each visit, so their lines differ from the screenshot.",
+  "On the CRM dashboard, the small arrows after the top menu's items are missing."
  ],
  "licence": "Tabler is MIT licensed (<a href=\"https://github.com/tabler/tabler/blob/dev/LICENSE\">licence</a>), and the preview is built from that repository.",
  "related": [
