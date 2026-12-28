@@ -185,7 +185,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
   // illustrations: a shape or two of each). Drawn to a PNG first, at twice its size, up to 2,048 pixels a side.
   // One with only a viewBox (VitePress's feature icons) is drawn at the viewBox's size: left as an SVG, the one with a
   // mask and blurs came out blank.
-  const flatten = async (blob) => {
+  const drawnFrom = {}; // a flattened SVG's address: its own size, which the PNG is a multiple of
+  const flatten = async (blob, url) => {
     if (blob.type !== 'image/svg+xml') return blob;
     const text = await blob.text();
     const box = /<svg\b[^>]*>/.exec(text)?.[0] ?? '';
@@ -198,6 +199,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
       await img.decode();
       const [w, h] = [img.naturalWidth, img.naturalHeight];
       if (!w || !h) return blob; // no size to draw at: as it was
+      drawnFrom[url] = [w, h];
       const k = Math.min(2048 / Math.max(w, h), Math.max(2, 256 / Math.max(w, h)));
       const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) });
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -213,7 +215,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (given[url]) return void (assets[url] = { url, blob: given[url] });
     assets[url] = { url, blob: null };
     pending.push(fetchFile(url).then((r) => r.blob()).then(async (blob) => {
-      blob = await flatten(blob);
+      blob = await flatten(blob, url);
       const data = await new Promise((done) => {
         const reader = new FileReader();
         reader.onload = () => done(reader.result);
@@ -635,8 +637,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (el instanceof HTMLInputElement && el.type === 'password') delete attributes.value;
     else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) attributes.value = el.value;
     // The whole quoted address: an SVG's own url(#mask) inside one cut it short (VitePress's feature icon came out blank).
-    // A quote inside one comes back escaped (\"), and Figma's import took the backslashes as part of the address, so it
-    // never found the picture: Docsify's callout star, an SVG written out with double quotes. Spelt %22, it's the same.
+    // A quote inside one comes back escaped (\"), so the style's address wasn't the one the picture is kept under (Docsify's
+    // callout star, an SVG written out with double quotes). Spelt %22, which means the same, in both.
     const address = (quoted) => new URL(quoted.replace(/\\(.)/g, '$1'), location.href).href.replace(/"/g, '%22');
     for (const [, quoted, bare] of cs.backgroundImage.matchAll(/url\("((?:[^"\\]|\\.)*)"\)|url\(([^)"]*)\)/g)) asset(quoted === undefined ? new URL(bare, location.href).href : address(quoted));
     if (styles.backgroundImage?.includes('\\')) styles.backgroundImage = styles.backgroundImage.replace(/url\("((?:[^"\\]|\\.)*)"\)/g, (_, quoted) => `url("${address(quoted)}")`);
@@ -1047,6 +1049,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
       Object.assign(body.styles, { height: `${body.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
     }
     await Promise.all(pending);
+    // A background picture at its own size (background-size: auto) took the size of the PNG an SVG was drawn to, many
+    // times its own, so only its middle showed: Docsify's callout star, an outline 16px wide, drawn at 256, left the
+    // circle empty. It's given its size.
+    const ownSize = (n) => {
+      const url = /^url\("((?:[^"\\]|\\.)*)"\)$/.exec(n.styles?.backgroundImage ?? '')?.[1];
+      if (drawnFrom[url] && /^(auto|auto auto)?$/.test(n.styles.backgroundSize ?? '')) n.styles.backgroundSize = drawnFrom[url].map((v) => `${v}px`).join(' ');
+      n.childNodes?.forEach(ownSize);
+    };
+    ownSize(root);
     const view = { x: 0, y: 0, width: innerWidth, height: innerHeight };
     const whole = { x: 0, y: 0, ...page };
     Object.assign(root.styles, { height: `${page.height}px`, overflow: 'hidden' }); // the page, clipped

@@ -640,7 +640,8 @@ function checkSnapshot(html) {
   if (!iconIn('ext') || !iconIn('crumb')) fail("an icon font's glyph in an ::after, or in a ::before beside text, isn't drawn in the pseudo-element's copy (PyData's external links and breadcrumbs)");
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / bi-gear' && n.childNodes?.some((c) => c.content?.startsWith('<svg')))) fail("a Bootstrap Icons icon (a ::before in an icon font Figma lacks) isn't drawn as an SVG (AdminLTE)");
   const quoted = byId('quotedsvg')?.styles.backgroundImage?.match(/url\("((?:[^"\\]|\\.)*)"\)/)?.[1];
-  if (!quoted || quoted.includes('\\') || !doc.assets[quoted]?.blob) fail(`a background picture whose address holds quotes keeps them escaped, which Figma's import can't find in the assets (Docsify's callout star): ${quoted?.slice(0, 60)}`);
+  if (byId('quotedsvg')?.styles.backgroundSize !== '16px 16px') fail(`an SVG background at its own size takes the size of the PNG it's drawn to, many times bigger, so only its middle shows (Docsify's callout star): ${byId('quotedsvg')?.styles.backgroundSize}`);
+  if (!quoted || quoted.includes('\\') || !doc.assets[quoted]?.blob) fail(`a background picture whose address holds quotes keeps them escaped, so it isn't the address the picture is kept under in the assets (Docsify's callout star): ${quoted?.slice(0, 60)}`);
   const gradline = byId('gradline');
   if (!gradline?.childNodes?.some((c) => c.tag === 'SPAN' && c.styles.display === 'inline-block' && c.childNodes?.[0]?.text?.trim() === 'for')) fail(`a line's text beside gradient text isn't a layer of its own, so Figma lays it out without the gradient text (Buefy's "for" landed over "Vue 3"): ${JSON.stringify(gradline?.childNodes?.map((c) => c.tag ?? c.text))}`);
   const halfSvg = byId('bihalf')?.childNodes?.find((c) => c.tag === 'SVG');
