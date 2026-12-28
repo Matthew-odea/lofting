@@ -2157,7 +2157,11 @@
   "imagesNote": "Scanned page source: avatar.",
   "batch": 5,
   "kind": "ui-kits",
-  "file": "hiBOhPacnGAVt2oxqgtJ3h"
+  "file": "hiBOhPacnGAVt2oxqgtJ3h",
+  "fonts": {
+   "adobe-clean": "Source Sans 3",
+   "adobe-clean-serif": "Source Serif 4"
+  }
  },
  {
   "slug": "primevue",
