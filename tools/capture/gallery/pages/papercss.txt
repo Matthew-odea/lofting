@@ -1,0 +1,7 @@
+PaperCSS's site, copied from getpapercss.com into Figma with Lofting, a free browser extension: the home page, the documentation index and the Buttons and Forms pages. PaperCSS calls itself the less formal CSS framework. Its boxes have uneven borders that look drawn by hand, its links a wavy underline, and its text is in Neucha with headings in Patrick Hand SC. The Forms page has text fields, a select, radio buttons, checkboxes, square and round switches and sliders, then the HTML for all of them. The shadows under the buttons are plain rectangles in Figma, where the page's follow the uneven edges. The faint doodles behind the page, one small picture repeated across it, don't come through in the copy.
+
+PaperCSS is ISC licensed (https://github.com/papercss/papercss), a licence as open as MIT. This file isn't affiliated with PaperCSS.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
