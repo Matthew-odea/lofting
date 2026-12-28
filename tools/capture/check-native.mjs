@@ -254,6 +254,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <div id="underbody" style="position:absolute;z-index:-1;left:0;top:0;width:10px;height:10px;background:rgb(7, 8, 9)"></div>
   <div id="glowbox" style="position:relative;width:40px;height:40px;filter:blur(4px)"><div style="height:40px;background:rgb(0, 0, 255);opacity:0.5;clip-path:polygon(0% 0%, 100% 0%, 100% 40%, 0% 40%)"></div></div>
   <p>Tags <sup id="supcount">3</sup></p>
+  <div id="wobbly" style="width:120px;height:40px;border:2px solid #41403e;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fff">Wobbly</div>
   <p style="line-height:1.5">Check it<sup id="supnormal" style="font-size:75%;line-height:0;position:relative;vertical-align:baseline;top:-0.5em"><a href="#">2</a></sup> at the end.</p>
   <div style="position:relative;display:flex;align-items:flex-end;width:60px;height:20px;overflow:hidden"><div style="flex:1 0 0;padding-bottom:30px"></div><div id="overlay" style="flex:1 0 0;margin-left:-100%">Over</div></div>
   <style>.steps{counter-reset:step} .steps li{counter-increment:step;list-style:none} .steps li::before{content:counter(step, upper-roman) ". "} .nest{counter-reset:sec} .nest > div{counter-increment:sec} .nest > div::before{content:counters(sec, ".") " "}</style>
@@ -574,6 +575,7 @@ function checkSnapshot(html) {
   if (textOf(byId('outline') ?? {}).includes('figma-pseudo')) fail(`a page that copies a heading's HTML into its outline as text (Rspress) copied the ::before's copy as markup: ${textOf(byId('outline')).slice(0, 80)}`);
   const pageBody = doc.root.childNodes.find((c) => c.tag === 'BODY');
   if (doc.root.styles.backgroundColor !== 'rgb(254, 254, 254)' || pageBody?.styles.backgroundColor) fail(`the body's background is the body's own fill, not the page's, so it covers a box under the body (Rspress's hero, z-index -1): ${doc.root.styles.backgroundColor}, ${pageBody?.styles.backgroundColor}`);
+  if (!byId('wobbly')?.styles.backgroundImage?.startsWith('url("data:image/png') || parseFloat(byId('wobbly')?.styles.borderTopLeftRadius ?? '0')) fail(`a box whose corners have two radii isn't drawn into a picture, so Figma, whose corners are circles, squares them (PaperCSS's hand-drawn boxes): ${byId('wobbly')?.styles.backgroundImage?.slice(0, 40)} ${byId('wobbly')?.styles.borderTopLeftRadius}`);
   if (byId('supnormal')?.styles.display !== 'inline-block') fail("a <sup> raised by position: relative and top (normalize.css) stays in its paragraph's text, where Figma can't raise it (Hugo Coder's footnote marks)");
   if (byId('supcount')?.styles.display !== 'inline-block') fail("a <sup> stays in its paragraph's text, where Figma can't raise it, so it sits on the line (PaperMod's tag counts)");
   if (byId('overlay')?.styles.position !== 'absolute') fail("a flex item laid over its sibling by a negative margin stays in the flow, where Figma's auto layout puts it after the sibling, out of the box (Vuetify's card titles)");

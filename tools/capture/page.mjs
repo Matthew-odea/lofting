@@ -1268,6 +1268,37 @@ export const prepare = async ([fontNames, locale]) => {
     el.style.setProperty('border-color', 'transparent', 'important');
     el.insertAdjacentHTML('beforeend', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:${-l.w}px;top:${-t.w}px">${shapes.filter(([x]) => seen.includes(x)).map(([x, p]) => `<polygon points="${p}" fill="${x.c}"/>`).join('')}</svg>`);
   }
+  // Corners with two radii (border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px, PaperCSS's hand-drawn boxes)
+  // came out square, as Figma's corners are circles. Draw the box's background and border, each corner the ellipse the
+  // browser paints, into a picture as its background; only a box with no background picture and one solid border.
+  for (const el of everyElement()) {
+    if (!(el instanceof HTMLElement)) continue;
+    const s = getComputedStyle(el);
+    const radii = ['top-left', 'top-right', 'bottom-right', 'bottom-left'].map((c) => s.getPropertyValue(`border-${c}-radius`).split(' '));
+    if (!radii.some((r) => r.length === 2 && r[0] !== r[1]) || s.backgroundImage !== 'none' || s.display === 'inline') continue;
+    const sides = ['top', 'right', 'bottom', 'left'].map((k) => [s.getPropertyValue(`border-${k}-width`), s.getPropertyValue(`border-${k}-style`), s.getPropertyValue(`border-${k}-color`)].join(' '));
+    const bw = parseFloat(s.borderTopWidth);
+    if (new Set(sides).size > 1 || (bw && s.borderTopStyle !== 'solid')) continue;
+    const [W, H] = [el.offsetWidth, el.offsetHeight];
+    if (!W || !H || W * H > 4e6) continue;
+    const len = (v, ref) => (v.endsWith('%') ? (parseFloat(v) / 100) * ref : parseFloat(v));
+    let [tl, tr, br, bl] = radii.map(([x, y = x]) => [len(x, W), len(y, H)]);
+    const f = Math.min(1, W / (tl[0] + tr[0]), W / (bl[0] + br[0]), H / (tl[1] + bl[1]), H / (tr[1] + br[1])); // as CSS scales radii that overlap
+    const i = bw / 2;
+    [tl, tr, br, bl] = [tl, tr, br, bl].map(([x, y]) => [Math.max(0, x * f - i), Math.max(0, y * f - i)]);
+    const d = `M${i + tl[0]},${i}L${W - i - tr[0]},${i}A${tr[0]},${tr[1]} 0 0 1 ${W - i},${i + tr[1]}L${W - i},${H - i - br[1]}A${br[0]},${br[1]} 0 0 1 ${W - i - br[0]},${H - i}L${i + bl[0]},${H - i}A${bl[0]},${bl[1]} 0 0 1 ${i},${H - i - bl[1]}L${i},${i + tl[1]}A${tl[0]},${tl[1]} 0 0 1 ${i + tl[0]},${i}Z`;
+    const fill = cssAlpha(s.backgroundColor) > 0 ? s.backgroundColor : 'none';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 2}" height="${H * 2}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="${fill}"${bw ? ` stroke="${s.borderTopColor}" stroke-width="${bw}"` : ''}/></svg>`;
+    try {
+      const drawn = new Image();
+      drawn.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      await drawn.decode();
+      const canvas = Object.assign(document.createElement('canvas'), { width: W * 2, height: H * 2 });
+      canvas.getContext('2d').drawImage(drawn, 0, 0);
+      const look = { 'background-image': `url("${canvas.toDataURL()}")`, 'background-size': '100% 100%', 'background-position': '0px 0px', 'background-repeat': 'no-repeat', 'background-origin': 'border-box', 'background-clip': 'border-box', 'background-color': 'transparent', 'border-color': 'transparent', 'border-radius': '0px' };
+      for (const [k, v] of Object.entries(look)) el.style.setProperty(k, v, 'important');
+    } catch {}
+  }
   // Figma's import puts a raised or lowered run (<sup>, <sub>) into its paragraph's text, where a range can't be raised:
   // PaperMod's tag counts sat on the line, and so did Hugo Coder's footnote marks, raised by position: relative and top,
   // as normalize.css does. As an inline block it's a layer of its own, at its place; only a run on one line, as a block
