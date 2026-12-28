@@ -1,0 +1,14 @@
+# What changed (19 Oct 2026)
+
+Moved word for word from `tools/capture/QA.md` on 28 Dec 2026; "above" and "below" are as they stood there, and its other sections are the files beside this one.
+
+The second round of fixes, for what the 18 Oct re-diff still showed. These were checked structurally, in the payloads, and by `check-native.mjs`. The batched test paste never reached RA-Work (twice), so this round has no Figma render diff yet; the next full recapture's diff is the one to read.
+
+- **Glyphs where Chrome drew them.** Figma draws the converter's glyphs, spaced by its own font's widths and broken onto lines by its own slack. Each glyph now goes where Chrome drew its character, across the run of text nodes React writes ("{done} / {total} answered"), and a symbol wider than Chrome's is scaled to fit. This fixes tabular digits in a results table ("27.3 /30 (91 %)"), the spacing next to symbols ("⏱180 m" for "⏱ 180m"), text Chrome wrapped and the converter didn't (a progress label, "4 / 4 answered100%", and status pills in a table; a wrapped layer now keeps its width), and runs that start mid-line (Wikipedia's "formed about 4.6"). It runs after the older per-layer nudges, so they don't move these glyphs twice.
+- **Pending timers stopped.** A "Sent ✓" button that turns back into a wider one after 3s was read half before and half after, so the button beside it wrapped. Once the page settles, the page's timers of a second or more and its intervals are cancelled. This also keeps an error toast that would time out.
+- **Arcs split where they cross an axis.** The converter sizes a path by its points; a half circle that starts and ends on a diagonal has no point at its edge, so a camera-off icon was stretched 1.4 times and clipped square. Paths with arcs are rewritten in absolute commands, with every arc split at each axis it crosses. This replaces the 18 Oct arc-flag fix, which it includes.
+- **Border spinners.** A round box with one border side coloured, turning, now draws each coloured side as its quarter of the ring at the angle the spin stopped at.
+- **Raised layers lifted together.** A box that paints above a lifted one, in the same stacking context, is lifted too, so a dialog stays above a webcam preview it covers.
+- **Rings with a gap drawn as a box.** Replaces the 18 Oct outline: the ring is its own box round the element, which works on boxes that clip too. A focused textarea gets its 2px ring, not 4px.
+- **The select's text and arrow where Chrome draws them:** 4px inside the padding, and an 8px arrow 5px inside the right border, positioned absolutely. A filter dropdown's text sat 12px right.
+- **Ligatures.** The converter turns shaping off. Where shaping swaps glyphs but keeps one per character, the swapped glyph is drawn: Fira Code's `<=` in a CSV example.
