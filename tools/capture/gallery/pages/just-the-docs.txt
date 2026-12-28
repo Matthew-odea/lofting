@@ -1,0 +1,7 @@
+Just the Docs, a documentation theme for the Jekyll site builder, copied from just-the-docs.com into Figma with Lofting, a free browser extension. There are five pages, each with the light grey sidebar and its folding sections, the search box across the top and the purple links. The home page has the big "Focus on writing good documentation" heading, two buttons and red and purple notes. Callouts shows the coloured boxes the theme can draw from Markdown: untitled, titled, multi-paragraph, indented, nested and on an opaque background, each under the Markdown that makes it. Code covers inline code, highlighted code blocks and blocks with rendered examples. Buttons has the plain, purple, blue, green and outline buttons and the utility classes for size and spacing. Tables is one short table and its Markdown. The text is set in the reader's system font and the code in Menlo, which the file replaces with Inter and Roboto Mono. Links are underlined in their own purple in the file, where the site draws a pale line under them. On the Code page, the inline code in "Heading with <inline code snippet> in it" runs over the end of "with".
+
+Just the Docs is MIT licensed (https://github.com/just-the-docs/just-the-docs). This file isn't affiliated with Just the Docs or Jekyll.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
