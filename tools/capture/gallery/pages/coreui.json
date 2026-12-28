@@ -5,7 +5,7 @@
  "owner": "CoreUI",
  "intro": "This Figma file has six pages of the CoreUI free Bootstrap admin template, copied from coreui.io with Lofting. The template puts white content cards on a light grey page beside a dark sidebar. On the component pages each demo sits in its own card with Preview and Code tabs.",
  "date": "28 December 2026",
- "how": "We first copied these pages on 19 December 2026 and copied them again on 26 December with a newer converter.",
+ "how": "We first copied these pages on 19 December 2026, and again on 26 December with a newer converter.",
  "figures": [
   {
    "page": "buttons",
