@@ -228,11 +228,34 @@ export async function snapshot(title = document.title, given = {}, library = nul
     }));
   };
 
+  // The weight of the face the page has: a page that loads Lato in 400 and 700 draws `font-weight: 300` in 400, which
+  // Figma, having Lato Light, drew thinner (Start Bootstrap's Freelancer). Picked as CSS does; a bold the browser makes
+  // up from a lighter face stays bold, as Figma has the real one.
+  const faces = new Map(); // family -> [min, max, italic][]
+  for (const f of document.fonts) {
+    if (f.status === 'error') continue;
+    const [min, max = min] = f.weight.replace('normal', '400').replace('bold', '700').split(/\s+/).map(Number);
+    const key = f.family.replace(/["']/g, '').toLowerCase();
+    faces.set(key, [...(faces.get(key) ?? []), [min, max, f.style !== 'normal']]);
+  }
+  const faceWeight = (cs) => {
+    const all = faces.get(cs.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase());
+    const w = +cs.fontWeight;
+    if (!all || /"wght"/.test(cs.fontVariationSettings)) return cs.fontWeight;
+    const same = all.filter((f) => f[2] === (cs.fontStyle !== 'normal'));
+    const pool = same.length ? same : all;
+    if (pool.some(([a, b]) => a <= w && w <= b)) return cs.fontWeight;
+    const below = pool.map((f) => f[1]).filter((b) => b < w).sort((x, y) => y - x);
+    const above = pool.map((f) => f[0]).filter((a) => a > w).sort((x, y) => x - y);
+    const pick = w > 500 ? above[0] ?? below[0] : w < 400 ? below[0] ?? above[0] : above.find((a) => a <= 500) ?? below[0] ?? above[0];
+    return pick === undefined || (w >= 600 && pick < 600) ? cs.fontWeight : String(pick);
+  };
+
   const font = (cs) => {
     const family = cs.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '');
     const key = family.toLowerCase();
     fonts[key] ??= { familyName: family, faces: [], usages: [] };
-    const usage = { fontWeight: cs.fontWeight, fontStyle: cs.fontStyle, fontStretch: cs.fontStretch, fontSize: cs.fontSize };
+    const usage = { fontWeight: faceWeight(cs), fontStyle: cs.fontStyle, fontStretch: cs.fontStretch, fontSize: cs.fontSize };
     if (fonts[key].usages.some((u) => Object.keys(usage).every((k) => u[k] === usage[k]))) return;
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} "${family}"`;
     const m = ctx.measureText('Hg');
@@ -542,7 +565,8 @@ export async function snapshot(title = document.title, given = {}, library = nul
       else styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
       for (const k of ['outlineStyle', 'outlineWidth', 'outlineColor']) delete styles[k];
     }
-    const wght = /"wght"\s+([\d.]+)/.exec(cs.fontVariationSettings)?.[1] ?? cs.fontWeight;
+    if (faceWeight(cs) !== cs.fontWeight) styles.fontWeight = faceWeight(cs);
+    const wght = /"wght"\s+([\d.]+)/.exec(cs.fontVariationSettings)?.[1] ?? faceWeight(cs);
     if (+wght % 100) {
       styles.fontWeight = String(Math.min(900, Math.max(100, Math.round((wght - 1) / 100) * 100)));
       if (styles.fontVariationSettings) styles.fontVariationSettings = styles.fontVariationSettings.replace(/"wght"\s+[\d.]+/, `"wght" ${styles.fontWeight}`);
