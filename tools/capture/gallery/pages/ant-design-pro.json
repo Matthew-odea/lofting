@@ -1,0 +1,46 @@
+{
+ "name": "Ant Design",
+ "what": "five Ant Design Pro pages",
+ "host": "preview.pro.ant.design",
+ "owner": "Ant Group",
+ "intro": "This Figma file has five pages of Ant Design Pro, the admin template built on Ant Design, copied from preview.pro.ant.design with Lofting. Menus, cards, buttons and form fields are layers named after their Ant Design components, so you can pick them out in the layers panel.",
+ "date": "26 December 2026",
+ "how": "We first copied these pages on 19 December 2026 and had to fix two things by hand: the fixed background covered each page, and each page was cut off at the window's height. We copied them again on 26 December with a newer converter, and neither fix was needed.",
+ "figures": [
+  {
+   "page": "analysis-dashboard",
+   "y": 0,
+   "alt": "The analysis dashboard: four figure cards, a sales bar chart with a store ranking, and the search and sales-category cards.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, apart from the bars and table figures, which the demo makes up on each visit."
+  },
+  {
+   "page": "table-list",
+   "y": 0,
+   "alt": "The table list page: a search form above a table of rules with status dots and links.",
+   "figmaAlt": "The same part of the page in the Figma file. It matches the page, though the search fields' grey placeholder text is darker."
+  }
+ ],
+ "faults": [
+  "On average the frames differ from the live pages by about 1.4%. The two Advanced pages are the closest, at 1.1%.",
+  "The preview now opens in Chinese, menus included, so the file is in Chinese too.",
+  "Figma doesn't have the site's font, Alibaba Sans, so after pasting we set its text in Noto Sans SC, which has every Chinese character the pages use, and its code font, SFMono-Regular, in Roboto Mono. The type looks close to the page's, not the same.",
+  "The bar chart, the sparklines and the numbers in the search table are random: the demo makes them up on each visit, so they differ from the screenshots.",
+  "The grey placeholder text in the table list's search fields (请输入) came out dark, so it looks like typed text."
+ ],
+ "licence": "Ant Design Pro is MIT licensed (<a href=\"https://github.com/ant-design/ant-design-pro/blob/master/LICENSE\">licence</a>), and the preview is built from that repository.",
+ "faq": [
+  [
+   "Why is the text in Noto Sans SC?",
+   "The site uses Alibaba Sans, which Figma doesn't have. Without a swap Figma left out some Chinese characters and wouldn't let you edit the text, so we set it in Noto Sans SC, a free Google font Figma has."
+  ]
+ ],
+ "components": "No, they're plain frames without variants or properties. Each is named after the component it came from, such as \"Button\", so you can search the layers panel for one.",
+ "related": [
+  "arco-design-pro",
+  "element-plus",
+  "naive-ui"
+ ],
+ "title": "Ant Design Figma file: five Ant Design Pro pages, free",
+ "description": "A free Figma file of five Ant Design Pro pages (Analysis, Workplace, Table list, Advanced form, Advanced profile), copied from the live preview as editable layers.",
+ "h1": "Ant Design Figma file, free"
+}
