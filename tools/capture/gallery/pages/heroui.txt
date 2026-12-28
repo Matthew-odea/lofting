@@ -1,0 +1,7 @@
+HeroUI's page of all its React components, copied from heroui.com into Figma with Lofting, a free browser extension. Each component has its own preview card, as on the site, and the cards marked PRO are HeroUI's paid components. Every layer is editable: text is text, icons are vectors, and buttons, chips and tabs are named after their components. Use it as a reference sheet for a HeroUI design, or to see what Lofting makes of a real page.
+
+HeroUI is Apache 2.0 licensed (https://github.com/heroui-inc/heroui). This file isn't affiliated with HeroUI.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/heroui/
