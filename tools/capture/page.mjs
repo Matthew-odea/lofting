@@ -385,13 +385,15 @@ export const prepare = async ([fontNames, locale]) => {
     // One picture, with any layers of none (Framer's "url(…), none"); Chrome escapes the picture's own quotes.
     const layers = cssSplit(style.maskImage).filter((l) => l !== 'none');
     const src = layers.length === 1 ? /^url\("(.+)"\)$/.exec(layers[0])?.[1]?.replace(/\\(.)/g, '$1') : null;
-    if (!src || el.hasChildNodes() || !el.getBoundingClientRect().width) return;
+    // A space is empty too: VuePress's note icons are a ::before with content " ", and came out as coloured squares.
+    const kept = el.textContent;
+    if (!src || el.children.length || kept.trim() || !el.getBoundingClientRect().width) return;
     const text = await svgText(src).catch(() => '');
     const was = el.getBoundingClientRect();
     el.innerHTML = text.slice(text.indexOf('<svg'));
     const svg = el.querySelector('svg');
     if (!svg) {
-      el.innerHTML = '';
+      el.textContent = kept;
       return;
     }
     // A line icon (fill="none", stroke="currentColor") stays one: filled, MDN's chevrons came out as triangles.
@@ -406,7 +408,7 @@ export const prepare = async ([fontNames, locale]) => {
     el.style.backgroundColor = 'transparent';
     const now = el.getBoundingClientRect();
     if (['x', 'y', 'width', 'height'].some((k) => Math.abs(now[k] - was[k]) > 0.5)) {
-      el.innerHTML = '';
+      el.textContent = kept;
       el.style.removeProperty('mask-image');
       el.style.removeProperty('background-color');
     }
@@ -697,6 +699,8 @@ export const prepare = async ([fontNames, locale]) => {
       img.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};object-position:${cssSplit(style.backgroundPosition).at(-1)};border-radius:inherit`;
       if (style.position === 'static') el.style.position = 'relative';
       el.style.backgroundImage = 'none';
+      // Its filter goes with it, for bakeImageFilters to draw into the picture.
+      if (style.filter !== 'none') [img.style.filter, el.style.filter] = [style.filter, 'none'];
       el.append(img);
       // Figma's import ignores object-position and centres the photo: MUI's marketing template pins its dashboard
       // screenshot to the top left, so the sidebar came out cut off. Off centre, size and place the photo in a box that
@@ -1132,6 +1136,23 @@ export const prepare = async ([fontNames, locale]) => {
     const t = walker.currentNode;
     if (t.data.includes('\n\n') && /^(pre|pre-wrap|pre-line|break-spaces)$/.test(getComputedStyle(t.parentElement).whiteSpace)) t.data = t.data.replace(/\n(?=\n)/g, '\n ');
   }
+  // A triangle drawn with borders, on a box with nothing inside and a transparent border beside a coloured one
+  // (Bootstrap's dropdown caret, GitHub's): Figma draws each border as a rectangle, and the caret was missing. Draw the
+  // borders as an SVG over the box instead, each side the shape the browser paints.
+  for (const el of everyElement()) {
+    if (!(el instanceof HTMLElement) || el.children.length || el.textContent.trim() || (el.clientWidth && el.clientHeight)) continue;
+    const s = getComputedStyle(el);
+    const [t, r, b, l] = ['top', 'right', 'bottom', 'left'].map((k) => ({ w: parseFloat(s.getPropertyValue(`border-${k}-width`)), c: s.getPropertyValue(`border-${k}-color`), solid: s.getPropertyValue(`border-${k}-style`) === 'solid' }));
+    const seen = [t, r, b, l].filter((x) => x.w && cssAlpha(x.c) > 0);
+    const [W, H] = [el.offsetWidth, el.offsetHeight];
+    if (!W || !H || !seen.length || seen.some((x) => !x.solid) || ![t, r, b, l].some((x) => x.w && !cssAlpha(x.c))) continue;
+    const [x0, y0, x1, y1] = [l.w, t.w, W - r.w, H - b.w];
+    const shapes = [[t, `0,0 ${W},0 ${x1},${y0} ${x0},${y0}`], [r, `${W},0 ${W},${H} ${x1},${y1} ${x1},${y0}`], [b, `0,${H} ${W},${H} ${x1},${y1} ${x0},${y1}`], [l, `0,0 0,${H} ${x0},${y1} ${x0},${y0}`]];
+    if (s.position === 'static') el.style.position = 'relative';
+    el.style.setProperty('border-color', 'transparent', 'important');
+    el.insertAdjacentHTML('beforeend', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:${-l.w}px;top:${-t.w}px">${shapes.filter(([x]) => seen.includes(x)).map(([x, p]) => `<polygon points="${p}" fill="${x.c}"/>`).join('')}</svg>`);
+  }
+  await bakeImageFilters();
   return reverted;
 };
 
@@ -1196,21 +1217,45 @@ export const bakeDashes = () => {
 };
 
 // The converter ignores CSS filters on images, so the dark theme's logo (a black PNG with filter: invert(1))
-// came out black. Draw each filtered image through its filter into a PNG and show that instead.
+// came out black. Draw each filtered image through its filter into a PNG and show that instead. The same for a box drawn
+// by its background picture alone: Docusaurus's sidebar arrows are black SVGs its dark theme inverts, and came out black
+// on the dark sidebar (React Bootstrap). prepare() runs it again for the boxes it makes (::before copies, photos).
+const throughFilter = async (src, filter) => {
+  const blob = await (await fetchFile(src)).blob();
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = /svg/.test(blob.type) ? 4 : 1; // an SVG drawn larger, to stay sharp when Figma scales it
+    const canvas = Object.assign(document.createElement('canvas'), { width: img.naturalWidth * k, height: img.naturalHeight * k });
+    if (!canvas.width || !canvas.height) throw new Error('no size');
+    const context = canvas.getContext('2d');
+    context.filter = filter;
+    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
 export const bakeImageFilters = async () => {
   for (const img of document.images) {
     const { filter } = getComputedStyle(img);
     if (filter === 'none' || !img.currentSrc) continue;
     try {
-      const bitmap = await createImageBitmap(await (await fetchFile(img.currentSrc)).blob());
-      const canvas = Object.assign(document.createElement('canvas'), { width: bitmap.width, height: bitmap.height });
-      const context = canvas.getContext('2d');
-      context.filter = filter;
-      context.drawImage(bitmap, 0, 0);
-      Object.assign(img, { loading: 'eager', srcset: '', src: canvas.toDataURL() }); // a lazy one out of view never decodes
+      Object.assign(img, { loading: 'eager', srcset: '', src: await throughFilter(img.currentSrc, filter) }); // a lazy one out of view never decodes
       img.style.filter = 'none';
       await img.decode();
     } catch {} // another site's image the page may show but not read
+  }
+  for (const el of everyElement()) {
+    const { filter, backgroundImage } = getComputedStyle(el);
+    const src = filter !== 'none' && /^url\("(.+)"\)$/.exec(backgroundImage)?.[1].replace(/\\(.)/g, '$1');
+    if (!src || el.children.length || el.textContent.trim() || el instanceof HTMLImageElement) continue;
+    try {
+      el.style.backgroundImage = `url("${await throughFilter(src, filter)}")`;
+      el.style.filter = 'none';
+    } catch {}
   }
 };
 
