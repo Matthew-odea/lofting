@@ -1,0 +1,9 @@
+{
+ "card": "Start Bootstrap's SB Admin, a Bootstrap 5 admin template: the dashboard with four coloured cards, two charts and a data table, then the Charts, Tables and login pages. The charts are drawn on a canvas, so each comes into Figma as a picture, not as shapes.",
+ "figures": [
+  {
+   "page": "dashboard",
+   "y": 0
+  }
+ ]
+}

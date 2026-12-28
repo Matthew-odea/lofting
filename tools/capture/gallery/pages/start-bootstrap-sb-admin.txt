@@ -1,0 +1,7 @@
+SB Admin, Start Bootstrap's free admin template for Bootstrap 5, copied from its demo at startbootstrap.github.io into Figma with Lofting, a free browser extension. There are four frames: the dashboard, with four coloured cards, an area chart, a bar chart and a data table of 57 made-up staff; the Charts page; the Tables page; and the login page. The dark sidebar runs the full height of each frame. The charts are drawn on a canvas by Chart.js, so each comes into Figma as a picture rather than as shapes.
+
+SB Admin is MIT licensed (https://github.com/StartBootstrap/startbootstrap-sb-admin). This file isn't affiliated with Start Bootstrap.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
