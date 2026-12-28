@@ -1962,14 +1962,19 @@
     "url": "https://just-the-docs.com/"
    },
    {
-    "slug": "navigation",
-    "name": "Navigation",
-    "url": "https://just-the-docs.com/docs/navigation/"
+    "slug": "callouts",
+    "name": "Callouts",
+    "url": "https://just-the-docs.com/docs/ui-components/callouts/"
    },
    {
-    "slug": "ui-components",
-    "name": "UI components",
-    "url": "https://just-the-docs.com/docs/ui-components/"
+    "slug": "code",
+    "name": "Code",
+    "url": "https://just-the-docs.com/docs/ui-components/code/"
+   },
+   {
+    "slug": "buttons",
+    "name": "Buttons",
+    "url": "https://just-the-docs.com/docs/ui-components/buttons/"
    },
    {
     "slug": "tables",
