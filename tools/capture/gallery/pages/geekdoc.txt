@@ -1,0 +1,7 @@
+The documentation of Geekdoc, a theme for the Hugo site builder, copied from geekdocs.de into Figma with Lofting, a free browser extension: the home page and the Buttons page of its shortcodes. Both have the theme's dark blue header and footer. The home page has a row of status badges, a Getting Started button and six features in two rows of three. The Buttons page has the whole navigation in a column on the left, from Usage through the shortcodes to Asciidoc, then the shortcode's usage in a code block, its attributes with their types and defaults, and an example. The icons come from the theme's own icon font and sprite sheet. The text is set in Arimo in Figma, the same shapes and widths as the Liberation Sans the site uses, which Figma doesn't have. In the breadcrumb at the top of the page, the space before each slash is missing.
+
+Geekdoc is MIT licensed (https://github.com/thegeeklab/hugo-geekdoc). This file isn't affiliated with Geekdoc or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

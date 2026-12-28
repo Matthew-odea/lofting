@@ -1,0 +1,9 @@
+{
+ "card": "The docs of Geekdoc, a plain documentation theme for Hugo: the home page with its six features, and the Buttons shortcode page under a blue header, with the full navigation down the left.",
+ "figures": [
+  {
+   "page": "shortcodes",
+   "y": 0
+  }
+ ]
+}
