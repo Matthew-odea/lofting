@@ -1,4 +1,4 @@
-PaperMod's demo site, copied from adityatelange.github.io/hugo-PaperMod into Figma with Lofting, a free browser extension: the home page with its post cards, the list of posts, the archive and the tags page. PaperMod is a Hugo theme with a plain reading layout: white cards on a light grey page. The small counts raised beside each tag and month sit on the line in Figma. On the tags page that makes each pill too narrow, so the tag names wrap, and in the archive the post titles sit closer to the month names.
+PaperMod's demo site, copied from adityatelange.github.io/hugo-PaperMod into Figma with Lofting, a free browser extension: the home page with its post cards, the list of posts, the archive and the tags page. PaperMod is a Hugo theme with a plain reading layout, white cards on a light grey page. In Figma the small raised counts beside each tag and month sit on the line. On the tags page that leaves each pill too narrow, so the tag names wrap, and in the archive the post titles end up closer to the month names.
 
 PaperMod is MIT licensed (https://github.com/adityatelange/hugo-PaperMod). This file isn't affiliated with PaperMod or its author.
 

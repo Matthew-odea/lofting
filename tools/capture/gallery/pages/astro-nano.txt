@@ -1,4 +1,4 @@
-Astro Nano's demo site, copied from astro-nano-demo.vercel.app into Figma with Lofting, a free browser extension: the home page, the blog list, and the Work and Projects pages. Astro Nano is a small portfolio and blog theme for Astro, with headings in Inter and body text in Lora on an off-white page. The copy is close to the live pages, with two differences: links have a faint underline on the page that turns dark in Figma, and link text comes out a weight heavier.
+Astro Nano's demo site, copied from astro-nano-demo.vercel.app into Figma with Lofting, a free browser extension: the home page, the blog list, and the Work and Projects pages. Astro Nano is a small portfolio and blog theme for Astro. Headings are in Inter and body text in Lora, on an off-white page. In Figma the links' faint underline turns dark and their text comes out a weight heavier; the rest matches the live pages closely.
 
 Astro Nano is MIT licensed (https://github.com/markhorn-dev/astro-nano). This file isn't affiliated with Astro Nano or its author.
 
