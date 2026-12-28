@@ -2438,7 +2438,8 @@
   "kind": "sites",
   "file": "t5GLJAERN2iTtcwDpTf3Y9",
   "hide": [
-   "iframe.embed-video"
+   "iframe.embed-video",
+   "iframe[src*=\"giscus\"]"
   ]
  },
  {
