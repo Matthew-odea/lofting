@@ -1,0 +1,7 @@
+The documentation of Starlight, the documentation theme for the Astro site builder, copied from starlight.astro.build into Figma with Lofting, a free browser extension. There are three pages: Getting Started, Using Components and Authoring Content in Markdown. Each has the header with search, the theme and language menus, the full sidebar on the left with the current page in a blue bar, and "On this page" on the right. Getting Started has npm, pnpm and Yarn tabs over each command and a purple "See it in action" aside. Using Components shows MDX and Markdoc examples in code blocks with file names in tabs. The Markdown guide runs to almost 14,000 pixels and covers frontmatter, inline styles, images, headings, the four kinds of aside, blockquotes, code blocks with Expressive Code's markers, details, footnotes and Markdoc. Starlight sets its text in the reader's system font and its code in Menlo; the file uses Inter and Roboto Mono in their place, so the letters differ a little from a Mac's. The home page is left out, as its testimonials show other people's photos and companies' logos.
+
+Starlight is MIT licensed (https://github.com/withastro/starlight). This file isn't affiliated with Starlight or Astro.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
