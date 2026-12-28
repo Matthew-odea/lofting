@@ -23,7 +23,7 @@
 ]}
 </script>
 <style>
-  .route { display: grid; grid-template-columns: 150px 1fr; gap: 18px 20px; align-items: center; margin-top: 28px; }
+  .route { display: grid; grid-template-columns: 150px 1fr; gap: 18px 20px; align-items: center; margin: 28px 0 0 max(0px, 50% - 360px); }
   .route > b { font-weight: 600; color: var(--fg); }
   .route .flow { margin-top: 0; }
   .route .flow span { font-size: 16px; }
@@ -55,7 +55,7 @@
     <tr><th scope="row">Pages behind a login, and localhost</th><td class=us><span class="b yes"></span>Yes</td><td><span class="b yes"></span>Yes, through its extension</td></tr>
     <tr><th scope="row">Other screen widths</th><td class=us><span class="b half"></span>In Chrome: phone, tablet and desktop side by side in one paste, and dark mode. Firefox copies one width</td><td><span class="b yes"></span>Its plugin sets the viewport width for a URL import</td></tr>
     <tr><th scope="row">A whole site</th><td class=us><span class="b yes"></span>One page of each kind, picked from previews, in one paste</td><td><span class="b ask"></span>Its pages don't say</td></tr>
-    <tr><th scope="row">Your library's components</th><td class=us><span class="b yes"></span>Layers named after the page's components, and pasted as yours when the names match</td><td><span class="b ask"></span>Its pages don't say</td></tr>
+    <tr><th scope="row">Your library's components</th><td class=us><span class="b yes"></span>Layers named after the page's components, and pasted as yours when the names match, with a small Mac helper</td><td><span class="b ask"></span>Its pages don't say</td></tr>
     <tr><th scope="row">Design to code</th><td class="us last"><span class="b no"></span>No</td><td><span class="b yes"></span>Turns a selection into HTML code, and has AI design</td></tr>
   </table></div>
   <p class="note">Sources, all read on 15 December 2026: Builder.io's <a href="https://chromewebstore.google.com/detail/cfldfgibklhmjhnkfighkbafbkbfcmij">Chrome Web Store listing</a> (50,000 users, rated 4.2 from 65 ratings), its <a href="https://www.builder.io/c/docs/chrome-extension">Chrome extension docs</a>, and its guides <a href="https://www.builder.io/blog/html-to-design">Convert HTML to Design in Figma</a> and <a href="https://www.builder.io/blog/html-to-figma">Convert a Website to Figma Designs for Free</a>. If we got one wrong, tell us: <a href="mailto:hello@lofting.dev">hello@lofting.dev</a>.</p>

@@ -6,8 +6,11 @@
 :root { color-scheme: light; --edge: #14161a; --bg: #ffffff; --fg: #14161a; --soft: #555b66; --line: #14161a; --faint: #e6e8ec; --panel: #f3f5f8; --accent: #1f5eff; --button: #ffc93c; --button-fg: #14161a; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.55 "IBM Plex Sans", sans-serif; }
-main, header, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-.home main, .home header, .home footer { max-width: 1000px; }
+/* The column is made with padding, so header, main and footer reach both edges of the window, and a band inside main can too: margin-inline: calc(-1 * var(--gut)). */
+body { --gut: max(20px, calc(50vw - 340px)); }
+body.home { --gut: max(20px, calc(50vw - 600px)); }
+main, header, footer { padding: 0 var(--gut); }
+main { overflow-x: clip; }
 header { display: flex; align-items: center; gap: 10px; padding-top: 18px; padding-bottom: 18px; }
 header img { width: 28px; height: 28px; }
 header a { color: inherit; text-decoration: none; font-weight: 600; }
@@ -24,14 +27,12 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: v
 @media (max-width: 560px) { code { white-space: normal; overflow-wrap: anywhere; } } /* a long command would widen the page on a phone */
 footer { border-top: 1px solid var(--faint); margin-top: 96px; padding-top: 20px; padding-bottom: 48px; font-size: 14px; color: var(--soft); }
 
-/* Home: the opening is centred, like a product box: icon, name, one sentence. */
+/* The opening: centred, and on the home page the full width of the window, for the pieces at its edges. */
 .hero { text-align: center; padding: 40px 0 24px; }
-.hero img { width: 120px; height: 120px; }
-.hero h1 { font-size: clamp(44px, 9vw, 76px); margin: 20px 0 12px; }
-.hero p { font-size: clamp(19px, 3vw, 23px); max-width: 580px; margin: 0 auto; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 84px); margin: 12px 0 14px; }
+.hero p { font-size: clamp(19px, 3vw, 22px); max-width: 620px; margin: 0 auto; text-wrap: balance; }
 .button { display: inline-block; margin-top: 28px; padding: 12px 22px; background: var(--button); color: var(--button-fg); font-weight: 600; border: 2px solid var(--button-fg); border-radius: 8px; box-shadow: 0 4px 0 var(--button-fg); }
-.hero .button { margin: 28px 6px 0; }
-.hero small { display: block; margin-top: 16px; font-size: 15px; color: var(--soft); }
+.hero .button, .cta .button { margin: 24px 6px 0; }
 
 /* Screenshots sit in little windows. */
 .windows { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
@@ -42,7 +43,8 @@ figure img { width: 100%; height: auto; display: block; }
 
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
 .three p { margin: 0; font-size: 17px; }
-.three.four { grid-template-columns: repeat(2, 1fr); }
+.three.four { grid-template-columns: repeat(2, 1fr); gap: 48px 40px; }
+@media (min-width: 1200px) { .four > div { display: grid; grid-template-columns: 310px 1fr; grid-template-rows: auto 1fr; column-gap: 24px; } .four .pane { grid-row: 1 / 3; } .four h3 { margin-top: 6px; } }
 .narrow { max-width: 640px; }
 table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 17px; }
 th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--faint); vertical-align: top; }
@@ -55,6 +57,7 @@ td:first-child { color: var(--fg); }
 /* Features page: each feature has a coloured pane with a real capture and a part of it shown bigger. */
 .feature { display: grid; grid-template-columns: 1fr 520px; gap: 56px; align-items: center; margin-top: 96px; }
 .feature h2 { margin-top: 0; }
+.feature > * { min-width: 0; } /* a long command would widen the page on a small phone */
 .feature:nth-of-type(odd) { grid-template-columns: 520px 1fr; }
 .feature:nth-of-type(odd) .pane { order: -1; }
 h2.next { margin-top: 128px; }
@@ -86,21 +89,29 @@ h2.next { margin-top: 128px; }
 .scroll { overflow-x: auto; }
 .note { font-size: 14px; }
 
-/* Home: the two screenshots on a coloured stage, small panes over the three features, and the route a copy takes. */
+/* A band of colour the full width of the window, outlined top and bottom. */
+.band { margin: 96px calc(-1 * var(--gut)) 0; padding: 72px var(--gut) 80px; border: solid var(--edge); border-width: 2px 0; }
+.band.blue { background: #8fb0ff; } .band.yellow { background: #ffc93c; }
+.band h2 { margin-top: 0; }
+
+/* The two screenshots on a coloured stage, which on the home page is a band; small panes over the features; and the route a copy takes. */
 .stage { position: relative; margin-top: 48px; padding: 64px 40px 72px; background: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); }
 .stage .windows { margin-top: 0; }
 .stage figure { border-color: #14161a; box-shadow: 6px 6px 0 #14161a; transform: rotate(-1.5deg); }
 .stage figure + figure { transform: rotate(1.5deg) translateY(14px); }
 .stage figcaption { border-color: #14161a; }
+.home .stage.band { margin-top: 0; padding: 68px var(--gut) 88px; border-width: 2px 0; border-radius: 0; box-shadow: none; }
+.stage.band .windows { gap: 40px; } .stage.band .toast { left: 50%; bottom: 34px; margin-left: -400px; }
 .arrow { position: absolute; top: 10px; left: 50%; width: 120px; margin-left: -60px; fill: none; stroke: #14161a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .toast { position: absolute; left: 9%; bottom: 26px; padding: 10px 18px; background: #14161a; color: #fff; font-size: 17px; border-radius: 8px; box-shadow: 5px 5px 0 #ffc93c; transform: rotate(-3deg); }
-.pane.mini { height: 170px; margin-bottom: 20px; }
+.pane.mini { height: 180px; margin-bottom: 20px; }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
 .flow span { padding: 8px 16px; border: 2px solid var(--line); border-radius: 8px; box-shadow: 0 4px 0 var(--line); font-weight: 600; }
 .flow i { font-style: normal; font-size: 22px; }
 .flow .none { margin-left: 24px; border-style: dashed; box-shadow: none; color: var(--soft); text-decoration: line-through; }
 .flow small { color: var(--soft); font-size: 15px; }
-@media (max-width: 760px) { .stage { padding: 56px 16px 72px; } .flow .none { margin-left: 0; } }
+@media (max-width: 1000px) { .stage.band .toast { left: 9%; margin-left: 0; } }
+@media (max-width: 760px) { .stage, .home .stage.band { padding: 56px 16px 72px; } .flow .none { margin-left: 0; } }
 
 /* Home, lower half: the comparison in a card with our column marked, then blocks of colour, so it isn't a run of headings and paragraphs. */
 .block { border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 0 var(--edge); color: #14161a; }
@@ -129,23 +140,23 @@ h2.next { margin-top: 128px; }
 .wont { list-style: none; margin: 0; padding: 0; } .wont li { position: relative; padding-left: 30px; } .wont li + li { margin-top: 14px; }
 .wont li::before { content: "\00d7"; position: absolute; left: 2px; top: -5px; font-size: 26px; font-weight: 600; }
 .block .flow span { background: #fff; border-color: #14161a; box-shadow: 0 4px 0 #14161a; } .block .flow .none { margin-left: 0; background: none; box-shadow: none; color: #14161a; }
-.closing { margin-top: 24px; }
+.closing { margin-top: 72px; }
 .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .chips a { padding: 8px 16px; background: #fff; color: #14161a; font-weight: 600; text-decoration: none; border: 2px solid #14161a; border-radius: 999px; box-shadow: 0 4px 0 #14161a; }
 @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
 
 /* Home: why it exists. The drawing is a ship going from lines on paper, through bare ribs, to a built hull. */
-.ship { position: relative; } .ship img { display: block; width: 100%; height: auto; } .ship .tag { position: absolute; }
+.ship { position: relative; margin-inline: calc(-1 * var(--gut)); } .ship .tag { position: absolute; } /* the paper runs off the left of the window and the ground off the right */
+.ship img { display: block; width: 100%; height: clamp(140px, 38vw, 456px); object-fit: cover; }
 .why { margin-top: 96px; }
 .why h2 { margin-top: 28px; }
 .why .cols { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; margin-top: 20px; align-items: start; }
 .why .big { margin: 0; font: 700 clamp(30px, 5vw, 44px)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; color: var(--fg); }
 .why .cols div p { margin: 0 0 16px; }
-.why + .closing { margin-top: 72px; }
 @media (max-width: 760px) { .why .cols { grid-template-columns: 1fr; gap: 20px; } }
 a.button { text-decoration: none; transition: transform .12s, box-shadow .12s; } a.button:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--button-fg); }
 a.button span { display: inline-block; margin-left: 6px; transition: transform .12s; } a.button:hover span { transform: translateX(4px); }
-.more { margin: 12px 0 0; text-align: center; }
+.more { margin: 28px 0 0; text-align: center; }
 .why .cols { margin-top: 36px; }
 
 /* Phone width. The feature panes are laid out in fixed pixels for a 520px box, so below that they are shrunk whole. */
@@ -165,6 +176,7 @@ pre { margin: 16px 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-mo
 /* Questions as boxes you open, in the site's hard-edged style; the first starts open. */
 .faq details { margin-top: 14px; background: #fff; border: 2px solid var(--edge); border-radius: 10px; box-shadow: 0 4px 0 var(--edge); }
 .faq details[open] { box-shadow: 0 4px 0 var(--edge), inset 6px 0 0 var(--button); }
+@media (min-width: 1000px) { main:has(> .hero) .faq { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 840px); column-gap: 48px; align-items: start; } main:has(> .hero) .faq > * { grid-column: 2; } main:has(> .hero) .faq > h2 { grid-area: 1 / 1 / 99 / 2; margin-top: 14px; } main:has(> .hero) > .faq { margin-top: 96px; } }
 .faq summary { display: flex; align-items: center; gap: 16px; padding: 16px 18px 16px 20px; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary h3 { margin: 0; font-size: 20px; flex: 1; }
@@ -181,6 +193,11 @@ pre { margin: 16px 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-mo
 .film b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; display: grid; place-items: center; padding-left: 6px; box-sizing: border-box; font-size: 30px; background: var(--button); color: var(--button-fg); border: 2px solid var(--button-fg); border-radius: 50%; box-shadow: 0 4px 0 var(--button-fg); }
 .film:hover b { transform: translate(-50%, calc(-50% + 2px)); box-shadow: 0 2px 0 var(--button-fg); }
 .film-note { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--soft); }
+.band .film-note { color: var(--button-fg); }
+@media (min-width: 900px) {
+  .watch { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 840px); grid-template-rows: auto 1fr; column-gap: 48px; }
+  .watch .film-note { grid-area: 2 / 1; text-align: left; } .watch > :is(.film, iframe) { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+}
 iframe[src*="youtube-nocookie"] { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 24px; border: 2px solid var(--edge); border-radius: 18px; }
 
 /* Translated pages (/ja/, /ko/, /pt-br/, /es/): the language switcher in the footer, and Japanese and Korean type. Neither typeface has CJK letters, so name system ones, and undo the Latin heading tightening. */
@@ -189,69 +206,90 @@ footer .langs [aria-current] { color: var(--fg); font-weight: 600; text-decorati
 :lang(ja) body { font-family: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; line-height: 1.75; line-break: strict; word-break: auto-phrase; }
 :lang(ko) body { font-family: "IBM Plex Sans", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; }
 :lang(ja) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
+:root:not(:lang(en)) .hero h1 { font-size: clamp(34px, 4.3vw, 66px); } /* the headlines and sentences are longer than the English */
+:root:not(:lang(en)) .hero p { max-width: 700px; }
+:root:lang(ja) .hero h1 { font-size: clamp(34px, 3.8vw, 60px); }
 :lang(ko) :is(h1, h2, h3) { font-family: "Bricolage Grotesque", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: 0; line-height: 1.35; }
-@media (max-width: 480px) { header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; } } /* the nav is wider than a 360px phone in English too */
+@media (max-width: 480px) { header nav { flex-wrap: wrap; justify-content: flex-end; gap: 2px 11px; } } /* on a 390px phone it fits one line in the stand-in font too, so nothing moves when ours loads; a 360px phone takes two */
 
-/* Design pass (25 Dec 2026), on top of the look above: a faint dot grid like Figma's canvas behind the top of every page, a header that stays while you scroll, prose at reading width, the home page's proof row and closing band, and quiet motion that is off for anyone who asks for less. */
+/* Design pass (25 Dec 2026), on top of the look above: a header that stays while you scroll, prose at reading width, the home page's proof row and closing band, and quiet motion that is off for anyone who asks for less. */
 html { scroll-padding-top: 88px; }
-body { position: relative; }
-body::before { content: ""; position: absolute; inset: 0 0 auto; height: 720px; z-index: -1; pointer-events: none; background: radial-gradient(circle, rgba(20, 22, 26, .14) 1px, transparent 1.5px) 0 0 / 22px 22px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* The header sticks on wider screens, and gets its white bar (the full width of the window) only once the page has scrolled. */
+/* The header sticks on wider screens, and gets its white bar only once the page has scrolled. */
 @media (min-width: 561px) {
-  header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .97); box-shadow: 0 0 0 100vmax rgb(255 255 255 / .97), 0 1px 0 100vmax var(--faint); clip-path: inset(0 -100vmax -1px); }
+  header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .97); box-shadow: 0 1px 0 var(--faint); }
   @supports (animation-timeline: scroll()) { header { animation: bar linear both; animation-timeline: scroll(); animation-range: 0 96px; } }
 }
-@keyframes bar { from { background: transparent; box-shadow: 0 0 0 100vmax transparent, 0 1px 0 100vmax transparent; } }
+@keyframes bar { from { background: transparent; box-shadow: 0 1px 0 transparent; } }
 
 /* Paragraphs and lists stop at about 75 characters; pictures and tables keep the full width. */
 .home main > :is(p, ul, ol):not(.more, .film-note), .home main > section:not(.block, .hero, .cta) > :is(p, ul, ol) { max-width: 720px; }
+/* On a guide, comparison or post that text runs down the middle of the window, and the pictures, tables and blocks reach out to both sides of it. */
+.home main:has(> :is(h2, .scroll)):not(:has(> :is(.hero, .posts))) > :is(h1, h2, h3, p:not(.film-note), ul, ol, pre, .faq, .tool, .needs, .prompt, .tall) { max-width: 720px; margin-inline: auto; }
 @media (min-width: 561px) { .home main > h1 + p { font-size: 20px; } }
 @media (max-width: 560px) { .three.four { grid-template-columns: 1fr; } } /* two columns of small panes were 160px wide on a phone */
 footer { line-height: 2; }
 footer a { color: var(--soft); text-decoration-color: rgba(85, 91, 102, .4); }
 footer a:hover { color: var(--fg); text-decoration-color: currentColor; }
 
-/* Home: a bigger opening, and real numbers under the buttons. */
-.hero { padding-top: 56px; }
-.hero h1 { font-size: clamp(48px, 10vw, 84px); letter-spacing: -0.025em; }
-.hero p { text-wrap: balance; }
-.proof { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 640px; margin: 32px auto 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; }
+/* Home: three facts under the buttons, the last a review. */
+.proof { display: grid; grid-template-columns: 1fr 1fr 1.4fr; max-width: 820px; margin: 28px auto 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; }
 .proof li { padding: 0 16px; }
 .proof li + li { border-left: 2px solid var(--faint); }
 .proof b { display: block; margin-bottom: 4px; font: 700 26px/1.1 "Bricolage Grotesque", sans-serif; color: var(--fg); }
-.proof b span { color: #e0a800; } /* the star; decorative, the words beside it say the rating */
 .proof a { color: inherit; text-decoration-color: rgba(85, 91, 102, .35); }
 .proof a:hover { text-decoration-color: currentColor; }
-@media (max-width: 480px) { .proof li { padding: 0 8px; } .proof b { font-size: 22px; } }
+.proof .review { display: block; text-decoration: none; }
+.proof .review:hover q { text-decoration: underline; text-underline-offset: .18em; }
+.review svg { display: block; width: 132px; height: 24px; margin: 0 auto 6px; fill: var(--button); stroke: var(--edge); stroke-width: 1.6; stroke-linejoin: round; }
+.review q { display: block; font-size: 16px; font-weight: 600; color: var(--fg); quotes: '"' '"'; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  .hero .button, .cta .button { margin: 20px 4px 0; padding: 12px 15px; }
+  .proof { grid-template-columns: 1fr 1fr; margin-top: 24px; } .proof b { font-size: 22px; } .proof li { padding: 0 8px; }
+  .proof li:last-child { grid-column: 1 / -1; margin-top: 14px; padding-top: 14px; border-left: 0; border-top: 2px solid var(--faint); }
+}
 
-/* The shots on a coloured canvas: the home stage, the pair at the top of comparison pages, and the closing band. */
-.stage, .windows.pair-shots, .cta { background-image: radial-gradient(circle, rgba(20, 22, 26, .2) 1px, transparent 1.5px); background-size: 22px 22px; }
+/* Home: two pieces of pages Lofting copied, as they look selected in Figma, cut off by the window's edges and the band below. Only where there's room beside the text. */
+.home .hero:has(.sel) { position: relative; isolation: isolate; margin-inline: calc(-1 * var(--gut)); padding: 20px 20px 44px; }
+.sel { display: none; position: absolute; z-index: -1; }
+.sel img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.sel i { position: absolute; inset: -4px; border: 2px solid var(--accent); }
+.sel i::before, .sel i::after { content: ""; position: absolute; top: -6px; width: 10px; height: 10px; background: #fff; border: 2px solid var(--accent); }
+.sel i::before { left: -6px; } .sel i::after { right: -6px; }
+.sel i + i { border: 0; } .sel i + i::before, .sel i + i::after { top: auto; bottom: -6px; }
+.sel b { position: absolute; bottom: calc(100% + 9px); font: 600 13px/1.4 "IBM Plex Sans", sans-serif; color: var(--accent); white-space: nowrap; }
+.sel em { position: absolute; top: calc(100% + 12px); left: 40%; font: 600 12px/1 "IBM Plex Sans", sans-serif; padding: 4px 6px; background: var(--accent); color: #fff; border-radius: 3px; white-space: nowrap; }
+.sel.left { left: -70px; top: 134px; width: clamp(230px, 21vw, 400px); } .sel.left b { right: -4px; }
+.sel.right { right: -76px; top: 136px; width: clamp(240px, 19.5vw, 330px); } .sel.right b { left: -4px; }
+@media (min-width: 1200px) { .sel { display: block; } }
+
+/* The shots on a coloured canvas at the top of comparison pages, and the home page's closing band. */
 .windows.pair-shots { margin-top: 40px; padding: 40px 36px 48px; background-color: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); }
 .pair-shots figure { box-shadow: 6px 6px 0 var(--edge); }
-.cta { margin-top: 96px; padding: 56px 24px 60px; text-align: center; background-color: #8fb0ff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 6px 0 var(--edge); color: #14161a; }
+.cta { text-align: center; color: #14161a; }
+main:has(> .cta:last-child) + footer { margin-top: 0; padding-top: 32px; border-top: 0; }
 .cta img { width: 72px; height: 72px; }
 .cta h2 { max-width: 640px; margin: 16px auto 0; }
-.cta .button { margin: 28px 6px 0; }
 .cta small { display: block; margin-top: 16px; font-size: 15px; }
-@media (max-width: 760px) { .windows.pair-shots { padding: 24px 16px 32px; } .cta { padding: 40px 16px 44px; } }
+@media (max-width: 760px) { .windows.pair-shots { padding: 24px 16px 32px; } }
 
 /* Gallery cards lift a little under the pointer. */
 .posts figure { transition: translate .15s, box-shadow .15s; }
 .posts a:hover figure { translate: 0 -3px; box-shadow: 0 9px 0 var(--edge); }
 
-/* Motion. Sections rise a little as they scroll in (where the browser can tie animation to scrolling), and on the home page the two windows settle, the arrow draws itself and the toast pops in. None of it runs for anyone who has asked for less motion. */
+/* Motion. Pictures and cards grow a little as they scroll in (where the browser can tie animation to scrolling), and on the home page the two windows settle, the arrow draws itself and the toast pops in. Nothing starts invisible, so a page that hasn't been scrolled still shows everything to a printer, a crawler or a full-page screenshot. None of it runs for anyone who has asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    :is(.three > div, .windows figure, .block, .film, .cta, .posts article, .feature, .scroll) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+    :is(.three > div, .windows figure, .block, .posts article, .feature) { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
   }
   .stage figure { animation: settle .7s cubic-bezier(.2, .8, .2, 1) both; }
   .stage figure + figure { animation-delay: .12s; }
   .arrow path { stroke-dasharray: 220; animation: draw .7s .45s ease-out both; }
   .toast { animation: pop .45s .85s cubic-bezier(.3, 1.5, .5, 1) both; }
 }
-@keyframes rise { from { opacity: 0; translate: 0 24px; } }
-@keyframes settle { from { opacity: 0; translate: 0 36px; } }
+@keyframes grow { from { scale: .98; } } /* not a slide: a page seen before it scrolls would have pictures lying over their captions */
+@keyframes settle { from { translate: 0 36px; } }
 @keyframes draw { from { stroke-dashoffset: 220; } }
-@keyframes pop { from { opacity: 0; scale: .6; } }
+@keyframes pop { from { scale: .8; } }

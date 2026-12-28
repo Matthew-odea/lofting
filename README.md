@@ -29,7 +29,7 @@ Right-click the button for more:
 - **Copy at another width** (Chrome only): phone, tablet, laptop or desktop, or phone, tablet and desktop together in one paste.
 - **Copy in light or dark mode** (Chrome only).
 
-If the site is built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, the paste uses yours.
+If the site is built with MUI, shadcn/ui, Ant Design, Bootstrap, Mantine or Chakra, each layer is named after its component, such as "Button / contained". If your Figma library has components with the same names, the paste can use yours, with a small helper (Chrome on a Mac only, so far).
 
 ## From the command line or an AI tool
 
@@ -43,7 +43,7 @@ More in the [command line's README](tools/capture/cli/README.md). The MCP server
 
 ## Privacy
 
-The copy is made in your browser and goes only to your clipboard. The extension and the command line each send one anonymous count per copy, with nothing from the page, and you can turn it off (`--no-count` on the command line). Details: https://lofting.dev/privacy/
+The copy is made in your browser and goes only to your clipboard. The extension sends one anonymous count when you add it and one for each copy (whether it worked, how many layers, which UI library, whether it's your first). The command line sends one for each copy. None of them has the page's address or anything on it, and you can turn them off, in the extension's options or with `--no-count` on the command line. Details: https://lofting.dev/privacy/
 
 ## Working on the code
 
@@ -63,7 +63,7 @@ Where things are:
 - `tools/capture/page.mjs` is the converter that runs in the page. The extension, the command line and the scripts all share it.
 - `tools/capture/extension/` is the Chrome and Firefox extension, and `tools/capture/cli/` is the npm package.
 - `site/` is https://lofting.dev.
-- `CLAUDE.md` is the detailed map of the repo, and `plan.md` is what's being worked on next.
+- `CLAUDE.md` is the detailed map of the repo, `plan.md` is what's being worked on next, and `notes/` is what's done.
 
 ## Licence
 

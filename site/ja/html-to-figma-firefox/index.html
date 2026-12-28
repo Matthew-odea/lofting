@@ -29,7 +29,7 @@
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
  {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [
   {"@type": "Question", "name": "html.to.designのFirefox版はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "今はありません。html.to.designのインストール方法のページには、FirefoxとSafariの版はないと書かれていて、Firefox Add-onsにあった以前の掲載はMozillaによって無効にされています。Loftingは同じことができるFirefoxの無料アドオンです。"}},
-  {"@type": "Question", "name": "Figmaには、ウェブページをキャプチャするFirefoxの拡張機能はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "Figmaのキャプチャ拡張機能はChrome用で、Firefox Add-onsにFigmaのアドオンはありません（2026年12月15日に確認）。"}},
+  {"@type": "Question", "name": "Figmaには、ウェブページをキャプチャするFirefoxの拡張機能はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "Figmaのキャプチャ拡張機能はChrome用で、Firefox Add-onsにFigmaのアドオンはありません（2026年12月28日に確認）。"}},
   {"@type": "Question", "name": "LoftingはFirefoxでも無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ページ数の制限もアカウント登録もありません。コードはMITライセンスです。"}},
   {"@type": "Question", "name": "Firefoxでも、スマホ幅やダークモードでコピーできますか？", "acceptedAnswer": {"@type": "Answer", "text": "Chromeだけです。どちらもChromeのデバッガーを使う機能で、Firefoxは拡張機能にデバッガーを使わせないため、Firefoxのウィンドウの幅で、今見えているとおりにコピーします。"}}
  ]}]
@@ -85,17 +85,20 @@
 
   <h2>Firefoxでのhtml.to.designと、ほかのアドオン</h2>
   <p>html.to.designのインストール方法のページには「There is no Firefox or Safari version」（FirefoxとSafariの版はありません）と書かれています。以前はFirefoxのアドオンもありましたが（<a href="http://web.archive.org/web/20250615131502/https://addons.mozilla.org/en-US/firefox/addon/html-to-design/">2025年6月のアーカイブ</a>）、今は<a href="https://addons.mozilla.org/api/v5/addons/addon/html-to-design/">Firefox Add-ons</a>でMozillaにより無効とされています。<a href="https://help.figma.com/hc/en-us/articles/9067379354135">Figmaのヘルプ記事</a>（英語）でも拡張機能はChromeウェブストアから入れる手順で、Firefox Add-onsにFigmaのアドオンはありません。</p>
-  <p>Firefox Add-onsでFigmaに触れているアドオンをすべて見てみました。Lofting以外で、ウェブページをFigmaにコピーできるとしているのは6つです。</p>
+  <p>Firefox Add-onsでFigmaに触れているアドオンをすべて見てみました。Lofting以外で、ウェブページをFigmaにコピーできるとしているのは9つです。</p>
   <div class="scroll fits"><table class="others" style="margin:0">
     <tr><th>アドオン</th><th>利用者数</th><th>評価</th></tr>
-    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/wireframeit/">Wireframeit (HTML to Figma)</a></td><td>609</td><td>1.8（5件）</td></tr>
-    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/export-to-figma/">Export to Figma</a></td><td>170</td><td>5.0（1件）</td></tr>
-    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/h2d-capture/">H2D Capture</a></td><td>34</td><td>5.0（2件）</td></tr>
-    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/grazy-html2figma/">grazy-html2figma</a></td><td>7</td><td>まだなし</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/wireframeit/">Wireframeit (HTML to Figma)</a></td><td>552</td><td>1.8（5件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/export-to-figma/">Export to Figma</a></td><td>167</td><td>5.0（1件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/h2d-capture/">H2D Capture</a></td><td>35</td><td>5.0（2件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/grazy-html2figma/">grazy-html2figma</a></td><td>6</td><td>まだなし</td></tr>
     <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/zipit-website-to-figma/">ZipIt</a></td><td>2</td><td>5.0（3件）</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/plus-ui-capture/">Plus UI Capture</a></td><td>1</td><td>まだなし</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/web-to-design/">Web to Design</a></td><td>1</td><td>まだなし</td></tr>
     <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/latcap/">LatCap</a></td><td>0</td><td>まだなし</td></tr>
+    <tr><td><a href="https://addons.mozilla.org/ja/firefox/addon/getlayers/">GetLayers</a></td><td>0</td><td>まだなし</td></tr>
   </table></div>
-  <p class="note">利用者数はFirefox Add-onsの1日あたりの平均で、公開APIから取得しました。このセクションの内容はすべて2026年12月15日に確認したものです。この6つは試していないので、表は掲載ページに書かれていることだけを載せています。</p>
+  <p class="note">利用者数はFirefox Add-onsの1日あたりの平均で、公開APIから取得しました。このセクションの内容はすべて2026年12月28日に確認したものです。この9つは試していないので、表は掲載ページに書かれていることだけを載せています。</p>
 
   <section class="faq">
     <h2>よくある質問</h2>

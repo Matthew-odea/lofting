@@ -40,10 +40,12 @@ assert.deepEqual(
 // A lone % in a sitemap's address (/sale-50%-off) is skipped, not the end of the run; 100,000 addresses take moments
 // (keeping them in a list took 58 s).
 assert.deepEqual(pick(['https://shop.test/sale-50%-off', 'https://shop.test/sale'], start, 10).map((p) => p.path), ['/sale']);
-const t0 = performance.now();
+// Its own processor time, not the clock's: on a busy computer the clock counts other programs' work too.
+const before = process.cpuUsage();
 pick(Array.from({ length: 100000 }, (_, i) => `https://shop.test/p${i}/x`), start, 10);
-assert.ok(performance.now() - t0 < 2000, `100,000 addresses took ${Math.round(performance.now() - t0)} ms`);
-console.log('pages.mjs picks pages as expected');
+const took = Math.round(process.cpuUsage(before).user / 1000);
+assert.ok(took < 2000, `100,000 addresses took ${took} ms of processor time`);
+console.log(`pages.mjs picks pages as expected (100,000 addresses in ${took} ms of processor time)`);
 
 // settle(): two addresses the server sends to one page (tailwindcss.com's /docs and /docs/installation) show once, at
 // the address they end at; a page sent to another site (localhost is another host than 127.0.0.1) goes.

@@ -2,6 +2,11 @@
 What changed in each version of the Lofting browser extension. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Added
+- A welcome page when you add Lofting, with how to make a first copy, and a page asking why when you remove it. It sends nothing until you click a reason. Neither opens if the counts are off.
+
+### Changed
+- The anonymous count after each copy also says whether it was your first, 2nd to 5th or a later one, and adding Lofting sends one count. If you update from an earlier version, Lofting tells you this after a copy, before any count says it.
 
 ## 0.3.7 - 2026-12-28
 ### Changed

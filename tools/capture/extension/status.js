@@ -17,6 +17,14 @@ if (site) {
   });
 }
 
-// Once, after the third page copied: the store's reviews (rateNow() in worker.js).
+// Once, to a reader who updated: what the counts now say too, and the options, to turn them off (tell() in worker.js).
+if (q.has('tell')) {
+  chrome.storage.local.set({ toldCounts: true });
+  const button = document.getElementById('options');
+  button.hidden = false;
+  button.addEventListener('click', () => chrome.runtime.openOptionsPage());
+}
+
+// Once, after the third copy: the store's reviews (rateNow() in worker.js).
 const rate = q.get('rate');
 if (rate) Object.assign(document.getElementById('rate'), { hidden: false, href: rate });

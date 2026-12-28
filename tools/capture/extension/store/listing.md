@@ -54,7 +54,7 @@ Chrome shows "Lofting started debugging this browser" during a copy. The extensi
 The copy changes the page, so reload the tab before you use it again. Clicking Lofting again on the same tab reloads it and copies it afresh.
 
 Privacy
-The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each copy (whether it worked, how many layers, which UI library), never the page's address or anything on it. You can turn the count off in its options.
+The copy goes to your clipboard and nowhere else. The extension sends one anonymous count when you add it and one for each copy (whether it worked, how many layers, which UI library, whether it's your first), never the page's address or anything on it. You can turn the counts off in its options.
 
 Lofting isn't made by Figma.
 ```
@@ -82,8 +82,9 @@ Copy the current page to the clipboard as editable Figma layers.
 - **storage:** keeps the component list of a Figma library the reader chose in the options, and remembers, for the
   browser session only, which tabs are mid-capture, so if Chrome stops the extension part way it can say so on that tab,
   and whether the reader turned off the anonymous counts; and, for the browser session only, how many pages were copied
-  from each site (its name only), to offer the whole site after the second; and how many pages have been copied, up to
-  three, to ask once for a rating.
+  from each site (its name only), to offer the whole site after the second; and how many copies have been made, up
+  to six, to ask once for a rating after the third and to say in the anonymous count whether a copy was the first, 2nd to
+  5th or later, and whether the reader has been told that it says so.
 - **nativeMessaging:** talks to an optional helper on the reader's Mac, which they install themselves from the options
   page. After a capture it removes the mark Chrome puts on every copy saying which page it came from, because Figma's
   desktop app ignores a copy with that mark when it holds a library's components. It changes nothing else, and only
@@ -101,9 +102,22 @@ Copy the current page to the clipboard as editable Figma layers.
 
 ## Data use (the dashboard's privacy practices form)
 
-- Collects: website content, read from the tab you choose, to make the copy. It goes to your clipboard only.
+Tick two boxes under "What user data do you plan to collect":
+
+- **Website content:** the page in the tab you choose, read to make the copy, which goes to your clipboard only. The
+  anonymous counts also name the UI library the page uses, such as MUI.
+- **User activity** (the form's examples are clicks, scrolling and keystrokes): each count says that a copy was made and how
+  it went, from 0.3.8 whether it was the first, 2nd to 5th or later, and that the extension was added. It was unticked on
+  28 Dec 2026, so tick it when submitting 0.3.8 (the form is locked while a version is in review).
+
+The counts fall under no other box. They hold no name, id, page address or place, and the address they come from is used only
+to limit how many one place can send, and isn't kept. An answer on lofting.dev/goodbye/ is kept with the reader's country
+(the form's "Location" gives "region" as an example); the website collects that, once they click a reason, not the extension.
+
 - Sold, transferred or used for anything else: no.
 - Remote code: none. Every script ships in the package.
+- The counts are on by default in Chrome (Matt, 28 Dec 2026). The description, the welcome page, the options and, for people
+  who update to 0.3.8, the pop-up say what they hold and that they can be turned off.
 
 ## Pictures
 
@@ -147,7 +161,9 @@ where it ends on screen, as Firefox doesn't let extensions enlarge the page; and
 in light or dark mode, which need Chrome's debugger. Upload `out/lofting-capture-<version>-firefox.zip`
 (made by `node extension/pack.mjs`); it declares the anonymous counts as optional "technical and interaction data"
 (`data_collection_permissions`), which Firefox lets the reader turn off when installing, and the extension sends
-nothing unless it's on. Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
+nothing unless it's on. The count when it's added (0.3.8) falls under the same choice, which Firefox saves before the
+add-on first runs, so it needs no new permission or consent page
+(https://extensionworkshop.com/documentation/publish/add-on-policies/, 6.2.1 and 6.2.2.3). Mozilla asks for the source of `capture.js`, which is bundled: give it this folder and
 `../page.mjs`, `../snapshot.mjs` and `../fonts.mjs`, built with `node extension/build.mjs`. AMO keeps a licence per version, and "Manage Authors & License" sets only the listed version's: after a new version is approved, save MIT there again if the listing shows All Rights Reserved.
 
 
@@ -187,7 +203,7 @@ The copy changes the page, so reload the tab before you use it again. Clicking L
 
 **Privacy**
 
-The copy goes to your clipboard and nowhere else. The extension sends one anonymous count for each copy (whether it worked, how many layers, which UI library), never the page's address or anything on it, and only if you leave Firefox's "technical and interaction data" choice on. You can turn it off when installing, in the extension's permissions or in its options.
+The copy goes to your clipboard and nowhere else. The extension sends one anonymous count when you add it and one for each copy (whether it worked, how many layers, which UI library, whether it's your first), never the page's address or anything on it, and only if you leave Firefox's "technical and interaction data" choice on. You can turn it off when installing, in the extension's permissions or in its options.
 
 Lofting isn't made by Figma.
 ```
@@ -231,13 +247,13 @@ end on screen; counts only with Firefox's data choice on), and without the parag
 >
 > Mientras copia, Chrome muestra un aviso de que Lofting está depurando el navegador. La extensión usa el depurador de Chrome para tomar las capturas y medidas que necesita, y solo mientras copia.
 >
-> La copia va a tu portapapeles y a ningún otro sitio. La extensión envía un recuento anónimo por cada copia, nunca la dirección de la página ni nada de lo que contiene; puedes desactivarlo en sus opciones.
+> La copia va a tu portapapeles y a ningún otro sitio. La extensión envía un recuento anónimo cuando la instalas y otro por cada copia (si funcionó, cuántas capas tiene, qué biblioteca de UI usa la página, si es tu primera copia), nunca la dirección de la página ni nada de lo que contiene; puedes desactivar los recuentos en sus opciones.
 
 Firefox's third and last paragraphs:
 
 > Copia la página entera, no solo la parte que se ve en pantalla. Un panel que se desplaza dentro de la página se corta donde termina en pantalla, porque Firefox no deja que las extensiones agranden la página. Funciona en páginas en las que has iniciado sesión y en sitios que se ejecutan en tu propio ordenador (localhost).
 >
-> La copia va a tu portapapeles y a ningún otro sitio. La extensión envía un recuento anónimo por cada copia, nunca la dirección de la página ni nada de lo que contiene, y solo si dejas activada la opción de Firefox de datos técnicos y de interacción; puedes desactivarla al instalarla, en sus permisos o en sus opciones.
+> La copia va a tu portapapeles y a ningún otro sitio. La extensión envía un recuento anónimo cuando la instalas y otro por cada copia (si funcionó, cuántas capas tiene, qué biblioteca de UI usa la página, si es tu primera copia), nunca la dirección de la página ni nada de lo que contiene, y solo si dejas activada la opción de Firefox de datos técnicos y de interacción; puedes desactivarla al instalarla, en sus permisos o en sus opciones.
 
 ### Japanese (ja)
 
@@ -253,13 +269,13 @@ Firefox's third and last paragraphs:
 >
 > コピー中、ChromeにはLoftingがブラウザをデバッグしているという表示が出ます。拡張機能は必要なスクリーンショットとサイズを取るためにChromeのデバッガーを使い、使うのはコピー中だけです。
 >
-> コピーはクリップボードにだけ送られ、ほかには送られません。拡張機能はコピーごとに匿名のカウントを1件送信しますが、ページのアドレスや内容は送りません。オプションでオフにできます。
+> コピーはクリップボードにだけ送られ、ほかには送られません。拡張機能は、追加したときに1件、その後はコピーごとに1件の匿名のカウント（コピーできたかどうか、レイヤーの数、UIライブラリ、初めてのコピーかどうか）を送信しますが、ページのアドレスや内容は送りません。カウントはオプションでオフにできます。
 
 Firefox's third and last paragraphs:
 
 > 画面に見えている部分だけでなく、ページ全体をコピーします。ただし、Firefoxでは拡張機能がページを広げられないため、ページ内でスクロールするパネルは画面上で見えている端で切れます。ログインが必要なページや、自分のパソコンで動いているサイト（localhost）でも使えます。
 >
-> コピーはクリップボードにだけ送られ、ほかには送られません。拡張機能はコピーごとに匿名のカウントを1件送信しますが、ページのアドレスや内容は送りません。送信するのは、Firefoxの「技術データと操作データ」の選択をオンにしている場合だけです。インストール時、権限の設定、またはオプションでオフにできます。
+> コピーはクリップボードにだけ送られ、ほかには送られません。拡張機能は、追加したときに1件、その後はコピーごとに1件の匿名のカウント（コピーできたかどうか、レイヤーの数、UIライブラリ、初めてのコピーかどうか）を送信しますが、ページのアドレスや内容は送りません。送信するのは、Firefoxの「技術データと操作データ」の選択をオンにしている場合だけです。インストール時、権限の設定、またはオプションでオフにできます。
 
 ### Korean (ko)
 
@@ -275,13 +291,13 @@ Firefox's third and last paragraphs:
 >
 > 복사하는 동안 Chrome에 Lofting이 브라우저를 디버깅하고 있다는 알림이 표시됩니다. 확장 프로그램은 필요한 스크린샷과 크기를 얻기 위해 Chrome 디버거를 사용하며, 복사하는 동안에만 사용합니다.
 >
-> 복사본은 클립보드로만 가고 다른 곳으로는 보내지지 않습니다. 확장 프로그램은 복사할 때마다 익명 집계 하나를 보내지만, 페이지 주소나 내용은 보내지 않습니다. 옵션에서 끌 수 있습니다.
+> 복사본은 클립보드로만 가고 다른 곳으로는 보내지지 않습니다. 확장 프로그램은 설치할 때 한 번, 그리고 복사할 때마다 한 번씩 익명 집계(복사 성공 여부, 레이어 수, UI 라이브러리, 첫 복사인지 여부)를 보내지만, 페이지 주소나 내용은 보내지 않습니다. 집계는 옵션에서 끌 수 있습니다.
 
 Firefox's third and last paragraphs:
 
 > 화면에 보이는 부분만이 아니라 페이지 전체를 복사합니다. 다만 Firefox는 확장 프로그램이 페이지를 늘리지 못하게 하므로, 페이지 안에서 스크롤되는 패널은 화면에 보이는 끝에서 잘립니다. 로그인한 페이지와 내 컴퓨터에서 실행 중인 사이트(localhost)에서도 작동합니다.
 >
-> 복사본은 클립보드로만 가고 다른 곳으로는 보내지지 않습니다. 확장 프로그램은 복사할 때마다 익명 집계 하나를 보내지만, 페이지 주소나 내용은 보내지 않으며, Firefox의 '기술 및 상호 작용 데이터' 항목을 켜 둔 경우에만 보냅니다. 설치할 때, 권한 설정에서 또는 옵션에서 끌 수 있습니다.
+> 복사본은 클립보드로만 가고 다른 곳으로는 보내지지 않습니다. 확장 프로그램은 설치할 때 한 번, 그리고 복사할 때마다 한 번씩 익명 집계(복사 성공 여부, 레이어 수, UI 라이브러리, 첫 복사인지 여부)를 보내지만, 페이지 주소나 내용은 보내지 않으며, Firefox의 '기술 및 상호 작용 데이터' 항목을 켜 둔 경우에만 보냅니다. 설치할 때, 권한 설정에서 또는 옵션에서 끌 수 있습니다.
 
 ### Brazilian Portuguese (pt_BR)
 
@@ -297,13 +313,13 @@ Firefox's third and last paragraphs:
 >
 > Enquanto copia, o Chrome mostra um aviso de que o Lofting está depurando o navegador. A extensão usa o depurador do Chrome para tirar as capturas de tela e as medidas de que precisa, e só enquanto copia.
 >
-> A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima a cada cópia, nunca o endereço da página nem nada do que há nela; dá para desativar nas opções.
+> A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima quando você a instala e outra a cada cópia (se funcionou, quantas camadas, qual biblioteca de UI, se é a sua primeira cópia), nunca o endereço da página nem nada do que há nela; dá para desativar as contagens nas opções.
 
 Firefox's third and last paragraphs:
 
 > Ele copia a página inteira, não só a parte que aparece na tela. Um painel que rola dentro da página é cortado onde termina na tela, porque o Firefox não deixa as extensões aumentarem a página. Funciona em páginas em que você está logado e em sites rodando no seu próprio computador (localhost).
 >
-> A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima a cada cópia, nunca o endereço da página nem nada do que há nela, e só se você deixar ativada a opção do Firefox de dados técnicos e de interação; dá para desativar ao instalar, nas permissões ou nas opções.
+> A cópia vai para a sua área de transferência e para nenhum outro lugar. A extensão envia uma contagem anônima quando você a instala e outra a cada cópia (se funcionou, quantas camadas, qual biblioteca de UI, se é a sua primeira cópia), nunca o endereço da página nem nada do que há nela, e só se você deixar ativada a opção do Firefox de dados técnicos e de interação; dá para desativar ao instalar, nas permissões ou nas opções.
 
 ## Competitors' listings (read 25 Dec 2026)
 

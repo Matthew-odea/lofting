@@ -28,9 +28,10 @@ The maps live in the project folder (`project` in `tools/workspace.json`; for RA
 ## Getting screens in
 
 1. **Capture:** `node capture.mjs --profile <dir> screens/<set>.mjs [--only <screen>,...]` screenshots each screen to `out/<set>/<screen>.png` and converts it to Figma layers in `out/<set>/<screen>.html`. About 30 seconds a screen.
-2. **Paste:** `node copy.mjs --paste out/<set> ...` merges everything into one paste, asks Matt in a pop-up, and lands frames on the paste page (the Instructor page) named `<set> / <screen>`.
-   - To try several copies in a row (test pastes), `node copy.mjs --paste --each a.html b.html ...` pastes each file as it is, one after another, under one approval.
-   - A paste smaller than the frame under the middle of the view lands inside that frame, not on the page. So look for pasted frames with `page.findAll`, not `page.children`, and give each test copy's frame its own name.
+2. **Paste and check:** `python3 paste-check.py <set> ...` merges the sets into one paste, pastes it in the background onto the paste page, right of everything there, as frames named `<set> / <screen>`, and compares every frame with its page (see Checking what landed). It works in its own tab of the debug Chrome: no pop-up, no change of focus, and the clipboard is left alone. `--file` and `--page` paste somewhere else.
+   - The debug Chrome's Figma account must be able to edit the file. On 28 Dec 2026 it was Lofting's, which can't open RA-Work.
+   - A paste goes inside the selected frame, or the frame under the middle of the view, not on the page. `paste-check.py` moves the view to empty space first; after any other paste, look for frames with `page.findAll`, not `page.children`, and give each test copy's frame its own name.
+   - `node copy.mjs --paste out/<set> ...` is for testing what Figma's desktop app accepts: it asks Matt in a pop-up and brings the app to the front. `--paste --each a.html b.html ...` pastes several files as they are, one after another, under one approval.
 3. **Place:** after a paste with new screens, `node layout.mjs <set> ...` writes `out/flow-layout.js`; run it with use_figma to put the frames on their page by journey stage. After that, `refresh.mjs` swaps new captures into the same places.
 4. **Build on copies:** the swap leaves alone any frame with layers added on top, so it stops updating. Copy a captured frame before drawing on it.
 
@@ -45,11 +46,11 @@ The maps live in the project folder (`project` in `tools/workspace.json`; for RA
 
 A capture can look right in the browser and still come out wrong in Figma, so check every frame, not a sample. On one site, two spot-checked frames looked fine while the other 21 had overlapping text, solid shapes and missing images.
 
-1. Render each pasted frame 1:1 with `get_screenshot` (all at once) and curl each into `out/<set>/<screen>.figma.png`.
-2. `python3 diff.py out/<set> ...` (from `tools/capture`) prints each frame's mean difference and the 200px bands over 12. Around 1 to 3 is a close match; double figures mean something big moved.
-3. `python3 strips.py <folder> out/<set> ...` makes side-by-side strips. Read the strips for the bands it flagged, then the rest; some faults, such as a wrong font or a missing space, barely move the number.
+1. `python3 paste-check.py <set> ...` (from `tools/capture`) does this as part of the paste; add `--no-paste` to check frames pasted earlier, before `refresh.mjs`'s swap renames them. It renders each frame 1:1 into `out/<set>/<screen>.figma.png` and prints each one's mean difference and the 200px bands over 12, then the frames that are missing. It exits 1 if any frame is missing or has a band over 12. A mean around 1 to 3 is a close match; double figures mean something big moved.
+2. Read the side-by-side strips it lists for the frames it flagged, at the bands it named. Then look over the other frames (`python3 strips.py <folder> out/<set> ...` makes their strips): some faults, such as a wrong font or a missing space, barely move the number.
+3. Its renders can differ from the canvas where a frame clips its content (`QA.md`). If a page looks cut short on the canvas, render that frame with `get_screenshot`, save it over its `.figma.png` and run `python3 diff.py out/<set>`.
 4. To see why a layer is wrong before pasting again, `node payload.mjs out/<set>/<screen>.html '<text>'` lists the layers around it, in paint order, with positions and sizes.
-5. Fix the cause in `capture.mjs` or the set, capture again, paste, swap, and render again. `QA.md` records each fix and what's still different.
+5. Fix the cause in `capture.mjs` or the set, capture again, paste, swap, and render again. Record each fix and what's still different in a dated file in `tools/capture/qa/`, with a row in `tools/capture/QA.md`.
 
 ## Building screens
 
@@ -73,5 +74,6 @@ A capture can look right in the browser and still come out wrong in Figma, so ch
 - **No balanced wrapping.** `text-wrap: balance` headings break elsewhere unless the box is narrowed to the widest line.
 - **A text layer can't start mid-line.** Every line starts at the layer's left edge, so a run that shares a line with another needs a layer per line.
 - **A missing font falls back silently**, usually wider, so words collide. Check `node.hasMissingFont`.
+- **Changing text needs its font loaded first:** `await figma.loadFontAsync(node.fontName)` before setting `characters`, once per font if the text mixes several. A missing font can't be loaded, so skip nodes with `hasMissingFont`.
 - **Paint order is the layer order.** Figma has no z-index.
 - **Fixed boxes pinned to the bottom move** when Figma resizes their parent. Pin them top-left.
