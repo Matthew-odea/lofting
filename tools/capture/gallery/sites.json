@@ -791,6 +791,10 @@
   "licenceUrl": "https://github.com/shoelace-style/shoelace/blob/next/LICENSE.md",
   "file": "a8w5eZz20u56Bozz52px9v",
   "community": "1716072031641278934",
+  "kind": "ui-kits",
+  "hide": [
+   "#wa-dialog"
+  ],
   "pages": [
    {
     "slug": "home",
@@ -807,8 +811,7 @@
     "name": "Card",
     "url": "https://shoelace.style/components/card"
    }
-  ],
-  "kind": "ui-kits"
+  ]
  },
  {
   "slug": "spectrum-web-components",
@@ -913,7 +916,8 @@
   "owner": "VitePress contributors",
   "repo": "https://github.com/vuejs/vitepress",
   "batch": 3,
-  "kind": "docs"
+  "kind": "docs",
+  "file": "kS3Etr49qyjwhrXY1KRTU1"
  },
  {
   "slug": "furo",

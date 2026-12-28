@@ -503,8 +503,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (cs.display === 'table-cell') delete styles.maxWidth;
     // Figma's import draws no outline (Vite's "View on GitHub" lost its ring). One that hugs the box is a shadow with no
     // blur, spread as wide as the outline; one set off from it would fill the gap, so stays an outline.
-    const ring = parseFloat(cs.outlineWidth);
-    if (cs.outlineStyle !== 'none' && ring > 0 && !parseFloat(cs.outlineOffset) && cssAlphaOk(cs.outlineColor)) {
+    // One pulled in over the box's edge (Radix Themes' chosen options: 2px, offset -1px) is the part outside the edge.
+    const ring = parseFloat(cs.outlineWidth) + Math.min(0, parseFloat(cs.outlineOffset) || 0);
+    if (cs.outlineStyle !== 'none' && ring > 0 && !(parseFloat(cs.outlineOffset) > 0) && cssAlphaOk(cs.outlineColor)) {
       const shadow = `${cs.outlineColor} 0px 0px 0px ${ring}px`;
       styles.boxShadow = cs.boxShadow === 'none' ? shadow : `${shadow}, ${cs.boxShadow}`;
       for (const k of ['outlineStyle', 'outlineWidth', 'outlineColor']) delete styles[k];
