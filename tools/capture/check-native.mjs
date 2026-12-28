@@ -449,9 +449,8 @@ function checkSnapshot(html) {
   if (!spanned || !(parseFloat(spanned.styles.width) < 300) || spanned.childNodes.filter((c) => c.tag === 'BR').length < 2) fail(`the paragraph beside the float whose lines are in spans is ${spanned?.styles.width} wide, with ${spanned?.childNodes.filter((c) => c.tag === 'BR').length} line breaks`);
   const bright = all.find(([n]) => n.content?.includes('id="bright"'))?.[0]?.content ?? '';
   if (!/fill="rgba\(0, 150, 255, 1\)"/.test(bright) || /filter=/.test(bright)) fail('the SVG\'s brightness filter wasn\'t put into its fill');
-  // Arimo comes first where neither font is installed, as on GitHub's Linux: page.mjs's stand-in, which Figma has.
   const label = all.find(([n]) => n.content?.includes('id="label"'))?.[0]?.content ?? '';
-  if (!/<text[^>]*font-family="(?:Arimo, )?'Helvetica Neue', [^"]*Arial"[^>]*font-size="12px"/.test(label)) fail(`the SVG's text lost its font, so Figma draws it in a serif: ${label}`);
+  if (!/<text[^>]*font-family="'Helvetica Neue', [^"]*Arial"[^>]*font-size="12px"/.test(label)) fail(`the SVG's text lost its font, so Figma draws it in a serif: ${label}`);
   if (!all.some(([n]) => n.owningReactComponent === 'Icon / home' && (n.content?.startsWith('<svg') || n.childNodes?.some((c) => c.content?.startsWith('<svg'))))) fail('the Material Symbols icon isn\'t an SVG named for it');
   const baked = all.find(([n]) => n.tag === 'IMG' && Math.round(n.rect.width) === 80 && Math.round(n.rect.height) === 40)?.[0];
   if (!baked?.attributes.currentSrc?.startsWith('data:image/png') || !doc.assets[baked.attributes.currentSrc]?.blob) fail('the picture with two masks isn\'t its baked screenshot, with the picture in the assets');
