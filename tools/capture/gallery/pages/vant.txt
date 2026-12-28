@@ -1,0 +1,7 @@
+The documentation of Vant, a Vue library of components for mobile web apps, copied from vant-ui.github.io into Figma with Lofting, a free browser extension: the home page and the Button, Cell and Form pages. Each page has the component list down the left, the docs in white cards in the middle and, at the right, a panel the size of a phone showing the component's demos. Button covers the five colour types, plain, hairline, disabled and loading buttons, shapes, sizes and an animated button. Cell has grouped and inset lists, icons, links and slots. Form runs to about 17,000 pixels: fields with validation, then one demo for each kind of field (switch, checkbox, radio, stepper, rating, slider, uploader, pickers and calendar), then the props, events and methods in tables. The text is in Open Sans. The core team's avatars and the contributors' picture on the home page are grey boxes.
+
+Vant is MIT licensed (https://github.com/youzan/vant). This file isn't affiliated with Vant or Youzan.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

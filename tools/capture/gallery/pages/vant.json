@@ -1,0 +1,9 @@
+{
+ "card": "The docs of Vant, a Vue component library for mobile web apps: the home page and the Button, Cell and Form pages, each with its demos running in a phone-sized panel at the right.",
+ "figures": [
+  {
+   "page": "button",
+   "y": 0
+  }
+ ]
+}
