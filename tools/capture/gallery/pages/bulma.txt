@@ -1,0 +1,7 @@
+Three pages of the documentation of Bulma, the CSS framework, copied from bulma.io into Figma with Lofting, a free browser extension. Each has Bulma's header (the green logo, links with small coloured icons and a green Download button), a long sidebar with a coloured heading for each section, and every example beside its HTML in a dark code panel. The Card page builds a card from a placeholder picture, a media row with a name and handle, text and a footer of links. The Form controls page is the longest: a complete form, then fields, inputs with icons on the left and right, four sizes, inputs joined to buttons, grouped and horizontal forms, a disabled form and a table of the Sass and CSS variables. The Table page has the 2015/16 Premier League table that Bulma uses as its example, with one row picked out in green, followed by bordered, striped, narrow and hoverable versions. The sponsors' logos, an ad, GitHub's buttons and a promotion for another app that covers the page are left out. Text is set in Helvetica Neue, which Figma doesn't have, so it comes out in Inter, a little wider: here and there words run under the inline code labels that follow them.
+
+Bulma is MIT licensed (https://github.com/jgthms/bulma). This file isn't affiliated with Bulma.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
