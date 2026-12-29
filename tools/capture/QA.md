@@ -47,6 +47,7 @@ Rounds that fixed faults without a new site: `2026-10-19-glyphs-and-timers.md`, 
 - **Firefox** gives extensions no debugger, so scrolling panels are cut off, masked pictures may come out unmasked, and other sites' pictures can be missing (`2026-11-11-chrome-extension.md`).
 - **Memory:** only panels inside a page grow the viewport, priced against free memory first. Growing it to the page's height once crashed Chrome (the same file).
 - **A whole-site paste is one snapshot** with a page per box; each box clips, has its page's background and is its own stacking context, or parts of the page end up outside it (`2026-11-19-whole-site-copy.md`).
+- **Retest without a self-check: an auto margin in a flex row** (`snapshot.mjs`, 29 Dec 2026). Chrome reports `margin-left: auto` as 0px after `prepare()`, though the box stays put, and no small page reproduces that. To retest, copy https://demos.creative-tim.com/black-dashboard/examples/dashboard.html at 1440 wide. The top bar's activity icon and avatar (the `ul.navbar-nav.ml-auto` list) must sit at the right, as on the page, not beside the page title. Or run a capture headless and check that list's node in the snapshot has `marginLeft` near 1156px.
 
 ## Known limits
 

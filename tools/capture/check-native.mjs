@@ -191,6 +191,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <details id="det" style="margin-left:30px"><summary style="margin-left:-20px">More</summary>Hidden</details>
   <style>.chev::before{content:"";display:inline-block;width:12px;height:12px;background:#333;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")}</style>
   <span id="chev" class="chev">Next</span>
+  <style>.tchev::before{content:"";display:block;width:16px;height:16px;background:#333;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='calc((100vw - 100vh) / 10)'%3E%3Cpath vector-effect='non-scaling-stroke' d='m9 18 6-6-6-6'/%3E%3C/svg%3E") 50% 50% / calc(15px + min(16px, 100%)) min(16px, 100%) no-repeat}</style>
+  <span id="tchev" class="tchev" style="display:block;width:16px"></span>
   <style>.note{position:relative;padding-left:24px}.note::before{content:" ";position:absolute;left:0;top:0;width:18px;height:18px;background:rgb(145, 89, 48);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 22H2z'/%3E%3C/svg%3E");mask-size:16px auto;mask-position:50% 50%;mask-repeat:no-repeat}</style>
   <p id="note" class="note">Warning</p>
   <div id="cell" style="width:160px">September 27, 2016<span><span>;</span><span> </span><span>10</span> <span>years ago</span></span></div>
@@ -654,6 +656,8 @@ function checkSnapshot(html) {
   if (!/In the shadow/.test(words) || !/Slotted words/.test(words)) fail('a web component\'s shadow root, or what the page slotted into it, is missing');
   if (byId('det')?.tag !== 'DIV') fail('a <details> goes in as one, which Figma clips, cutting what hangs out of it');
   if (!(byId('chev')?.childNodes ?? []).some((c) => c.childNodes?.some((d) => /<svg[^>]*fill="none"/.test(d.content ?? '')))) fail('the ::before icon drawn through a mask isn\'t an unfilled line icon');
+  const tchev = (byId('tchev')?.childNodes ?? []).flatMap((c) => c.childNodes ?? []).map((d) => d.content ?? '').find((c) => /<svg/.test(c)) ?? '';
+  if (!/<path[^>]*stroke-width="2\.25(px)?"/.test(tchev) || /vector-effect|v[wh]\b/.test(tchev)) fail(`Taiga UI's mask icon stroke, calc((100vw - 100vh) / 10) in the mask picture's own 31 by 16px, isn't 1.5px (2.25 in its 24px units): ${tchev.slice(0, 900)}`);
   if (!(byId('note')?.childNodes ?? []).some((c) => c.childNodes?.some((d) => /<svg/.test(d.content ?? '')))) fail('a ::before icon drawn through a mask, with content " ", isn\'t drawn as its SVG (VuePress\'s note icons came out as coloured squares)');
   if (doc.root.childNodes.find((c) => c.tag === 'BODY')?.styles.overflow !== 'hidden') fail("the page's body doesn't clip, so Figma's frame grows to fit what hangs past the window");
   const cell = byId('cell');

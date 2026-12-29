@@ -517,6 +517,28 @@ export const prepare = async ([fontNames, locale]) => {
     // filled black, masking a white box, and came out as white squares.
     for (const shape of svg.querySelectorAll('[fill], [stroke]')) for (const p of ['fill', 'stroke']) if (shape.getAttribute(p) && !/^(none|url\()/.test(shape.getAttribute(p))) shape.setAttribute(p, style.backgroundColor);
     svg.style.cssText = `display:block;width:${w};height:${h};color:${style.backgroundColor}`;
+    // Taiga UI's icons size their stroke by the mask picture's own viewport, calc((100vw - 100vh) / 10) over a picture
+    // 15px wider than tall; drawn in the page, vw and vh were the window's, a 54px stroke that filled the icon.
+    const strokes = [svg, ...svg.querySelectorAll('[stroke-width]')].filter((s) => /v[wh]\b/.test(s.getAttribute('stroke-width') ?? ''));
+    if (strokes.length) {
+      const area = el.appendChild(document.createElement('div'));
+      area.style.cssText = `position:absolute;width:${was.width}px;height:${was.height}px`;
+      const probe = area.appendChild(document.createElement('div'));
+      const [mw, mh = mw] = style.maskSize.match(/(?:[^\s()]+|\((?:[^()]|\([^()]*\))*\))+/g) ?? [];
+      Object.assign(probe.style, { width: mw, height: mh });
+      const [vw, vh] = [probe.offsetWidth || was.width, probe.offsetHeight || was.height];
+      for (const s of strokes) {
+        probe.style.width = s.getAttribute('stroke-width').replace(/(-?[\d.]+)v([wh])\b/g, (_, n, u) => `${(n * (u === 'w' ? vw : vh)) / 100}px`);
+        s.setAttribute('stroke-width', probe.offsetWidth ? probe.getBoundingClientRect().width : 0);
+      }
+      area.remove();
+    }
+    // A stroke that doesn't scale is in the page's pixels: scaled to the SVG's own units instead, for Figma.
+    const scale = svg.viewBox.baseVal?.width / svg.getBoundingClientRect().width;
+    if (scale > 0) for (const s of svg.querySelectorAll('[vector-effect="non-scaling-stroke"]')) {
+      s.setAttribute('stroke-width', parseFloat(getComputedStyle(s).strokeWidth) * scale);
+      s.removeAttribute('vector-effect');
+    }
     // At once: Docusaurus's GitHub icon has a transition on its background, so it was still dark when copied, a square.
     el.style.setProperty('transition', 'none', 'important');
     el.style.setProperty('mask-image', 'none');
