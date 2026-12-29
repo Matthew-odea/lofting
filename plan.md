@@ -55,8 +55,9 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 ## Lookalike kits (Matt, 28 Dec 2026): building
 
 - Free, open-source kits that look nearly the same as well-known companies' sites, for AI tools: a whole design system, key assets, parts, sample pages and pictures of the real pages. Matt wants hundreds, "deeper" and "super useful for an agent". Research and first test: `notes/2026-12.md`.
-- Being built in `~/development/lookalike-kits` (`FORMAT.md` there says what a kit holds): Clay and Apple first. Next: a blind test, where a kit has to beat real screenshots. Not public until Matt has seen it.
-- Suggested, not decided: ten kits that pass, plus a command that makes a kit from any address, rather than hundreds kept up by hand.
+- Being built in `~/development/lookalike-kits` (`FORMAT.md` there says what a kit holds): Clay and Apple first. A kit has to beat real screenshots in a blind test. Not public until Matt has seen it.
+- Apple's kit lost its second blind test to plain screenshots with a strong AI (7.5 v 9) and drew with a cheaper one (29 Dec). Clay's drew and won.
+- **Wider aim (Matt, 29 Dec):** "makes it really easy to design however you want", with open design systems, components and "bits and pieces for agents to build like other sites and themes". Suggested way there, being built to a first proof: grab a theme and parts from any address, mix parts and themes that share one set of names, and check a page against its target. `DIRECTION.md` in that repo has the proof it must pass.
 
 ## Suggested, not decided
 
