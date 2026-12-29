@@ -2932,6 +2932,7 @@
  },
  {
   "slug": "materialize",
+  "hide": [".patreon-ad", ".row:has(> .patreon-footer-ads)", "#carbonads"],
   "title": "Materialize docs",
   "owner": "Materialize",
   "licence": "MIT",
@@ -3109,7 +3110,8 @@
     "name": "Redux Essentials, part 1",
     "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts"
    }
-  ]
+  ],
+  "file": "rBBzJj9Lp5iSXGNksQaWSx"
  },
  {
   "slug": "preact",
