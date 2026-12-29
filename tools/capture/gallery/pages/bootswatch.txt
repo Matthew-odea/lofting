@@ -1,0 +1,7 @@
+Four pages of Bootswatch, the free themes for Bootstrap, copied from bootswatch.com into Figma with Lofting, a free browser extension. The home page has a purple and blue banner with the headline "Free themes for Bootstrap", three notes with round blue icons and a grid of the themes as small previews, each with its name, a one-line description and a row of sample buttons. The other three pages are each the preview page of one theme, which runs through Bootstrap's parts in that theme: navbars, buttons and button groups, typography, tables, forms with comboboxes, date pickers and code inputs, tabs, pills, pagination and steppers, alerts, badges, chips and avatars, progress bars, list groups, cards and accordions, then dialogs, popovers, tooltips and toasts. Flatly is flat navy and teal on white, Darkly is the same palette on near black, and Sketchy looks hand-drawn, with wobbly outlines and the Neucha and Cabin Sketch typefaces. GitHub's star and fork buttons on the home page are left out. In Figma the multiple-choice select boxes come out empty, and Sketchy's headings are paler than on the page.
+
+Bootswatch is MIT licensed (https://github.com/thomaspark/bootswatch). This file isn't affiliated with Bootswatch.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
