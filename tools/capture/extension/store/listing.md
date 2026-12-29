@@ -107,8 +107,8 @@ Tick two boxes under "What user data do you plan to collect":
 - **Website content:** the page in the tab you choose, read to make the copy, which goes to your clipboard only. The
   anonymous counts also name the UI library the page uses, such as MUI.
 - **User activity** (the form's examples are clicks, scrolling and keystrokes): each count says that a copy was made and how
-  it went, from 0.3.8 whether it was the first, 2nd to 5th or later, and that the extension was added. It was unticked on
-  28 Dec 2026, so tick it when submitting 0.3.8 (the form is locked while a version is in review).
+  it went, from 0.3.8 whether it was the first, 2nd to 5th or later, and that the extension was added. Ticked since
+  29 Dec 2026, with 0.3.8 (the form is locked while a version is in review).
 
 The counts fall under no other box. They hold no name, id, page address or place, and the address they come from is used only
 to limit how many one place can send, and isn't kept. An answer on lofting.dev/goodbye/ is kept with the reader's country
@@ -334,6 +334,14 @@ Lofting wasn't in the first ten results for any of the three searches; it was te
 
 ## Submitted versions
 
+- 0.3.8, 29 Dec 2026: about 60 converter fixes, the welcome and goodbye pages, and the counts saying first, 2nd to 5th or
+  later, with one when it's added. Permissions and host access unchanged. Sent with `release.mjs --upload` for the first
+  time. Chrome: pending review, with "User activity" ticked, the new storage reason and the count paragraph in all five
+  languages; the listing is opted in to Google Analytics 4 (the listing page links to it). Firefox: approved and live the
+  same day, with the source zip, MIT, release notes and the count paragraph in all five languages, set through its API.
+  Opera: submitted with source link tree/0.3.8, new notes and the same paragraph, with 0.3.4 to 0.3.7 still waiting there.
+  Opera's upload: attach the zip after `--upload` has run, since that packs it again and the page then refuses the old
+  file, and press the green "Upload new version" under the file, not the heading.
 - 0.3.7, 28 Dec 2026: the converter fixes from the gallery (text cut short with "…", SVG pictures drawn as images,
   outlines and button borders, ::before and ::after layers over labels, fonts Figma lacks swapped, variable fonts named
   after their family, 13 px bare monospace, range sliders, icons inside form fields, table cells, animations caught half
