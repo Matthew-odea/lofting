@@ -1849,7 +1849,8 @@
   "doubt": "Home page may show testimonials with real people's avatars; check before copying.",
   "batch": 5,
   "kind": "docs",
-  "file": "BzoLmcunzWQdla8A3Pq6Ah"
+  "file": "BzoLmcunzWQdla8A3Pq6Ah",
+  "community": "1719682456872387053"
  },
  {
   "slug": "mkdocs-material",
@@ -3029,7 +3030,8 @@
     "name": "Projects",
     "url": "https://welpo.github.io/tabi/projects/"
    }
-  ]
+  ],
+  "file": "oB9AUOL7lxeyfAjsGdEf5R"
  },
  {
   "slug": "astro-cactus",
