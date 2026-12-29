@@ -2156,7 +2156,8 @@
   "photos": [
    "img[src*=\"/react-card/stories/src/assets/\"]",
    ".fui-Avatar__image"
-  ]
+  ],
+  "community": "1719833267103847269"
  },
  {
   "slug": "react-spectrum",
@@ -2184,7 +2185,8 @@
   "fonts": {
    "adobe-clean": "Source Sans 3",
    "adobe-clean-serif": "Source Serif 4"
-  }
+  },
+  "community": "1719830355277154142"
  },
  {
   "slug": "primevue",
@@ -2286,7 +2288,8 @@
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
   "batch": 5,
   "kind": "dashboards",
-  "file": "t2sJYq14PG7fNbVS47qcxP"
+  "file": "t2sJYq14PG7fNbVS47qcxP",
+  "community": "1719844961014337414"
  },
  {
   "slug": "berry",
@@ -2354,7 +2357,8 @@
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
   "batch": 5,
   "kind": "dashboards",
-  "file": "0mlQUwLtJA6fU8Z6zhLmhK"
+  "file": "0mlQUwLtJA6fU8Z6zhLmhK",
+  "community": "1719839103913302904"
  },
  {
   "slug": "start-bootstrap-sb-admin-2",
@@ -2389,7 +2393,8 @@
   "doubt": "Messages dropdown loads photos from Unsplash (hidden until opened); check the copy leaves them out.",
   "batch": 5,
   "kind": "dashboards",
-  "file": "7sO3325JiZRKta0yH1Ty2v"
+  "file": "7sO3325JiZRKta0yH1Ty2v",
+  "community": "1719836232309066609"
  },
  {
   "slug": "astro-paper",
@@ -2423,7 +2428,8 @@
   "imagesNote": "Scanned page source: sponsor.",
   "batch": 5,
   "kind": "sites",
-  "file": "Egw4mViBkGOHQcPteXeNaa"
+  "file": "Egw4mViBkGOHQcPteXeNaa",
+  "community": "1719841992777988991"
  },
  {
   "slug": "chirpy",
