@@ -68,6 +68,9 @@ What changed in each version of the Lofting browser extension. The format is bas
 - A background picture placed with `calc()`, such as `calc(50% + 240px)`, lands where the page puts it, where Figma put it at the left (USWDS's hero).
 - A picture cut out by an SVG `clip-path: url(#…)` comes out cut out, where Figma showed the whole picture (React Suite's hero).
 - SVG icons and logos inside web components' shadow DOM that point at shapes elsewhere (`<use href>`) come out, no longer as empty space (Lit's logo).
+- Icon fonts whose stylesheet lists an old Internet Explorer file first (Font Awesome 5) come out, no longer as empty boxes (Black Dashboard's settings cog).
+- A sidebar that floats a little in from the window's top and foot runs down the whole page, as one that fills the window already did (Black Dashboard).
+- A box pushed to the end of a row by an auto margin (Bootstrap's `ml-auto` navbar links) stays there, no longer moved to the row's start.
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

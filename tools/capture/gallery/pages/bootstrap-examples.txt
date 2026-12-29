@@ -1,0 +1,7 @@
+Six of Bootstrap's example pages (Album, Pricing, Checkout, Blog, Dashboard and Sign in), copied from getbootstrap.com into Figma with Lofting, a free browser extension. Every frame is editable: text is text, icons are vectors, and buttons, inputs, cards and navbars are named after their Bootstrap components. Use it as a starting point for a Bootstrap design, or to see what Lofting makes of a real page.
+
+Bootstrap's code is MIT licensed and its docs are CC BY 3.0 (https://github.com/twbs/bootstrap). This file isn't affiliated with Bootstrap.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More about this copy: https://lofting.dev/figma-files/bootstrap-examples/

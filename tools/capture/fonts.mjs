@@ -8,6 +8,10 @@ import { create } from 'fontkit';
 export const ICON_FONT = new RegExp(/Material (Icons|Symbols|Design Icons)|Google Symbols|Font ?Awesome|Icons(?=["',]|$)/.source + // version 4 is "FontAwesome" (Loxo's profile)
   /|^"?(Feather|Ionicons|anticon|AntDesign|Entypo|EvilIcons|Fontisto|fontisto|fontcustom|octicons|Octicons|simple-line-icons|zocial|ionicons|material-community|material|feather|entypo|evilicons|foundation)( \d+)?"?$/.source); // "AntDesign 2": see app/server.mjs
 
+// The file of a @font-face's src that fontkit can read: the first is often an old IE .eot (Font Awesome 5's), so its
+// icons came out blank.
+export const fontSrc = (src) => [...src.matchAll(/url\("?([^")]+)"?\)(\s*format\("?([^")]+))?/g)].find(([, u, , f]) => !/embedded-opentype|svg/.test(f ?? '') && !/\.(eot|svg)([?#]|$)/i.test(u))?.[1];
+
 // The family a font file names itself, which Figma knows it by. Sites load fonts under private names (next/font calls
 // IBM Plex Mono "plexMono"), which neither Google Fonts nor Figma knows (see prepare). A variable font's first family
 // name can be its default instance's ("Mona Sans ExtraLight"), which Figma lacks.

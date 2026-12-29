@@ -6,7 +6,7 @@ import * as steps from '../page.mjs';
 import { fetchFile } from '../page.mjs';
 import { crop, snapshot, snapshotHtml } from '../snapshot.mjs';
 import { recognise } from '../components.mjs';
-import { fontFamily, ICON_FONT, iconGlyphs } from '../fonts.mjs';
+import { fontFamily, fontSrc, ICON_FONT, iconGlyphs } from '../fonts.mjs';
 
 // Each font file the page loaded, as capture.mjs reads them off the network: the family each names itself, by file name,
 // and the icon fonts' bytes. The page's list of what it loaded leaves out fonts that another site's stylesheet asked for
@@ -30,7 +30,7 @@ async function pageFonts(families) {
     }
     for (const rule of list) {
       if (rule instanceof CSSImportRule && rule.styleSheet) await read(rule.styleSheet);
-      const src = rule instanceof CSSFontFaceRule && /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
+      const src = rule instanceof CSSFontFaceRule && fontSrc(rule.style.getPropertyValue('src'));
       if (src) rules.push({ rule, url: new URL(src, sheet.href ?? location.href).href });
     }
   };

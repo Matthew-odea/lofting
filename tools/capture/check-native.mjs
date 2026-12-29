@@ -20,8 +20,11 @@ import { composeClipboardHtml, decodeFigmaData, parseClipboardHtml } from '@figi
 import { loadLibrary } from './extension/library.mjs';
 import { findLibrary, linksComponents, withInstances } from './extension/figma.mjs';
 import { encodeFigmaData } from '@figit/fig-kiwi';
-import { fontFamily } from './fonts.mjs';
+import { fontFamily, fontSrc } from './fonts.mjs';
 
+// A @font-face's readable file, past an old IE .eot listed first (Font Awesome 5's, so Black Dashboard's cog was blank).
+const faSrc = 'url("../webfonts/fa-solid-900.eot?#iefix") format("embedded-opentype"), url("../webfonts/fa-solid-900.woff2") format("woff2"), url("../webfonts/fa-solid-900.svg#fontawesome") format("svg")';
+if (fontSrc(faSrc) !== '../webfonts/fa-solid-900.woff2' || fontSrc('url("a.ttf")') !== 'a.ttf') throw new Error(`a @font-face's font file came out ${fontSrc(faSrc)}, not its .woff2`);
 // A font file's name that isn't one (react.dev's Optimistic Text calls itself ".\x7f") leaves the page's own.
 const named = (familyName) => fontFamily({ familyName, getName: () => undefined });
 if (named('.\x7f') !== undefined || named('Inter') !== 'Inter') throw new Error(`a font file's junk name came out ${JSON.stringify(named('.\x7f'))}`);
@@ -119,7 +122,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>html, body { height: 100% }</style>
 <body style="margin:0;font:16px Inter, sans-serif;background:rgb(254, 254, 254)">
-<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside><header style="position:sticky;top:0;height:0"><div id="pinframe" style="position:absolute;left:4px;top:0;width:4px;height:calc(100vh - 8px);background:#666"></div></header>
+<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside><aside id="floatside" style="position:fixed;right:0;top:10px;width:4px;height:calc(100vh - 20px);background:#333"></aside><div style="position:fixed;top:0;left:45%;width:51%;height:50px"></div><aside id="barside" style="position:fixed;left:50%;top:60px;width:4px;height:calc(100vh - 70px);background:#333"></aside><div id="chatbox" style="position:fixed;right:20px;bottom:20px;width:4px;height:50vh;background:#333"></div><header style="position:sticky;top:0;height:0"><div id="pinframe" style="position:absolute;left:4px;top:0;width:4px;height:calc(100vh - 8px);background:#666"></div></header>
 <header style="height:60px"><div style="position:relative"><div style="position:absolute;top:30px;left:20px;z-index:50;width:200px;height:80px;background:#fff">Raised menu</div></div></header>
 <main style="background:#eee;padding:20px">
   <div style="position:sticky;top:0;z-index:30;background:#fafafa">Top bar</div>
@@ -668,6 +671,9 @@ function checkSnapshot(html) {
   if (Math.round(body.rect.y + body.rect.height) !== doc.documentRect.height) fail(`a body of height: 100% is ${body.rect.height}px, cut off at the window's height, so Figma hides the page below it (Ant Design Pro, Tabler)`);
   if (Math.round(byId('side')?.rect.height) !== doc.documentRect.height) fail(`a sidebar of height: 100vh stops at ${byId('side')?.rect.height}px, not the page's foot (AdminLTE)`);
   if (Math.round(byId('pinframe')?.rect.height) !== doc.documentRect.height - 8) fail(`a box in a sticky header, reaching to 8px short of the window's foot, stops at ${byId('pinframe')?.rect.height}px, not 8px short of the page's foot (Fumadocs' page frame)`);
+  if (Math.round(byId('floatside')?.rect.height) !== doc.documentRect.height - 20) fail(`a fixed sidebar 10px from the window's top and foot stops at ${byId('floatside')?.rect.height}px, not 10px short of the page's foot (a floating sidebar)`);
+  if (Math.round(byId('barside')?.rect.height) !== doc.documentRect.height - 70) fail(`a fixed sidebar under a top bar, 10px short of the window's foot, stops at ${byId('barside')?.rect.height}px, not 10px short of the page's foot (Black Dashboard's sidebar)`);
+  if (Math.round(byId('chatbox')?.rect.height) !== Math.round(doc.viewportRect.height / 2)) fail(`a chat window 20px above the window's foot, from halfway down, was stretched to ${byId('chatbox')?.rect.height}px down the page`);
   if (Math.round(byId('sidefill')?.rect.height) !== doc.documentRect.height) fail(`a box of height 100% in a sidebar of height: 100vh stops at ${byId('sidefill')?.rect.height}px, not the page's foot (SB Admin)`);
   if (byId('pickone')?.styles.backgroundPositionX !== '42px') fail(`a background placed with calc(100% - 12px), which Figma reads as 0, isn't in pixels (Bootstrap's select arrow): ${byId('pickone')?.styles.backgroundPositionX}`);
   if (byId('picktwo')?.styles.backgroundPositionX !== '42px' || /none/.test(byId('picktwo')?.styles.backgroundImage)) fail(`a background of a picture and none placed with calc(), as Bootstrap 5.3's select arrow is, isn't one picture in pixels, so Figma put it at the left: ${byId('picktwo')?.styles.backgroundPositionX} ${byId('picktwo')?.styles.backgroundImage?.slice(-20)}`);

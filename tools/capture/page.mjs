@@ -5,6 +5,7 @@ import { createFigmaConverter, createFontsourceLoader } from '@figit/dom-to-figm
 import { composeClipboardHtml, encodeFigmaData } from '@figit/fig-kiwi';
 import { recognise, linked } from './components.mjs';
 import { create as fontkitCreate } from 'fontkit';
+import { fontSrc } from './fonts.mjs';
 
 // A file the page uses, refused if it isn't there (a 404 sent an HTML error page as a picture) or doesn't finish in 15
 // seconds (a live MJPEG stream never does, and held the copy until it timed out with the page rewritten).
@@ -106,7 +107,7 @@ export const findIcons = (pattern) => {
       const familyName = rule instanceof CSSFontFaceRule && rule.style.fontFamily.replace(/["']/g, '');
       const data = familyName && new RegExp(pattern, 'i').test(familyName) && /url\("?data:[^,]*;base64,([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
       if (data) embedded.push({ familyName, data });
-      const src = familyName && /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1];
+      const src = familyName && fontSrc(rule.style.getPropertyValue('src'));
       if (src && !src.startsWith('data:')) files[familyName] = new URL(src, rule.parentStyleSheet.href ?? document.baseURI).href;
     }
   }
@@ -393,7 +394,7 @@ export const prepare = async ([fontNames, locale]) => {
     for (const rule of rules) {
       if (!(rule instanceof CSSFontFaceRule)) continue;
       const alias = rule.style.fontFamily.replace(/["']/g, '');
-      const file = /url\("?([^")]+)/.exec(rule.style.getPropertyValue('src'))?.[1]?.split('/').pop();
+      const file = fontSrc(rule.style.getPropertyValue('src'))?.split('/').pop();
       // Google Fonts names a weight it cuts from a variable font after the font's default instance: the apps' Fira
       // Code 400 is "Fira Code Light", which Figma lacks, so it drew a stand-in with gaps between the letters. And
       // Fontsource's variable Source Sans 3, which a page calls "Source Sans 3 Variable", is "Source Sans 3 ExtraLight"

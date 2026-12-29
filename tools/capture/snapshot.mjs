@@ -554,17 +554,28 @@ export async function snapshot(title = document.title, given = {}, library = nul
     if (cs.position === 'static' && zApplies && cs.zIndex !== 'auto') styles.position = 'relative';
     // Chrome can report an auto margin as 0px once prepare() has changed the page, though the box still sits centred
     // (shadcn's .container on its tasks page), and Figma's import then set it against the left edge. Measure it from
-    // where the box sits in its parent's content box. shortcut: block and column-flex parents only; a row's auto
-    // margins depend on its siblings.
+    // where the box sits in its parent's content box, or in a row from the sibling beside it: Bootstrap's `ml-auto`
+    // navbar list (Black Dashboard's) went to the row's start, next to the page title. shortcut: not row-reverse.
     const parent = el.parentElement && getComputedStyle(el.parentElement);
-    if (parent && (/^(block|flow-root|list-item)$/.test(parent.display) || (/flex/.test(parent.display) && /column/.test(parent.flexDirection)))) {
+    const row = parent && /flex/.test(parent.display) && parent.flexDirection === 'row';
+    if (parent && (row || /^(block|flow-root|list-item)$/.test(parent.display) || (/flex/.test(parent.display) && /column/.test(parent.flexDirection)))) {
       const map = el.computedStyleMap?.();
       const pr = el.parentElement.getBoundingClientRect();
       const r = el.getBoundingClientRect();
       const inner = { Left: pr.left + parseFloat(parent.borderLeftWidth) + parseFloat(parent.paddingLeft), Right: pr.right - parseFloat(parent.borderRightWidth) - parseFloat(parent.paddingRight) };
+      const beside = (side) => {
+        if (!row) return null;
+        for (let e = el[side === 'Left' ? 'previousElementSibling' : 'nextElementSibling']; e; e = e[side === 'Left' ? 'previousElementSibling' : 'nextElementSibling']) {
+          const s = getComputedStyle(e);
+          if (s.display !== 'none' && !/absolute|fixed/.test(s.position)) return [e.getBoundingClientRect(), s];
+        }
+      };
       for (const side of ['Left', 'Right']) {
         if (String(map?.get(`margin-${side.toLowerCase()}`)) !== 'auto') continue;
-        const px = Math.max(0, side === 'Left' ? r.left - inner.Left : inner.Right - r.right);
+        const [b, bs] = beside(side) ?? [];
+        const gap = b ? parseFloat(parent.columnGap) || 0 : 0;
+        const edge = side === 'Left' ? (b ? b.right + (parseFloat(bs.marginRight) || 0) : inner.Left) : b ? b.left - (parseFloat(bs.marginLeft) || 0) : inner.Right;
+        const px = Math.max(0, side === 'Left' ? r.left - edge - gap : edge - r.right - gap);
         if (px > 0.5) styles[`margin${side}`] = `${+px.toFixed(3)}px`;
       }
     }
@@ -886,7 +897,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // by its sticky header's ::before, 8px short of the window's foot, and it cut across the page in Figma.
     const pinned = /fixed|sticky/.test(cs.position) || (cs.position === 'absolute' && /fixed|sticky/.test(getComputedStyle(el.parentElement ?? el).position));
     const short = innerHeight - box.bottom; // the margin it keeps from the window's foot
-    if (pinned && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && short > -2 && short < (cs.position === 'absolute' ? 17 : 2)) {
+    // Or a sidebar floating as a card a margin short of the foot (Black Dashboard's, 10px), when it fills the window's
+    // height: from as near the top, or from just under a top bar. Not a chat window or toast that sits above the foot.
+    const underBar = () => [...document.body.querySelectorAll('*')].some((b) => {
+      if (b === el || b.contains(el) || !/fixed|sticky|absolute/.test(getComputedStyle(b).position)) return false;
+      const r = b.getBoundingClientRect();
+      return r.top < 10 && r.width > innerWidth / 2 && r.left < box.right && r.right > box.left && box.top - r.bottom >= -1 && box.top - r.bottom <= 2 * short + 2;
+    });
+    const fills = short < 2 || (short < 33 && (box.top <= short + 2 || underBar()));
+    if (pinned && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && short > -2 && (cs.position === 'absolute' ? short < 17 : fills)) {
       const was = node.rect.height;
       node.rect.height = page.height - box.top - Math.max(0, short);
       Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
