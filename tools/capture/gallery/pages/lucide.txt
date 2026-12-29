@@ -1,0 +1,7 @@
+Three pages of Lucide's site, copied from lucide.dev into Figma with Lofting, a free browser extension. Lucide is an icon set of thin, rounded line icons, and its site is white and pale grey with coral for the brand, buttons and links. The home page has "Beautiful & consistent icons" beside an isometric spiral drawn in icons, a search box, six feature cards, a row of framework logos, a "Style as you please" panel of icons with colour, stroke and size controls, and the team. The Icons page is the whole set in a grid of rounded squares, with a Customizer panel and the list of categories on the left. What is Lucide? is a guide page with a section menu and a contents list. Every icon comes through as an editable vector, so the Icons page works as a sheet to copy icons from. The team's avatars and the merch photos are greyed out. Figma's copy drops the merch box, and its heading is black where the page has "Beautiful &" in coral. The little arrows that mark outside links turn into grey bars, the keyboard shortcut hint slips out of the home page's search box, and the spiral shows a different moment of its animation.
+
+Lucide is ISC licensed (https://github.com/lucide-icons/lucide). This file isn't affiliated with Lucide or its makers.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
