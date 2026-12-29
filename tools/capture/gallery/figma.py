@@ -45,7 +45,9 @@ with cdp.Tab(TAB, timeout=900) as t:  # detaching a big file (Docsify, 30,000px)
             time.sleep(1)
             got = {k: t.js(js) for k, js in (('the plugin API', api), ("the file's page", page))}
             if all(got.values()): break
-        else: sys.exit(f"Figma didn't load in 90 s: no {' or '.join(k for k, v in got.items() if not v)}")
+            # Chrome turns WebGL off after its graphics process crashes, and Figma then sends every file back to Recents.
+            if t.js("document.body.innerText.includes(\"WebGL isn't supported\")"): sys.exit("Figma can't open files: this Chrome has WebGL turned off (restart Chrome)")
+        else: sys.exit(f"Figma didn't load in 90 s: still missing {' and '.join(k for k, v in got.items() if not v)}")
         if cmd == 'new':
             # The plugin API comes up before the file exists: its address keeps /design/new and the title bar has no
             # name to edit for a few seconds more (geekdoc, 28 Dec 2026).
