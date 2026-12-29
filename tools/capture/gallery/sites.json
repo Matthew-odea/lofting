@@ -3204,16 +3204,6 @@
   "repo": "https://github.com/NG-ZORRO/ng-zorro-antd",
   "pages": [
    {
-    "slug": "introduction",
-    "name": "Introduction",
-    "url": "https://ng.ant.design/docs/introduce/en"
-   },
-   {
-    "slug": "button",
-    "name": "Button",
-    "url": "https://ng.ant.design/components/button/en"
-   },
-   {
     "slug": "card",
     "name": "Card",
     "url": "https://ng.ant.design/components/card/en"
@@ -3222,6 +3212,10 @@
     "slug": "form",
     "name": "Form",
     "url": "https://ng.ant.design/components/form/en"
+   },
+   {
+    "slug": "steps",
+    "url": "https://ng.ant.design/components/steps/en"
    }
   ],
   "file": "X0Rt72kxQWqjWIWA5PFzRP",
@@ -3234,6 +3228,9 @@
    "img[alt=\"Opera\"]",
    "img[alt=\"Electron\"]",
    "img[alt=\"Stack Overflow\"]"
+  ],
+  "photos": [
+   ".ant-card-cover img"
   ]
  },
  {
