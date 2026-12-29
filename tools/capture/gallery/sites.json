@@ -1627,7 +1627,8 @@
   "repo": "https://github.com/papercss/papercss",
   "batch": 4,
   "kind": "css",
-  "file": "a3PcDLyroX0RFrXIlucrYZ"
+  "file": "a3PcDLyroX0RFrXIlucrYZ",
+  "community": "1719661777166279086"
  },
  {
   "slug": "hugo-coder",
@@ -2816,7 +2817,8 @@
     "name": "Columns shortcode",
     "url": "https://book.alxs.dev/docs/content/shortcodes/columns/"
    }
-  ]
+  ],
+  "file": "I0aHHZtXPjvqObZzBiRZxt"
  },
  {
   "slug": "sphinx-book-theme",
@@ -2841,7 +2843,8 @@
     "name": "Kitchen sink",
     "url": "https://sphinx-book-theme.readthedocs.io/en/stable/reference/kitchen-sink/index.html"
    }
-  ]
+  ],
+  "file": "2XlDjzo5pcshk8op3U92T9"
  },
  {
   "slug": "quartz",
@@ -2866,7 +2869,8 @@
     "name": "Graph view",
     "url": "https://quartz.jzhao.xyz/features/graph-view"
    }
-  ]
+  ],
+  "file": "KnLm9fiDqJxPX55Warwf7W"
  },
  {
   "slug": "theme-ui",
