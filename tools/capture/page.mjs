@@ -1568,7 +1568,9 @@ export const markMasks = () => {
   let n = 0;
   for (const el of document.querySelectorAll('img, canvas, video, iframe')) {
     if (!el.getBoundingClientRect().width || getComputedStyle(el).visibility === 'hidden') continue;
-    if (el instanceof HTMLImageElement ? getComputedStyle(el).maskImage !== 'none' : unreadable(el)) el.dataset.solo = n++;
+    // Or cut out by an SVG clipPath, which Figma ignores: React Suite's hero picture came out as the black square it's cut from.
+    const cut = (s) => s.maskImage !== 'none' || s.clipPath.startsWith('url(');
+    if (el instanceof HTMLImageElement ? cut(getComputedStyle(el)) : unreadable(el)) el.dataset.solo = n++;
   }
   return n;
 };
@@ -1589,7 +1591,7 @@ export const unmask = async ([solo, src]) => {
     if (Math.abs(now.left - left) > 1 || Math.abs(now.top - top) > 1) return void img.replaceWith(el);
   }
   Object.assign(img, { loading: 'eager', srcset: '', src });
-  Object.assign(img.style, { maskImage: 'none', webkitMaskImage: 'none', objectFit: 'fill' });
+  Object.assign(img.style, { maskImage: 'none', webkitMaskImage: 'none', clipPath: 'none', objectFit: 'fill' });
   await img.decode();
   // A canvas with nothing drawn on it (HeroUI's, fixed over the whole window for confetti) is left out: a clear picture
   // over the page took every click in Figma.
