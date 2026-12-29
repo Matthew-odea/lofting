@@ -1,0 +1,7 @@
+Four pages of Materialize's documentation, copied from materializecss.com into Figma with Lofting, a free browser extension. Materialize is a CSS framework that follows Google's Material Design, and its site uses coral for headings and buttons, teal for a few links, a thin sans serif and flat cards with soft shadows. Every page has a white sidebar menu with the current section in a coral band. The home page has the tagline, two raised coral buttons, three feature columns with large coral icons and a desktop monitor showing the official themes. Cards runs through basic, image, horizontal and reveal cards, cards with tabs and floating action buttons, each with its markup in a code box. Table shows plain, striped, highlighted and centred tables of names and prices. Text Inputs has underlined fields with floating labels, a textarea, a file input and a character counter. The photos on the cards are greyed out, and the sponsor logos are left out. Figma's copy loses the coral M logo at the top of the menu. The list of the page's sections slides up to the page title and marks its last item as the current one, not the first.
+
+Materialize is MIT licensed (https://github.com/Dogfalo/materialize). This file isn't affiliated with Materialize or Google.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
