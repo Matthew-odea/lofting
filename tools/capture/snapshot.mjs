@@ -960,6 +960,12 @@ export async function snapshot(title = document.title, given = {}, library = nul
         }
       };
       fill(node);
+    } else if (!PICTURE.test(tag) && /hidden|auto|scroll/.test(cs.overflowY) && box.width < innerWidth / 2 && box.top < innerHeight / 4 && (Math.abs(box.height - innerHeight) < 2 || Math.abs(box.bottom - innerHeight) < 2) && el.scrollHeight > el.clientHeight + 1) {
+      // A sidebar a script pins only once you scroll (ng-zorro's affix) sits in the flow a window high, its menu clipped
+      // at the window's height: Figma cut the menu off after Dropdown. Grown to its menu, within the page. Not a wide box:
+      // a hero a window high hides its other slides.
+      node.rect.height = Math.min(node.rect.height + el.scrollHeight - el.clientHeight, page.height - box.top);
+      Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
     }
     // Figma's import reads no calc() in a background's place, and put Bootstrap's select arrow (calc(100% - 12px)) at
     // the left. Worked out in pixels, for one picture of a size in pixels in the padding box.

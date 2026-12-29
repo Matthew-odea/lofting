@@ -74,6 +74,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - A screenshot inside a sidebar that runs down the page, such as a phone preview of the page, keeps its height, no longer stretched and zoomed in (Varlet's docs).
 - A select shows its chosen option, where Figma drew it empty (Oruga's pickers).
 - Code indented with tabs keeps its indents, where Figma drew each tab a space wide (Preact's code).
+- A sidebar that a script pins only once you scroll, a window high with its menu clipped, comes out with its whole menu, where Figma cut it off at the window's height (NG-ZORRO's docs).
 
 ## 0.1.10 - 2026-12-28
 ### Changed
