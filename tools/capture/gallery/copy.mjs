@@ -59,9 +59,15 @@ const prepare = ({ storage = {}, hide = [], photos = [] }) => {
       if (el instanceof HTMLImageElement) continue;
       const bg = getComputedStyle(el).backgroundImage;
       if (bg !== 'none' && (STOCK.test(bg) || PEOPLE.test(bg) || (chosen && el.matches(chosen)))) for (const [k, v] of [['background-image', 'none'], ['background-color', GREY]]) el.style.setProperty(k, v, 'important');
+      // And a ::before or ::after's (React Suite's photos are a sprite in a ::before): a class, as inline styles can't reach them.
+      for (const which of ['before', 'after']) {
+        const pbg = getComputedStyle(el, `::${which}`).backgroundImage;
+        if (/url\(/.test(pbg) && (STOCK.test(pbg) || PEOPLE.test(pbg) || (chosen && el.matches(chosen)))) el.classList.add(`lofting-grey-${which}`);
+      }
     }
   };
   addEventListener('DOMContentLoaded', () => {
+    document.head.append(Object.assign(document.createElement('style'), { textContent: ['before', 'after'].map((w) => `.lofting-grey-${w}::${w}{background-image:none!important;background-color:${GREY}!important}`).join('') }));
     swap();
     new MutationObserver(swap).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset'] });
     backgrounds();
