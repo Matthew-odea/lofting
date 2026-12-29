@@ -1,0 +1,7 @@
+Three pages of Astro Cactus, a blog theme for the Astro site builder, copied from its demo into Figma with Lofting, a free browser extension. The whole theme is set in a monospaced font on off-white, with crimson for links and section titles and a small cactus logo in the corner. The home page has a short hello, pinned posts, a list of posts by date and a grey note card. Posts groups the posts by year, with a column of tags beside them. The Markdown post goes through every element the theme styles: headings from H2 to H6 with hash marks, dotted rules, bold and italic text, quotes, lists, tables and code blocks with file name tabs, a terminal frame and lines marked as added, deleted or highlighted. A table of contents sits beside it. Figma's copy is very close to the page. The cactus logo comes out green where the page shows it grey, the table of contents is cut off on its right, and its open triangle shrinks to a dot. One long post title on the Posts page wraps at a different word.
+
+Astro Cactus is MIT licensed (https://github.com/chrismwilliams/astro-theme-cactus). This file isn't affiliated with Astro Cactus or Astro.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
