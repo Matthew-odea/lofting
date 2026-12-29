@@ -22,7 +22,9 @@ async function pageFonts(families) {
     } catch {
       try {
         const copy = new CSSStyleSheet();
-        copy.replaceSync(await (await fetchFile(sheet.href)).text());
+        // Not from the cache: the page's <link> stored it without CORS, and a CORS fetch refuses that copy (Font Awesome 5's
+        // CDN, so Black Dashboard's cog was missing), though the site shares it when asked.
+        copy.replaceSync(await (await fetchFile(sheet.href, { cache: 'no-store' })).text());
         list = copy.cssRules;
       } catch {
         return; // another site's stylesheet that it won't share

@@ -62,7 +62,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - A background picture placed with `calc()`, such as `calc(50% + 240px)`, lands where the page puts it, where Figma put it at the left (USWDS's hero).
 - A picture cut out by an SVG `clip-path: url(#…)` comes out cut out, where Figma showed the whole picture (React Suite's hero).
 - SVG icons and logos inside web components' shadow DOM that point at shapes elsewhere (`<use href>`) come out, no longer as empty space (Lit's logo).
-- Icon fonts whose stylesheet lists an old Internet Explorer file first (Font Awesome 5) come out, no longer as empty boxes (Black Dashboard's settings cog).
+- Icon fonts whose stylesheet lists an old Internet Explorer file first (Font Awesome 5) come out, no longer as empty boxes, and so do icon fonts from another site's stylesheet that the browser had cached without permission to read (Font Awesome 5's CDN; Black Dashboard's settings cog).
 - A sidebar that floats a little in from the window's top and foot runs down the whole page, as one that fills the window already did (Black Dashboard).
 - A box pushed to the end of a row by an auto margin (Bootstrap's `ml-auto` navbar links) stays there, no longer moved to the row's start.
 - Line icons drawn through a mask whose stroke width is set in the picture's own `vw` and `vh` (Taiga UI's icons) come out as thin lines, no longer as filled blobs or missing.

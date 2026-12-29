@@ -9,7 +9,7 @@ import { fontSrc } from './fonts.mjs';
 
 // A file the page uses, refused if it isn't there (a 404 sent an HTML error page as a picture) or doesn't finish in 15
 // seconds (a live MJPEG stream never does, and held the copy until it timed out with the page rewritten).
-export const fetchFile = (url) => fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r : Promise.reject(new Error(`${r.status} ${url}`))));
+export const fetchFile = (url, init = {}) => fetch(url, { signal: AbortSignal.timeout(15000), ...init }).then((r) => (r.ok ? r : Promise.reject(new Error(`${r.status} ${url}`))));
 
 // Every element in the body, and inside web components (open shadow roots) too, which document.querySelectorAll
 // doesn't reach: MDN's menus, search and examples are web components, and missed every fix below.
