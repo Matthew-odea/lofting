@@ -1,0 +1,9 @@
+{
+ "card": "The Apache ECharts site: its home page with the petal chart, the Features page with live charts between the text, and the handbook's Get Started page.",
+ "figures": [
+  {
+   "page": "features",
+   "y": 0
+  }
+ ]
+}

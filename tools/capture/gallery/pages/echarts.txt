@@ -1,0 +1,7 @@
+Three pages of the Apache ECharts site, copied from echarts.apache.org into Figma with Lofting, a free browser extension. ECharts is a JavaScript charting library, and its site is white with navy headings, a red underline for the current section and crimson headings in the docs. The home page is a single screen: the name in heavy navy type, Get Started and Demo buttons, and a petal-shaped pie chart in seven colours. Features runs down a contents list on the left, with demo charts between the paragraphs: a zoomable area chart, a grid of small scatter plots with Dark Mode and Decal Pattern switches, and more. Get Started is a handbook page with a sidebar of chapters, dark code blocks with copy buttons and a blue note. The charts are drawn on canvases, so they come into Figma as pictures, caught at the moment of copying, and the area chart is further through its opening animation than in the screenshot beside it. The small arrows that mark the top menu's dropdowns are missing.
+
+The ECharts site is Apache-2.0 licensed (https://github.com/apache/echarts-www). This file isn't affiliated with the Apache Software Foundation or ECharts.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
