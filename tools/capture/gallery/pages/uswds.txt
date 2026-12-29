@@ -1,0 +1,7 @@
+The site of the U.S. Web Design System (USWDS), the design system for American federal government websites, copied from designsystem.digital.gov into Figma with Lofting, a free browser extension. Every page starts with the thin "An official website of the United States government" banner and a dark navy header with a search box and yellow and outlined buttons. The home page has a grey hero with a line drawing of interface pieces in red, orange and yellow, four red round icons for components, patterns, design tokens and utilities, and a community section above the dark footer. The components page lists all 47 components as white cards with blue titles, beside a side menu. The Table page shows the standard, striped, borderless, scrollable and sortable tables in blue-headed preview panels, with guidance and an "On this page" list. Text is set in Public Sans and Source Sans Pro. The home page's screenshots of other agencies' sites are grey boxes. In Figma the small external-link icons and the banner's arrow come out as blue squares, and the "Was this page helpful?" button sits on the first screen.
+
+The USWDS site is in the public domain, dedicated under CC0 (https://github.com/uswds/uswds-site). This file isn't affiliated with the U.S. government or GSA.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
