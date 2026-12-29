@@ -3167,9 +3167,9 @@
     "url": "https://playwright.dev/docs/writing-tests"
    },
    {
-    "slug": "page-api",
-    "name": "Page API",
-    "url": "https://playwright.dev/docs/api/class-page"
+    "slug": "home",
+    "name": "Home",
+    "url": "https://playwright.dev/"
    }
   ]
  },
