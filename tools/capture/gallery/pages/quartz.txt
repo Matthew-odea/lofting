@@ -1,0 +1,7 @@
+Three pages of Quartz 5's own documentation site, copied from quartz.jzhao.xyz into Figma with Lofting, a free browser extension. Quartz turns a folder of Markdown notes, such as an Obsidian vault, into a website, and its docs are built with it. Each page has three columns on a warm off-white ground: a file explorer of folders and notes on the left, the note in the middle, and on the right a small graph of the notes linked to this one, a table of contents and a list of backlinks. Links are dark teal with a pale highlight behind them. The welcome page has two teal callout boxes and a code block with line numbers. The Feature List is 36 linked features under four headings, and Graph View opens with a folded properties panel holding one tag. The copy in Figma matches the page closely, apart from the graph. A live simulation places its dots afresh on every load, so the copy caught them in a different arrangement from the one you'll see on the site.
+
+Quartz is MIT licensed (https://github.com/jackyzha0/quartz). This file isn't affiliated with Quartz.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
