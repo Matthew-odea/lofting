@@ -6,6 +6,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 - Text in a variable font that the page declares with no weight range keeps the weight the browser draws, no longer Regular (tabi's headings, Inter at 550).
 - A screenshot inside a sidebar that runs down the page, such as a phone preview of the page, keeps its height, no longer stretched and zoomed in (Varlet's docs).
 - A select shows its chosen option, where Figma drew it empty (Oruga's pickers).
+- Code indented with tabs keeps its indents, where Figma drew each tab a space wide (Preact's code).
 
 ## 0.3.8 - 2026-12-29
 ### Added

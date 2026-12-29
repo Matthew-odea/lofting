@@ -138,6 +138,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <ul style="list-style:disc inside"><li>Inside</li></ul>
   <p>Settings → Tokens ⇧</p>
   <p>Press ↵</p>
+  <pre id="tabbed" style="tab-size:4">a\tb\n\tc</pre>
   <p style="white-space:pre-line;line-height:20px">First para.\n\nSecond para.</p>
   <div style="width:24px;height:24px;border-radius:50%;border:4px solid #ddd;border-top-color:#07a;transform:rotate(45deg)"></div>
   <p style="font-variant-numeric:tabular-nums">111</p>
@@ -684,6 +685,7 @@ function checkSnapshot(html) {
   if (Math.round(byId('barside')?.rect.height) !== doc.documentRect.height - 70) fail(`a fixed sidebar under a top bar, 10px short of the window's foot, stops at ${byId('barside')?.rect.height}px, not 10px short of the page's foot (Black Dashboard's sidebar)`);
   if (Math.round(byId('chatbox')?.rect.height) !== Math.round(doc.viewportRect.height / 2)) fail(`a chat window 20px above the window's foot, from halfway down, was stretched to ${byId('chatbox')?.rect.height}px down the page`);
   if (Math.round(byId('sidefill')?.rect.height) !== doc.documentRect.height) fail(`a box of height 100% in a sidebar of height: 100vh stops at ${byId('sidefill')?.rect.height}px, not the page's foot (SB Admin)`);
+  if (textOf(byId('tabbed') ?? {}) !== 'a   b\n    c') fail(`tabs in code aren't spaces to the tab stops, so Figma draws each a space wide (Preact's code): ${JSON.stringify(textOf(byId('tabbed') ?? {}))}`);
   if (!all.some(([n]) => n.tag === 'SELECT' && textOf(n) === 'Option B')) fail('a select has no text, so Figma draws it empty (Oruga\'s pickers): its chosen option, Option B, should be in it');
   if (byId('pickone')?.styles.backgroundPositionX !== '42px') fail(`a background placed with calc(100% - 12px), which Figma reads as 0, isn't in pixels (Bootstrap's select arrow): ${byId('pickone')?.styles.backgroundPositionX}`);
   if (byId('picktwo')?.styles.backgroundPositionX !== '42px' || /none/.test(byId('picktwo')?.styles.backgroundImage)) fail(`a background of a picture and none placed with calc(), as Bootstrap 5.3's select arrow is, isn't one picture in pixels, so Figma put it at the left: ${byId('picktwo')?.styles.backgroundPositionX} ${byId('picktwo')?.styles.backgroundImage?.slice(-20)}`);

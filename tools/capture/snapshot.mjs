@@ -343,6 +343,21 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const lines = new Set(boxes.map((r) => Math.round(r.top + r.height / 2)));
     font(cs);
     let value = nodes.map((n) => n.data).join('');
+    // Figma draws a tab a space wide, so Preact's code, indented with tabs at tab-size 8, lost its indents. Spaces to the
+    // next tab stop instead, counted from the start of the line in the code block.
+    if (value.includes('\t') && /^(pre|pre-wrap|break-spaces)$/.test(cs.whiteSpace) && /^\d+$/.test(cs.tabSize)) {
+      const size = +cs.tabSize;
+      const expand = (str, col) => str.replace(/[^\n]*/g, (line, at) => {
+        let out = '';
+        for (const ch of line) out += ch === '\t' ? ' '.repeat(size - ((at === 0 ? col : 0) + out.length) % size) : ch;
+        return out;
+      });
+      const before = document.createRange();
+      before.setStart(nodes[0].parentElement.closest('pre, textarea') ?? nodes[0].parentElement, 0);
+      before.setEnd(nodes[0], 0);
+      const col = expand(before.toString().split('\n').at(-1), 0).length;
+      value = expand(value, col);
+    }
     // Text Figma draws in a stand-in font (a system font such as -apple-system, or Framer's Inter at weight 550 and a
     // display optical size) is wider or narrower, so Figma wrapped it elsewhere: Grommet's calendar heading broke inside
     // "December", Framer's heading took a line more. Break each line where the browser did; build() then keeps them.
