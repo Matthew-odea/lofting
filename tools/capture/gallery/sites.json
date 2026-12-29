@@ -3187,7 +3187,11 @@
     "url": "https://playwright.dev/"
    }
   ],
-  "file": "a01QWmIYNC5UHQ8J6UNAjK"
+  "file": "a01QWmIYNC5UHQ8J6UNAjK",
+  "hide": [
+   "section[class^=\"logosSection\"]",
+   "img[src$=\"logos/Browsers.png\"]"
+  ]
  },
  {
   "slug": "ng-zorro",
