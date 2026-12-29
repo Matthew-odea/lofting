@@ -3045,7 +3045,10 @@
     "url": "https://welpo.github.io/tabi/projects/"
    }
   ],
-  "file": "oB9AUOL7lxeyfAjsGdEf5R"
+  "file": "oB9AUOL7lxeyfAjsGdEf5R",
+  "photos": [
+   "#banner-home-img"
+  ]
  },
  {
   "slug": "astro-cactus",
@@ -3235,7 +3238,8 @@
     "name": "Cell",
     "url": "https://varletjs.org/#/en-US/cell"
    }
-  ]
+  ],
+  "file": "Cos2GE6lydPZjaTJDenjLD"
  },
  {
   "slug": "base-ui",
