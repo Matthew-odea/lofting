@@ -1,0 +1,7 @@
+Congo, a lightweight theme for the Hugo site builder, built with Tailwind CSS, copied from its demo at jpanther.github.io/congo into Figma with Lofting, a free browser extension. The three pages share a plain header (the site name on the left, then Docs, Samples, Users, a GitHub icon, search and a language menu) and a two-line footer with a dark mode switch. The home page has a large heading with a party emoji, a lilac note saying which layout the demo is in with a purple "Switch layout" button, a drawing of people under purple trees and fireworks, and a list of recent posts with thumbnails, dates and reading times. The documentation page lists the theme's guides, from installation to hosting, each beside a small purple drawing from unDraw. The samples page lists the demo posts the same way. The post thumbnails, which are stock photos, and the docs page's picture of the theme on a laptop, tablet and phone are grey boxes. In Figma a back-to-top arrow shows beside the post lists, where the page has none.
+
+Congo is MIT licensed (https://github.com/jpanther/congo). This file isn't affiliated with Congo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
