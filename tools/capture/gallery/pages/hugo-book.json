@@ -1,0 +1,9 @@
+{
+ "card": "Hugo Book, a plain black-on-white documentation theme for Hugo: its landing page, the Introduction page with its three-column layout of menu, text and contents, and the Columns shortcode's page.",
+ "figures": [
+  {
+   "page": "introduction",
+   "y": 0
+  }
+ ]
+}

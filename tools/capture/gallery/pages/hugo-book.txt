@@ -1,0 +1,7 @@
+Three pages of Hugo Book, a documentation theme for the Hugo site generator, copied from its demo site into Figma with Lofting, a free browser extension. It's black text on white with blue links, and very little else. The landing page has a two-line intro, an outlined Explore button and six features in rows of three. Both docs pages put a menu on the left (search box, language picker, sections marked with small line icons), the page in the middle and its headings on the right. Introduction is mostly paragraphs that open in bold. Columns demonstrates the theme's columns shortcode: dark code blocks, then the result in three columns and in two. Figma's copy is close to the page. When a code word like "layout: landing" ends a line, Figma starts the next line with a space, and the grey boxes behind code words sit a pixel or two out of place.
+
+Hugo Book is MIT licensed (https://github.com/alex-shpak/hugo-book). This file isn't affiliated with Hugo Book or Hugo.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
