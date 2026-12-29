@@ -122,7 +122,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>html, body { height: 100% }</style>
 <body style="margin:0;font:16px Inter, sans-serif;background:rgb(254, 254, 254)">
-<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside><aside id="floatside" style="position:fixed;right:0;top:10px;width:4px;height:calc(100vh - 20px);background:#333"></aside><div style="position:fixed;top:0;left:45%;width:51%;height:50px"></div><aside id="barside" style="position:fixed;left:50%;top:60px;width:4px;height:calc(100vh - 70px);background:#333"></aside><div id="chatbox" style="position:fixed;right:20px;bottom:20px;width:4px;height:50vh;background:#333"></div><header style="position:sticky;top:0;height:0"><div id="pinframe" style="position:absolute;left:4px;top:0;width:4px;height:calc(100vh - 8px);background:#666"></div></header>
+<aside id="side" style="position:fixed;left:0;top:0;width:4px;height:100vh;background:#333"><div id="sidefill" style="height:100%"></div></aside><aside id="floatside" style="position:fixed;right:0;top:10px;width:4px;height:calc(100vh - 20px);background:#333"></aside><div style="position:fixed;top:0;left:45%;width:51%;height:50px"></div><aside id="barside" style="position:fixed;left:50%;top:60px;width:4px;height:calc(100vh - 70px);background:#333"><img id="barshot" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%274%27 height=%2710%27/%3E" style="display:block;width:4px;height:100%"></aside><div id="chatbox" style="position:fixed;right:20px;bottom:20px;width:4px;height:50vh;background:#333"></div><header style="position:sticky;top:0;height:0"><div id="pinframe" style="position:absolute;left:4px;top:0;width:4px;height:calc(100vh - 8px);background:#666"></div></header>
 <header style="height:60px"><div style="position:relative"><div style="position:absolute;top:30px;left:20px;z-index:50;width:200px;height:80px;background:#fff">Raised menu</div></div></header>
 <main style="background:#eee;padding:20px">
   <div style="position:sticky;top:0;z-index:30;background:#fafafa">Top bar</div>
@@ -172,6 +172,8 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
    It is two</pre>
   <style>@font-face{font-family:Only400;font-weight:400;src:local("DejaVu Sans"),local("Arial"),local("Helvetica")}</style>
   <p id="only400" style="font:300 16px Only400">Light asked for, regular drawn</p><p id="fakebold" style="font:700 16px Only400">Bold made up</p>
+  <style>@font-face{font-family:VarNoRange;src:url("https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2") format("woff2")}</style>
+  <p id="varnorange" style="font:550 16px VarNoRange">Variable, no weight range</p>
   <style>.endsli{list-style:none;margin:0;padding:0 0 0 20px;line-height:20px}.endsli li::before{content:"";position:absolute;margin:8px 0 0 -12px;width:5px;height:5px;background:#333}.endsli p{margin:0 0 12px}.endsli li>p:first-child{margin:4px 0}</style>
   <ul class="endsli"><li id="ends1"><p>One</p></li><li id="ends2"><p>Two</p></li></ul>
   <div style="display:flex;flex-direction:column;width:400px;padding:0 8px"><div id="centred" style="max-width:300px;width:100%;margin:0 auto">Centred</div></div>
@@ -678,6 +680,7 @@ function checkSnapshot(html) {
   if (Math.round(byId('side')?.rect.height) !== doc.documentRect.height) fail(`a sidebar of height: 100vh stops at ${byId('side')?.rect.height}px, not the page's foot (AdminLTE)`);
   if (Math.round(byId('pinframe')?.rect.height) !== doc.documentRect.height - 8) fail(`a box in a sticky header, reaching to 8px short of the window's foot, stops at ${byId('pinframe')?.rect.height}px, not 8px short of the page's foot (Fumadocs' page frame)`);
   if (Math.round(byId('floatside')?.rect.height) !== doc.documentRect.height - 20) fail(`a fixed sidebar 10px from the window's top and foot stops at ${byId('floatside')?.rect.height}px, not 10px short of the page's foot (a floating sidebar)`);
+  if (!(byId('barshot')?.rect.height < byId('barside')?.rect.height - 1)) fail(`a picture filling a fixed sidebar was stretched with it to the page's foot, ${byId('barshot')?.rect.height}px, so Figma zooms it in (Varlet's phone preview)`);
   if (Math.round(byId('barside')?.rect.height) !== doc.documentRect.height - 70) fail(`a fixed sidebar under a top bar, 10px short of the window's foot, stops at ${byId('barside')?.rect.height}px, not 10px short of the page's foot (Black Dashboard's sidebar)`);
   if (Math.round(byId('chatbox')?.rect.height) !== Math.round(doc.viewportRect.height / 2)) fail(`a chat window 20px above the window's foot, from halfway down, was stretched to ${byId('chatbox')?.rect.height}px down the page`);
   if (Math.round(byId('sidefill')?.rect.height) !== doc.documentRect.height) fail(`a box of height 100% in a sidebar of height: 100vh stops at ${byId('sidefill')?.rect.height}px, not the page's foot (SB Admin)`);
@@ -775,6 +778,7 @@ function checkSnapshot(html) {
     if (!/first[\s\u00a0]+Apple/.test(all)) fail(`the space before a link, in a text node of its own that the line broke at, went missing ("firstApple Macintosh" on Radix Themes): ${JSON.stringify(all)}`);
   }
   if (!/one\n[ \u00a0]*\n\.\. note::\n {3}It is two/.test(plain(textOf(byId('floatpre') ?? {})))) fail(`a code block on a page with a float lost its blank lines or indents (Furo): ${JSON.stringify(textOf(byId('floatpre') ?? {}))}`);
+  if (byId('varnorange')?.styles.fontWeight !== '500') fail(`a variable font declared with no weight range, at 550, should keep its weight, rounded to 500, not drop to the face's 400 (tabi's headings): ${byId('varnorange')?.styles.fontWeight}`);
   if (byId('only400')?.styles.fontWeight !== '400' || byId('fakebold')?.styles.fontWeight !== '700') fail(`text asks for a weight the page has no face for: it should keep the face the browser draws, 400 for 300 (Freelancer's Lato), and a made-up bold stays 700: ${byId('only400')?.styles.fontWeight}, ${byId('fakebold')?.styles.fontWeight}`);
   if (byId('ends2')?.rect.y - byId('ends1')?.rect.y !== 24) fail(`a ::before copied into a list item stopped its paragraph matching :first-child, so the list's items moved apart (Furo): ${byId('ends2')?.rect.y - byId('ends1')?.rect.y}px apart, not 24`);
   if (!byId('ends1')?.childNodes.some((c) => c.tag === 'FIGMA-PSEUDO')) fail("a list item's ::before bullet wasn't copied");

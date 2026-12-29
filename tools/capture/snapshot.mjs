@@ -250,7 +250,18 @@ export async function snapshot(title = document.title, given = {}, library = nul
     const below = pool.map((f) => f[1]).filter((b) => b < w).sort((x, y) => y - x);
     const above = pool.map((f) => f[0]).filter((a) => a > w).sort((x, y) => x - y);
     const pick = w > 500 ? above[0] ?? below[0] : w < 400 ? below[0] ?? above[0] : above.find((a) => a <= 500) ?? below[0] ?? above[0];
-    return pick === undefined || (w >= 600 && pick < 600) ? cs.fontWeight : String(pick);
+    if (pick === undefined || (w >= 600 && pick < 600)) return cs.fontWeight;
+    // A variable font declared with no weight range is drawn in every weight all the same: tabi's headings, Inter at 550
+    // in a face that says 400, came out Regular. Where the browser draws the two weights differently, keep the page's.
+    const probe = document.createElement('span');
+    probe.style.cssText = `position:absolute;top:0;left:0;white-space:nowrap;font:${cs.fontStyle} ${w} 40px ${cs.fontFamily}`;
+    probe.textContent = 'Hamburgefonstiv 0123';
+    document.body.append(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.style.fontWeight = pick;
+    const drawn = probe.getBoundingClientRect().width !== width;
+    probe.remove();
+    return drawn ? cs.fontWeight : String(pick);
   };
 
   const font = (cs) => {
@@ -895,6 +906,7 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Not a picture: Dawn's banner photos, fixed to the window for a parallax, were stretched and so zoomed in.
     // Or a box laid out inside a pinned one, to a margin short of the foot: Fumadocs frames its page in a shadow drawn
     // by its sticky header's ::before, 8px short of the window's foot, and it cut across the page in Figma.
+    const PICTURE = /^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/;
     const pinned = /fixed|sticky/.test(cs.position) || (cs.position === 'absolute' && /fixed|sticky/.test(getComputedStyle(el.parentElement ?? el).position));
     const short = innerHeight - box.bottom; // the margin it keeps from the window's foot
     // Or a sidebar floating as a card a margin short of the foot (Black Dashboard's, 10px), when it fills the window's
@@ -905,14 +917,15 @@ export async function snapshot(title = document.title, given = {}, library = nul
       return r.top < 10 && r.width > innerWidth / 2 && r.left < box.right && r.right > box.left && box.top - r.bottom >= -1 && box.top - r.bottom <= 2 * short + 2;
     });
     const fills = short < 2 || (short < 33 && (box.top <= short + 2 || underBar()));
-    if (pinned && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && short > -2 && (cs.position === 'absolute' ? short < 17 : fills)) {
+    if (pinned && !PICTURE.test(tag) && page.height > innerHeight + 1 && box.top < innerHeight / 4 && short > -2 && (cs.position === 'absolute' ? short < 17 : fills)) {
       const was = node.rect.height;
       node.rect.height = page.height - box.top - Math.max(0, short);
       Object.assign(styles, { height: `${node.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
       // And what fills it: SB Admin's dark sidebar is a box of height 100% inside the pinned one, and still stopped.
       const fill = (n) => {
         for (const c of n.childNodes) {
-          if (c.nodeType !== 1 || Math.abs(c.rect.y - node.rect.y) > 1 || Math.abs(c.rect.height - was) > 1) continue;
+          // Not a picture in it either: Varlet's phone preview, a screenshot of its frame, was stretched and so zoomed in.
+          if (c.nodeType !== 1 || PICTURE.test(c.tag) || Math.abs(c.rect.y - node.rect.y) > 1 || Math.abs(c.rect.height - was) > 1) continue;
           c.rect.height = node.rect.height;
           Object.assign(c.styles, { height: `${c.rect.height}px`, minHeight: '0px', maxHeight: 'none' });
           fill(c);

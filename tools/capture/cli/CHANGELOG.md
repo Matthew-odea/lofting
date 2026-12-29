@@ -70,6 +70,8 @@ What changed in each version of the `lofting` npm package. The format is based o
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
+- Text in a variable font that the page declares with no weight range keeps the weight the browser draws, no longer Regular (tabi's headings, Inter at 550).
+- A screenshot inside a sidebar that runs down the page, such as a phone preview of the page, keeps its height, no longer stretched and zoomed in (Varlet's docs).
 
 ## 0.1.10 - 2026-12-28
 ### Changed
