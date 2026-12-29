@@ -2736,7 +2736,10 @@
     "url": "https://lit.dev/tutorials/"
    }
   ],
-  "file": "HvaaWEtx45nGndkmVRLNx3"
+  "file": "HvaaWEtx45nGndkmVRLNx3",
+  "hide": [
+   "litdev-cookie-banner"
+  ]
  },
  {
   "slug": "kubernetes",
@@ -2761,7 +2764,8 @@
     "name": "Kubernetes basics tutorial",
     "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
    }
-  ]
+  ],
+  "file": "KkkEIkVKMydD5oNqeEyukA"
  },
  {
   "slug": "typedoc",
@@ -2786,7 +2790,8 @@
     "name": "Overview",
     "url": "https://typedoc.org/documents/Overview.html"
    }
-  ]
+  ],
+  "file": "qayHShHaIZ79z1GRNLCJ87"
  },
  {
   "slug": "hugo-book",
