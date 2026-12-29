@@ -1,0 +1,7 @@
+Three pages of the Varlet documentation, copied from varletjs.org into Figma with Lofting, a free browser extension. Varlet is a Material Design component library for Vue 3, and its site is pale lilac with a deep purple for buttons and the current page. The home page has the VARLET name, a short description, Get Started and View On Github buttons beside a gradient V logo with a soft purple glow, and eight feature cards. Button and Cell are docs pages with three columns: a sidebar of guides and components, white cards of example code, and a phone-sized preview on the right that shows the components themselves. On Button that preview runs through elevated, filled, tonal, outline and text buttons in six colours; on Cell it shows list rows with icons, descriptions, borders and switches. Figma's copy matches closely. The switches in the Cell preview lose their round knobs, and the sidebar's group headings come out a little bolder.
+
+Varlet is MIT licensed (https://github.com/varletjs/varlet). This file isn't affiliated with Varlet or its team.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
