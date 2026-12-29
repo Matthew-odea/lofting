@@ -52,10 +52,11 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 - **Listings with no answer recorded:** AlternativeTo (since 9 Dec), Toools.design, SaaSHub and Chrome's spotlight form (14 Dec), Sidebar (17 Dec), grok-build.directory and mcp.directory (19 Dec). uneed's free launch slot is 4 Sept 2027.
 - **Reddit:** the r/FigmaDesign and r/SideProject posts are held by its spam filter, with no reply from the moderators by 14 Dec.
 
-## Lookalike kits (Matt, 28 Dec 2026): stopped, waiting for Matt's choice
+## Lookalike kits (Matt, 28 Dec 2026): stopped; testing a fault finder instead
 
 - The aim: open design systems, components and "bits and pieces for agents to build like other sites and themes". Built in `~/development/lookalike-kits`, private until Matt has seen it.
 - 29 Dec: in two blind tests (a home page like Linear's, an app screen like Duolingo's) the kits and tools did no better than typing the site's name. The AI opens the site and measures it itself. Scores: `DIRECTION.md` in that repo and `notes/2026-12.md`.
+- Matt chose the next step (29 Dec): one small test of a tool that finds visible faults in any page an AI has built, such as stray lines, stranded buttons and pale words, so the AI can fix them. It has to clearly beat an AI that just looks again, or it stops too.
 
 ## Suggested, not decided
 
