@@ -1,0 +1,7 @@
+Three pages of the Base UI documentation, copied from base-ui.com into Figma with Lofting, a free browser extension. Base UI is a library of unstyled React components from the people behind Radix, Floating UI and Material UI, and its site is almost all black text on white, with underlined links and thin rules. The home page is a short manifesto set in a grid, a table of the team with their roles, and a list of questions that open with a plus. Quick start and Dialog are docs pages with a long plain sidebar of components, a contents list on the right, code blocks with file tabs and copy buttons, and on Dialog a live demo above its code. The band of company logos on the home page is left out. The site's own typeface isn't in Figma, so Figma draws the text in a stand-in that runs wider, which shows most in the home page's heading. The Show code button over the faded code comes out as a blank white pill.
+
+Base UI is MIT licensed (https://github.com/mui/base-ui). This file isn't affiliated with Base UI or MUI.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
