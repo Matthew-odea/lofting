@@ -1,0 +1,7 @@
+Three pages of TypeDoc's documentation site, copied from typedoc.org into Figma with Lofting, a free browser extension. TypeDoc turns the comments in TypeScript code into a documentation website, and its own site is made with it in the default theme. That's a light grey page with a navigation tree on the left, the page in the middle and a "Settings" and "On This Page" column on the right. The home page is the Quick Start, with install commands in white code blocks. The Overview has a yellow warning callout and a table pairing each TypeDoc release with the TypeScript versions it supports, marked maintained, security updates only or unmaintained. The API reference lists TypeDoc's classes, interfaces and types, each behind a small coloured letter in a box: C for a class, I for an interface, T for a type and so on. In Figma the warning sign in the table comes out black instead of yellow, and the red crosses are a little thinner. The space before the npm/cli#7057 link in the warning is gone too.
+
+TypeDoc is Apache-2.0 licensed (https://github.com/TypeStrong/typedoc). This file isn't affiliated with TypeDoc.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/

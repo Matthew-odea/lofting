@@ -1,0 +1,9 @@
+{
+ "card": "TypeDoc's own site in its default theme: the Quick Start page, the Overview with its table of supported TypeScript versions, and the API reference, a long index of classes and types with lettered badges.",
+ "figures": [
+  {
+   "page": "overview",
+   "y": 0
+  }
+ ]
+}
