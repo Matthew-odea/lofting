@@ -2707,7 +2707,8 @@
   ],
   "photos": [
    "img[src*=\"assets/img/\"]:not([src*=\"logo\"]):not([src*=\"icon\"])"
-  ]
+  ],
+  "file": "45UXBfsogOQnVhf3ZxVacL"
  },
  {
   "slug": "lit-dev",
@@ -2732,7 +2733,8 @@
     "name": "Tutorials",
     "url": "https://lit.dev/tutorials/"
    }
-  ]
+  ],
+  "file": "HvaaWEtx45nGndkmVRLNx3"
  },
  {
   "slug": "kubernetes",
