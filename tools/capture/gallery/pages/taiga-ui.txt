@@ -1,0 +1,7 @@
+Three pages of Taiga UI's documentation (Button, Input and Notification), copied from taiga-ui.dev into Figma with Lofting, a free browser extension. All three have a grey top bar with the version picker and search, a left menu with every component in it, and the page's headings on the right. Every example is in a white box with Preview, Layout, Code and Styles tabs. Button has the four sizes in blue, then Primary, orange Accent, Secondary, Flat, Outline and Floating, buttons with an avatar or an icon, and a Click to start button that shows a loader. Input has a search field with bell, help and settings icons at three heights, its states, a dropdown, a password field with an eye icon and a masked number. Notification has a blue Hello world box, a yellow one with a title, two links and a close cross, and a plain grey one. Figma's copy is mostly faithful. A few menu icons are solid black squares (Getting Started, and the arrows of open sections), the search box has no magnifying glass, and the tops of the example tabs are cut off. Figma draws some field icons too big: the settings cog in the Input examples, and the dropdown's magnifier and arrow. One round icon button shows the letters "_ou" where its question mark should be.
+
+Taiga UI is Apache-2.0 licensed (https://github.com/taiga-family/taiga-ui). This file isn't affiliated with Taiga UI or its makers.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
