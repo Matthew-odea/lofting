@@ -2543,7 +2543,10 @@
     "url": "https://bootswatch.com/sketchy/"
    }
   ],
-  "file": "D1UR3VY1wIB36zNZTDjZgf"
+  "file": "D1UR3VY1wIB36zNZTDjZgf",
+  "hide": [
+   "iframe[src*=\"ghbtns.com\"]"
+  ]
  },
  {
   "slug": "bulma",
@@ -2568,7 +2571,8 @@
     "name": "Table",
     "url": "https://bulma.io/documentation/elements/table/"
    }
-  ]
+  ],
+  "file": "tLoB2kXyqiBA84Q7MgHfgY"
  },
  {
   "slug": "patternfly",
