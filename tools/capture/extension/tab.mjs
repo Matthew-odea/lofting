@@ -152,14 +152,14 @@ export function notice(text) {
 }
 
 // For a masked picture's screenshots: show it alone, over white or black, and say where it is on the page. Null when it
-// has no size.
+// has no size. An SVG clipPath or mask it's cut by stays visible, as a hidden shape cuts everything away (React Suite).
 let alone;
 export function solo([i, background]) {
   alone ??= document.head.appendChild(document.createElement('style'));
   const { left, top, width, height } = document.querySelector(`[data-solo="${i}"]`).getBoundingClientRect();
   // The screenshot draws the cover too where the picture is under it, so hide it for that one.
   const under = cover && top + scrollY < cover.offsetHeight;
-  alone.textContent = `html { background: ${background} !important; } body { background: transparent !important; } body * { visibility: hidden !important; } [data-solo="${i}"] { visibility: visible !important; }${under ? ' [data-capture-cover], [data-capture-cover] * { visibility: hidden !important; }' : ''}`;
+  alone.textContent = `html { background: ${background} !important; } body { background: transparent !important; } body * { visibility: hidden !important; } [data-solo="${i}"], clipPath, clipPath *, mask, mask * { visibility: visible !important; }${under ? ' [data-capture-cover], [data-capture-cover] * { visibility: hidden !important; }' : ''}`;
   // Where it is on the page: the worker screenshots just that box, wherever it is.
   return width && height ? { x: left + scrollX, y: top + scrollY, width, height } : null;
 }

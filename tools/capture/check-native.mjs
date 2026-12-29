@@ -384,6 +384,16 @@ async function throughExtension() {
       g.drawImage(img, 0, 0);
       return g.getImageData(0, 5, 1, 1).data[3];
     }, pictures[0]);
+    // The picture cut to a circle by an SVG clipPath: opaque in the middle, clear in the corner.
+    const clipSrc = (function find(n) { return n.attributes?.id === 'clipimg' ? n.attributes.src : n.childNodes?.map(find).find(Boolean); })(json.root);
+    clipAlpha = clipSrc && (await page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const g = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d');
+      g.drawImage(img, 0, 0);
+      return [g.getImageData(img.width / 2, img.height / 2, 1, 1).data[3], g.getImageData(1, 1, 1, 1).data[3]];
+    }, clipSrc));
     copied = snapshot;
     return html;
   } finally {
@@ -394,6 +404,7 @@ async function throughExtension() {
 
 let copied; // the snapshot the extension put on the clipboard
 let maskedEdge; // the opacity at its masked picture's left edge
+let clipAlpha; // the opacity in the middle and corner of its picture cut out by a clipPath
 try {
   execFileSync(process.execPath, [`${here}capture.mjs`, '--profile', `${dir}/profile`, `${dir}/native-check.mjs`], { cwd: here, stdio: 'pipe' });
   for (const [how, html] of [['capture.mjs', readFileSync(`${here}out/native-check/page.html`, 'utf8')], ['the extension', await throughExtension()]]) {
@@ -708,6 +719,7 @@ function checkSnapshot(html) {
   if (logo?.styles.backgroundColor && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(logo.styles.backgroundColor)) fail(`a masked icon whose background has a transition kept its colour, so it came out a square (Docusaurus's GitHub icon): ${logo.styles.backgroundColor}`);
   if (!logo?.childNodes.some((c) => /<rect[^>]*fill="rgb\(255, 255, 255\)"/.test(c.content ?? ''))) fail(`a white box masked by an SVG of black shapes, with a second mask layer of none, came out a white square (Framer's logos): ${JSON.stringify(logo?.childNodes.map((c) => c.content?.slice(0, 200)))}`);
   const clipimg = byId('clipimg');
+  if (!(clipAlpha?.[0] > 200 && clipAlpha[1] < 64)) fail(`a picture cut out by an SVG clipPath came out ${JSON.stringify(clipAlpha)} opaque in its middle and corner, not opaque and clear (React Suite's hero, blank when the clipPath's circle was hidden with the rest of the page)`);
   if (!/^data:image\/png/.test(clipimg?.attributes.src ?? '') || clipimg.styles.clipPath) fail(`a picture cut out by an SVG clipPath, which Figma ignores, isn't drawn cut out (React Suite's hero): ${clipimg?.attributes.src?.slice(0, 40)} ${clipimg?.styles.clipPath}`);
   if (byId('calcbg')?.styles.backgroundPositionX !== '110px') fail(`a background placed with calc(50% + 20px), sized auto 10px, isn't worked out in pixels, which Figma reads as 0 (USWDS's hero): ${byId('calcbg')?.styles.backgroundPositionX}`);
   const close = byId('closebtn');
