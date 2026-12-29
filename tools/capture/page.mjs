@@ -500,6 +500,10 @@ export const prepare = async ([fontNames, locale]) => {
     if (!src || el.children.length || kept.trim() || !el.getBoundingClientRect().width) return;
     const text = await svgText(src).catch(() => '');
     const was = el.getBoundingClientRect();
+    // In px: a box that shrinks to fit (a button) gave 100% to nothing, the SVG took its own 300px and the box grew, so
+    // it stayed a square (Bootstrap 6's close buttons). An inline box has no client size, and keeps 100%.
+    const fit = (size, a, b) => (size ? `${size - parseFloat(a) - parseFloat(b)}px` : '100%');
+    const [w, h] = [fit(el.clientWidth, style.paddingLeft, style.paddingRight), fit(el.clientHeight, style.paddingTop, style.paddingBottom)];
     el.innerHTML = text.slice(text.indexOf('<svg'));
     const svg = el.querySelector('svg');
     if (!svg) {
@@ -511,7 +515,7 @@ export const prepare = async ([fontNames, locale]) => {
     // The mask takes only the shapes, so each is drawn in the box's colour, whatever its own: Framer's logos are paths
     // filled black, masking a white box, and came out as white squares.
     for (const shape of svg.querySelectorAll('[fill], [stroke]')) for (const p of ['fill', 'stroke']) if (shape.getAttribute(p) && !/^(none|url\()/.test(shape.getAttribute(p))) shape.setAttribute(p, style.backgroundColor);
-    svg.style.cssText = `display:block;width:100%;height:100%;color:${style.backgroundColor}`;
+    svg.style.cssText = `display:block;width:${w};height:${h};color:${style.backgroundColor}`;
     // At once: Docusaurus's GitHub icon has a transition on its background, so it was still dark when copied, a square.
     el.style.setProperty('transition', 'none', 'important');
     el.style.setProperty('mask-image', 'none');
