@@ -1,0 +1,9 @@
+{
+ "card": "The Kubernetes documentation site: the docs home with its grid of grey cards and blue buttons, the Concepts index and the Learn Kubernetes Basics tutorial with its hexagon diagrams, under the dark banner of network lines.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}
