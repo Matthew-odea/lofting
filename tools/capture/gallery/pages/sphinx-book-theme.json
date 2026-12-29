@@ -1,0 +1,9 @@
+{
+ "card": "The Sphinx Book Theme's documentation, built in the theme itself: the home page with its orange {book} logo and feature list, a contents page and the Kitchen Sink page, all on the theme's book-like three-column layout.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

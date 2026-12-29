@@ -1,0 +1,7 @@
+Three pages of the Sphinx Book Theme's documentation, copied from its Read the Docs site into Figma with Lofting, a free browser extension. It's the default theme of Jupyter Book, and its own docs are built in it. A grey announcement bar runs across the top, then a white page with a left sidebar holding the orange and grey {book} theme logo, a downloads badge, a search box and the contents, which fold open in sections. Above the page is a row of icon buttons (source, download, full screen, light and dark), and on the right a short list of its sections. The home page opens with the tagline beside a big "BT" mark, lists the theme's features as blue headings with indented descriptions, and has a green "See also" callout. Component customization is a nested list of links, and Kitchen Sink has a blue Note callout with a button above its list of test pages. In Figma the warning signs in the announcement bar come out white instead of yellow, the sidebar's grey text is a shade lighter, and the hero tagline wraps one word sooner.
+
+The Sphinx Book Theme is BSD-3-Clause licensed (https://github.com/executablebooks/sphinx-book-theme). This file isn't affiliated with the Executable Books project.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
