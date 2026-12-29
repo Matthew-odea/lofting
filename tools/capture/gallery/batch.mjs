@@ -33,7 +33,6 @@ for (const slug of slugs) {
       const url = py('gallery/figma.py', 'new', `${site.title}, copied into Figma with Lofting`);
       save(slug, { file: /design\/([A-Za-z0-9]+)/.exec(url)[1] });
     }
-    await wait(8000);
     console.log(py('gallery/figma.py', 'paste', `out/gallery/${slug}-all.paste.html`).trim().split('\n').at(-1));
     // Fonts Figma lacks, swapped for ones it has (their text can't be detached otherwise): "fonts" in sites.json.
     // System fonts Figma on the web lacks: the Mac's, Windows' (Segoe UI, Fluent UI's) and its monospace ones, Inter's old variable font (PrimeVue's), and the Mac's
@@ -57,7 +56,6 @@ for (const slug of slugs) {
     const last = existsSync(log) ? +readFileSync(log, 'utf8').trim().split('\n').at(-1).split(' ')[1] : 0;
     while (Date.now() < last + 10.5 * 60000) await wait(10000);
     py('gallery/figma.py', 'open', site.file);
-    await wait(8000);
     const desc = `${here}gallery/pages/${slug}.txt`; // the Community description, if it's new or changed
     // The description links to the file's own page on lofting.dev, or to the gallery's for a file with only a card:
     // from its .txt, or else from the description now live, which links to the home page in the older files.

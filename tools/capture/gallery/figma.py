@@ -38,9 +38,14 @@ cmd, args = sys.argv[1], sys.argv[2:]
 with cdp.Tab(TAB, timeout=900) as t:  # detaching a big file (Docsify, 30,000px) took over 5 minutes
     if cmd in ('new', 'open'):
         cdp.op_nav(t, ['https://www.figma.com/design/' + ('new' if cmd == 'new' else args[0] + '/')])
-        for _ in range(60):
+        # Wait for the file itself, not a fixed time: on a busy 8 GB Mac a cold load takes over a minute (29 Dec 2026).
+        api = "typeof figma === 'object' && !!figma.currentPage"
+        page = "document.readyState === 'complete' && !!document.querySelector('canvas') && !!document.title.replace(/^Figma$/, '')"
+        for _ in range(90):
             time.sleep(1)
-            if t.js("typeof figma === 'object' && !!figma.currentPage"): break
+            got = {k: t.js(js) for k, js in (('the plugin API', api), ("the file's page", page))}
+            if all(got.values()): break
+        else: sys.exit(f"Figma didn't load in 90 s: no {' or '.join(k for k, v in got.items() if not v)}")
         if cmd == 'new':
             # The plugin API comes up before the file exists: its address keeps /design/new and the title bar has no
             # name to edit for a few seconds more (geekdoc, 28 Dec 2026).
