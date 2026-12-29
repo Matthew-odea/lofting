@@ -245,6 +245,7 @@ second line</code></pre>
   <div id="fading" style="animation: fadein 30s">Fading in</div>
   <p id="w550" style="font-variation-settings:'wght' 550">Between weights</p>
   <div id="logo" style="width:20px;height:20px;transition:background-color 2s;background:rgb(255, 255, 255);mask-image:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='8' fill='rgb(0,0,0)'/></svg>&quot;), none"></div>
+  <div id="calcbg" style="width:200px;height:50px;background:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20'><rect width='40' height='20' fill='teal'/></svg>&quot;) no-repeat;background-position:calc(50% + 20px) 0px;background-size:auto 10px"></div>
   <button id="closebtn" style="box-sizing:content-box;min-width:20px;min-height:20px;padding:0;border:0;color:rgb(255, 0, 0);background-color:currentcolor;mask-image:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 2l12 12M14 2L2 14' stroke='black'/></svg>&quot;);mask-size:contain;mask-repeat:no-repeat;mask-position:center"></button>
   <input type="range" id="slide" value="50">
   <table style="border-collapse:collapse"><tr><td id="cell2" style="width:200px;border:1px solid #000;padding:4px">Short</td></tr></table>
@@ -705,6 +706,7 @@ function checkSnapshot(html) {
   const logo = byId('logo');
   if (logo?.styles.backgroundColor && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(logo.styles.backgroundColor)) fail(`a masked icon whose background has a transition kept its colour, so it came out a square (Docusaurus's GitHub icon): ${logo.styles.backgroundColor}`);
   if (!logo?.childNodes.some((c) => /<rect[^>]*fill="rgb\(255, 255, 255\)"/.test(c.content ?? ''))) fail(`a white box masked by an SVG of black shapes, with a second mask layer of none, came out a white square (Framer's logos): ${JSON.stringify(logo?.childNodes.map((c) => c.content?.slice(0, 200)))}`);
+  if (byId('calcbg')?.styles.backgroundPositionX !== '110px') fail(`a background placed with calc(50% + 20px), sized auto 10px, isn't worked out in pixels, which Figma reads as 0 (USWDS's hero): ${byId('calcbg')?.styles.backgroundPositionX}`);
   const close = byId('closebtn');
   if (!close?.childNodes.some((c) => /<svg/.test(c.content ?? '')) || Math.round(close.rect.width) !== 20) fail(`a button drawn as its colour through an SVG mask, its width shrunk to fit, came out a square (Bootstrap 6's close buttons): ${JSON.stringify(close?.rect)}`);
   if (Math.round(byId('cell2')?.rect.width ?? 0) < 200) fail(`a table cell on a page with a float shrank to its text, and its borders with it (Spectrum Web Components' property tables): ${byId('cell2')?.rect.width}`);

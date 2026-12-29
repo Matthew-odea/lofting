@@ -813,6 +813,32 @@ export const prepare = async ([fontNames, locale]) => {
       span.append(...el.childNodes);
       el.append(span);
     }
+    // Figma's import reads no calc() in a background's place: USWDS's hero drawing, at calc(50% + 240px) and sized
+    // "auto 400px", landed at the left, over the headline. Worked out in pixels, from the picture's own size.
+    const bgUrl = /^url\("?([^")]+)"?\)$/.exec(style.backgroundImage)?.[1];
+    if (bgUrl && /calc\(/.test(style.backgroundPositionX + style.backgroundPositionY) && style.backgroundRepeat === 'no-repeat' && style.backgroundOrigin === 'padding-box') {
+      const pic = new Image();
+      pic.src = bgUrl;
+      if ((await pic.decode().then(() => true, () => false)) && pic.naturalWidth && pic.naturalHeight) {
+        const box = [el.clientWidth, el.clientHeight];
+        const natural = [pic.naturalWidth, pic.naturalHeight];
+        const fitted = { cover: Math.max, contain: Math.min }[style.backgroundSize];
+        let drawn;
+        if (fitted) drawn = natural.map((n) => n * fitted(box[0] / natural[0], box[1] / natural[1]));
+        else {
+          const asked = (style.backgroundSize + ' auto').split(' ').slice(0, 2).map((v, i) => (v.endsWith('%') ? (box[i] * parseFloat(v)) / 100 : v === 'auto' ? null : parseFloat(v)));
+          drawn = asked.map((v, i) => v ?? (asked[1 - i] == null ? natural[i] : (asked[1 - i] * natural[i]) / natural[1 - i]));
+        }
+        const place = (v, i) => {
+          const [, pc, sign, px] = /^calc\((-?[\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(v) ?? [];
+          return pc ? `${((box[i] - drawn[i]) * pc) / 100 + (sign === '-' ? -px : +px)}px` : v;
+        };
+        if (drawn.every(Number.isFinite)) {
+          el.style.setProperty('background-position-x', place(style.backgroundPositionX, 0), 'important');
+          el.style.setProperty('background-position-y', place(style.backgroundPositionY, 1), 'important');
+        }
+      }
+    }
     // A small picture tiled over the box's colour and blended into it (Skeleton's grain, background-blend-mode: overlay)
     // came out as one grey square in the corner, as Figma neither tiles nor blends a picture. The colour alone is closer.
     if (/^url\([^)]*\)$/.test(style.backgroundImage) && style.backgroundBlendMode !== 'normal' && style.backgroundRepeat !== 'no-repeat' && cssAlpha(style.backgroundColor)) el.style.setProperty('background-image', 'none', 'important');

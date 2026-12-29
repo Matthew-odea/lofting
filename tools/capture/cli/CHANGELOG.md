@@ -59,6 +59,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - A fixed box inside boxes that clip, such as a sidebar fixed inside a nav with `overflow: hidden`, is drawn, where it was cut to nothing (Berry, Mantis).
 - A checkbox or radio that a page hides by clipping it to nothing (`clip: rect(0, 0, 0, 0)` or `clip-path: inset(50%)`), as Bootstrap's toggle buttons do, is left out, where it was drawn over the button's label (Bootswatch).
 - An icon drawn as a button's colour through an SVG mask, such as Bootstrap 6's close buttons, comes out as the icon, where it was a filled square (Bootswatch).
+- A background picture placed with `calc()`, such as `calc(50% + 240px)`, lands where the page puts it, where Figma put it at the left (USWDS's hero).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).
