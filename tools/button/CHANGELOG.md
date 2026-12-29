@@ -3,7 +3,7 @@ What changed in each version of the `lofting-button` npm package. The format is 
 
 ## Unreleased
 ### Fixed
-- Input buttons, file and colour inputs, outlines, older gradients, inset-ring borders, SVG icons, blank canvases, sticky headers, placeholders, slotted text, code blocks, list spacing, panels holding a scrolling list, font weights a page doesn't load, turned SVG shapes, filtered background pictures, masked icons, CSS border triangles, select arrows, window-high sidebars and outlines written from headings: the converter fixes in the `lofting` package's next version.
+- Input buttons, file and colour inputs, outlines, older gradients, inset-ring borders, SVG icons, blank canvases, sticky headers, placeholders, slotted text, code blocks, list spacing, panels holding a scrolling list, font weights a page doesn't load, turned SVG shapes, filtered background pictures, masked icons, CSS border triangles, select arrows, window-high sidebars and outlines written from headings: the converter fixes in the `lofting` package's 0.1.11.
 
 ## 0.1.4 - 2026-12-28
 ### Changed
