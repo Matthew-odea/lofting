@@ -1,0 +1,7 @@
+Three pages of the Preact site, copied from preactjs.com into Figma with Lofting, a free browser extension. Preact is a small alternative to React, and its site is deep purple at the top with a white page below, cut on a slant under the hero. The home page has the hexagon logo and a light wordmark, outlined and solid buttons, a dark code box, six features that alternate sides beside large grey line drawings, two live examples (a to-do list and a list of the team's GitHub repositories) and a closing call to action. Getting Started is a long guide page with a sidebar of sections and code blocks, and the blog lists posts by date, each with a purple Continue reading button. The banner above the top bar, the corner ribbon and the purple top bar come through on every page. The sponsor logos are left out. Figma's copy loses the indents inside the code boxes, so nested lines sit almost flush with the first. The thin heading "A different kind of library" comes out wider spaced, and the corner ribbon's text is cut off.
+
+Preact's site is MIT licensed (https://github.com/preactjs/preact-www). This file isn't affiliated with Preact or its team.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
