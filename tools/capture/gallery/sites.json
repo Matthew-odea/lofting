@@ -1993,7 +1993,8 @@
   "file": "sb37CdMzdSAR2wmKoUbZrl",
   "hide": [
    "#nd-toc div:has(> a[href$=\"/sponsors\"])"
-  ]
+  ],
+  "community": "1719811068387253033"
  },
  {
   "slug": "hyperui",
@@ -3264,7 +3265,8 @@
     "name": "Dialog",
     "url": "https://base-ui.com/react/components/dialog"
    }
-  ]
+  ],
+  "file": "APzue8LO6a2LTotdrpAen5"
  },
  {
   "slug": "react-dev",
@@ -3289,7 +3291,8 @@
     "name": "Reference",
     "url": "https://react.dev/reference/react"
    }
-  ]
+  ],
+  "file": "X6S4fqvkd9EKPOI3mfmThC"
  },
  {
   "slug": "echarts",
