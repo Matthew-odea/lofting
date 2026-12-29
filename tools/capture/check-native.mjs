@@ -221,7 +221,7 @@ second line</code></pre>
   <style>.undef :not(:defined), .undef :not(:defined) * { opacity: 0 }</style><ul class="undef"><li id="dot">Dotted ✓</li></ul>
   <style>.pill input:checked + label { background: rgb(17, 34, 51); border-radius: 40px }</style>
   <fieldset class="pill"><input type="radio" id="p1" checked style="position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)"><label for="p1" id="pill">Denim</label></fieldset>
-  <icon-host></icon-host><scroll-host></scroll-host><pill-host style="display:inline-flex;position:relative;padding:10px 24px"></pill-host>
+  <icon-host></icon-host><use-host></use-host><scroll-host></scroll-host><pill-host style="display:inline-flex;position:relative;padding:10px 24px"></pill-host>
   <card-host>
     <div slot="header" style="height:40px">Header Title</div>
 
@@ -317,6 +317,7 @@ customElements.define('icon-host', class extends HTMLElement { constructor() { s
 }
 customElements.define('card-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="display:flex;flex-direction:column;width:300px"><slot name="header" style="display:block"></slot><slot id="cardbody" style="display:block;padding:20px"></slot></div>'; } });
 customElements.define('pill-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div style="position:absolute;inset:0;background:rgb(127, 87, 0)"></div><button id="pilllabel" style="z-index:0;background:none;border:0;color:#fff">Filled</button>'; } });
+customElements.define('use-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<svg style="display:none"><symbol id="shsym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="shadowuse" width="20" height="20"><use href="#shsym"/></svg>'; } });
 customElements.define('scroll-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div id="spanel" style="height:calc(100vh - 1500px);overflow:auto"><div style="height:300px">Panel top</div><div style="height:40px;overflow:auto"><div style="height:20000px"></div></div><p>Panel foot</p></div>'; } });
 { const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true }); gl?.clearColor(0, 0.5, 0, 1); gl?.clear(gl.COLOR_BUFFER_BIT); }
 document.getElementById('blankgl').getContext('webgl');
@@ -689,6 +690,8 @@ function checkSnapshot(html) {
   if (!(halfSvg?.rect.width >= 16)) fail(`an icon font's glyph is shrunk by the page's own rules for an <svg> where it's drawn (Buefy's theme switcher): ${halfSvg?.rect.width}px wide, not 20`);
   const sym = all.find(([n]) => n.content?.includes('id="usesym"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);
+  const shUse = all.find(([n]) => n.content?.includes('id="shadowuse"'))?.[0]?.content ?? '';
+  if (!/scale\(0\.2\)/.test(shUse)) fail(`a <use> inside shadow DOM isn't brought out, so its shapes never arrive (Lit's docs logo, in a <lazy-svg>): ${shUse}`);
   const symSvg = all.find(([n]) => n.content?.includes('id="usesvg"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(symSvg) || /<svg[^>]*viewBox="0 0 100 100"/.test(symSvg)) fail(`a <use> of a 100-unit <svg> in a sprite sheet isn't scaled to fit, and Figma, which ignores a nested <svg>'s viewBox, draws it five times too big (Geekdoc's icons): ${symSvg}`);
   if (!/linear-gradient\(rgba\(0, 0, 0, 0\.05\)/.test(byId('stripe')?.styles.backgroundImage ?? '') || (byId('stripe')?.styles.boxShadow ?? 'none') !== 'none') fail(`an inset shadow spread over the whole box, which Figma draws as nothing, isn't a background colour over the box's own (Bootstrap's table stripes): ${byId('stripe')?.styles.backgroundImage} ${byId('stripe')?.styles.boxShadow}`);

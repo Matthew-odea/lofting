@@ -556,11 +556,12 @@ export const prepare = async ([fontNames, locale]) => {
   //   sprite sheet in another file (Jobright's /icons/sprite.svg#nav-jobs), which querySelector threw on. Its address is
   //   from the page's <base>, as the browser reads it: CoreUI's inner pages lost every icon, looked for a folder down.
   const sprites = {};
-  for (const use of document.querySelectorAll('svg use')) {
+  // In shadow DOM too, where an id is looked up in its own shadow root (Lit's logos, each a <use> in a <lazy-svg>).
+  for (const use of everyElement().filter((e) => e.tagName === 'use' && e.ownerSVGElement)) {
     const [file, id] = (use.getAttribute('href') ?? use.getAttribute('xlink:href') ?? '').split('#');
     let ref = null;
     try {
-      const doc = file ? await (sprites[file] ??= fetchFile(new URL(file, document.baseURI)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : document;
+      const doc = file ? await (sprites[file] ??= fetchFile(new URL(file, document.baseURI)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : use.getRootNode();
       ref = id && doc.getElementById(id);
     } catch {} // a sprite sheet on another site that won't let the page fetch it
     if (!ref) continue;
