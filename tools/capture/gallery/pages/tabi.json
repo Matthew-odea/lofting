@@ -1,0 +1,9 @@
+{
+ "card": "tabi, an accessible blog theme for the Zola site builder: its home page, the blog list and a projects page of illustrated cards with tag filters.",
+ "figures": [
+  {
+   "page": "projects",
+   "y": 0
+  }
+ ]
+}
