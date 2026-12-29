@@ -1819,7 +1819,8 @@
   "hide": [
    "main > div:has([class*=\"tweetsSection\"])",
    "main > div:has(.avatar--vertical)"
-  ]
+  ],
+  "community": "1719804850235437853"
  },
  {
   "slug": "starlight",
@@ -2969,7 +2970,9 @@
  },
  {
   "slug": "lucide",
-  "photos": ["img[src*=\"fourthwall\"]"],
+  "photos": [
+   "img[src*=\"fourthwall\"]"
+  ],
   "title": "Lucide icons",
   "owner": "Lucide",
   "licence": "ISC",
