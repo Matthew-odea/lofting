@@ -3144,12 +3144,15 @@
     "url": "https://preactjs.com/guide/v10/getting-started/"
    },
    {
-    "slug": "tutorial",
-    "name": "Tutorial",
-    "url": "https://preactjs.com/tutorial/"
+    "slug": "blog",
+    "name": "Blog",
+    "url": "https://preactjs.com/blog/"
    }
   ],
-  "file": "YsSmNzq9olKzio0cmJPaQV"
+  "file": "YsSmNzq9olKzio0cmJPaQV",
+  "hide": [
+   "section.sponsors"
+  ]
  },
  {
   "slug": "playwright-docs",
