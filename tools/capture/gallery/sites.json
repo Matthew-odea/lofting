@@ -2156,7 +2156,8 @@
   "photos": [
    "img[src*=\"/react-card/stories/src/assets/\"]",
    ".fui-Avatar__image"
-  ]
+  ],
+  "community": "1719833267103847269"
  },
  {
   "slug": "react-spectrum",
