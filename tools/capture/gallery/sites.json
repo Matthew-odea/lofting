@@ -3215,6 +3215,7 @@
    },
    {
     "slug": "steps",
+    "name": "Steps",
     "url": "https://ng.ant.design/components/steps/en"
    }
   ],
