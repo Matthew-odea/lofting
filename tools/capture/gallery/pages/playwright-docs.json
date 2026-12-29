@@ -1,0 +1,9 @@
+{
+ "card": "The Playwright docs, a Docusaurus site: the home page with its dark hero, the Installation guide and Writing tests, with green links and code blocks.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Three pages of the Playwright documentation, copied from playwright.dev into Figma with Lofting, a free browser extension. The site is built with Docusaurus, white with Playwright's green for links and buttons. The home page opens on a dark hero with "Playwright" in green, a Get started button and a GitHub star count, then three columns for Playwright Test, CLI and MCP with their install commands, grey and white bands of features and a dark footer. Installation and Writing tests are docs pages with a long collapsible sidebar, breadcrumbs with a green pill for the current page, a You will learn list, code blocks with file names and a contents list on the right. The browser and company logos on the home page are left out. Figma's copy loses the Discord icon in the top bar and the arrows between the breadcrumbs, and the hero's heading runs past the right edge of the frame, where the page wraps it.
+
+The Playwright docs are licensed CC BY 4.0 (https://github.com/microsoft/playwright.dev). This file isn't affiliated with Playwright or Microsoft.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
