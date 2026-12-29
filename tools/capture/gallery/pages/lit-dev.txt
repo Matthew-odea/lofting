@@ -1,0 +1,7 @@
+Three pages of lit.dev, the site of the Lit web components library, copied into Figma with Lofting, a free browser extension. The site is white and grey with one strong blue, used for the announcement bar, the Get Started button and links, and its logo is a flame made of blue and cyan blocks. The home page puts the logo beside "Simple. Fast. Web Components." and an npm install line, then three columns with small square icons. Further down come a code sample beside notes on custom elements and scoped styles, three more columns, a black Explore Lit band of buttons and a footer with the Lit and OpenJS Foundation logos. The band of other companies' logos is left out. What is Lit? is a docs page with a collapsible section menu, a contents list on the right and a code sample with tabs for my-timer.ts, index.html and icons.ts. Tutorials has a blue header and a grid of pale cyan cards, each with its level and length. The logos, which the page draws inside web components, come through as editable vector shapes. Figma's copy loses the countdown timer demo under the code sample (it's an empty grey box) and the OpenJS logo's coloured mark. The version picker in the top bar reads "..." instead of v3, and the small diamond that marks the current page in the menu is missing.
+
+Lit's website is BSD-3-Clause licensed (https://github.com/lit/lit.dev). This file isn't affiliated with Lit or the OpenJS Foundation.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
