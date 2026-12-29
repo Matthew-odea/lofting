@@ -3198,9 +3198,9 @@
     "url": "https://ng.ant.design/components/button/en"
    },
    {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://ng.ant.design/components/table/en"
+    "slug": "card",
+    "name": "Card",
+    "url": "https://ng.ant.design/components/card/en"
    },
    {
     "slug": "form",
