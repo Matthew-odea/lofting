@@ -1,0 +1,9 @@
+{
+ "card": "The D3 docs, a VitePress site: the home page with the orange D3 mark and nine feature cards, Getting started and the API page for line generators.",
+ "figures": [
+  {
+   "page": "line",
+   "y": 0
+  }
+ ]
+}

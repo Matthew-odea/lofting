@@ -1,0 +1,7 @@
+Three pages of the D3 documentation, copied from d3js.org into Figma with Lofting, a free browser extension. D3 is a JavaScript library for data visualisation, and its docs are a VitePress site in white and pale grey with orange for links and buttons. The home page has the large orange D3 mark, a heading with a hand-drawn underline under "bespoke", three rounded buttons and nine grey feature cards, from Selections and transitions to Built by Observable. Getting started is a long guide with code blocks in several flavours, and Lines is an API page: a long sidebar listing every D3 module, a contents list on the right, and each function's signature followed by its description and code. The hexagon collage of chart thumbnails behind the home page's hero is left out, because Figma's copy scatters its tiles over the heading. Even without it, the heading wraps one word earlier in Figma, so "library" lands on the second line on top of "bespoke". The docs pages match the site closely.
+
+D3 is ISC licensed (https://github.com/d3/d3). This file isn't affiliated with D3 or Observable.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
