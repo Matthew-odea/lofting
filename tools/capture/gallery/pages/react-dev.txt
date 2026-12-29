@@ -1,0 +1,7 @@
+Three pages of the React documentation, copied from react.dev into Figma with Lofting, a free browser extension. The site is white with React's cyan for links and the current page, a wide grey search bar in the top bar and a sidebar of sections that fold open. Quick Start opens with a grey You will learn box, then walks through components, JSX, styles and data, with highlighted lines in its code blocks and a live sandbox panel with Download, Reload, Clear and Fork buttons. Thinking in React builds a searchable product table step by step, so it has the JSON data, a mockup of the table and the component tree drawn over it. The Reference overview lists React's hooks, components and APIs under headings. Figma's copy keeps the layout and the code colours. The search bar stretches across to the menu and loses its keyboard shortcut hint, and a wider gap opens before inline code and some links in the running text.
+
+The React docs are licensed CC BY 4.0 (https://github.com/reactjs/react.dev). This file isn't affiliated with React or Meta.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
