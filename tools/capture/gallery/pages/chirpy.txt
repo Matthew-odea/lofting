@@ -1,0 +1,7 @@
+Chirpy, a text-focused blog theme for Jekyll, copied from its demo at chirpy.cotes.page into Figma with Lofting, a free browser extension. Every page has the grey sidebar, with a drawn ant mascot as the avatar, the menu in small capitals and social icons at its foot, and a right column of recently updated posts and trending tags. The home page is a list of post cards with dates, categories and a pin on the pinned ones. The categories and archives pages are short lists. The Text and Typography post shows nearly everything the theme styles: headings, lists, a to-do list, a block quote, four coloured prompts, a table, footnotes, inline code, code blocks with file names, MathJax equations, a Mermaid Gantt chart and images with captions, left and right. Text is set in Source Sans Pro, headings in Lato. The post's video and its comments frame are left out, and the picture of the theme on a laptop and a phone, on the home page and the post, is a grey box. In Figma the equations keep MathJax's own fonts, which Figma doesn't have, and the floated images overlap the paragraphs beside them.
+
+Chirpy is MIT licensed (https://github.com/cotes2020/jekyll-theme-chirpy). This file isn't affiliated with Chirpy.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
