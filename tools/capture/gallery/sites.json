@@ -3185,7 +3185,8 @@
     "name": "Home",
     "url": "https://playwright.dev/"
    }
-  ]
+  ],
+  "file": "a01QWmIYNC5UHQ8J6UNAjK"
  },
  {
   "slug": "ng-zorro",
@@ -3267,7 +3268,10 @@
     "url": "https://base-ui.com/react/components/dialog"
    }
   ],
-  "file": "APzue8LO6a2LTotdrpAen5"
+  "file": "APzue8LO6a2LTotdrpAen5",
+  "hide": [
+   "section:has(> ul[aria-label=\"companies using Base UI\"])"
+  ]
  },
  {
   "slug": "react-dev",
