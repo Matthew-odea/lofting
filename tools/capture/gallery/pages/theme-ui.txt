@@ -1,0 +1,7 @@
+Three pages of Theme UI's site, copied from theme-ui.com into Figma with Lofting, a free browser extension. The site is black and white with blue links, bold headings and grey code blocks. The home page has a logo of blue and purple dots joined by lines, the tagline "The Design Graph Framework", a row of project badges, a theme in code, three short feature columns, quotes from users and a closing Explore the Docs button. Getting Started walks through installing the package and writing a theme object. Components opens with a live example, a pale violet box holding a heading and a blue Beep button, above its code, and then explains variants. The docs pages each have a plain menu down the left. The two docs pages come out almost exactly as on the page. The logo's dots change colour every time the page loads, so they don't match the screenshot. In the badge row, the two bundle size badges are missing and the visual testing badge is a blank bar. That badge's text shows up as large outlined letters over the Create your theme heading.
+
+Theme UI is MIT licensed (https://github.com/system-ui/theme-ui). This file isn't affiliated with Theme UI or its makers.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
