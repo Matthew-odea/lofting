@@ -1,6 +1,8 @@
 # Changelog
 What changed in each version of the Lofting browser extension. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
 ## 0.3.8 - 2026-12-29
 ### Added
 - A welcome page when you add Lofting, with how to make a first copy, and a page asking why when you remove it. It sends nothing until you click a reason. Neither opens if the counts are off.
