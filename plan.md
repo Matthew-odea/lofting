@@ -10,7 +10,7 @@ Only open work belongs here, a line or two each. When something is done, move it
 
 ## 1. Extension and packages
 
-- **Extension 0.3.7 in the stores** (Matt approved it, 28 Dec): live on Firefox. Chrome still showed 0.3.6 on 28 Dec and publishes 0.3.7 once reviewed. Opera's moderators have had 0.3.4 to 0.3.7 waiting since 19 Dec (`tools/capture/extension/store/listing.md`). 0.3.8 is written and waits for Chrome to approve 0.3.7.
+- **Extension 0.3.8 in the stores** (29 Dec): live on Firefox, waiting for Chrome's review, and with Opera's moderators, who have had 0.3.4 onwards waiting since 19 Dec (`tools/capture/extension/store/listing.md`).
 - **Store uploads from the release command** (`--upload`): both stores' keys are stored and checked with a read-only call. No real upload has been made with it yet.
 - **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Background: `tools/capture/qa/2026-11-14-library-instances.md`.
 - **Windows and Linux:** `npx lofting`'s clipboard has never been tried for real on either.
@@ -19,7 +19,7 @@ Only open work belongs here, a line or two each. When something is done, move it
 
 Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 
-- **Converter, open (suggested):** a flex item moved with `translate` lands where it would be without it (`tools/capture/qa/2026-12-25-storybook-and-site-builders.md`). `cli/dist` and the extension need rebuilding for 0.3.8 to carry `pages.mjs`'s fix for transformed boxes on later pages (28 Dec).
+- **Converter, open (suggested):** a flex item moved with `translate` lands where it would be without it (`tools/capture/qa/2026-12-25-storybook-and-site-builders.md`). The next `lofting` release carries `pages.mjs`'s fix for transformed boxes on later pages, which the extension has since 0.3.8.
 - **Figma gallery:** open-licence sites as free Figma Community files (Matt chose 200 on 25 Dec; on 28 Dec the lead set quality first: about 100 or fewer, skipping one-page minimal CSS demos). 50 are live on 29 Dec: the first 25 with a page each on lofting.dev, the rest with a card on `/figma-files/`. `tools/capture/gallery/sites.json` lists 103 sites: 33 more have cards written and wait only to be published (`tools/capture/out/gallery/runner.sh` publishes them one by one), and about 20 wait to be copied or re-copied (Lit, React Suite and Black Dashboard for the converter fixes of 29 Dec). One command copies a site and one publishes it: `cd tools/capture && FIGMA_TAB=<your Figma tab> node gallery/batch.mjs copy <slug>`, then write `gallery/pages/<slug>.json` and `.txt` and run `... publish <slug>` (10.5 minutes apart, Figma's limit). Next (suggested): re-copy CoreUI and Tabler for the converter fixes of 28 and 29 Dec. A site gets its own page only if it has about 250 words of its own to say (the lead decides).
 - **Figma plugin** (swaps a paste's layers for the reader's own library components): built in `tools/figma-plugin/`, and publishing waits on Matt, below.
 - **Product Hunt kit** for the plugin's launch as a new product (my suggestion): written, in `tools/figma-plugin/producthunt.md`. Matt posts it once the plugin is published.
