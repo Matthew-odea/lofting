@@ -2606,7 +2606,8 @@
     "name": "Empty state",
     "url": "https://www.patternfly.org/components/empty-state"
    }
-  ]
+  ],
+  "file": "h36tyeIO2rNwGd2T3SxLbr"
  },
  {
   "slug": "uswds",
@@ -2631,6 +2632,16 @@
     "name": "Table",
     "url": "https://designsystem.digital.gov/components/table/"
    }
+  ],
+  "file": "1BL4jpw9fS8bAi9mFNjmMj",
+  "fonts": {
+   "Public Sans Web": "Public Sans",
+   "Roboto Mono Web": "Roboto Mono",
+   "Source Sans Pro Web": "Source Sans Pro",
+   "Merriweather Web": "Merriweather"
+  },
+  "photos": [
+   "img[src*=\"/showcase/\"]"
   ]
  },
  {
