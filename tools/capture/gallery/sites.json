@@ -2931,7 +2931,8 @@
     "name": "Field",
     "url": "https://oruga-ui.com/components/field"
    }
-  ]
+  ],
+  "file": "lHUhHSll4FTgB9BBlvNSFn"
  },
  {
   "slug": "materialize",
@@ -3313,9 +3314,9 @@
     "url": "https://echarts.apache.org/en/feature.html"
    },
    {
-    "slug": "examples",
-    "name": "Examples",
-    "url": "https://echarts.apache.org/examples/en/index.html"
+    "slug": "get-started",
+    "name": "Get started",
+    "url": "https://echarts.apache.org/handbook/en/get-started/"
    }
   ]
  }
