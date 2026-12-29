@@ -1,0 +1,9 @@
+{
+ "card": "The Redux docs, a Docusaurus site in purple: the home page with its four big black icons, Getting Started with Redux and the first part of the Redux Essentials tutorial.",
+ "figures": [
+  {
+   "page": "home",
+   "y": 0
+  }
+ ]
+}

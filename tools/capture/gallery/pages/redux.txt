@@ -1,0 +1,7 @@
+Three pages of the Redux documentation, copied from redux.js.org into Figma with Lofting, a free browser extension. The site is built with Docusaurus and dressed in Redux's purple. The home page has a purple band with the name, a one-line description and a grey Get Started button, then four columns (Predictable, Centralized, Debuggable, Flexible) under large solid black icons, links to the team's other libraries and a pale grey footer with a cyan Built with Netlify badge. Getting Started with Redux and Redux Essentials, Part 1 are long docs pages: a collapsible menu on the left, breadcrumbs with a purple pill for the current page, a contents list on the right, dark code blocks and a green What You'll Learn box. Figma's copy matches the page almost line for line, so it works as a template for docs pages in this style. The arrows between the breadcrumbs are missing, and the longest menu items run a little past the menu's edge.
+
+Redux is MIT licensed (https://github.com/reduxjs/redux). This file isn't affiliated with Redux or its maintainers.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
