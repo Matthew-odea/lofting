@@ -1,0 +1,7 @@
+Two pages of Wired Elements, a set of web components drawn with wobbly pencil lines, copied from wiredjs.com into Figma with Lofting, a free browser extension. Everything is in a handwriting font, and boxes, checkboxes and buttons have the uneven double outlines of a quick sketch. The home page has a pale violet W logo, three outlined buttons and a demo panel with a checkbox, a colour dropdown, two radio buttons and a slider. Below it are plain sections of links: sandboxes, frameworks, documentation, credits and the licence. The showcase page is the component list on a dark slate sidebar, opened at wired-button, which shows plain, raised, disabled and yellow "Do not press" buttons. The sketched outlines come through as editable shapes. Figma's copy has no red hatched circle in the demo panel, because the page draws it on a canvas. The round logo turns into a rounded square, and the opening sentence no longer wraps around it.
+
+Wired Elements is MIT licensed (https://github.com/rough-stuff/wired-elements). This file isn't affiliated with Wired Elements or its author.
+
+Lofting is free for Chrome and Firefox: https://lofting.dev
+
+More Figma files copied with Lofting: https://lofting.dev/figma-files/
