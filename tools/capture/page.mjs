@@ -580,14 +580,22 @@ export const prepare = async ([fontNames, locale]) => {
   //   from the page's <base>, as the browser reads it: CoreUI's inner pages lost every icon, looked for a folder down.
   const sprites = {};
   // In shadow DOM too, where an id is looked up in its own shadow root (Lit's logos, each a <use> in a <lazy-svg>).
-  for (const use of everyElement().filter((e) => e.tagName === 'use' && e.ownerSVGElement)) {
+  // A <use> copied in from another file looks its ids up in that file, in a box of that file's own size: Lit's logo file
+  // is an <svg> of two <use>s of its own symbols, and came out empty.
+  const from = new Map();
+  const uses = everyElement().filter((e) => e.tagName === 'use' && e.ownerSVGElement);
+  for (let use; (use = uses.shift()); ) {
     const [file, id] = (use.getAttribute('href') ?? use.getAttribute('xlink:href') ?? '').split('#');
     let ref = null;
+    let doc = null;
     try {
-      const doc = file ? await (sprites[file] ??= fetchFile(new URL(file, document.baseURI)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : use.getRootNode();
-      ref = id && doc.getElementById(id);
+      doc = file ? await (sprites[file] ??= fetchFile(new URL(file, document.baseURI)).then((r) => r.text()).then((svg) => new DOMParser().parseFromString(svg, 'image/svg+xml'))) : from.get(use)?.doc ?? use.getRootNode();
+      // No id: the whole file (Lit's footer logo); a <view>'s id: the whole file, through the view's viewBox.
+      ref = id ? doc.getElementById(id) : file && doc.documentElement;
     } catch {} // a sprite sheet on another site that won't let the page fetch it
-    if (!ref) continue;
+    if (!ref || ref.tagName === 'parsererror') continue;
+    const seen = ref; // what gives the viewBox
+    if (ref.tagName === 'view') ref = ref.ownerSVGElement ?? ref.closest('svg');
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const [x, y] = ['x', 'y'].map((a) => parseFloat(use.getAttribute(a)) || 0);
     // A <symbol> with a viewBox is drawn scaled into the <use>'s box (by default its whole <svg>): unscaled, CoreUI's
@@ -596,11 +604,13 @@ export const prepare = async ([fontNames, locale]) => {
     // (preserveAspectRatio's default); a symbol asking for another fit is drawn that way too. An <svg> in the sprite
     // sheet is drawn the same way (Geekdoc's icons, which came out huge and cut off).
     const boxed = ref.tagName === 'symbol' || ref.tagName === 'svg';
-    const view = boxed && ref.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
+    const view = boxed && seen.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
     if (view?.length === 4 && view[2] && view[3]) {
       const own = use.ownerSVGElement;
       const vb = own.viewBox.baseVal;
-      const [w, h] = ['width', 'height'].map((a) => (use.hasAttribute(a) ? use[a].baseVal.value : vb?.[a] || own[a].baseVal.value));
+      const box = from.get(use)?.box;
+      const [w, h] = ['width', 'height'].map((a, i) => (use.hasAttribute(a) ? use[a].baseVal.value : box?.[i] || vb?.[a] || own[a === 'width' ? 'clientWidth' : 'clientHeight'] || own[a].baseVal.value));
+      // ^ Its box as laid out, not its width attribute: Lit's logos are sized by CSS (width: inherit), and came out at scale(0).
       const k = Math.min(w / view[2], h / view[3]);
       g.setAttribute('transform', `translate(${x + (w - view[2] * k) / 2 - view[0] * k} ${y + (h - view[3] * k) / 2 - view[1] * k}) scale(${k})`);
     } else if (x || y) g.setAttribute('transform', `translate(${x} ${y})`);
@@ -610,6 +620,10 @@ export const prepare = async ([fontNames, locale]) => {
     if (use.hasAttribute('transform')) g.setAttribute('transform', `${use.getAttribute('transform')} ${g.getAttribute('transform') ?? ''}`.trim());
     for (const n of boxed ? ref.childNodes : [ref]) g.append(n.cloneNode(true));
     for (const n of g.querySelectorAll('[id]')) n.removeAttribute('id');
+    const inner = [...g.querySelectorAll('use')];
+    const depth = (from.get(use)?.depth ?? 0) + 1; // a <use> of its own ancestor would never end
+    for (const u of inner) from.set(u, { doc: file ? doc : from.get(use)?.doc ?? use.getRootNode(), box: boxed ? view?.slice(2) : from.get(use)?.box, depth });
+    if (depth < 8) uses.unshift(...inner);
     use.replaceWith(g);
   }
   // - It drops a shape whose fill or stroke is url(#…) altogether (MUI's sparkline areas). Give it the first stop's

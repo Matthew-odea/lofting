@@ -211,7 +211,7 @@ writeFileSync(`${dir}/page.html`, `<!doctype html><link href="https://fonts.goog
   <style>.ext::after{font-family:bootstrap-icons;content:"\\F1C5";padding-left:4px}.crumb::before{font-family:bootstrap-icons;content:"\\F285";padding-right:4px}</style>
   <p><a id="ext" class="ext">Changelog</a></p><p id="crumb" class="crumb">Kitchen Sink</p>
   <svg style="display:none"><symbol id="sym" viewBox="0 0 100 100"><rect width="100" height="100"/></symbol></svg><svg id="usesym" width="20" height="20"><use href="#sym"/></svg>
-  <svg style="display:none"><svg id="symsvg" viewBox="0 0 100 100"><rect width="100" height="100"/></svg></svg><svg id="usesvg" width="20" height="20"><use href="#symsvg"/></svg>
+  <svg style="display:none"><svg id="symsvg" viewBox="0 0 100 100"><rect width="100" height="100"/></svg></svg><svg id="usesvg" width="20" height="20"><use href="#symsvg"/></svg><svg id="extuse" style="width:40px;height:20px"><use href="/logo.svg#full"/></svg>
   <pre style="line-height:30px;margin:0"><code id="strut" style="font-size:12px;line-height:1.4">first line
 second line</code></pre>
   <h2 id="prenl" style="display:inline-flex;flex-direction:column;white-space:pre;margin:0">Two lines
@@ -355,6 +355,8 @@ async function throughExtension() {
       if (req.url === '/evicted.png' || req.url === '/grain.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGM4w3AGghjgLABftAmRA1RMbgAAAABJRU5ErkJggg==', 'base64'));
       // A picture on the page's own site that isn't there: its 404 page mustn't go in as the picture.
       if (req.url === '/missing.png') return res.writeHead(404, { 'content-type': 'text/html' }).end('<h1>Not found</h1>');
+      // Lit's logo file: an <svg> that is the id, sized by the page's CSS, of a <use> of its own symbol.
+      if (req.url === '/logo.svg') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" id="full"><symbol id="half" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0"/></symbol><use href="#half" x="-50"/></svg>');
       if (req.url !== '/') return res.writeHead(200, { 'content-type': 'image/svg+xml' }).end('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2"><rect width="3" height="2" fill="#c0c"/></svg>');
       const foreign = ['foreign.svg', 'evicted.png'].map((file) => `<img id="${file.split('.')[0]}" src="http://localhost:${other.address().port}/${file}" style="width:30px;height:20px">`).join('') + `<img id="squaresvg" src="http://localhost:${other.address().port}/square.svg" style="width:30px;height:30px"><div id="grain" style="width:40px;height:20px;background:#2563eb url(http://localhost:${other.address().port}/grain.png);background-blend-mode:overlay">Live</div><label id="btnlabel" style="position:relative"><input type="checkbox" checked style="position:absolute;clip:rect(0,0,0,0)"><input type="radio" checked style="position:absolute;clip-path:inset(50%)">Check</label><div id="clipz" style="position:relative;z-index:0;overflow:hidden;height:0"><div id="fixz" style="position:fixed;z-index:5;left:1426px;top:0;width:4px;height:4px;background:#0ff"></div></div><div id="clipbox" style="overflow:hidden;height:0"><div id="fixclip" style="position:fixed;z-index:5;left:1432px;top:0;width:4px;height:4px;background:#f0f"></div></div>` + '<img id="missing" src="/missing.png" style="width:30px;height:20px">';
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `connect-src 'self' http://localhost:${other.address().port}` }).end(readFileSync(`${dir}/page.html`, 'utf8') + foreign);
@@ -702,6 +704,8 @@ function checkSnapshot(html) {
   if (!/scale\(0\.2\)/.test(sym)) fail(`a <use> of a 100-unit symbol in a 20px SVG isn't scaled to fit, so Figma draws it five times too big (CoreUI's icons): ${sym}`);
   const shUse = all.find(([n]) => n.content?.includes('id="shadowuse"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(shUse)) fail(`a <use> inside shadow DOM isn't brought out, so its shapes never arrive (Lit's docs logo, in a <lazy-svg>): ${shUse}`);
+  const extUse = all.find(([n]) => n.content?.includes('id="extuse"'))?.[0]?.content ?? '';
+  if (!/scale\(0\.2\)/.test(extUse) || !/<rect/.test(extUse) || /<use/.test(extUse)) fail(`a <use> of a whole SVG file in a box sized by CSS, whose own <use> points at a symbol in that file, isn't drawn (Lit's logos): ${extUse.slice(0, 400)}`);
   const symSvg = all.find(([n]) => n.content?.includes('id="usesvg"'))?.[0]?.content ?? '';
   if (!/scale\(0\.2\)/.test(symSvg) || /<svg[^>]*viewBox="0 0 100 100"/.test(symSvg)) fail(`a <use> of a 100-unit <svg> in a sprite sheet isn't scaled to fit, and Figma, which ignores a nested <svg>'s viewBox, draws it five times too big (Geekdoc's icons): ${symSvg}`);
   if (!/linear-gradient\(rgba\(0, 0, 0, 0\.05\)/.test(byId('stripe')?.styles.backgroundImage ?? '') || (byId('stripe')?.styles.boxShadow ?? 'none') !== 'none') fail(`an inset shadow spread over the whole box, which Figma draws as nothing, isn't a background colour over the box's own (Bootstrap's table stripes): ${byId('stripe')?.styles.backgroundImage} ${byId('stripe')?.styles.boxShadow}`);
