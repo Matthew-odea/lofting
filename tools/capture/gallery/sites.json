@@ -3097,7 +3097,10 @@
     "url": "https://d3js.org/d3-shape/line"
    }
   ],
-  "file": "aN7JztkSS9gidcdPZGtLBy"
+  "file": "aN7JztkSS9gidcdPZGtLBy",
+  "hide": [
+   "[class*=\"_examples_\"]"
+  ]
  },
  {
   "slug": "redux",
