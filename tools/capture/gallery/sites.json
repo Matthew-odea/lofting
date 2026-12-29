@@ -2584,32 +2584,6 @@
   ]
  },
  {
-  "slug": "patternfly",
-  "title": "PatternFly",
-  "owner": "Red Hat",
-  "licence": "MIT",
-  "licenceUrl": "https://github.com/patternfly/patternfly-org/blob/main/LICENSE",
-  "repo": "https://github.com/patternfly/patternfly-org",
-  "pages": [
-   {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://www.patternfly.org/"
-   },
-   {
-    "slug": "card",
-    "name": "Card",
-    "url": "https://www.patternfly.org/components/card"
-   },
-   {
-    "slug": "empty-state",
-    "name": "Empty state",
-    "url": "https://www.patternfly.org/components/empty-state"
-   }
-  ],
-  "file": "h36tyeIO2rNwGd2T3SxLbr"
- },
- {
   "slug": "uswds",
   "title": "U.S. Web Design System",
   "owner": "GSA",
