@@ -647,6 +647,16 @@ export async function snapshot(title = document.title, given = {}, library = nul
     // Figma's import clips a <details> whatever its overflow, which cut off MDN's sidebar chevrons, hung out to its
     // left. As a <div> it clips only when the page does.
     if (tag === 'DETAILS' && cs.overflow === 'visible') node.tag = 'DIV';
+    // A select shows its chosen option, which has no box of its own and so was left out: Figma drew Oruga's size and
+    // variant pickers empty. Its text goes in where Chrome draws it, centred down the box, after Chrome's 4px where the
+    // select keeps its native look.
+    const chosen = el instanceof HTMLSelectElement && !el.multiple && el.selectedOptions[0]?.text.trim();
+    if (chosen) {
+      const line = parseFloat(cs.fontSize) * 1.2;
+      const left = box.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft) + (cs.appearance === 'none' ? 0 : 4);
+      const right = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+      node.childNodes.push({ nodeType: 3, id: id(), text: chosen, rect: rectOf(new DOMRect(left, box.top + (box.height - line) / 2, Math.max(0, right - left), line)), lineCount: 1 });
+    }
     const name = el instanceof HTMLElement || el instanceof SVGElement ? muiName(el) : null;
     if (name) node.owningReactComponent = name;
     // A design-system component, as Figma's own capture reads it: Figma swaps the layer for an instance of that library
