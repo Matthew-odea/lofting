@@ -2658,11 +2658,6 @@
   "repo": "https://github.com/taiga-family/taiga-ui",
   "pages": [
    {
-    "slug": "home",
-    "name": "Home",
-    "url": "https://taiga-ui.dev/"
-   },
-   {
     "slug": "button",
     "name": "Button",
     "url": "https://taiga-ui.dev/components/button"
@@ -2673,11 +2668,12 @@
     "url": "https://taiga-ui.dev/components/input"
    },
    {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://taiga-ui.dev/components/table"
+    "slug": "notification",
+    "name": "Notification",
+    "url": "https://taiga-ui.dev/components/notification"
    }
-  ]
+  ],
+  "file": "wAYAvBTxJlSzkNNHpf6dp6"
  },
  {
   "slug": "black-dashboard",
