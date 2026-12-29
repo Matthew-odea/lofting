@@ -52,7 +52,7 @@ async function findUrl(typed?: string): Promise<string | undefined> {
 }
 
 // The lofting npm package, run with npx from the Node.js installed here. Pinned, so a review covers what runs.
-const LOFTING = "lofting@0.1.10";
+const LOFTING = "lofting@0.1.11";
 // Raycast starts commands with a short PATH, so add the places Node.js usually lives.
 const PATH = [
   process.env.PATH,

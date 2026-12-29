@@ -1,7 +1,7 @@
 # Changelog
 What changed in each version of the `lofting` npm package. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 0.1.11 - 2026-12-29
 ### Fixed
 - Submit and other input buttons, file inputs and colour inputs come out with their label or colour, no longer as empty boxes.
 - Outlines set inside a box's edge, and outlines on boxes that draw nothing else (custom radio buttons), come out as the page draws them.
