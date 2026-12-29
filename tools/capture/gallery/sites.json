@@ -2572,7 +2572,12 @@
     "url": "https://bulma.io/documentation/elements/table/"
    }
   ],
-  "file": "tLoB2kXyqiBA84Q7MgHfgY"
+  "file": "tLoB2kXyqiBA84Q7MgHfgY",
+  "hide": [
+   "#bowerbird",
+   "#bowerbird-carbon",
+   "a.launch-code"
+  ]
  },
  {
   "slug": "patternfly",
