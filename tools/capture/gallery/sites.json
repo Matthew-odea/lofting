@@ -2576,7 +2576,11 @@
   "hide": [
    "#bowerbird",
    "#bowerbird-carbon",
-   "a.launch-code"
+   "a.launch-code",
+   ".bd-footer-donations",
+   ".bd-footer-iframe",
+   "[class*=\"native-\"]",
+   "a[href*=\"srv.buysellads.com\"]"
   ]
  },
  {
@@ -2598,9 +2602,9 @@
     "url": "https://www.patternfly.org/components/card"
    },
    {
-    "slug": "table",
-    "name": "Table",
-    "url": "https://www.patternfly.org/components/table"
+    "slug": "empty-state",
+    "name": "Empty state",
+    "url": "https://www.patternfly.org/components/empty-state"
    }
   ]
  },
