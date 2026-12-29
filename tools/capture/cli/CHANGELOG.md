@@ -57,7 +57,7 @@ What changed in each version of the `lofting` npm package. The format is based o
 - A page whose code sets an element's `append` or `prepend` to something else copies, where the copy stopped with an error (Vuestic Admin, through Vue).
 - A small picture tiled and blended over a box's colour, such as a grain texture, is left out, where Figma drew it as one grey square in the corner (Skeleton).
 - A fixed box inside boxes that clip, such as a sidebar fixed inside a nav with `overflow: hidden`, is drawn, where it was cut to nothing (Berry, Mantis).
-- A checkbox or radio that a page hides by clipping it to nothing, as Bootstrap's toggle buttons do, is left out, where Figma drew it over the button's label (Bootswatch).
+- A checkbox or radio that a page hides by clipping it to nothing (`clip: rect(0, 0, 0, 0)` or `clip-path: inset(50%)`), as Bootstrap's toggle buttons do, is left out, where it was drawn over the button's label (Bootswatch).
 - Small gradients a page sizes and places inside a box, such as Docsify's sidebar chevrons, are drawn where they are, where Figma filled the whole box with them.
 - Links in headings no longer lose their last letters, and a transparent underline stays invisible (Docsify).
 - A blurred glow, such as the soft colour behind a hero's logo, keeps its blur, where it came out hard-edged or as a flat block of colour (VitePress, VuePress, Rspress, Vuetify).

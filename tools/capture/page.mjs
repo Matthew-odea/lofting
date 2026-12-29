@@ -868,7 +868,8 @@ export const prepare = async ([fontNames, locale]) => {
   // Not one hidden for screen readers only, 1px or clipped to nothing (Dawn's and Bootstrap's buttons drawn from labels).
   const shown = (el) => {
     const r = el.getBoundingClientRect();
-    return r.width > 1 && r.height > 1 && getComputedStyle(el).clip !== 'rect(0px, 0px, 0px, 0px)' && el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+    const s = getComputedStyle(el);
+    return r.width > 1 && r.height > 1 && s.clip !== 'rect(0px, 0px, 0px, 0px)' && s.clipPath !== 'inset(50%)' && el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   };
   // A ring with an offset (Tailwind's ring-offset) is two plain rings, the offset colour under the ring colour. The
   // converter made the wider one a stroke as wide as both, covering the gap (oral-student 9-camera-revoked, the
@@ -1674,6 +1675,7 @@ export const convert = async ([frameName, windowOnly]) => {
   // A display: contents box is 0px too, and can still report overflow: hidden (it wraps Pin's whole profile).
   const srOnly = (el, style) => {
     if (style.display === 'contents') return false;
+    if (style.clipPath === 'inset(50%)' || (/absolute|fixed/.test(style.position) && style.clip === 'rect(0px, 0px, 0px, 0px)')) return true; // clipped to nothing at full size (Bootstrap's .btn-check)
     const { width, height } = el.getBoundingClientRect();
     return width <= 1 && height <= 1 && (style.overflow !== 'visible' || style.clip !== 'auto' || style.clipPath !== 'none');
   };
