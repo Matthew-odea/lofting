@@ -671,6 +671,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
       const left = box.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft) + (cs.appearance === 'none' ? 0 : 4);
       const right = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
       node.childNodes.push({ nodeType: 3, id: id(), text: chosen, rect: rectOf(new DOMRect(left, box.top + (box.height - line) / 2, Math.max(0, right - left), line)), lineCount: 1 });
+      // Figma's import draws nothing inside a <select>, so it goes in as a box. shortcut: a select with the browser's
+      // own look loses its arrow (styled ones draw theirs as a background); give it a drawn chevron if one turns up.
+      node.tag = 'DIV';
     }
     const name = el instanceof HTMLElement || el instanceof SVGElement ? muiName(el) : null;
     if (name) node.owningReactComponent = name;
