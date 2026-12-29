@@ -2932,7 +2932,11 @@
  },
  {
   "slug": "materialize",
-  "hide": [".patreon-ad", ".row:has(> .patreon-footer-ads)", "#carbonads"],
+  "hide": [
+   ".patreon-ad",
+   ".row:has(> .patreon-footer-ads)",
+   "#carbonads"
+  ],
   "title": "Materialize docs",
   "owner": "Materialize",
   "licence": "MIT",
@@ -2964,6 +2968,7 @@
  },
  {
   "slug": "lucide",
+  "photos": ["img[src*=\"fourthwall\"]"],
   "title": "Lucide icons",
   "owner": "Lucide",
   "licence": "ISC",
@@ -3136,7 +3141,8 @@
     "name": "Tutorial",
     "url": "https://preactjs.com/tutorial/"
    }
-  ]
+  ],
+  "file": "YsSmNzq9olKzio0cmJPaQV"
  },
  {
   "slug": "playwright-docs",
