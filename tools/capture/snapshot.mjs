@@ -515,6 +515,9 @@ export async function snapshot(title = document.title, given = {}, library = nul
   const build = (el) => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || el.dataset?.captureCover !== undefined) return null; // the extension's picture over the window
+    // clip works on positioned boxes only, and Figma's import ignores it: Bootstrap's .btn-check inputs, clipped to
+    // nothing at full size, drew over their buttons' labels (Bootswatch).
+    if (/absolute|fixed/.test(cs.position) && cs.clip === 'rect(0px, 0px, 0px, 0px)') return null;
     const tag = el.tagName.toUpperCase();
     const styles = {};
     // A z-index only counts on a positioned box or a flex or grid item; Chrome reports it anyway, and Figma's import
