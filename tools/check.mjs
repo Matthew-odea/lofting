@@ -16,7 +16,7 @@ const staged = args.includes('--staged');
 // --test-force-exit: vscode's tests leave a server open when one fails, and would never end.
 const quick = {
   privacy: { run: [['tools/capture/extension/privacy.test.mjs']], on: /^tools\/capture\/(extension\/|[^/]+\.mjs$|package)/, needs: ['tools/capture'] },
-  count: { run: [['site/count.test.mjs'], ['site/worker.test.mjs']], on: /^site\/(count|worker)/ },
+  count: { run: [['site/count.test.mjs'], ['site/worker.test.mjs'], ['site/events.test.mjs']], on: /^site\/(count|worker|events)/ },
   stats: { run: [['site/daily.test.mjs'], ['site/google.test.mjs'], ['site/bing.test.mjs'], ['site/stats.test.mjs'], ['site/mail.test.mjs']], on: /^site\/(daily|google|bing|stats|mail|test-db|worker|schema)/ },
   'figma-plugin': { run: [['tools/figma-plugin/test.mjs']], on: /^tools\/(figma-plugin\/|capture\/components\.mjs)/ },
   pages: { run: [['tools/capture/check-site.mjs']], on: /^tools\/capture\/(pages|check-site)\.mjs/, alone: true }, // it times itself, so nothing else runs meanwhile
