@@ -322,15 +322,16 @@ async function count(fields) {
   } catch {} // a count is never worth an error
 }
 
-// Just added, not updated: one count, and the page on lofting.dev that shows how to make a first copy (site/welcome/).
-// Neither when the counts are off. The welcome page says what they hold, so there's no change to tell of (tell(), below).
+// Just added, not updated: one count, unless the counts are off, and for everyone the page on lofting.dev where they make a
+// first copy (site/welcome/), but not from an unpacked copy, as a check would open the live page. It says what the counts
+// hold, so there's no change to tell of (tell(), below).
 async function added({ reason }) {
   if (reason !== 'install') return;
   const on = await counting().catch(() => false);
+  const unpacked = (await chrome.management?.getSelf?.().catch(() => null))?.installType === 'development';
   await chrome.storage.local.set({ toldCounts: TOLD }).catch(() => {});
-  if (!on) return;
-  count({ install: true });
-  await chrome.tabs.create({ url: 'https://lofting.dev/welcome/' });
+  if (on) count({ install: true });
+  if (!unpacked) await chrome.tabs.create({ url: 'https://lofting.dev/welcome/' });
 }
 chrome.runtime.onInstalled.addListener(added);
 

@@ -6,8 +6,9 @@ import { footer } from './footer.mjs';
 import { decode } from './llms-full.mjs';
 
 export const SCRIPT = '<script src="/visits.js" defer></script>';
-// The page the extension opens when it's removed says it sends nothing until a reason is clicked, so its visits aren't counted.
-export const counted = (path) => path !== '/goodbye/';
+// Not counted: the page the extension opens when it's added, also for people who turned its counts off, and the one for when
+// it's removed, which says it sends nothing until a reason is clicked.
+export const counted = (path) => !['/welcome/', '/goodbye/'].includes(path);
 const STORE = /href="(https:\/\/(?:chromewebstore\.google\.com\/detail\/bmjakekghfkgkamicoldfpnbkopfdfli|addons\.mozilla\.org\/[\w-]+\/firefox\/addon\/lofting\/)[^"]*)"/g;
 
 // utm_campaign for the page at a path: /ja/html-to-figma-firefox/ is ja-html-to-figma-firefox. Firefox's store keeps 40

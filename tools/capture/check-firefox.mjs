@@ -120,15 +120,15 @@ try {
     const words = JSON.stringify(doc?.root ?? '');
     if (got.error || !words.includes('Firefox capture') || words.includes('Line 0') || doc.documentRect.height > 60) fails.push(`copying part of the page: ${got.error ?? JSON.stringify({ size: doc.documentRect, words: words.match(/Firefox capture|Line \d+/g) })}`);
   }
-  // Adding, removing and updating a store install: nothing without Firefox's "technical and interaction data" choice, and with it
-  // one count, the welcome page, the page asking why, and a reader who updated told what the counts now say.
+  // Adding, removing and updating a store install: only the welcome page without Firefox's "technical and interaction data" choice,
+  // and with it one count too, the page asking why, and a reader who updated told what the counts now say.
   await send('browsingContext.navigate', { context, url: `http://127.0.0.1:${server.address().port}/added#added`, wait: 'complete' });
   let said;
   for (let i = 0; i < 20 && !said; i++) {
     await sleep(500);
     said = (await send('script.evaluate', { expression: 'document.documentElement.dataset.result ?? null', target: { context }, awaitPromise: false })).result?.result?.value;
   }
-  const wanted = JSON.stringify({ off: ['removed: '], on: [`https://lofting.dev/count {"v":"${version}","browser":"firefox","install":true}`, 'https://lofting.dev/welcome/', `removed: https://lofting.dev/goodbye/?v=${version}&browser=firefox`, 'told: tell'] });
+  const wanted = JSON.stringify({ off: ['https://lofting.dev/welcome/', 'removed: '], on: [`https://lofting.dev/count {"v":"${version}","browser":"firefox","install":true}`, 'https://lofting.dev/welcome/', `removed: https://lofting.dev/goodbye/?v=${version}&browser=firefox`, 'told: tell'] });
   if (said !== wanted) fails.push(`just added, removed, then updated: ${said}`);
   // The package's own permissions (activeTab, no <all_urls>), and two clicks on the toolbar button on one tab, through
   // the button's own handler (triggerAction, which a click or the shortcut calls). activeTab lasts one page load, so the
