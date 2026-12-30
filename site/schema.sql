@@ -5,7 +5,7 @@ create table if not exists captures (
   v text,                   -- the extension's or the lofting package's version
   browser text,             -- chrome, firefox, cli or mcp
   ok integer not null,      -- 1 copied, 0 failed
-  error text,               -- what kind of failure: blocked, inspected, cancelled, gone, timeout, again, refused, other
+  error text,               -- what kind of failure: blocked, inspected, cancelled, gone, timeout, again, refused, other; from 0.3.9 also pdf, file, frame, extension (another extension's frame), browser-page, near-empty
   layers integer,           -- elements copied
   components integer,       -- elements recognised as a UI library's components
   instances integer,        -- of those, pasted as instances of the reader's Figma library

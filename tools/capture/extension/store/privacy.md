@@ -7,7 +7,8 @@ Lofting is a browser extension, for Chrome and Firefox, that copies the page you
 **What it reads.** When you click its button, it reads the page in that tab: its text, layout, styles, pictures and
 fonts. To do that it fetches the page's own stylesheets, fonts and pictures again, from the same addresses the page
 loaded them from, and reads some pictures from your browser's cache. It reads nothing from any other tab, and nothing
-until you click.
+until you click. On a page the browser keeps it out of, it looks up that tab's address in the browser's own list of
+tabs, to tell you whether it's a file or one of the browser's pages, and neither keeps nor sends it.
 
 **The whole site, if you choose it.** "Copy the whole site", in the button's right-click menu or offered after you copy
 a second page from one site, first asks your permission to open that site's pages. Once you allow it, it reads the
@@ -22,8 +23,10 @@ remove that permission in the extension's settings.
 sent anywhere else are the component names and font names described below.
 
 **Anonymous counts.** After each capture, the extension sends lofting.dev one count: whether the capture worked or what
-kind of error stopped it, how long it took, the extension's version and browser (Chrome or Firefox), and for the whole
-site how many pages it copied. When it worked, the count also has how many layers it made and which UI libraries it
+kind of problem stopped it, how long it took, the extension's version and browser (Chrome or Firefox), and for the whole
+site how many pages it copied. From version 0.3.9 the kind of problem can say what sort of page it was: a PDF, a file on
+your computer, one of the browser's own pages or an extension store, a page that is mostly another page in a frame, a
+page another extension has put a frame in, or one with almost nothing to copy. It never says which page. When it worked, the count also has how many layers it made and which UI libraries it
 recognised (such as MUI); for one page, also how many components it recognised, how many pasted as your library's,
 whether a Figma library was found or linked, whether the Mac helper is installed, and how many notes about the copy's
 limits it showed you. From version 0.3.8 it also says whether the copy was your first, your 2nd to 5th or a later one.
@@ -66,6 +69,10 @@ above. It also notes there that you've been told what the counts say. The rating
 addons.mozilla.org, which open only if you click the link. Nothing else is stored.
 
 **Your clipboard.** The copy replaces what was on your clipboard, as any copy does.
+
+**Buttons under its messages.** After a copy, a button opens a new Figma file (figma.new), and when a page is shown inside
+another one, a button opens it in its own tab. When a page can't be copied, a button can open lofting.dev/welcome/ or
+Lofting's settings in your browser. Each opens only if you click it.
 
 **The helper for Mac, if you install it.** The options page offers a small helper program you can install yourself. After
 a capture it removes, from that copy on your clipboard, the note Chrome adds saying which page the copy came from, so

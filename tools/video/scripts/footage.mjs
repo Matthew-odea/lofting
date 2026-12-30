@@ -105,7 +105,7 @@ try {
     await jpg(await p.screenshot(), 'tw-page.jpg');
     const id = await tabId(`${url}*`);
     // The pop-up as worker.js opens it after a second page from one site (run(): no notes on this page).
-    const text = ['Paste into Figma with Cmd+V.', 'The capture changed this tab: reload it before using it again.'].join('\n');
+    const text = ['Paste into Figma with Cmd+V.', 'Lofting paused this page to copy it. Reload it to use it again.'].join('\n');
     const offer = "You've copied 2 pages from tailwindcss.com. Copy the whole site? You'll see its pages and pick which to copy, into one paste.";
     const popup = await context.newPage();
     await popup.setViewportSize({ width: 352, height: 300 });

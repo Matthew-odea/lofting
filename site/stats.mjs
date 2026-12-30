@@ -120,7 +120,13 @@ export function path({ today, events, copies, metrics, began }) {
 }
 
 export const REASONS = {
-  blocked: 'The browser lets no extension copy that page: its own pages, the store, a PDF',
+  pdf: 'The page was a PDF',
+  file: 'The page was a file on the person’s computer, which the browser keeps extensions out of until they allow it',
+  frame: 'Most of the page was another page in a frame',
+  extension: 'Another extension had a frame in the page',
+  'browser-page': 'The page was one of the browser’s own, or an extension store',
+  'near-empty': 'The page had almost nothing to copy',
+  blocked: 'The browser lets no extension copy that page (before 0.3.9 this took in its own pages, the store, PDFs and files)',
   cancelled: 'The person stopped it',
   gone: 'The tab was closed or went to another page',
   inspected: 'Developer tools were open on that tab',

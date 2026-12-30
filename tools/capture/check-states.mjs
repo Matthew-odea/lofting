@@ -1,7 +1,7 @@
 // Self-check for the extension's states: a capture, then each way one can fail. Every failure must open the toolbar
 // button's pop-up saying why, and leave the page as the reader had it (no picture over it, nothing hidden).
 //   node check-states.mjs
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
@@ -12,15 +12,41 @@ const dir = mkdtempSync(`${tmpdir()}/check-states-`);
 cpSync(`${here}extension`, `${dir}/extension`, { recursive: true });
 const manifest = JSON.parse(readFileSync(`${dir}/extension/manifest.json`, 'utf8'));
 writeFileSync(`${dir}/extension/manifest.json`, JSON.stringify({ ...manifest, host_permissions: ['<all_urls>'] }));
+// Another extension, which puts a frame of its own in the page: as it loads, or a moment later, or again each time it's taken out.
+mkdirSync(`${dir}/other`);
+writeFileSync(`${dir}/other/manifest.json`, JSON.stringify({ manifest_version: 3, name: 'Other', version: '1', content_scripts: [{ matches: ['https://states.test/other-*'], js: ['other.js'] }], web_accessible_resources: [{ resources: ['frame.html'], matches: ['<all_urls>'] }] }));
+writeFileSync(`${dir}/other/frame.html`, 'Another extension');
+writeFileSync(`${dir}/other/other.js`, `const add = () => { const box = document.body.appendChild(document.createElement('other-box')); const f = document.createElement('iframe'); f.src = chrome.runtime.getURL('frame.html'); box.attachShadow({ mode: 'closed' }).append(f); };
+if (location.pathname === '/other-late') document.addEventListener('late', add); else add();
+if (location.pathname === '/other-stubborn') { const put = () => { const f = document.createElement('iframe'); f.className = 'stubborn'; f.src = chrome.runtime.getURL('frame.html'); document.body.append(f); }; new MutationObserver(() => document.querySelector('.stubborn') || put()).observe(document.body, { childList: true }); put(); }`);
 const context = await chromium.launchPersistentContext(`${dir}/profile`, {
   channel: 'chromium', // the headless shell can't load extensions
   viewport: { width: 1000, height: 700 },
   colorScheme: null, // the system's own mode, which the extension puts the page back to after a dark-mode copy
-  args: [`--disable-extensions-except=${dir}/extension`, `--load-extension=${dir}/extension`],
+  args: [`--disable-extensions-except=${dir}/extension,${dir}/other`, `--load-extension=${dir}/extension,${dir}/other`],
 });
 // A long page, so the capture scrolls, with a masked picture, so it screenshots.
 const body = `<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0;font:16px sans-serif">${Array.from({ length: 80 }, (_, i) => `<p style="height:80px">Para ${i}</p>`).join('')}<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='4' fill='red'/%3E%3C/svg%3E" style="width:80px;height:40px;mask-image:linear-gradient(to right, transparent, #000)"></body>`;
-await context.route('https://states.test/**', (r) => r.fulfill({ contentType: 'text/html', body }));
+// Pages a copy gets little or nothing of, each by its path; every other path is the long page.
+const PAGES = {
+  '/framed': '<body style="margin:0"><iframe src="https://framed.test/app" style="border:0;width:100vw;height:100vh"></iframe>',
+  '/written': '<body style="margin:0"><iframe srcdoc="Written by the page" style="border:0;width:100vw;height:100vh"></iframe>',
+  '/builder': `<body style="margin:0;display:flex;height:100vh"><div style="width:35%">${'<p>A message in the chat</p>'.repeat(12)}</div><iframe src="https://framed.test/app" style="border:0;flex:1"></iframe>`,
+  '/blank': '<div id="root"></div>',
+  '/loading': '<meta charset="utf-8"><div>Loading…</div>',
+  '/game': '<body style="margin:0"><canvas width="1000" height="700"></canvas><script>document.querySelector("canvas").getContext("2d").fillRect(9, 9, 500, 400)</script>',
+  '/tiny': '<h1>Hello</h1>',
+  '/tiny-ja': '<meta charset="utf-8"><h1>こんにちは</h1>',
+  '/tiny-picture': '<img alt="" src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'8\' height=\'4\'%3E%3Crect width=\'8\' height=\'4\' fill=\'red\'/%3E%3C/svg%3E">',
+  '/stalled': '<h1>One picture never arrives</h1><p>Words</p><div style="width:90px;height:90px;background:url(/never.png) left top/cover"></div>',
+};
+const PDF = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 144]>>endobj\ntrailer<</Root 1 0 R>>';
+await context.route('https://states.test/**', (r) => {
+  const { pathname } = new URL(r.request().url());
+  if (pathname === '/never.png') return; // never answered
+  r.fulfill(pathname === '/doc.pdf' ? { contentType: 'application/pdf', body: PDF } : { contentType: 'text/html', body: PAGES[pathname] ? `<!doctype html>${PAGES[pathname]}` : body });
+});
+await context.route(/^https:\/\/(framed\.test|figma\.new)\//, (r) => r.fulfill({ contentType: 'text/html', body: '<h1>The framed app</h1>' }));
 await context.route('https://lofting.dev/**', (r) => r.abort()); // the welcome page, if a check ever opened the real one
 // A small site with no sitemap, whose home page links to its other pages: two of them made from one template.
 await context.route('https://site.test/**', (r) => {
@@ -40,7 +66,8 @@ try {
   const button = (url) => worker.evaluate(`(async () => {
     const tab = await (${tabOf})(${JSON.stringify(url)});
     const [popup] = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] });
-    return { badge: await chrome.action.getBadgeText({ tabId: tab.id }), popup: popup && new URL(popup.documentUrl).searchParams.get('text') };
+    const q = popup && new URL(popup.documentUrl).searchParams;
+    return { badge: await chrome.action.getBadgeText({ tabId: tab.id }), popup: q?.get('text'), next: q?.get('next') ?? '' };
   })()`);
   const page = (p) => p.evaluate(() => ({ y: scrollY, notice: [...document.querySelectorAll('[data-capture-cover]')].map((e) => e.textContent).join(''), hidden: [...document.querySelectorAll('style')].some((s) => s.textContent.includes('visibility: hidden')) }));
   const open = async (url) => {
@@ -48,10 +75,11 @@ try {
     await p.goto(url);
     return p;
   };
-  const expect = async (name, url, p, { badge, popup, notice = '', y = 0 }) => {
+  const expect = async (name, url, p, { badge, popup, next, notice = '', y = 0 }) => {
     const [b, pg] = [await button(url), p && (await page(p))];
     if (b.badge !== badge) fails.push(`${name}: the badge shows "${b.badge}", not "${badge}"`);
     if (popup && !b.popup?.includes(popup)) fails.push(`${name}: the pop-up says "${b.popup}", not "${popup}…"`);
+    if (next !== undefined && b.next !== next) fails.push(`${name}: the pop-up's buttons are ${b.next}, not ${next}`);
     if (pg && !pg.notice.startsWith(notice)) fails.push(`${name}: the page shows "${pg.notice}"`);
     if (pg && pg.hidden) fails.push(`${name}: the page was left hidden`);
     if (pg && pg.y !== y) fails.push(`${name}: the page is at ${pg.y}px, not where the reader had it (${y}px)`);
@@ -173,6 +201,92 @@ try {
   await click('https://states.test/devtools', 'await chrome.debugger.attach({ tabId: tab.id }, "1.3")');
   await expect('DevTools already open', 'https://states.test/devtools', p, { badge: '!', popup: 'already inspecting this tab' });
   await counted('DevTools already open', [{ ok: false, error: 'inspected' }]);
+
+  // A copy with little or nothing in it isn't announced as one: why, and what to do. A page that really is tiny is.
+  for (const [path, error, says, next = []] of [
+    ['doc.pdf', 'pdf', 'This is a PDF'],
+    ['framed', 'frame', 'Most of this page is another page shown in a frame', [['Open the framed page', 'https://framed.test/app']]],
+    ['written', 'frame', 'To copy it as layers, open it in its own tab'],
+    ['blank', 'near-empty', 'Lofting found only 3 layers', [['Reload this page']]],
+    ['loading', 'near-empty', 'Lofting found only 4 layers', [['Reload this page']]],
+    ['game', 'near-empty', 'If it draws itself as one picture', [['Reload this page']]],
+    ['tiny'], ['tiny-ja'], ['tiny-picture'],
+  ]) {
+    const url = `https://states.test/${path}`;
+    p = await open(url);
+    await click(url);
+    await expect(path, url, p, error ? { badge: '!', popup: says, next: next.length ? JSON.stringify(next) : '' } : { badge: '✓', notice: 'Copied.' });
+    await counted(path, [error ? { ok: false, error, layers: undefined } : { ok: true }]);
+    await p.close();
+  }
+  // Beside a page of its own, the frame is a note and a button on a copy that worked.
+  p = await open('https://states.test/builder');
+  await click('https://states.test/builder');
+  await expect('a builder with its preview in a frame', 'https://states.test/builder', p, { badge: '✓', notice: 'Copied. Paste into Figma' });
+  if (!(await page(p)).notice.includes('The page shown in a frame came out as one flat picture.')) fails.push('a builder with its preview in a frame: no word on the frame');
+  let tab = context.waitForEvent('page');
+  await p.getByRole('button', { name: 'Open the framed page' }).click();
+  if ((await (await tab).waitForURL('https://framed.test/app').then(() => true, () => false)) !== true) fails.push("a builder with its preview in a frame: the button didn't open it");
+  await counted('a builder with its preview in a frame', [{ ok: true }]);
+  // The message's other buttons: a new Figma file, close, and reload. The one on the page copied for the rating is still up.
+  if (!(await context.pages().find((q) => q.url() === 'https://states.test/rate').evaluate(() => document.querySelector('[data-capture-cover]')))) fails.push("a copy's message went by itself");
+  tab = context.waitForEvent('page');
+  await p.getByRole('button', { name: 'Open a new Figma file' }).click();
+  if ((await (await tab).waitForURL('https://figma.new/').then(() => true, () => false)) !== true) fails.push("a copy's message: the button didn't open a new Figma file");
+  await p.getByRole('button', { name: 'Close' }).click();
+  if ((await page(p)).notice) fails.push("a copy's message: × didn't close it");
+  await click('https://states.test/builder');
+  await counted("a builder's second copy", [{ ok: true }]);
+  await Promise.all([p.waitForEvent('load'), p.getByRole('button', { name: 'Reload this page' }).click()]);
+  if ((await p.evaluate(() => 'captured' in document.documentElement.dataset))) fails.push("a copy's message: its button didn't reload the page");
+
+  // How far a copy has got, over the page, with a word on the debugging bar.
+  p = await open('https://states.test/progress');
+  await p.evaluate(() => {
+    window.__said = [];
+    new MutationObserver(() => { const said = document.querySelector('[data-capture-cover]')?.textContent; if (said && said !== window.__said.at(-1)) window.__said.push(said); }).observe(document.documentElement, { childList: true, subtree: true });
+  });
+  await click('https://states.test/progress');
+  const said = await p.evaluate(() => window.__said);
+  for (const [i, want] of ['Step 1 of 4: loading all of the page…', 'Step 2 of 4: taking pictures, 1 of 1…', 'Step 4 of 4: turning it into layers…'].entries()) if (!said[i]?.includes(want) || !said[i].includes('"started debugging this browser" bar is how')) fails.push(`how far a copy has got: said ${JSON.stringify(said)}`);
+  await counted('how far a copy has got', [{ ok: true }]);
+
+  // A picture that never arrives: the page is copied without it, where the copy used to wait for it and fail after 3 minutes.
+  p = await context.newPage();
+  await p.goto('https://states.test/stalled', { waitUntil: 'domcontentloaded' });
+  await click('https://states.test/stalled');
+  await expect('a picture that never arrives', 'https://states.test/stalled', p, { badge: '✓', notice: 'Copied.' });
+  await counted('a picture that never arrives', [{ ok: true, seconds: (n) => n < 60 }]);
+
+  // Another extension's frame, which Chrome lets no debugger near: out for the copy and back after it, there already
+  // or added part way. One that's put back each time it's taken out stops the copy, and the pop-up says why.
+  for (const [path, meanwhile] of [['other-first'], ['other-late', `setTimeout(() => chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => document.dispatchEvent(new Event('late')) }), 700)`]]) {
+    const url = `https://states.test/${path}`;
+    p = await open(url);
+    await click(url, meanwhile);
+    await expect(path, url, p, { badge: '✓', notice: 'Copied.' });
+    await counted(path, [{ ok: true, layers: (n) => n > 80 }]);
+    const there = await worker.evaluate(async (url) => (await chrome.scripting.executeScript({ target: { tabId: (await chrome.tabs.query({ url }))[0].id }, func: () => !!chrome.dom.openOrClosedShadowRoot(document.querySelector('other-box'))?.querySelector('iframe') }))[0].result, url);
+    if (!there) fails.push(`${path}: the other extension's frame wasn't put back`);
+  }
+  p = await open('https://states.test/other-stubborn');
+  await click('https://states.test/other-stubborn');
+  await expect("another extension's frame that won't stay out", 'https://states.test/other-stubborn', p, { badge: '!', popup: 'Another extension has put a frame in this page', next: '[["Reload this page"]]' });
+  await counted("another extension's frame that won't stay out", [{ ok: false, error: 'extension' }]);
+  await p.close();
+
+  // What each of the browsers' refusals is, by its words and the tab's address when clicked.
+  const PAGE = 'Cannot access contents of the page. Extension manifest must request permission to access the respective host.';
+  const kinds = await worker.evaluate((all) => all.map(([message, url]) => cause(message, url)), [
+    ['Cannot access a chrome:// URL', 'chrome://newtab/'], ['The extensions gallery cannot be scripted.', 'https://chromewebstore.google.com/'], [PAGE, 'chrome-extension://abc/options.html'], ['Frame with ID 0 is showing error page', 'https://down.test/'],
+    [PAGE, 'file:///a.html'], [PAGE, 'https://a.test/'], ['This page cannot be scripted due to an ExtensionsSettings policy.', 'https://a.test/'],
+    ['Missing host permission for the tab', 'https://a.test/report.PDF?page=2'], ['Missing host permission for the tab', 'https://addons.mozilla.org/'], ['gone', 'about:support'], ['gone', 'https://a.test/'],
+  ]);
+  if (kinds.join() !== 'browser-page,browser-page,browser-page,browser-page,file,gone,blocked,pdf,browser-page,browser-page,gone') fails.push(`why a page was refused: ${kinds}`);
+  p = await open('https://states.test/disk');
+  await worker.evaluate(async () => self.site((await chrome.tabs.query({ url: 'https://states.test/disk' }))[0], null));
+  await expect("the whole site of a page that isn't on the web", 'https://states.test/disk', p, { badge: '!', popup: 'only from the web' });
+  await counted("the whole site of a page that isn't on the web", [{ ok: false, error: 'blocked' }]);
 
   // The whole site, from the button's menu: each page captured in this tab, copied as one, and the tab back where it was.
   p = await open('https://site.test/');
@@ -340,7 +454,7 @@ try {
 
   p = await open('chrome://version/');
   await click('chrome://version/');
-  await expect("a Chrome page, which extensions can't capture", 'chrome://version/', null, { badge: '!', popup: "doesn't let extensions capture this page" });
+  await expect("a Chrome page, which extensions can't capture", 'chrome://version/', null, { badge: '!', popup: "Browsers don't let extensions read their own pages", next: '[["Open a page you can copy","https://lofting.dev/welcome/"]]' });
 } finally {
   await context.close();
   rmSync(dir, { recursive: true, force: true });
@@ -383,6 +497,29 @@ try {
   const second = await clicked();
   if (!second.startsWith('Copied')) fails.push(`the toolbar button, clicked again on the copied tab: ${second}`);
   if ((await p.evaluate(() => performance.getEntriesByType('navigation')[0]?.type)) !== 'reload') fails.push("the toolbar button, clicked again on the copied tab: the tab wasn't reloaded");
+
+  // A file, with Chrome's "Allow access to file URLs" off, as it is for a reader. The switch is on chrome://extensions, and
+  // restarts the extension.
+  writeFileSync(`${real}/disk.html`, body);
+  const settings = await shipped.newPage();
+  await settings.goto('chrome://extensions/');
+  const restarted = shipped.waitForEvent('serviceworker');
+  await settings.evaluate(async (extensionId) => {
+    await chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true }); // or an unpacked extension stays off
+    await chrome.developerPrivate.updateExtensionConfiguration({ extensionId, fileAccess: false });
+  }, new URL(worker.url()).host);
+  const again = await restarted;
+  await new Promise((r) => setTimeout(r, 1500)); // a click any sooner is lost
+  const file = await shipped.newPage();
+  await file.goto(`file://${real}/disk.html`);
+  const { targetInfos: tabs } = await devtools.send('Target.getTargets', { filter: [{ type: 'tab' }] });
+  await devtools.send('Extensions.triggerAction', { id: new URL(worker.url()).host, targetId: tabs.find((t) => t.url === file.url()).targetId });
+  let asked;
+  for (let i = 0; i < 40 && !asked; i++) {
+    await new Promise((r) => setTimeout(r, 250));
+    asked = await again.evaluate(async () => { const [popup] = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] }); return popup && Object.fromEntries(new URL(popup.documentUrl).searchParams); });
+  }
+  if (!asked?.text.includes('turn on "Allow access to file URLs"') || !asked.next?.includes('chrome://extensions/?id=')) fails.push(`a file, without access to files: the pop-up says ${JSON.stringify(asked)}`);
 } finally {
   await shipped.close();
   rmSync(real, { recursive: true, force: true });
@@ -391,4 +528,4 @@ if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, the first of a week and a month (over a Monday, a month's end, a new year and a clock set back), what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");
+console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, the first of a week and a month (over a Monday, a month's end, a new year and a clock set back), what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a PDF, a page in a frame, a blank, loading or drawn page, and tiny ones that aren't called empty, the message's buttons, how far a copy has got, a picture that never arrives, another extension's frame (there first, added part way, and one that won't stay out), what each refusal is, a file without access to files, a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");

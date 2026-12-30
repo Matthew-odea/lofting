@@ -70,7 +70,7 @@ try {
     await sleep(2000);
     await p.screenshot({ path: `${FOOT}site-page.jpg`, type: 'jpeg', quality: 88 });
     const id = await worker.evaluate(async (u) => (await chrome.tabs.query({ url: u }))[0].id, `${url}*`);
-    const text = ['Paste into Figma with Cmd+V.', 'The capture changed this tab: reload it before using it again.'].join('\n');
+    const text = ['Paste into Figma with Cmd+V.', 'Lofting paused this page to copy it. Reload it to use it again.'].join('\n');
     const offer = "You've copied 2 pages from ui.shadcn.com. Copy the whole site? You'll see its pages and pick which to copy, into one paste.";
     const popup = await context.newPage();
     await popup.setViewportSize({ width: 352, height: 300 });

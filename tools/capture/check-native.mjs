@@ -521,7 +521,7 @@ function checkSnapshot(html) {
   const plain = (t) => t.replace(/\u00a0/g, ' ');
   const textOf = (n) => (n.nodeType === 3 ? n.text : (n.childNodes ?? []).map(textOf).join(''));
   const byId = (attr) => all.find(([n]) => n.attributes?.id === attr)?.[0];
-  if (all.some(([n]) => n.tag === 'CANVAS' || n.text?.includes('Capturing this page'))) fail('the picture over the window is in it');
+  if (all.some(([n]) => n.tag === 'CANVAS' || n.text?.includes('Copying this page'))) fail('the picture over the window is in it');
   if (doc.version !== 2 || doc.root.tag !== 'HTML') fail('it isn\'t a version 2 snapshot of the page');
   if (doc.root.rect.height !== doc.documentRect.height || doc.root.styles.height !== `${doc.documentRect.height}px`) fail('the page isn\'t its whole height, clipped');
   if (all.some(([n]) => n.rect && n.rect.y + n.rect.height > doc.documentRect.height + 1)) fail('a box runs past the bottom of the page, so Figma would grow the frame');
