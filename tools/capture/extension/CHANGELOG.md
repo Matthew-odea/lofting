@@ -1,7 +1,7 @@
 # Changelog
 What changed in each version of the Lofting browser extension. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 0.3.9 - 2026-12-30
 ### Added
 - The message after a copy has buttons to open a new Figma file and to reload the page.
 - While it copies, Lofting shows which of its four steps it's on, and says what the "started debugging this browser" bar is.
