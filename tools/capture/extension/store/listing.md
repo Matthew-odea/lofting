@@ -336,6 +336,16 @@ Lofting wasn't in the first ten results for any of the three searches; it was te
 
 ## Submitted versions
 
+- 0.3.9, 30 Dec 2026: messages saying why a page can't be copied and what to do next, a message after a copy that stays
+  with buttons, pages with other extensions' frames or pictures that never load, a first copy made from the welcome page,
+  and the counts saying first that week and that month. Permissions and host access unchanged. Chrome: pending review,
+  publishing automatically once it passes, with the new storage reason and the count paragraph in all five languages.
+  `release.mjs --upload` had sent it before the forms were changed, which locks them, so that review was cancelled ("⋮",
+  "Cancel review", which keeps the package as a draft) and the same package submitted again. "User activity" was already
+  ticked, and the form has no box for its notes. Next time, change the forms before `--upload`. Firefox: waiting for review,
+  sent through `release.mjs --upload`, with the five descriptions and the release notes set through its API. Opera:
+  submitted ("All changes submitted for moderation") with source link tree/0.3.9, new notes and the same paragraph in all
+  five languages, with 0.3.4 to 0.3.8 still waiting there and no reply from the moderators.
 - 0.3.8, 29 Dec 2026: about 60 converter fixes, the welcome and goodbye pages, and the counts saying first, 2nd to 5th or
   later, with one when it's added. Permissions and host access unchanged. Sent with `release.mjs --upload` for the first
   time. Chrome: pending review, with "User activity" ticked, the new storage reason and the count paragraph in all five
