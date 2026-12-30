@@ -43,5 +43,5 @@ for (const path of ['/e', '/count']) {
   assert.equal((await ask(site + path, { body: { x: 1 } })).status, 400);
   assert.equal((await ask(site + path, { body: { ...view, ok: true }, allowed: false })).status, 429);
 }
-assert.deepEqual((await ask(`${site}/count`, { body: { ok: true, nth: 'first' } })).rows.map((r) => [r[0], r.at(-1)]), [['captures', 'first']]);
+assert.deepEqual((await ask(`${site}/count`, { body: { ok: true, nth: 'first', week: true, month: false } })).rows.map((r) => [r[0], ...r.slice(-3)]), [['captures', 'first', 1, 0]]);
 console.log('ok (worker.js)');
