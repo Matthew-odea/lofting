@@ -80,6 +80,7 @@ Written for `capture.mjs`'s layers (Oct and Nov 2026), with the snapshot's own l
   - slivers under a pixel wide, which Chrome antialiases into a visible edge (the 1px ends of progress bars).
 
   Animations are captured as one frozen frame.
+- **A box's shadow also falls behind what sticks out of it** (30 Dec 2026, lofting.dev/welcome/): Figma shades a frame and everything in it that isn't clipped, where a browser shades only the box. It shows with hard shadows, as a dark edge on a badge that hangs over a card.
 - **Figma's import ignores some styles it's sent** (10 Dec 2026, on a test page through the snapshot): `text-shadow`, and `mix-blend-mode` (`multiply` drew as normal). The values are in the snapshot; Figma drops them.
 - **Web fonts Figma doesn't have** (Stripe's Söhne, react.dev's Optimistic, MDN's code font) are drawn in a stand-in, which is wider or narrower, so inline code and links shift along their line (react.dev, MDN). The snapshot can't carry a font file.
 - **Frames inside web components** stay grey boxes (MDN's live example). The screenshot that draws a frame only reaches the page's own elements.
