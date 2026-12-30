@@ -20,7 +20,8 @@ Only open work belongs here, a line or two each. When something is done, move it
 Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 
 - **Converter, open (suggested):** a flex item moved with `translate` lands where it would be without it (`tools/capture/qa/2026-12-25-storybook-and-site-builders.md`). The next `lofting` release carries `pages.mjs`'s fix for transformed boxes on later pages, which the extension has since 0.3.8.
-- **Launch in mid-January** (Matt, 30 Dec): in his own name, words and replies, on r/FigmaDesign and Hacker News, led by copying a whole site, which free rivals don't do. To prepare: a 20-second film, a page to try it on, the facts and likely questions. Most such posts get about 14 votes, and 1 in 7 passes 100. He joins in on r/FigmaDesign first, as only a tenth of someone's Reddit posts may be about their own work.
+- **Launch in late January** (Matt, 30 Dec): in his own name, words and replies, on r/FigmaDesign and Hacker News, led by copying a whole site, which free rivals don't do. He has no older account on either, so he opens both now and joins in first: only a tenth of someone's Reddit posts may be about their own work. To prepare: a 20-second film and a page to try it on. Most such posts get about 14 votes, and 1 in 7 passes 100. Suggested: $5 a month for Cloudflare that month, as the free plan stops at about 50,000 page views a day.
+- **Take out the Figma library lookup and the Mac helper** (Matt, 30 Dec), before the launch: it never found a library, and uses figma.com addresses Figma doesn't document.
 - **Figma gallery:** stopped at 72 free Figma Community files (Matt, 30 Dec), as they'd been used 17 times in all. In late January, read the numbers again on https://www.figma.com/@lofting and decide about the other 31, which are copied and checked.
 - **Figma plugin** (swaps a paste's layers for the reader's own library components): built in `tools/figma-plugin/`, and publishing waits on Matt, below.
 - **Product Hunt kit** for the plugin's launch as a new product (my suggestion): written, in `tools/figma-plugin/producthunt.md`. Matt posts it once the plugin is published.
@@ -43,7 +44,7 @@ On 30 Dec Matt took up Hacker News and Reddit (the launch, above). Edge and publ
 - **Edge Add-ons and the VS Code Marketplace:** both need a Microsoft account for hello@lofting.dev, which stopped at Microsoft's press-and-hold human check.
 - **Open VSX:** needs a GitHub sign-in as Matthew-odea.
 - **Raycast:** the pull request is a draft (https://github.com/raycast/extensions/pull/35519) until someone runs the extension in Raycast and adds the screenshots and screencast.
-- **Show HN and r/FigmaDesign:** need his own account and words. Points to draw on are in `tools/capture/extension/store/launch.md`, "Links and authority".
+- **Accounts for the launch:** he opens one on Reddit and one on Hacker News, and starts commenting.
 - **Directories that need his accounts:** Cursor Marketplace, Anthropic's plugin directory (needs a paid Claude plan), LobeHub and Cline (`launch.md`, "AI-built apps", "Needs Matt").
 - **Mozilla:** a follow-up on the Recommended Extensions nomination of 17 Dec, from his Gmail, which was signed out in the debug Chrome on 25 Dec.
 
