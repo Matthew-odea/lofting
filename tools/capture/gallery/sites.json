@@ -2254,7 +2254,8 @@
   "file": "EU34PtllS3knuwsfXHGAnL",
   "hide": [
    "main > section:has(a[href*=\"ko-fi\"])"
-  ]
+  ],
+  "community": "1720185397917279830"
  },
  {
   "slug": "vuestic-admin",
@@ -2323,7 +2324,8 @@
   "imagesNote": "Scanned page source: no photo services, sponsors or testimonials found.",
   "batch": 5,
   "kind": "dashboards",
-  "file": "AHEhfPe5kxtVYiNE9vzrAz"
+  "file": "AHEhfPe5kxtVYiNE9vzrAz",
+  "community": "1720182447190036041"
  },
  {
   "slug": "mantis",
@@ -2470,7 +2472,8 @@
   ],
   "photos": [
    "img[src*=\"devices-mockup\"]"
-  ]
+  ],
+  "community": "1720188295775498845"
  },
  {
   "slug": "congo",
@@ -2502,7 +2505,8 @@
   "file": "cyH8rp0UWAhxuUEwEKS90K",
   "photos": [
    "img[src*=\"/docs/screenshot\"]"
-  ]
+  ],
+  "community": "1720191198822519409"
  },
  {
   "slug": "sneat",
@@ -2538,7 +2542,8 @@
   ],
   "batch": 5,
   "kind": "dashboards",
-  "file": "MGBNW5LCssstQIl8mayiGT"
+  "file": "MGBNW5LCssstQIl8mayiGT",
+  "community": "1720179487486547524"
  },
  {
   "slug": "bootswatch",
