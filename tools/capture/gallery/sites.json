@@ -2254,7 +2254,8 @@
   "file": "EU34PtllS3knuwsfXHGAnL",
   "hide": [
    "main > section:has(a[href*=\"ko-fi\"])"
-  ]
+  ],
+  "community": "1720185397917279830"
  },
  {
   "slug": "vuestic-admin",
