@@ -147,7 +147,7 @@
   document.addEventListener('copy', (e) => {
     if (!e.defaultPrevented) return; // the reader's own copy
     const waiting = setInterval(() => {
-      if (document.querySelector('[data-capture-cover] > *')) return; // the message it shows afterwards is only text
+      if (document.querySelector('[data-capture-cover] canvas')) return; // not the message it shows afterwards
       clearInterval(waiting);
       document.querySelector('main').replaceWith(kept);
       document.body.dataset.copied = '';
