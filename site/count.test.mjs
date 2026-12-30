@@ -28,6 +28,10 @@ for (const [body, table] of [[{ ok: true, nth: 'few' }, 'captures'], [{ install:
   assert.equal(sql.match(/\?/g).length, values.length);
   assert.equal(sql.match(/\((.*?)\)/)[1].split(',').length, values.length);
 }
-assert.equal(save(db, { ok: true, nth: 'few' }).values.at(-1), 'few');
+assert.deepEqual(save(db, { ok: true, nth: 'few' }).values.slice(-3), ['few', null, null]); // from 0.3.8, or before a reader is told of the marks
+// The first copy of its week and month: kept as 1 or 0, and only from a real true or false
+assert.deepEqual(save(db, { ok: true, nth: 'many', week: true, month: false }).values.slice(-3), ['many', 1, 0]);
+for (const odd of [1, 'true', '2026-12-28', [true], null]) assert.deepEqual(save(db, { ok: true, week: odd, month: odd }).values.slice(-3), [null, null, null]);
+assert.ok(!JSON.stringify(save(db, { ok: true, week: true, lastCopy: '2026-12-28' })).includes('2026-12-28')); // a field we don't know isn't kept
 assert.equal(save(db, { layers: 3 }), null);
 console.log('ok (count.mjs)');

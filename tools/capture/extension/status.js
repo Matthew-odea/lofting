@@ -17,9 +17,9 @@ if (site) {
   });
 }
 
-// Once, to a reader who updated: what the counts now say too, and the options, to turn them off (tell() in worker.js).
+// Once, to a reader who updated: what the counts now say, and the options, to turn them off (tell() in worker.js).
 if (q.has('tell')) {
-  chrome.storage.local.set({ toldCounts: true });
+  chrome.storage.local.set({ toldCounts: Number(q.get('tell')) });
   const button = document.getElementById('options');
   button.hidden = false;
   button.addEventListener('click', () => chrome.runtime.openOptionsPage());

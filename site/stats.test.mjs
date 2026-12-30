@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { daysBefore, todayIs } from './daily.mjs';
-import { figure, load, path, weeks } from './stats.mjs';
+import { figure, load, path, using, weeks } from './stats.mjs';
 import { database, madeUp } from './test-db.mjs';
 import worker from './worker.js';
 
@@ -115,6 +115,24 @@ assert.deepEqual(lengths(weeks(ones, { since: ago(6) })), []); // counting began
 assert.deepEqual(lengths(weeks({})), []);
 assert.equal(weeks(days(Array(90).fill(1))).length, 8);
 assert.deepEqual(lengths(weeks({ [ago(23)]: 4, [ago(9)]: 12, [ago(1)]: 27 }, { each: false })), [4, 4, 12, 27]);
+
+// People using it: weeks from Monday and calendar months, whole ones only, and this one so far.
+DB.exec('delete from captures');
+for (const [at, week, month, ok = 1] of [
+  ['2026-11-30', 1, 1], // a Monday, the day the marks began, so November isn't whole
+  ['2026-12-01', 0, 1], ['2026-12-06', 1, 1], ['2026-12-27', 1, 0], ['2026-12-28', 1, 0], ['2026-12-31', 1, 0], ['2027-01-01', 0, 1], // the last three are one week
+  ['2027-01-03', 0, 0], ['2027-01-04', 1, 0], ['2027-01-06', 1, 1], ['2027-01-06', null, null], ['2027-01-06', 1, 1, 0],
+]) await add('captures', { at, ok, week, month });
+const people = async (on) => using(await load(env, on)).map(({ so, all }) => [so, all.map((w) => [w.from, w.to, w.n])]);
+assert.deepEqual(await people('2027-01-06'), [
+  ['2 so far this week', [['2026-11-30', '2026-12-06', 2], ['2026-12-07', '2026-12-13', 0], ['2026-12-14', '2026-12-20', 0], ['2026-12-21', '2026-12-27', 1], ['2026-12-28', '2027-01-03', 2]]],
+  ['2 so far this month', [['2026-12-01', '2026-12-31', 2]]],
+]);
+assert.deepEqual((await people('2027-01-04'))[0][1].at(-1), ['2026-12-28', '2027-01-03', 2]); // on a Monday, last week is whole
+assert.deepEqual((await people('2027-01-03'))[0][1].at(-1), ['2026-12-21', '2026-12-27', 1]); // on a Sunday, this one isn't yet
+DB.exec('delete from captures');
+assert.deepEqual(await people('2027-01-06'), [['0 so far this week', []], ['0 so far this month', []]]);
+assert.match((await page()).html, /Waiting for a first full month: people using it each month \(0 so far this month\)\./);
 
 // None of the scripts in this folder is served.
 const kept = new Set(readFileSync(new URL('.assetsignore', import.meta.url), 'utf8').split('\n'));

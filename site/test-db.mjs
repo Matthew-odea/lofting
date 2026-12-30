@@ -44,10 +44,17 @@ export function madeUp(today) {
     events.push(...times(upTo(4), () => ({ at, kind: 'bot', page: pick(PAGES), ...pick([{ source: 'ChatGPT-User', detail: 'answer' }, { source: 'Googlebot', detail: 'search' }, { source: 'GPTBot', detail: 'training' }, { source: 'Claude-User', detail: 'answer' }, { source: 'PerplexityBot', detail: 'search' }]) })));
     events.push(...times(upTo(1), () => ({ at, kind: 'install', source: pick(['chrome', 'firefox']), detail: '0.3.8' })));
   }
-  for (let back = 0; back < 40; back++) {
+  const week = (at) => Math.floor((Date.parse(at) / 864e5 + 3) / 7); // from Monday: 1 January 1970 was a Thursday
+  const last = {}; // the day each made-up person last copied
+  for (let back = 130; back >= 0; back--) {
+    const at = daysBefore(today, back);
     captures.push(...times(upTo(8), () => {
       const ok = chance() > 0.25 ? 1 : 0;
-      return { at: daysBefore(today, back), v: '0.3.8', browser: pick(['chrome', 'firefox', 'cli']), ok, error: ok ? null : pick(['blocked', 'cancelled', 'other', 'timeout', 'gone']), nth: back < 12 ? pick(['many', 'few', 'first']) : null };
+      const browser = pick(['chrome', 'firefox', 'cli']);
+      const who = upTo(30 - Math.floor(back / 6));
+      const marks = ok && browser !== 'cli' && back < 125 ? { week: Number(!last[who] || week(at) > week(last[who])), month: Number(!last[who] || at.slice(0, 7) > last[who].slice(0, 7)) } : {};
+      if ('week' in marks) last[who] = at;
+      return { at, v: '0.3.9', browser, ok, error: ok ? null : pick(['blocked', 'cancelled', 'other', 'timeout', 'gone']), nth: back < 12 ? pick(['many', 'few', 'first']) : null, ...marks };
     }));
   }
   const add = (day, source, numbers) => metrics.push(...Object.entries(numbers).map(([name, value]) => ({ day, source, name, value })));

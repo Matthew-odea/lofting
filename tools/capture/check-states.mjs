@@ -77,14 +77,14 @@ try {
   await p.evaluate(() => scrollTo(0, 1500));
   await click('https://states.test/a');
   await expect('a capture', 'https://states.test/a', p, { badge: '✓', notice: 'Copied. Paste into Figma', y: 1500 });
-  await counted('a capture', [{ ok: true, nth: 'first', browser: 'chrome', layers: (n) => n > 80, kits: (k) => Array.isArray(k), seconds: Number.isInteger, url: undefined }]);
+  await counted('a capture', [{ ok: true, nth: 'first', week: true, month: true, browser: 'chrome', layers: (n) => n > 80, kits: (k) => Array.isArray(k), seconds: Number.isInteger, url: undefined }]);
   // A tab copied already is reloaded and copied afresh. Then forget the site, so the next page is its second.
   await worker.evaluate(() => chrome.storage.session.remove('copied'));
   await click('https://states.test/a');
   const reloaded = await p.evaluate(() => performance.getEntriesByType('navigation')[0]?.type);
   if (reloaded !== 'reload') fails.push(`a second capture of the same tab: the tab wasn't reloaded (${reloaded})`);
   await expect('a second capture of the same tab', 'https://states.test/a', p, { badge: '✓', notice: 'Copied.', y: await p.evaluate(() => scrollY) });
-  await counted('a second capture of the same tab', [{ ok: true, nth: 'few' }]);
+  await counted('a second capture of the same tab', [{ ok: true, nth: 'few', week: false, month: false, lastCopy: undefined }]);
 
   p = await open('https://states.test/twice');
   await Promise.all([click('https://states.test/twice'), new Promise((r) => setTimeout(r, 300)).then(() => click('https://states.test/twice'))]);
@@ -203,7 +203,7 @@ try {
   // Home, though its pages don't link to it, /about and the blog: 3 kinds of page.
   for (let i = 0; i < 240 && (await worker.evaluate((id) => chrome.action.getBadgeText({ tabId: id }), tabId)) !== '✓'; i++) await new Promise((r) => setTimeout(r, 500));
   await expect('the whole site, from the chooser', 'https://site.test/about', p, { badge: '✓', notice: 'Copied 3 pages of site.test' });
-  await counted('the whole site, from the chooser', [{ ok: true, pages: 3 }]);
+  await counted('the whole site, from the chooser', [{ ok: true, pages: 3, week: false, month: false }]);
   await p.evaluate(() => delete window.__copied);
   await worker.evaluate(async () => self.site((await chrome.tabs.query({ url: 'https://site.test/about' }))[0], false));
   await expect('the whole site, refused', 'https://site.test/about', p, { badge: '!', popup: "needs to open the site's other pages" });
@@ -215,42 +215,69 @@ try {
     for (const copies of [undefined, 1, 2, 3, 4, 5, 6]) {
       await chrome.storage.local.remove(['copies', 'askRating']);
       if (copies) await chrome.storage.local.set({ copies });
-      out[copies ?? 'none'] = [await another(), await rateNow(), await rateNow()].join();
+      out[copies ?? 'none'] = [(await another()).nth, await rateNow(), await rateNow()].join();
     }
     return out;
   });
   const right = { none: 'first,false,false', 1: 'few,false,false', 2: 'few,true,false', 3: 'few,false,false', 4: 'few,false,false', 5: 'many,false,false', 6: 'many,false,false' };
   for (const [copies, want] of Object.entries(right)) if (nths[copies] !== want) fails.push(`a copy after ${copies}: ${nths[copies]}, not ${want} (which copy, asked for a rating, asked again)`);
+  // The first copy of a week, from Monday, and of a month, in UTC days; the day of the last copy is what's in storage.
+  const marks = await worker.evaluate(() => [
+    ['2026-12-30', undefined], // no copy yet
+    ['2026-12-30', '2026-12-30'], ['2026-12-30', '2026-12-28'], // the same day, the same week
+    ['2026-12-28', '2026-12-27'], // a Monday after a Sunday
+    ['2026-11-01', '2026-10-31'], // a Saturday, then a Sunday in a new month
+    ['2027-01-01', '2026-12-31'], ['2027-01-04', '2027-01-03'], // a new year inside a week, and its first Monday
+    ['2027-12-30', '2026-12-30'], // a year on
+    ['2026-12-30', '2027-01-05'], ['2026-12-28', '2026-12-30'], // the clock set back, by a week and within one
+  ].map(([today, last]) => Object.values(firsts(today, last)).map(Number).join('')).join());
+  if (marks !== '11,00,00,10,01,01,10,11,00,00') fails.push(`the first copy of a week and a month: ${marks}`);
+  // After the clock was set back, the next copy is judged by the new day.
+  const kept2 = await worker.evaluate(async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const out = [];
+    for (const lastCopy of ['2999-01-01', undefined, '2020-01-01']) {
+      if (lastCopy) await chrome.storage.local.set({ lastCopy });
+      const { week, month } = await another();
+      out.push([week, month, (await chrome.storage.local.get('lastCopy')).lastCopy === day].join());
+    }
+    return out.join(' ');
+  });
+  if (kept2 !== 'false,false,true false,false,true true,true,true') fails.push(`the day of the last copy: ${kept2}`);
   // A reader who updated from 0.3.7 after two copies, one of them from this site: the whole site is offered first, then
   // they're told what the counts now say, then asked for a rating, a copy each. No count says which copy it is until then.
   const popped = () => worker.evaluate(async () => {
     const [popup] = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] });
     const q = popup && new URL(popup.documentUrl).searchParams;
     const { toldCounts } = await chrome.storage.local.get('toldCounts');
-    return JSON.stringify({ offers: q && ['site', 'tell', 'rate'].filter((k) => q.has(k)), says: !!q?.get('text').includes('now also says whether it was your first copy'), toldCounts });
+    return JSON.stringify({ offers: q && ['site', 'tell', 'rate'].filter((k) => q.has(k)), says: !!q?.get('text').includes('whether it was your first this week and this month'), toldCounts });
   });
   await worker.evaluate(async () => {
-    await chrome.storage.local.remove(['toldCounts', 'askRating']);
+    await chrome.storage.local.remove(['toldCounts', 'askRating', 'lastCopy']);
     await chrome.storage.local.set({ copies: 2 });
     await chrome.storage.session.set({ copied: { 'states.test': 1 } });
     await added({ reason: 'update', previousVersion: '0.3.7' });
   });
-  for (const [path, want, nth] of [
-    ['updated-1', { offers: ['site'], says: false }, undefined],
-    ['updated-2', { offers: ['tell'], says: true, toldCounts: true }, undefined],
-    ['updated-3', { offers: ['rate'], says: false, toldCounts: true }, 'few'],
-    ['updated-4', { says: false, toldCounts: true }, 'many'],
+  for (const [path, want, nth, first] of [
+    ['updated-1', { offers: ['site'], says: false }],
+    ['updated-2', { offers: ['tell'], says: true, toldCounts: 2 }],
+    ['updated-3', { offers: ['rate'], says: false, toldCounts: 2 }, 'few', true], // the first one counted, so it's the week's and the month's
+    ['updated-4', { says: false, toldCounts: 2 }, 'many', false],
+    ['updated-5', { offers: ['tell'], says: true, toldCounts: 2 }, 'many'], // 0.3.8 had told them which copy it is, and no more
+    ['updated-6', { says: false, toldCounts: 2 }, 'many', true],
   ]) {
+    if (path === 'updated-5') await worker.evaluate(() => Promise.all([chrome.storage.local.set({ toldCounts: true }), chrome.storage.local.remove('lastCopy')]));
     p = await open(`https://states.test/${path}`);
     await click(`https://states.test/${path}`);
     await new Promise((r) => setTimeout(r, 300)); // the pop-up notes that it was shown
     const got = await popped();
     if (got !== JSON.stringify(want)) fails.push(`${path}, after an update: the pop-up ${got}, not ${JSON.stringify(want)}`);
-    await counted(`${path}, after an update`, [{ ok: true, nth }]);
+    await counted(`${path}, after an update`, [{ ok: true, nth, week: first, month: first }]);
+    if (first === undefined && (await worker.evaluate(() => chrome.storage.local.get('lastCopy'))).lastCopy) fails.push(`${path}, after an update: the day was kept before the note`);
   }
   // The pop-up's button opens the options.
   const telling = await context.newPage();
-  await telling.goto(`${worker.url().replace(/worker\.js$/, '')}status.html?${new URLSearchParams({ tab: 0, title: 'Copied', text: 'Copied.', tell: true })}`);
+  await telling.goto(`${worker.url().replace(/worker\.js$/, '')}status.html?${new URLSearchParams({ tab: 0, title: 'Copied', text: 'Copied.', tell: 2 })}`);
   await telling.evaluate(() => { chrome.runtime.openOptionsPage = () => (document.title = 'options opened'); });
   const buttons = await telling.$$eval('button, a', (els) => els.filter((e) => e.checkVisibility()).map((e) => e.id).join());
   if (buttons !== 'options') fails.push(`the pop-up after an update shows ${buttons}, not just the options button`);
@@ -294,6 +321,8 @@ try {
   await worker.evaluate(() => chrome.storage.local.remove('toldCounts'));
   if (await worker.evaluate(() => tell(0, ''))) fails.push('updated with the counts off: told of a change to the counts');
   await counted('just added with the counts off', []);
+  const off = await worker.evaluate(async () => { await chrome.storage.local.remove('lastCopy'); await chrome.storage.local.set({ toldCounts: 2 }); await another(); return (await chrome.storage.local.get('lastCopy')).lastCopy; });
+  if (off) fails.push('a copy with the counts off: its day was kept');
   await worker.evaluate(() => { chrome.tabs.create = self.create; });
 
   p = await open('https://states.test/cancel');
@@ -362,4 +391,4 @@ if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");
+console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, the first of a week and a month (over a Monday, a month's end, a new year and a clock set back), what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");

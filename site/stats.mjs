@@ -33,11 +33,12 @@ const INSTALL_CLICK = "(kind = 'click' and detail in ('chrome', 'firefox', 'npm'
 export async function load(env, today = todayIs()) {
   const ago = (n) => daysBefore(today, n);
   const ask = (sql, ...values) => env.DB.prepare(sql).bind(...values);
-  const [events, copies, reasons, pages, sources, tools, removed, searches, metrics, failures, [began]] = (await env.DB.batch([
+  const [events, copies, people, reasons, pages, sources, tools, removed, searches, metrics, failures, [began]] = (await env.DB.batch([
     ask(`select at as day, sum(${VISIT}) as visits, sum(${INSTALL_CLICK}) as clicks, sum(kind = 'install') as installs, sum(kind = 'removed') as removed,
       sum(kind = 'bot' and detail = 'answer') as answers from events where at >= ? group by at`, ago(56)),
     ask(`select at as day, sum(ok) as worked, count(*) - sum(ok) as failed, sum(not ok and coalesce(error, 'other') in ('other', 'timeout')) as broke,
       sum(ok and nth is 'first') as first, sum(ok and nth in ('few', 'many')) as again from captures where at >= ? group by at`, ago(56)),
+    ask('select at as day, sum(week) as week, sum(month) as month from captures where ok and week is not null and at >= ? group by at', ago(300)), // eight whole months and this one
     ask("select coalesce(error, 'other') as error, sum(at >= ?) as week, count(*) as month from captures where not ok and at >= ? and at < ? group by 1 order by month desc", ago(7), ago(28), today),
     ask(`select page, sum(kind = 'view' and at >= ?) as week, sum(kind = 'view') as month, sum(${INSTALL_CLICK}) as clicks from events
       where kind in ('view', 'click') and at >= ? and at < ? group by page order by month desc, clicks desc limit 15`, ago(7), ago(28), today),
@@ -50,10 +51,10 @@ export async function load(env, today = todayIs()) {
       select source, words, sum(shown) as shown, sum(clicks) as clicks, sum(position * shown) / sum(shown) as position from days group by source, words order by shown desc limit 15`, ago(28)),
     ask("select source, name, json_group_object(day, value) as days from metrics where source <> 'failed' and instr(name, '|') = 0 and day >= ? group by source, name order by min(rowid)", ago(90)),
     ask("select day, name from metrics where source = 'failed' and day >= ? order by day", ago(28)),
-    ask("select (select min(at) from events where kind <> 'install') as visits, (select min(at) from events where kind = 'install') as installs, (select min(at) from captures where nth is not null) as copies, (select min(at) from captures) as captured"),
+    ask("select (select min(at) from events where kind <> 'install') as visits, (select min(at) from events where kind = 'install') as installs, (select min(at) from captures where nth is not null) as copies, (select min(at) from captures where week is not null) as people, (select min(at) from captures) as captured"),
   ])).map((r) => r.results);
   return {
-    today, events, copies, reasons, pages, sources, tools, removed, searches, began,
+    today, events, copies, people, reasons, pages, sources, tools, removed, searches, began,
     metrics: metrics.map((m) => ({ ...m, days: JSON.parse(m.days) })),
     failures: failures.map(({ day, name }) => ({ day, name: name.slice(0, name.indexOf(':')), reason: name.slice(name.indexOf(':') + 2) })),
     missing: [
@@ -136,22 +137,32 @@ export const amount = (n) => (n == null ? '–' : String(Math.round(n * 10) / 10
 export const count = (n, one, many = `${one}s`) => `${amount(n)} ${n === 1 ? one : many}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-/** A number's last eight weeks, oldest first: [{ from, to, n }], leaving out a week that began before counting did. A standing number (each: false) is the last one known by the week's end. */
-export function weeks(days, { each = true, last = Object.keys(days).sort().at(-1), since = Object.keys(days).sort()[0] } = {}) {
+/** A number's last eight weeks, oldest first: [{ from, to, n }], leaving out a week that began before counting did. A standing number (each: false) is the last one known by the week's end. start: the first day of the bar that ends on `to`, for months. */
+export function weeks(days, { each = true, last = Object.keys(days).sort().at(-1), since = Object.keys(days).sort()[0], start = (to) => daysBefore(to, 6) } = {}) {
   const known = Object.keys(days).sort();
   const all = [];
-  for (let to = last; to && since && all.length < 8; to = daysBefore(to, 7)) {
-    const from = daysBefore(to, 6);
+  for (let to = last, from; to && since && all.length < 8; to = daysBefore(from, 1)) {
+    from = start(to);
     if ((each ? from : to) < since) break;
     all.unshift({ from, to, n: each ? known.reduce((sum, d) => (d >= from && d <= to ? sum + days[d] : sum), 0) : days[known.findLast((d) => d <= to)] });
   }
   return all;
 }
 
-// A column a week, the latest in yellow. Pointing at one gives its dates.
-const columns = (all, says) => {
+/** How many browsers made a copy each week and each month, for tiles: { title, per, so, all }, so being the week or month so far. The extension marks a browser's first copy of a week from Monday and of a calendar month, so any other seven days would count some twice. */
+export function using({ today, people, began }) {
+  const monday = daysBefore(today, (new Date(today).getUTCDay() + 6) % 7);
+  return [['week', monday], ['month', `${today.slice(0, 7)}-01`, (to) => `${to.slice(0, 7)}-01`]].map(([per, from, start]) => ({
+    title: `People using it each ${per}`, per,
+    so: `${amount(people.reduce((sum, r) => (r.day >= from ? sum + r[per] : sum), 0))} so far this ${per}`,
+    all: weeks(Object.fromEntries(people.map((r) => [r.day, r[per]])), { last: daysBefore(from, 1), since: began.people, start }),
+  }));
+}
+
+// A column a week or month, the latest in yellow. Pointing at one gives its dates.
+const columns = (all, says, label = (w) => date(w.from)) => {
   const most = Math.max(1, ...all.map((w) => w.n));
-  return `<div class="columns" role="img" aria-label="${esc(`${says}: ${all.map((w) => `${dates(w.from, w.to)}, ${amount(w.n)}`).join('; ')}`)}">${all.map((w) => `<div title="${dates(w.from, w.to)}: ${amount(w.n)}"><b>${amount(w.n)}</b><i style="--n:${Math.round((w.n / most) * 1000) / 1000}"></i><span>${date(w.from)}</span></div>`).join('')}</div>`;
+  return `<div class="columns" role="img" aria-label="${esc(`${says}: ${all.map((w) => `${dates(w.from, w.to)}, ${amount(w.n)}`).join('; ')}`)}">${all.map((w) => `<div title="${dates(w.from, w.to)}: ${amount(w.n)}"><b>${amount(w.n)}</b><i style="--n:${Math.round((w.n / most) * 1000) / 1000}"></i><span>${label(w)}</span></div>`).join('')}</div>`;
 };
 // A row each, longest first: [words, number, small print].
 const rows = (all) => {
@@ -181,21 +192,24 @@ function render(data) {
   const firefox = weeks(metric('firefox', 'daily users'), { each: false }).at(-1)?.n;
   const broke = lately(copies, 'broke');
   const again = lately(copies, 'again');
+  const [weekly, monthly] = using(data);
   const tiles = [
     { title: 'Times shown in search', all: weeks(searched, { last: searchedTo }), note: engines.map(([name]) => name).join(' and ') + (engines.length === 1 ? ' only: the other isn’t connected' : '') },
     visits.length > 1 || !cloudflare.length ? { title: 'Visits to lofting.dev', all: visits, note: 'Yours aren’t counted' } : { title: 'Visits to lofting.dev', all: cloudflare, note: 'Cloudflare’s count, until ours covers two weeks' },
     { title: 'Install clicks', all: ours(events, 'clicks', began.visits), note: 'To a store or npm, or a command copied' },
     { title: 'Copies that worked', all: ours(copies, 'worked', began.captured), note: `${broke ? `Lofting broke on ${broke} more` : 'Lofting broke on none'}. ${again ? `${again} by people who had copied before` : 'Yours are in here too'}` },
-    { title: 'People using it in Chrome', all: users, note: firefox == null ? '' : `And ${firefox} in Firefox` },
+    { ...weekly, note: `${weekly.so}. Leaves out the command line, versions before 0.3.9 and anyone who turned the counts off. Someone who uses two browsers counts twice` },
+    { ...monthly, note: `${monthly.so}. Counted the same way as each week` },
+    { title: 'People who have it in Chrome', all: users, note: `${firefox == null ? '' : `And ${firefox} in Firefox. `}The store’s figure, whether or not they copied anything` },
     { title: 'Pages read by AI tools', all: ours(events, 'answers', began.visits), note: 'ChatGPT, Claude and others, to answer someone' },
   ];
-  const tile = ({ title, all, note }) => {
+  const tile = ({ title, all, note, per = 'week' }) => {
     const [before, now] = [all.at(-2), all.at(-1)];
     const more = before && Math.round(now.n - before.n);
-    const change = !before ? '' : more ? `<em class="${more > 0 ? 'up' : 'down'}">${more > 0 ? '▲' : '▼'} ${amount(Math.abs(more))} ${more > 0 ? 'more' : 'fewer'}</em>` : '<em>Same as the week before</em>';
-    return `<section class="tile"><h2>${title}</h2><p class="now"><strong>${amount(now.n)}</strong>${change}</p>${columns(all, title)}<p>${esc(note)}</p></section>`;
+    const change = !before ? '' : more ? `<em class="${more > 0 ? 'up' : 'down'}">${more > 0 ? '▲' : '▼'} ${amount(Math.abs(more))} ${more > 0 ? 'more' : 'fewer'}</em>` : `<em>Same as the ${per} before</em>`;
+    return `<section class="tile"><h2>${title}</h2><p class="now"><strong>${amount(now.n)}</strong>${change}</p>${columns(all, title, per === 'month' ? (w) => MONTHS[w.from.slice(5, 7) - 1] : undefined)}<p>${esc(note)}</p></section>`;
   };
-  const soon = tiles.filter((t) => !t.all.length);
+  const soon = ['week', 'month'].map((per) => [per, tiles.filter((t) => !t.all.length && (t.per ?? 'week') === per)]).filter(([, all]) => all.length);
 
   const page = (n) => (n == null ? '' : `Google page ${Math.ceil(n / 10)}`);
   const lists = [
@@ -260,16 +274,16 @@ td .columns { height: 32px; gap: 3px; margin: 0; justify-content: flex-end; } td
 @media (max-width: 480px) { section, details { padding: 16px; } .now strong { font-size: 52px; } .columns { gap: 6px; } .columns span { font-size: 11px; } th:nth-child(2) { width: 84px; } th:nth-child(n + 3) { width: 64px; } td .columns { gap: 2px; } }
 </style>
 <h1>Lofting’s numbers</h1>
-<p class="today">Today so far: <b>${count(so.visits ?? 0, 'visit')}</b>, <b>${count(so.clicks ?? 0, 'install click')}</b>, <b>${count(so.worked ?? 0, 'copy', 'copies')}</b>. Below, each bar is a week and yellow is the latest.</p>
+<p class="today">Today so far: <b>${count(so.visits ?? 0, 'visit')}</b>, <b>${count(so.clicks ?? 0, 'install click')}</b>, <b>${count(so.worked ?? 0, 'copy', 'copies')}</b>. Below, each bar is a week, or a month where the title says so, and yellow is the latest.</p>
 ${down.length ? `<section class="alert">${down.map((f) => `<p>${esc(title(f.name))} failed on ${esc(date(f.last))}: ${esc(f.reason)}.</p>`).join('')}</section>` : ''}
 <div class="grid">${tiles.filter((t) => t.all.length).map(tile).join('\n')}</div>
-${soon.length ? `<p class="today">Waiting for a first full week: ${esc(soon.map((t) => t.title.toLowerCase().replace('ai', 'AI')).join(', '))}.</p>` : ''}
+${soon.map(([per, all]) => `<p class="today">Waiting for a first full ${per}: ${esc(all.map((t) => t.title.toLowerCase().replace('ai', 'AI') + (t.so ? ` (${t.so})` : '')).join(', '))}.</p>`).join('\n')}
 <div class="grid">${lists.map(([name, all]) => `<section><h2>${name}</h2><p>Last 28 days</p>${rows(all)}</section>`).join('\n')}</div>
 <details><summary>Everything else</summary>
 ${everything || '<p>Nothing yet.</p>'}
 ${failing.length || missing.length ? `<h3>Failed or not connected</h3>${[...failing.map((f) => `${title(f.name)} failed on ${f.days.join(', ')}: ${f.reason}`), ...missing.map((m) => `Not connected: ${m.what}, which needs ${m.needs.join(' and ')}`)].map((t) => `<p>${esc(t)}.</p>`).join('')}` : ''}
 <h3>How it’s counted</h3>
-<p>A day runs from midnight to midnight UTC. Other sites are asked once a day, at 6:00. A visit isn’t a person: a reload or a new tab counts again. AI tools go by the name they give, which anyone can fake.</p>
+<p>A day runs from midnight to midnight UTC. Other sites are asked once a day, at 6:00. A visit isn’t a person: a reload or a new tab counts again. AI tools go by the name they give, which anyone can fake. The people using it each week and month are browsers: the extension says when a copy is its browser’s first since Monday or since the 1st, and nothing that tells one browser from another.</p>
 </details>
 </html>
 `;

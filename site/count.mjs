@@ -42,6 +42,6 @@ export function save(db, body) {
   if (added) return add(db, added);
   const values = row(body);
   // shortcut: anyone can still post made-up counts, 60 a minute an address; tighten the limit if the numbers ever look gamed.
-  return values && db.prepare('insert into captures (at, v, browser, ok, error, layers, components, instances, kits, helper, library, notes, seconds, pages, nth) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(...values, nth(body));
+  return values && db.prepare('insert into captures (at, v, browser, ok, error, layers, components, instances, kits, helper, library, notes, seconds, pages, nth, week, month) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(...values, nth(body), flag(body.week), flag(body.month));
 }

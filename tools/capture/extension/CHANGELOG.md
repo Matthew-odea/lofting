@@ -2,6 +2,9 @@
 What changed in each version of the Lofting browser extension. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Changed
+- The anonymous count after each copy also says whether it was your first that week and that month, so we can add up how many people use Lofting. The date of your last copy stays on your computer. If you update from an earlier version, Lofting tells you this after a copy, before any count says it.
+
 ### Fixed
 - Text in a variable font that the page declares with no weight range keeps the weight the browser draws, no longer Regular (tabi's headings, Inter at 550).
 - A screenshot inside a sidebar that runs down the page, such as a phone preview of the page, keeps its height, no longer stretched and zoomed in (Varlet's docs).

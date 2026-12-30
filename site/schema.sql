@@ -15,12 +15,17 @@ create table if not exists captures (
   notes integer,            -- how many limits the capture ran into (a cut-off panel, an unmasked picture)
   seconds integer,          -- how long the capture took
   pages integer,            -- for the whole site: how many pages it copied; null for one page
-  nth text                  -- how many copies the extension has made in that browser so far: first, few (2 to 5) or many (6 or more)
+  nth text,                 -- how many copies the extension has made in that browser so far: first, few (2 to 5) or many (6 or more)
+  week integer,             -- 1 if it's the first copy counted from that browser this week (from Monday), 0 if not, so a week's sum is the browsers used in it; null from the command line, before 0.3.9, and until a reader who updated is told
+  month integer             -- the same for the calendar month
 );
 -- Added 19 Nov 2026, to the table already made:
 --   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --command "alter table captures add column pages integer"
 -- Added 28 Dec 2026, to the table already made:
 --   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --command "alter table captures add column nth text"
+-- Added 30 Dec 2026, to the table already made. Run both before deploying: count.mjs can't keep any count without them.
+--   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --command "alter table captures add column week integer"
+--   npx wrangler@4 d1 execute lofting-counts --remote -c site/wrangler.jsonc --command "alter table captures add column month integer"
 
 -- What happens on lofting.dev, and the extension being added or removed (site/events.mjs). To add this table and the next one
 -- to the database already made, run this whole file again, as at the top: it leaves the tables that exist alone.

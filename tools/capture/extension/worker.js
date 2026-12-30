@@ -303,8 +303,9 @@ function plain(message) {
 
 // One anonymous count a capture, to lofting.dev (site/worker.js): whether it worked or what kind of failure, how big,
 // which UI libraries, whether components pasted as instances, whether it's the reader's first copy, 2nd to 5th or later,
-// and the version and browser. No address, title or content of the page, and nothing that tells one reader from another.
-// Off in the options; in Firefox, off unless the reader left Firefox's own "technical and interaction data" choice on.
+// whether it's the first of its week and month, and the version and browser. No address, title or content of the page, and
+// nothing that tells one reader from another. Off in the options; in Firefox, off unless the reader left Firefox's own
+// "technical and interaction data" choice on.
 // Never from an unpacked copy (ours, and the checks').
 const COUNT = 'https://lofting.dev/count';
 async function counting() {
@@ -326,7 +327,7 @@ async function count(fields) {
 async function added({ reason }) {
   if (reason !== 'install') return;
   const on = await counting().catch(() => false);
-  await chrome.storage.local.set({ toldCounts: true }).catch(() => {});
+  await chrome.storage.local.set({ toldCounts: TOLD }).catch(() => {});
   if (!on) return;
   count({ install: true });
   await chrome.tabs.create({ url: 'https://lofting.dev/welcome/' });
@@ -359,26 +360,37 @@ const stale = chrome.storage.session.get('capturing').then(async ({ capturing: l
 });
 const remember = () => chrome.storage.session.set({ capturing: [...capturing] });
 
-// One more copy that worked: is it the reader's first, one of a few (2nd to 5th) or one of many, for count()? Only how many
-// is kept, up to the sixth, in local storage. Undefined, and nothing kept, when the number can't be read or written; and
-// undefined for a reader who updated from before 0.3.8, whose counts didn't say this, until tell() has told them.
+// Is a copy made today the first of its week, which starts on Monday, and of its month, given the day of the last one? Days are
+// UTC, as the server's are. A last day after today means the clock was set back: not a first, as that week may have had one.
+const monday = (day) => new Date(Date.parse(day) - ((new Date(day).getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10);
+const firsts = (today, last) => ({ week: !last || monday(today) > monday(last), month: !last || today.slice(0, 7) > last.slice(0, 7) });
+
+// One more copy that worked, for count(): nth, is it the reader's first, one of a few (2nd to 5th) or one of many; week and
+// month, is it the first of each. Local storage keeps how many, up to the sixth, and the day of the last copy, which is
+// never sent. A reader who updated hears of each of these from tell() before a count says it: before 0.3.8 they said none
+// of it, and 0.3.8 (whose toldCounts is true) only nth. The day is kept only from then on and with the counts on, so the
+// next copy still counts for its week and month. Undefined when storage can't be read or written.
 const MANY = 6;
+const TOLD = 2; // toldCounts, once the reader has been told all of it
 async function another() {
   try {
-    const { copies: before = 0, toldCounts } = await chrome.storage.local.get(['copies', 'toldCounts']);
+    const on = await counting();
+    const { copies: before = 0, toldCounts, lastCopy } = await chrome.storage.local.get(['copies', 'toldCounts', 'lastCopy']);
     const copies = Math.min(before + 1, MANY);
-    if (copies > before) await chrome.storage.local.set({ copies, ...(copies === RATE_AFTER && { askRating: true }) });
-    if (toldCounts) return copies === 1 ? 'first' : copies < MANY ? 'few' : 'many';
+    const today = new Date().toISOString().slice(0, 10);
+    const marks = on && toldCounts === TOLD;
+    await chrome.storage.local.set({ copies, ...(copies === RATE_AFTER && { askRating: true }), ...(marks && { lastCopy: today }) });
+    if (toldCounts) return { nth: copies === 1 ? 'first' : copies < MANY ? 'few' : 'many', ...(marks && firsts(today, lastCopy)) };
   } catch {}
 }
 
-// Once, to a reader who updated from before 0.3.8 and has the counts on: what the counts now say too, and the options, to
-// turn them off. status.js notes that it was shown. True if there was something to tell.
-const TELL = "The anonymous count Lofting sends after each copy now also says whether it was your first copy, 2nd to 5th or later. You can turn the counts off in Lofting's options.";
+// Once, to a reader who updated from before 0.3.9 and has the counts on: what the counts now say, and the options, to turn
+// them off. status.js notes that it was shown. True if there was something to tell.
+const TELL = "The anonymous count Lofting sends after each copy now says whether it was your first copy ever, 2nd to 5th or later, and whether it was your first this week and this month. That tells us how many people use Lofting, but not who they are. You can turn the counts off in Lofting's options.";
 async function tell(tabId, text) {
-  const { toldCounts } = await chrome.storage.local.get('toldCounts').catch(() => ({ toldCounts: true }));
-  if (toldCounts || !(await counting().catch(() => false))) return false;
-  await popUp(tabId, 'Copied', `${text}\n\n${TELL}`, { tell: true });
+  const { toldCounts } = await chrome.storage.local.get('toldCounts').catch(() => ({ toldCounts: TOLD }));
+  if (toldCounts === TOLD || !(await counting().catch(() => false))) return false;
+  await popUp(tabId, 'Copied', `${text}\n\n${TELL}`, { tell: TOLD });
   return true;
 }
 
@@ -412,7 +424,7 @@ async function run(tab, options = {}) {
       });
     });
     const { layers, missing, reverted, notes: limits, unfetched, components, made, library, kits, helper } = result;
-    count({ ok: true, nth: await another(), layers, components, instances: made, kits, helper, library: !!library, notes: limits.length, seconds: seconds() });
+    count({ ok: true, ...(await another()), layers, components, instances: made, kits, helper, library: !!library, notes: limits.length, seconds: seconds() });
     const notes = [
       ...limits,
       made
@@ -506,7 +518,7 @@ async function widths(tab) {
     }
     await go(tab.id);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, sizes.map(([name, px]) => `${name} (${px}px)`), __pages.host(tab.url))], func: copy });
-    count({ ok: true, nth: await another(), layers, kits: [...kits], seconds: seconds() });
+    count({ ok: true, ...(await another()), layers, kits: [...kits], seconds: seconds() });
     const text = `Copied this page at ${sizes.map(([, px]) => `${px}px`).join(', ')}, side by side. ${PASTE}`;
     await show(tab.id, '✓', '#0a7d4f', text);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js'] }).catch(() => {});
@@ -622,7 +634,7 @@ async function site(tab, allowed, picked) {
     away = false;
     if (!htmls.length) throw new Error("None of the site's pages could be copied.");
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [__pages.merge(htmls, names, __pages.host(back))], func: copy });
-    count({ ok: true, nth: await another(), pages: htmls.length, layers, kits: [...kits], seconds: seconds() });
+    count({ ok: true, ...(await another()), pages: htmls.length, layers, kits: [...kits], seconds: seconds() });
     const text = [
       `Copied ${htmls.length} page${htmls.length > 1 ? 's' : ''} of ${__pages.host(back)}, side by side. ${PASTE}`,
       names.some((n) => n.includes(' like it)')) && 'Pages made from the same template were copied once; their frames say how many there are.',
