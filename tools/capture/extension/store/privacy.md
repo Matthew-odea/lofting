@@ -38,10 +38,11 @@ Turn the counts off in the extension's options. In Firefox they are Firefox's ow
 choice, which you can turn off when you install the extension or later in its permissions.
 
 **When you add or remove it.** From version 0.3.8, adding the extension opens lofting.dev/welcome/, which shows how to
-make a first copy. Removing it opens lofting.dev/goodbye/, which asks why, with the extension's version and browser in the
-page's address. That page sends nothing until you click a reason. Then it sends the reason and the browser (Chrome or
-Firefox), and lofting.dev keeps them with the day, your country and whether you're on a computer, tablet or phone, not the
-address they came from. Neither page opens if the counts are off.
+make a first copy. That page sends nothing, and from version 0.3.9 it opens whether or not the counts are on. Removing
+it opens lofting.dev/goodbye/, which asks why, with the extension's version and browser in the page's address. This
+one sends nothing until you click a reason. Then it sends the reason and the browser (Chrome or Firefox), and
+lofting.dev keeps them with the day, your country and whether you're on a computer, tablet or phone, not the address
+they came from. It doesn't open if the counts are off.
 
 **Your Figma libraries.** Only when the page has components from a UI library it recognises (MUI, Ant Design, Bootstrap,
 Mantine, shadcn/ui, Chakra), it asks figma.com, as you, signed in in this browser, whether Figma's setting for pasting

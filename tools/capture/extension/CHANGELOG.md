@@ -3,6 +3,7 @@ What changed in each version of the Lofting browser extension. The format is bas
 
 ## Unreleased
 ### Changed
+- The welcome page opens for everyone who adds Lofting, also with the counts off, and is now where you make your first copy: press the button there, then paste.
 - The anonymous count after each copy also says whether it was your first that week and that month, so we can add up how many people use Lofting. The date of your last copy stays on your computer. If you update from an earlier version, Lofting tells you this after a copy, before any count says it.
 
 ### Fixed

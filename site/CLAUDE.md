@@ -7,7 +7,7 @@ Pages and a small Worker on Matt's personal Cloudflare account. The files' own c
 - Run `node site/build.mjs`, commit what it changes, then `site/deploy.sh`. Add `--dry-run` to stop short of deploying.
 - Everything committed in `site/` goes live unless `.assetsignore` names it, and a test catches only a forgotten `.mjs`. Add each new script, test or note there.
 - The privacy policy is `tools/capture/extension/store/privacy.md`. The build writes `privacy/index.html` from it.
-- The extension opens `welcome/` when it's added and `goodbye/` when it's removed (`added()` and `goodbye()` in `tools/capture/extension/worker.js`). The goodbye page promises to send nothing until a reason is clicked, so never add a visit counter to it.
+- The extension opens `welcome/` when it's added and `goodbye/` when it's removed (`added()` and `goodbye()` in `tools/capture/extension/worker.js`). The welcome page also opens for people who turned the counts off, and the goodbye page promises to send nothing until a reason is clicked, so never add a visit counter to either.
 
 ## Reading the numbers
 

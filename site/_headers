@@ -1,4 +1,7 @@
-# The goodbye page says nothing is sent until a reason is clicked, so Cloudflare mustn't add its visit counter: no-transform stops it.
+# The welcome page also opens for people who turned the counts off, and the goodbye page says nothing is sent until a reason is
+# clicked, so Cloudflare mustn't add its visit counter to them: no-transform stops it.
+/welcome/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /goodbye/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 # Without a rule, a browser asks whether a file has changed on every visit: right for pages, style.css and scripts, which keep

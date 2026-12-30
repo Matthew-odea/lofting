@@ -293,7 +293,8 @@ try {
   await worker.evaluate(() => { chrome.storage.local.get = self.get; });
   await counted("storage that can't be read", []);
 
-  // Just added: one count and the welcome page, but not after an update. And the page asking why when it's removed.
+  // Just added: one count and the welcome page, but not after an update; with the counts off, only the page, and neither from
+  // an unpacked copy. And the page asking why when it's removed.
   await worker.evaluate(() => {
     self.opened = [];
     self.create = chrome.tabs.create;
@@ -317,7 +318,14 @@ try {
   await worker.evaluate(() => chrome.storage.local.set({ counts: false })); // the options' switch, off
   await opened('the counts switched off', ['removed: ']);
   await worker.evaluate(() => added({ reason: 'install' }));
-  await opened('just added with the counts off', []);
+  await opened('just added with the counts off', ['https://lofting.dev/welcome/']);
+  await worker.evaluate(async () => {
+    const getSelf = chrome.management.getSelf;
+    chrome.management.getSelf = async () => ({ installType: 'development' });
+    await added({ reason: 'install' });
+    chrome.management.getSelf = getSelf;
+  });
+  await opened('an unpacked copy just added', []);
   await worker.evaluate(() => chrome.storage.local.remove('toldCounts'));
   if (await worker.evaluate(() => tell(0, ''))) fails.push('updated with the counts off: told of a change to the counts');
   await counted('just added with the counts off', []);
@@ -337,6 +345,18 @@ try {
   p = await open('https://states.test/closed');
   await click('https://states.test/closed', 'setTimeout(() => chrome.tabs.remove(tab.id), 1500)');
   if ((await worker.evaluate(() => chrome.storage.session.get('capturing'))).capturing.length) fails.push('a closed tab is still listed as capturing');
+
+  // The welcome page (site/welcome/) sees the copy by itself and moves on to pasting, but not for the reader's own copy.
+  await context.route('https://lofting.dev/welcome/', (r) => r.fulfill({ contentType: 'text/html', body: readFileSync(`${here}../../site/welcome/index.html`, 'utf8') }));
+  p = await open('https://lofting.dev/welcome/');
+  const headings = () => p.$$eval('main h1, main h2', (els) => els.filter((e) => e.checkVisibility()).map((e) => e.textContent).join(', '));
+  await p.evaluate(() => { getSelection().selectAllChildren(document.querySelector('h1')); document.execCommand('copy'); });
+  await p.waitForTimeout(300);
+  if ((await headings()) !== 'Press the Lofting button now, Then paste it into Figma') fails.push(`the welcome page, after the reader's own copy: shows ${await headings()}`);
+  await click('https://lofting.dev/welcome/');
+  await p.waitForTimeout(300);
+  await expect('the welcome page', 'https://lofting.dev/welcome/', p, { badge: '✓', notice: 'Copied.' });
+  if ((await headings()) !== 'Copied. Now paste it into Figma') fails.push(`the welcome page, copied: shows ${await headings()}`);
 
   p = await open('chrome://version/');
   await click('chrome://version/');
@@ -391,4 +411,4 @@ if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, the first of a week and a month (over a Monday, a month's end, a new year and a clock set back), what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");
+console.log("ok (the extension's states): a capture, a second capture (reloaded first), a second click, the rating link once after the third copy, which copy it is (first, few, many) from every stored number and when storage can't be read, the first of a week and a month (over a Monday, a month's end, a new year and a clock set back), what the counts now say, told once to a reader who updated before any count says it, with the whole site offered first and the rating after, the count and welcome page when just added (with the counts off, only the page) and the page for when it's removed (none when the counts are off), a phone width in dark mode, three widths side by side, a part of the page picked (its own count), picked up to the body, and cancelled, the counts each sends (and none when off), DevTools open, the whole site offered after a second page, copied, picked from the chooser, and refused, Cancel on the debugging bar, the tab going elsewhere or closing, the welcome page moving on once it's copied, a Chrome page, and two clicks on the toolbar button with the extension's own permissions");
