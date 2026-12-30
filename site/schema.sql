@@ -7,7 +7,7 @@ create table if not exists captures (
   ok integer not null,      -- 1 copied, 0 failed
   error text,               -- what kind of failure: blocked, inspected, cancelled, gone, timeout, again, refused, other; from 0.3.9 also pdf, file, frame, extension (another extension's frame), browser-page, near-empty
   layers integer,           -- elements copied
-  components integer,       -- elements recognised as a UI library's components
+  components integer,       -- elements matched to a component in a Figma library that was found or linked, so 0 without one
   instances integer,        -- of those, pasted as instances of the reader's Figma library
   kits text,                -- the UI libraries recognised, comma separated (MUI,shadcn/ui)
   helper integer,           -- 1 if the Mac helper is installed
