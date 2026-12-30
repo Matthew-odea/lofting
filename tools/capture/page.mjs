@@ -11,6 +11,10 @@ import { fontSrc } from './fonts.mjs';
 // seconds (a live MJPEG stream never does, and held the copy until it timed out with the page rewritten).
 export const fetchFile = (url, init = {}) => fetch(url, { signal: AbortSignal.timeout(15000), ...init }).then((r) => (r.ok ? r : Promise.reject(new Error(`${r.status} ${url}`))));
 
+// Whether a picture the page asks the network for can be drawn. One that never finishes loading would be waited for until
+// the extension gave up on the whole copy, after 3 minutes.
+const decoded = (img) => Promise.race([img.decode().then(() => true, () => false), new Promise((r) => setTimeout(r, 5000, false))]);
+
 // Every element in the body, and inside web components (open shadow roots) too, which document.querySelectorAll
 // doesn't reach: MDN's menus, search and examples are web components, and missed every fix below.
 export const OWN_TAGS = ['figma-pseudo', 'figma-symbol', 'figma-input'];
@@ -857,7 +861,7 @@ export const prepare = async ([fontNames, locale]) => {
     if (bgUrl && /calc\(/.test(style.backgroundPositionX + style.backgroundPositionY) && style.backgroundRepeat === 'no-repeat' && style.backgroundOrigin === 'padding-box') {
       const pic = new Image();
       pic.src = bgUrl;
-      if ((await pic.decode().then(() => true, () => false)) && pic.naturalWidth && pic.naturalHeight) {
+      if ((await decoded(pic)) && pic.naturalWidth && pic.naturalHeight) {
         const box = [el.clientWidth, el.clientHeight];
         const natural = [pic.naturalWidth, pic.naturalHeight];
         const fitted = { cover: Math.max, contain: Math.min }[style.backgroundSize];
@@ -901,7 +905,7 @@ export const prepare = async ([fontNames, locale]) => {
       // screenshot to the top left, so the sidebar came out cut off. Off centre, size and place the photo in a box that
       // clips it. shortcut: positions in % or px only ("left 10px top 5px" stays centred).
       const at = cssSplit(style.backgroundPosition).at(-1).split(' ');
-      if (fit !== 'none' && at.join(' ') !== '50% 50%' && at.every((v) => /^-?[\d.]+(%|px)$/.test(v)) && (await img.decode().then(() => true, () => false))) {
+      if (fit !== 'none' && at.join(' ') !== '50% 50%' && at.every((v) => /^-?[\d.]+(%|px)$/.test(v)) && (await decoded(img))) {
         const [w, h] = [el.clientWidth, el.clientHeight];
         const scale = (fit === 'cover' ? Math.max : Math.min)(w / img.naturalWidth, h / img.naturalHeight);
         const [dw, dh] = [img.naturalWidth * scale, img.naturalHeight * scale];

@@ -5,6 +5,16 @@ document.getElementById('title').textContent = q.get('title');
 document.getElementById('text').textContent = q.get('text');
 chrome.action.setPopup({ tabId: Number(q.get('tab')), popup: '' });
 
+// What to do next: each button's label and the address it opens, or no address to reload the page (buttons() in worker.js).
+for (const [label, url] of JSON.parse(q.get('next') ?? '[]')) {
+  const button = document.getElementById('next').appendChild(document.createElement('button'));
+  button.textContent = label;
+  button.addEventListener('click', async () => {
+    await (url ? chrome.tabs.create({ url }) : chrome.tabs.reload(Number(q.get('tab'))));
+    window.close();
+  });
+}
+
 // After a second page from one site, worker.js asks whether to copy the whole site. The permission to open the site's
 // pages is asked for here, as browsers allow it only straight from a click.
 const site = q.get('site');

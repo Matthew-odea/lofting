@@ -2,7 +2,7 @@
 import { add } from './events.mjs';
 
 const KITS = new Set(['MUI', 'Mantine', 'Ant Design', 'Bootstrap', 'Chakra', 'shadcn/ui']);
-const ERRORS = new Set(['blocked', 'inspected', 'cancelled', 'gone', 'timeout', 'again', 'refused', 'other']);
+const ERRORS = new Set(['blocked', 'inspected', 'cancelled', 'gone', 'timeout', 'again', 'refused', 'pdf', 'file', 'frame', 'extension', 'browser-page', 'near-empty', 'other']);
 // Every check below is strict about type: includes, Set.has and Number.isFinite don't coerce, and the regex is only tried on a string.
 const whole = (n) => (Number.isFinite(n) ? Math.min(Math.max(Math.round(n), 0), 1e7) : null);
 const flag = (b) => (typeof b === 'boolean' ? Number(b) : null);

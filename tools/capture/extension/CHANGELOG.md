@@ -2,11 +2,22 @@
 What changed in each version of the Lofting browser extension. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
+### Added
+- The message after a copy has buttons to open a new Figma file and to reload the page.
+- While it copies, Lofting shows which of its four steps it's on, and says what the "started debugging this browser" bar is.
+
 ### Changed
 - The welcome page opens for everyone who adds Lofting, also with the counts off, and is now where you make your first copy: press the button there, then paste.
+- The message after a copy stays until you close it or leave the page, where it went after 10 seconds.
+- When a page can't be copied, Lofting gives the actual reason and, where it can, a button for what to do next: PDFs, the browser's own pages and extension stores, and files on your computer, which copy once you allow it in the browser.
+- The anonymous count for a copy that failed can say what sort of page it was, such as a PDF or a page with almost nothing on it, never which page.
 - The anonymous count after each copy also says whether it was your first that week and that month, so we can add up how many people use Lofting. The date of your last copy stays on your computer. If you update from an earlier version, Lofting tells you this after a copy, before any count says it.
 
 ### Fixed
+- A page that is mostly another page in a frame, such as an AI builder's preview, is no longer announced as copied when all that came out is one flat picture. Lofting says so, with a button that opens the framed page in its own tab to copy it there.
+- A copy with almost nothing in it, from a blank page or one still loading, is no longer announced as copied: Lofting says how little it found and what to try.
+- A page that another extension has put a frame in copies, without that frame, where Lofting refused it and blamed Chrome, or said you had cancelled. If the frame can't be taken out, Lofting says that's why.
+- A page with a picture that never finishes loading copies without it, where some of these copies ran for 3 minutes and failed.
 - Text in a variable font that the page declares with no weight range keeps the weight the browser draws, no longer Regular (tabi's headings, Inter at 550).
 - A screenshot inside a sidebar that runs down the page, such as a phone preview of the page, keeps its height, no longer stretched and zoomed in (Varlet's docs).
 - A select shows its chosen option, where Figma drew it empty (Oruga's pickers).

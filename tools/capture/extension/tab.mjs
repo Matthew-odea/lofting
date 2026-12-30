@@ -82,9 +82,67 @@ async function loadLazy() {
   })));
 }
 
-// A capture rewrites the page, so a second one would copy the rewritten page.
+// Before anything shows: is this a page to copy? Not a PDF, whose viewer no extension can read ('pdf' is worker.js's word for
+// it). And a capture rewrites the page, so a second one would copy the rewritten page.
 export function fresh() {
+  if (document.contentType === 'application/pdf') throw new Error('pdf');
   if (document.documentElement.dataset.captured !== undefined) throw new Error('This tab was captured already. Reload it to capture it again.');
+}
+
+// Another extension's frames, such as a password manager's box: while one is in the page, Chrome keeps every other extension's
+// debugger off the tab, and drops one that's there. So shut() takes them out, and any added during the capture before
+// they load, and unshut() puts them back.
+let theirs = [];
+let guard;
+export function shut() {
+  let tries = 0;
+  const look = (root, late) => {
+    for (const el of [root, ...root.querySelectorAll('*')]) {
+      if (el instanceof HTMLIFrameElement && el.src.startsWith('chrome-extension:')) {
+        if (++tries > 50) return guard.disconnect(); // its extension puts it straight back each time: let the debugger's refusal say so
+        if (!late || !theirs.some(([known]) => known.src === el.src)) theirs.push([el, el.parentNode, el.nextSibling]);
+        el.remove();
+      } else if (el instanceof HTMLElement) {
+        const inside = chrome.dom.openOrClosedShadowRoot(el);
+        if (inside) watch(inside);
+      }
+    }
+  };
+  const watch = (root) => {
+    guard.observe(root, { childList: true, subtree: true, attributeFilter: ['src'] });
+    look(root);
+  };
+  guard = new MutationObserver((changes) => {
+    for (const { type, target, addedNodes } of changes) for (const el of type === 'attributes' ? [target] : addedNodes) if (el instanceof Element) look(el, true);
+  });
+  watch(document);
+}
+export function unshut() {
+  guard?.disconnect();
+  for (const [el, parent, next] of theirs.reverse()) parent.insertBefore(el, next?.parentNode === parent ? next : null);
+  theirs = [];
+}
+
+// The page inside this one, when a frame fills half of what the reader sees, or of the part picked: an AI builder's
+// preview, a Storybook story. A frame is copied as one picture. Its address, to open in a tab of its own, or '' when it
+// has none a tab can open (one the page writes itself). Null when there's no such frame. Notes too, for after(), whether
+// a drawing fills as much of the window.
+let drawing = false;
+export function framed() {
+  const seen = (el) => {
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    return Math.max(0, Math.min(right, innerWidth) - Math.max(left, 0)) * Math.max(0, Math.min(bottom, innerHeight) - Math.max(top, 0));
+  };
+  const half = (picked ? seen(picked) : innerWidth * innerHeight) / 2;
+  const fills = (what) => half && [picked, ...(picked ?? document).querySelectorAll(what)].find((el) => el?.matches(what) && seen(el) >= half && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  drawing = !!fills('canvas, video, embed, object');
+  const frame = fills('iframe, frame');
+  if (!frame) return null;
+  let url = frame.src;
+  try {
+    url = frame.contentWindow.location.href; // where it is now, if the page can say
+  } catch {} // another site's
+  return /^https?:/.test(url) ? url : '';
 }
 
 export async function before() {
@@ -121,7 +179,7 @@ const onTop = (el) => {
   el.showPopover?.();
   return el;
 };
-export async function coverUp(jpeg) {
+export async function coverUp([jpeg, text]) {
   was = [scrollX, scrollY, [...document.querySelectorAll('*')].filter((el) => el.scrollTop || el.scrollLeft).map((el) => [el, el.scrollLeft, el.scrollTop])];
   const picture = await createImageBitmap(new Blob([Uint8Array.from(atob(jpeg), (c) => c.charCodeAt(0))], { type: 'image/jpeg' }));
   const canvas = document.createElement('canvas');
@@ -130,10 +188,12 @@ export async function coverUp(jpeg) {
   canvas.style.cssText = `all: initial; display: block; width: ${innerWidth}px; height: ${innerHeight}px;`;
   cover = document.createElement('div');
   cover.style.cssText = `all: initial; position: fixed; inset: 0 auto auto 0; z-index: 2147483647; width: ${innerWidth}px; height: ${innerHeight}px; overflow: hidden; cursor: progress;`;
-  cover.append(canvas, pill('Capturing this page for Figma…'));
+  cover.append(canvas, pill(text));
   cover.addEventListener('click', () => cover?.remove()); // a way out, should the worker never come back to lift it
   onTop(cover);
 }
+// How far the capture has got, on the cover.
+export const progress = (text) => void (cover && (cover.lastChild.textContent = text));
 // Back where the reader was, once the worker has put the viewport back. The page stays rewritten under it.
 export function uncover() {
   alone?.remove(); // a failure part way through the masked pictures leaves the page hidden
@@ -145,12 +205,28 @@ export function uncover() {
   cover?.remove();
   [cover, was] = [null, null];
 }
-// What happened, over the page for a few seconds or until clicked: the toolbar badge is easy to miss.
-export function notice(text) {
-  const el = onTop(pill(text));
-  el.style.cursor = 'pointer';
-  el.addEventListener('click', () => el.remove());
-  setTimeout(() => el.remove(), 10000);
+// What happened, over the page until it's closed or the page is left: the toolbar badge is easy to miss. buttons: each a
+// label and the address it opens, or no address to reload the page.
+export function notice([text, buttons]) {
+  const el = pill(text);
+  el.setAttribute('role', 'status');
+  el.style.paddingRight = '40px'; // room for the ×
+  const button = (label, css, act) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.style.cssText = `all: initial; cursor: pointer; outline-offset: 2px; font: 600 13px/1.45 system-ui, sans-serif; border-radius: 6px; ${css}`;
+    b.addEventListener('focus', () => (b.style.outline = b.matches(':focus-visible') ? '2px solid #fff' : ''));
+    b.addEventListener('blur', () => (b.style.outline = ''));
+    b.addEventListener('click', act);
+    return b;
+  };
+  const row = document.createElement('div');
+  row.style.cssText = 'all: initial; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;';
+  row.append(...buttons.map(([label, url]) => button(label, 'padding: 6px 12px; background: #ffd23f; color: #1f1f1f;', () => (url ? window.open(url, '_blank', 'noopener') : location.reload()))));
+  const close = button('×', 'position: absolute; top: 6px; right: 8px; width: 24px; text-align: center; color: #fff; font-size: 18px;', () => el.remove());
+  close.setAttribute('aria-label', 'Close');
+  el.append(row, close);
+  onTop(el);
 }
 
 // For a masked picture's screenshots: show it alone, over white or black, and say where it is on the page. Null when it
@@ -230,7 +306,15 @@ export async function after([frameName, layers, library, tag = true]) {
   // app takes them only once the helper strips Chrome's label). They fetch fonts from Fontsource. A page they fail on
   // still copies the snapshot (Tailwind's home: a blend mode the payload has no name for).
   const ours = layers && !picked ? await steps.convert([frameName, layers !== 'page']).catch(() => null) : null;
-  return { html: ours?.html ?? null, instances: ours?.instances ?? [], snapshot: snapshotHtml(doc), unfetched: doc.unfetched, components: doc.components, layers: doc.count, missing, reverted: [...new Set(reverted)] };
+  // bare: no words in it, or only "Loading…", and no pictures but a drawing that fills the window: a page still loading, a game.
+  let [words, pictures] = ['', false];
+  (function read(n) {
+    if (n.nodeType === 3) words += n.text;
+    pictures ||= /^(img|svg|input|select|textarea)$/i.test(n.tag) || /url\(/.test(n.styles?.backgroundImage ?? '');
+    n.childNodes?.forEach(read);
+  })(doc.root);
+  const bare = !picked && /^\s*(loading|please wait)?[\s.…]*$/i.test(words) && (drawing || !pictures);
+  return { bare, html: ours?.html ?? null, instances: ours?.instances ?? [], snapshot: snapshotHtml(doc), unfetched: doc.unfetched, components: doc.components, layers: doc.count, missing, reverted: [...new Set(reverted)] };
 }
 
 // The page's elements, or the picked part's.

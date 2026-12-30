@@ -51,7 +51,12 @@ chrome.tabs.onUpdated.addListener(async (id, info, tab) => {
 const body = `<!doctype html><title>ff test</title><body style="margin:0;font:16px Arial"><h1>Firefox capture</h1><p>A paragraph with <a href="#">a link</a> in it.</p>
 <div style="height:200px;overflow:auto;border:1px solid #999"><div style="height:900px">A panel that scrolls</div></div>
 ${Array.from({ length: 30 }, (_, i) => `<p>Line ${i}</p>`).join('')}</body>`;
-const server = createServer((_, res) => res.writeHead(200, { 'content-type': 'text/html' }).end(body));
+const pdf = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 144]>>endobj\ntrailer<</Root 1 0 R>>';
+const pages = { '/doc.pdf': ['application/pdf', pdf], '/framed': ['text/html', '<!doctype html><body style="margin:0"><iframe src="/app" style="border:0;width:100vw;height:100vh"></iframe>'] };
+const server = createServer((req, res) => {
+  const [type, text] = pages[req.url] ?? ['text/html', body];
+  res.writeHead(200, { 'content-type': type }).end(text);
+});
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(`${tmpdir()}/ffprof-`);
 const PORT = process.env.FIREFOX_PORT || '9333';
@@ -156,12 +161,27 @@ try {
   };
   const first = await clicked();
   if (!first.startsWith('Copied')) fails.push(`the toolbar button, with the package's own permissions: ${first}`);
+  const labels = (await send('script.evaluate', { expression: '[...document.querySelectorAll("[data-capture-cover] button")].map((b) => b.textContent).join()', target: { context }, awaitPromise: false })).result?.result?.value;
+  if (labels !== 'Open a new Figma file,Reload this page,×') fails.push(`the message after a copy has the buttons ${labels}`);
   const second = await clicked();
   if (!second.includes('captured already. Reload it')) fails.push(`the toolbar button, clicked again on the copied tab: ${second}`);
+  // A page in a frame, a PDF and one of Firefox's own pages: each says what it is. A failure's pop-up is still open when the
+  // next page comes, so a click only closes it: click again.
+  for (const [url, says] of [['/framed', "Couldn't copy the page in the frame."], ['/doc.pdf', 'This is a PDF'], ['about:support', "Browsers don't let extensions read their own pages"]]) {
+    await send('browsingContext.navigate', { context, url: url.startsWith('/') ? `http://127.0.0.1:${server.address().port}${url}` : url, wait: 'complete' });
+    await inWindow("(window.document.getElementById('customizationui-widget-panel') ?? {}).hidePopup?.()");
+    let said = '';
+    for (let i = 0; i < 40 && !said.includes(says); i++) {
+      if (i % 10 === 0) await inWindow('await button.triggerAction(window)');
+      await sleep(500);
+      said = await title();
+    }
+    if (!said.includes(says)) fails.push(`${url}, clicked: ${said}`);
+  }
   if (fails.length) {
     console.error(fails.join('\n'));
     process.exitCode = 1;
-  } else console.log("ok (the Firefox package): a capture, the picture over the window, the copy's text, the note about the panel, and a part of the page, what adding, removing and updating it sends, opens and says with Firefox's data choice off and on, and two clicks on the toolbar button with the package's own permissions");
+  } else console.log("ok (the Firefox package): a capture, the picture over the window, the copy's text, the note about the panel, and a part of the page, what adding, removing and updating it sends, opens and says with Firefox's data choice off and on, and two clicks on the toolbar button with the package's own permissions, the message's buttons, and what it says of a page in a frame, a PDF and Firefox's own pages");
 } finally {
   ws?.close();
   ff.kill();
