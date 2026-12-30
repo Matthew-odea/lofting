@@ -52,16 +52,10 @@ On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma
 - **Listings with no answer recorded:** AlternativeTo (since 9 Dec), Toools.design, SaaSHub and Chrome's spotlight form (14 Dec), Sidebar (17 Dec), grok-build.directory and mcp.directory (19 Dec). uneed's free launch slot is 4 Sept 2027.
 - **Reddit:** the r/FigmaDesign and r/SideProject posts are held by its spam filter, with no reply from the moderators by 14 Dec.
 
-## Lookalike kits (Matt, 28 Dec 2026): stopped; testing a fault finder instead
-
-- The aim: open design systems, components and "bits and pieces for agents to build like other sites and themes". Built in `~/development/lookalike-kits`, private until Matt has seen it.
-- 29 Dec: in two blind tests (a home page like Linear's, an app screen like Duolingo's) the kits and tools did no better than typing the site's name. The AI opens the site and measures it itself. Scores: `DIRECTION.md` in that repo and `notes/2026-12.md`.
-- Matt chose the next step (29 Dec): one small test of a tool that finds visible faults in any page an AI has built, such as stray lines, stranded buttons and pale words, so the AI can fix them. It has to clearly beat an AI that just looks again, or it stops too.
-
 ## Suggested, not decided
 
 - **Direction: keep a team's Figma and its live product the same** (28 Dec, answering Matt's question about Anima). Plain copying is turning into a built-in: Figma's own code to canvas is on every plan, but "as flat layers, without a connection to your libraries" (https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/). In order: publish the plugin that swaps in the reader's components; update an earlier copy in place and show what changed; then the drift report across a whole product, the likeliest thing to charge for. Not an app builder like Anima (from $20 a seat, against Lovable, v0 and Bolt), nor another DESIGN.md extractor (over a dozen exist). Untested: nobody has asked us for drift reports, so first a page for teams on lofting.dev with a real example, and five teams asked.
-- **Measuring** (28 Dec): most of it was built that day (`site/CLAUDE.md`). Left: the extension saying whether a copy is a reader's first, which `/count` already takes.
+- **People using it each week and month** (Matt, 30 Dec): built, and the server and stats page are live. The extension starts sending it in 0.3.9, once that's released.
 - **More search pages** (25 Dec): whole site to Figma, logged-in page to Figma, UI audit in Figma; comparisons with Figma's code-to-canvas capture, Wireframeit and Weblify.
 - **A 9:16 cut of the launch film** (28 Nov), if Shorts or Reels are wanted.
 
