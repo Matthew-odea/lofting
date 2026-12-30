@@ -34,7 +34,7 @@ Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 
 ## Waiting on Matt
 
-On 25 Dec Matt chose none of the items that need him (Edge, publishing the Figma plugin, Show HN and Reddit), so they wait until he picks them up.
+On 30 Dec Matt took up Hacker News and Reddit (the launch, above). Edge and publishing the Figma plugin wait until he picks them up.
 
 - **Is the site's current look the brand?** He chose the icon on 15 Nov 2026; the look was left undecided (`notes/2026-11.md`, "Brand").
 - **Cloudflare dashboard** (his personal account): look at the setting that blocks AI crawlers.
