@@ -10,8 +10,7 @@ Only open work belongs here, a line or two each. When something is done, move it
 
 ## 1. Extension and packages
 
-- **Extension 0.3.8 in the stores** (29 Dec): live on Firefox, waiting for Chrome's review, and with Opera's moderators, who have had 0.3.4 onwards waiting since 19 Dec (`tools/capture/extension/store/listing.md`).
-- **Store uploads from the release command** (`--upload`): both stores' keys are stored and checked with a read-only call. No real upload has been made with it yet.
+- **Extension 0.3.9 in the stores**: live on Chrome and Firefox (seen 2 Jan 2027), and with Opera's moderators, who have had 0.3.4 onwards waiting since 19 Dec (`tools/capture/extension/store/listing.md`).
 - **Library instances** (Matt asked, 14 Nov) wait on Figma, which has had its switch for them (`h2d_link_components`) off since 14 Nov. Linking comes back by itself if the switch does. Background: `tools/capture/qa/2026-11-14-library-instances.md`.
 - **Windows and Linux:** `npx lofting`'s clipboard has never been tried for real on either.
 
@@ -31,7 +30,6 @@ Matt chose these from my suggestions, on 19 and 25 Dec 2026.
 ## 3. Site and search
 
 - **Ask Google to index** the pages left over on 26 Dec: `/framer-to-figma/`, `/wix-to-figma/`, `/wordpress-to-figma/`, `/nextjs-to-figma/`, the three Storybook files' pages and the gallery's batch 2 pages.
-- **In January, check https://exporttofigma.com/pricing.** Its $29 lifetime price ends on 31 Dec 2026: update the price row and the FAQ on `/export-to-figma-alternative/`.
 
 ## Waiting on Matt
 
@@ -57,7 +55,6 @@ On 30 Dec Matt took up Hacker News and Reddit (the launch, above). Edge and publ
 ## Suggested, not decided
 
 - **Don't build a Figma file that keeps itself current yet** (30 Dec; replaces the 28 Dec suggestion to keep a team's Figma and product the same). Nobody was found asking for it, and CoDesignFlo, a free tool that does much of it, has 5 stars after a month (https://github.com/orkestralai/codesignflo). Look again if people copy their own product, and come back in a second week.
-- **People using it each week and month** (Matt, 30 Dec): built, and the server and stats page are live. The extension starts sending it in 0.3.9, once that's released.
 - **More search pages** (25 Dec): whole site to Figma, logged-in page to Figma, UI audit in Figma; comparisons with Figma's code-to-canvas capture, Wireframeit and Weblify.
 - **A 9:16 cut of the launch film** (28 Nov), if Shorts or Reels are wanted.
 
